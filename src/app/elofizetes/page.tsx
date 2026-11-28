@@ -82,6 +82,10 @@ export default function SubscriptionPage() {
   const [busyPrice, setBusyPrice] = useState("");
   const [loading, setLoading] = useState(true);
   const status = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("status");
+  const hasActiveSubscription = Boolean(subscription
+    && ["active", "trialing", "past_due"].includes(subscription.status)
+    && (!subscription.current_period_end || new Date(subscription.current_period_end) > new Date()));
+  const hasCurrentAccess = manualGrants.length > 0 || hasActiveSubscription;
 
   useEffect(() => {
     async function load() {
@@ -281,10 +285,10 @@ export default function SubscriptionPage() {
                         )}
                         <button
                           className="btn btn-primary plan-buy"
-                          disabled={!!busyPrice || role !== "user"}
+                          disabled={!!busyPrice || role !== "user" || hasCurrentAccess}
                           onClick={() => checkout(price.id)}
                         >
-                          {busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
+                          {hasCurrentAccess ? "Már van aktív hozzáférésed" : busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
                         </button>
                       </div>
                     ))}
