@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MatekÉrettségi – Interaktív felkészülés",
-  description: "Közép- és emelt szintű matematikaérettségi gyakorlóplatform."
+  title: "MatekÉrettségi | Felvételi és érettségi felkészülés",
+  description: "Interaktív matematika felkészülés a 8. osztályos központi felvételire, valamint a közép- és emelt szintű érettségire. Gyakorlás témakörök szerint és vizsgaszimuláció."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
