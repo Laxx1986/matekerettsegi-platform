@@ -5,57 +5,115 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
-type Stats = { users:number; teachers:number; papers:number; tasks:number; classrooms:number; attempts:number; imports:number; active_subscriptions:number };
-type ImportJob={id:string;original_filename:string;source_type:string;source_url:string|null;status:string;processing_notes:string|null;created_at:string;ai_parse_completed_at:string|null;ai_parse_task_count:number};
+type Stats = {
+  users: number;
+  papers: number;
+  tasks: number;
+  attempts: number;
+  imports: number;
+  active_subscriptions: number;
+  free_access_grants: number;
+};
+
+const adminSections = [
+  {
+    href: "/admin/felhasznalok",
+    icon: "♙",
+    title: "Felhasználók és ingyenes hozzáférések",
+    description: "Fiókok meghívása, hozzáférés adása a három kategóriához, lejárat és tiltás kezelése."
+  },
+  {
+    href: "/admin/arak",
+    icon: "Ft",
+    title: "Előfizetések és árak",
+    description: "Havi, háromhavi és egyszeri csomagárak beállítása kategóriánként."
+  },
+  {
+    href: "/admin/tartalom",
+    icon: "∑",
+    title: "Feladatbank és vizsgasorok",
+    description: "Témakörök, feladatsorok, feladatok, megoldások és publikálás kezelése."
+  },
+  {
+    href: "/admin/importok",
+    icon: "⇧",
+    title: "Tartalomimport",
+    description: "PDF- és webes források feldolgozása, ellenőrzése és feladatvázlatok készítése."
+  },
+  {
+    href: "/admin/teszt",
+    icon: "✓",
+    title: "Feladatsor tesztelése",
+    description: "Feladatok válaszbeadásának és értékelésének adminisztrátori ellenőrzése."
+  }
+];
+
 export default function AdminPage() {
-  const [stats,setStats]=useState<Stats|null>(null);
-  const [error,setError]=useState("");
-  const [teacherEmail,setTeacherEmail]=useState("");
-  const [teacherName,setTeacherName]=useState("");
-  const [maxClasses,setMaxClasses]=useState("1");
-  const [expiresAt,setExpiresAt]=useState("");
-  const [teacherMessage,setTeacherMessage]=useState("");
-  const [busy,setBusy]=useState(false);
-  const [pdf,setPdf]=useState<File|null>(null);
-  const [webUrl,setWebUrl]=useState("");
-  const [importMessage,setImportMessage]=useState("");
-  const [importJobs,setImportJobs]=useState<ImportJob[]>([]);
-  const [processingJobId,setProcessingJobId]=useState("");
-  const [previewJobId,setPreviewJobId]=useState("");
-  const [previewText,setPreviewText]=useState("");
-  const [previewMeta,setPreviewMeta]=useState("");
-  useEffect(()=>{fetch("/api/admin/overview").then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error||"Admin statisztika nem érhető el.");setStats(j)}).catch(e=>setError(e.message));loadImports().catch(e=>setError(e.message));},[]);
-  async function loadImports(){const r=await fetch("/api/admin/imports");const j=await r.json();if(!r.ok)throw new Error(j.error||"Import queue nem tölthető be.");setImportJobs(j.jobs??[])}
-  async function showImportPreview(id:string){if(previewJobId===id){setPreviewJobId("");setPreviewText("");return;}try{const r=await fetch(`/api/admin/imports/${id}/process`);const j=await r.json();if(!r.ok)throw new Error(j.error);setPreviewJobId(id);setPreviewText(j.raw_text||"");setPreviewMeta(`${j.extraction_kind||""} · ${j.page_count?`${j.page_count} oldal · `:""}${j.truncated?"előnézet csonkolt":"teljes kinyert szöveg"}`)}catch(e){setImportMessage(e instanceof Error?e.message:"Előnézet nem elérhető.")}}
-  async function processImport(id:string){setProcessingJobId(id);setImportMessage("");try{const r=await fetch(`/api/admin/imports/${id}/process`,{method:"POST"});const j=await r.json();if(!r.ok)throw new Error(j.error);setImportMessage(`Szövegkinyerés elkészült: ${j.character_count} karakter${j.page_count?`, ${j.page_count} oldal`:""}. Státusz: ${j.status}. ${j.notes}`);await loadImports()}catch(e){setImportMessage(e instanceof Error?e.message:"Import feldolgozási hiba.");await loadImports().catch(()=>{})}finally{setProcessingJobId("")}}
-  async function createTeacher(e:React.FormEvent){e.preventDefault();setBusy(true);setTeacherMessage("");try{const r=await fetch("/api/admin/teachers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:teacherEmail,full_name:teacherName,max_classes:Number(maxClasses),expires_at:expiresAt||null})});const j=await r.json();if(!r.ok)throw new Error(j.error);setTeacherMessage(j.invitation_sent?`Tanári meghívó elküldve: ${j.email}`:`A meglévő fiók tanári jogosultságot kapott: ${j.email}`);setTeacherEmail("");setTeacherName("");}catch(e){setTeacherMessage(e instanceof Error?e.message:"Nem sikerült létrehozni.")}finally{setBusy(false)}}
-  async function uploadPdf(e:React.FormEvent){e.preventDefault();if(!pdf)return;setBusy(true);setImportMessage("");try{const form=new FormData();form.append("file",pdf);const r=await fetch("/api/admin/imports",{method:"POST",body:form});const j=await r.json();if(!r.ok)throw new Error(j.error);setImportMessage(`PDF importfeladat létrehozva: ${j.job.id}.`);setPdf(null);await loadImports();}catch(e){setImportMessage(e instanceof Error?e.message:"Feltöltési hiba.")}finally{setBusy(false)}}
-  async function submitUrl(e:React.FormEvent){e.preventDefault();setBusy(true);setImportMessage("");try{const r=await fetch("/api/admin/imports",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:webUrl})});const j=await r.json();if(!r.ok)throw new Error(j.error);setImportMessage(`Weboldal importfeladat létrehozva: ${j.job.id}.`);setWebUrl("");await loadImports();}catch(e){setImportMessage(e instanceof Error?e.message:"URL import hiba.")}finally{setBusy(false)}}
-  const metrics=[ ["Felhasználók",stats?.users], ["Tanári fiókok",stats?.teachers], ["Feladatsorok",stats?.papers], ["Feladatbank",stats?.tasks], ["Osztályok",stats?.classrooms], ["Válaszpróbálkozások",stats?.attempts], ["Importok",stats?.imports], ["Aktív előfizetések",stats?.active_subscriptions] ];
-  return <div className="shell"><SiteHeader/><main className="container" style={{paddingTop:36,paddingBottom:40}}>
-    <div className="eyebrow">Admin · teljes jogosultság</div><h1 style={{fontSize:36}}>Adminisztráció</h1><p className="lead">Felhasználók, tanárok, osztályok, tartalomimport és fizetési csomagok kezelése.</p>
-    {error&&<div className="callout" style={{background:"#fff1f0",color:"#a6322b",marginTop:16}}>{error} Jelentkezz be admin szerepkörű fiókkal.</div>}
-    <section className="grid grid-4" style={{marginTop:22}}>{metrics.map(([label,value])=><div className="card" key={String(label)}><div className="stat-label">{label}</div><div className="stat-value">{value??"—"}</div></div>)}</section>
-    <div className="section-head"><div><div className="eyebrow">Fiókadminisztráció</div><h2 style={{marginTop:6}}>Ingyenes tanári fiók létrehozása</h2></div></div>
-    <section className="card"><p className="topic-desc" style={{marginBottom:16}}>A tanár e-mailben meghívót kap. Alapértelmezésben egy osztály kezelése engedélyezett; adminisztrátorként beállítható magasabb limit és hozzáférési lejárat.</p>
-      <form className="grid grid-2" onSubmit={createTeacher}>
-        <div className="field-wrap"><label className="label">Tanár neve</label><input className="field" value={teacherName} onChange={e=>setTeacherName(e.target.value)} required placeholder="Név"/></div>
-        <div className="field-wrap"><label className="label">E-mail cím</label><input className="field" type="email" value={teacherEmail} onChange={e=>setTeacherEmail(e.target.value)} required placeholder="tanar@iskola.hu"/></div>
-        <div className="field-wrap"><label className="label">Létrehozható osztályok száma</label><input className="field" type="number" min="1" max="50" value={maxClasses} onChange={e=>setMaxClasses(e.target.value)} required/></div>
-        <div className="field-wrap"><label className="label">Hozzáférés lejárata (opcionális)</label><input className="field" type="date" value={expiresAt} onChange={e=>setExpiresAt(e.target.value)}/></div>
-        <button className="btn btn-primary" disabled={busy} type="submit">{busy?"Folyamatban…":"Tanári meghívó küldése"}</button>
-      </form>{teacherMessage&&<div className="callout" style={{marginTop:14}}>{teacherMessage}</div>}
-    </section>
-    <div className="section-head"><div><div className="eyebrow">Tartalombővítés</div><h2 style={{marginTop:6}}>PDF vagy weboldal importálása</h2></div></div>
-    <section className="grid grid-2">
-      <div className="card"><h3>PDF-feladatlap / megoldókulcs</h3><p className="topic-desc" style={{margin:"12px 0"}}>Privát Storage bucketbe tölti fel a PDF-et, és importfeladatot készít az admin ellenőrzéshez.</p><form onSubmit={uploadPdf} className="field-wrap"><input className="field" type="file" accept="application/pdf,.pdf" onChange={e=>setPdf(e.target.files?.[0]??null)} required/><button className="btn btn-primary" disabled={busy||!pdf}>PDF import létrehozása</button></form></div>
-      <div className="card"><h3>Weboldal forrása</h3><p className="topic-desc" style={{margin:"12px 0"}}>URL elmentése az import queue-ba; később a feldolgozó a weboldal tartalmából olvassa ki a feladatokat.</p><form onSubmit={submitUrl} className="field-wrap"><input className="field" type="url" value={webUrl} onChange={e=>setWebUrl(e.target.value)} placeholder="https://..." required/><button className="btn btn-primary" disabled={busy||!webUrl}>Weboldal import indítása</button></form></div>
-    </section>{importMessage&&<div className="callout" style={{marginTop:14}}>{importMessage}</div>}
-    <section className="card" style={{marginTop:18}}><div className="row"><h3>Import queue · PDF/web források</h3><button className="btn btn-outline" onClick={()=>loadImports().catch(e=>setImportMessage(e.message))}>Frissítés</button></div><div className="task-list" style={{marginTop:14}}>{importJobs.map(job=><div className="card" key={job.id}><div className="row" style={{alignItems:"flex-start",flexWrap:"wrap"}}><div style={{minWidth:0,flex:"1 1 280px"}}><div className="task-title">{job.original_filename}</div><div className="task-meta">{job.source_type.toUpperCase()} · {job.status}{job.ai_parse_task_count?` · AI draftok: ${job.ai_parse_task_count}`:""} · {job.source_url||job.id}</div>{job.processing_notes&&<div className="topic-desc" style={{marginTop:6}}>{job.processing_notes}</div>}</div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{job.status==="needs_review"&&<button className="btn btn-outline" onClick={()=>showImportPreview(job.id)}>{previewJobId===job.id?"Előnézet bezárása":"Kinyert szöveg"}</button>}<button className="btn btn-primary" disabled={!!processingJobId||job.status==="processing"} onClick={()=>processImport(job.id)}>{processingJobId===job.id?"Kinyerés…":job.status==="needs_review"?"Újra feldolgozás":"Szöveg kinyerése"}</button></div></div>{previewJobId===job.id&&<div style={{marginTop:12}}><div className="task-meta">{previewMeta}</div><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",maxHeight:360,overflowY:"auto",background:"var(--surface-2)",padding:12,borderRadius:12,fontSize:13}}>{previewText}</pre></div>}</div>)}{!importJobs.length&&<p className="muted small">Még nincs import feladat.</p>}</div></section>
-    <section className="card" style={{marginTop:18}}><div className="row" style={{flexWrap:"wrap"}}><div><h3>Importok részletes ellenőrzése</h3><p className="topic-desc" style={{marginTop:8}}>Kinyert PDF/web szöveg előnézete, review feladatváz készítése és AI draftok tartalomkezelése.</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><Link href="/admin/importok" className="btn btn-primary">Import review megnyitása →</Link><Link href="/admin/tartalom" className="btn btn-outline">Tartalom szerkesztő →</Link></div></div></section>
-    <div className="section-head"><div><div className="eyebrow">Üzleti adminisztráció</div><h2 style={{marginTop:6}}>Előfizetések és árak</h2></div></div>
-    <section className="card" style={{marginTop:18}}><div className="row" style={{flexWrap:"wrap"}}><div><h3>Feladatsor tesztelése</h3><p className="topic-desc" style={{marginTop:8}}>A 2026. január 24-i középiskolai felvételi teljes, 30 részfeladatos tesztelő előnézete: válaszbeadás, helyes válasz ellenőrzése, megoldások admini megtekintése.</p></div><Link className="btn btn-primary" href="/admin/teszt">Feladatsor kipróbálása →</Link></div></section>
-    <section className="grid grid-3"><Link className="card topic-card" href="/admin/arak"><div className="topic-icon">Ft</div><h3>Árazási csomagok</h3><p className="topic-desc">Csomagok aktiválása, HUF árak létrehozása és módosítása Stripe Price verziózással.</p><span className="pill">Megnyitás →</span></Link><Link className="card topic-card" href="/admin/felhasznalok"><div className="topic-icon">♙</div><h3>Felhasználók kezelése</h3><p className="topic-desc">Globális aktivitás, tanári fiókok, osztálylimitek és hozzáférési lejáratok.</p><span className="pill">Megnyitás →</span></Link><Link className="card topic-card" href="/admin/osztalyok"><div className="topic-icon">▦</div><h3>Összes osztály</h3><p className="topic-desc">Tanári osztályok, névsorok és feladatkiosztások admin nézete.</p><span className="pill">Megnyitás →</span></Link><Link className="card topic-card" href="/admin/tartalom"><div className="topic-icon">∑</div><h3>Feladatsorok és feladatok</h3><p className="topic-desc">Felvételi / érettségi tartalmak szerkesztése, draft és publikálás.</p><span className="pill">Megnyitás →</span></Link><Link className="card topic-card" href="/tanar"><div className="topic-icon">✎</div><h3>Tanári felület</h3><p className="topic-desc">Osztályok, tanulói meghívók és feladatkiosztás.</p><span className="pill">Megnyitás →</span></Link><Link className="card topic-card" href="/feladatok"><div className="topic-icon">✓</div><h3>Tanulói feladatbank</h3><p className="topic-desc">Tanulói gyakorlás előnézete.</p><span className="pill">Megnyitás →</span></Link></section>
-    <div className="callout" style={{marginTop:22}}>Fontos: a Stripe Checkout és webhook kód, a PDF/web szövegkinyerés és az AI draft-feladat generálás előkészítve. Valódi fizetéshez Stripe secret és webhook signing secret; AI generáláshoz OpenAI API key kell szerveroldali környezetbe. Az AI feladatok draftként jönnek létre, admin review és jogállapot ellenőrzés után publikálhatók.</div>
-  </main><SiteFooter/></div>;
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/admin/overview")
+      .then(async response => {
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.error ?? "Az admin statisztika nem érhető el.");
+        setStats(json);
+      })
+      .catch(err => setError(err instanceof Error ? err.message : "Betöltési hiba."));
+  }, []);
+
+  const metrics: [string, number | undefined, string][] = [
+    ["Felhasználók", stats?.users, "Regisztrált fiókok"],
+    ["Aktív előfizetések", stats?.active_subscriptions, "Stripe hozzáférések"],
+    ["Ingyenes hozzáférések", stats?.free_access_grants, "Admin által kiosztott kategóriák"],
+    ["Feladatsorok", stats?.papers, "Publikált és előkészített tartalom"],
+    ["Feladatok", stats?.tasks, "A feladatbankban"],
+    ["Megoldási próbálkozások", stats?.attempts, "Felhasználói aktivitás"]
+  ];
+
+  return (
+    <div className="shell">
+      <SiteHeader />
+      <main className="container" style={{ paddingTop: 38, paddingBottom: 48 }}>
+        <section className="page-heading">
+          <div className="eyebrow">Adminisztráció · tulajdonosi hozzáférés</div>
+          <h1>Platformkezelés.</h1>
+          <p className="lead">Innen kezelheted a felhasználókat, az ingyenes és fizetős hozzáféréseket, valamint a matematika felkészítő tartalmait.</p>
+        </section>
+
+        {error && <div className="callout" style={{ marginBottom: 18 }}>{error}</div>}
+
+        <section className="grid grid-3">
+          {metrics.map(([label, value, note]) => (
+            <div className="card" key={label}>
+              <div className="stat-label">{label}</div>
+              <div className="stat-value">{value ?? "—"}</div>
+              <div className="stat-note">{note}</div>
+            </div>
+          ))}
+        </section>
+
+        <section className="section-heading">
+          <div className="section-kicker">Kezelőeszközök</div>
+          <h2>Minden, ami a platform működtetéséhez kell.</h2>
+          <p className="section-intro">A rendszerben egyetlen adminisztrátori szerepkör van. Minden további fiók felhasználói fiók, amely előfizetéssel vagy admin által kiosztott ingyenes hozzáféréssel használhatja a választott kategóriát.</p>
+        </section>
+
+        <section className="grid grid-2">
+          {adminSections.map((section, index) => (
+            <Link href={section.href} className="card topic-card" key={section.href}>
+              <div className="row" style={{ alignItems: "flex-start" }}>
+                <div className="topic-icon">{section.icon}</div>
+                <span className="pill">0{index + 1}</span>
+              </div>
+              <h3>{section.title}</h3>
+              <p className="topic-desc">{section.description}</p>
+              <span className="small" style={{ color: "var(--brand)", fontWeight: 800, marginTop: "auto" }}>Megnyitás →</span>
+            </Link>
+          ))}
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }
