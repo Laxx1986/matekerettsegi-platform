@@ -64,7 +64,7 @@ export default function LoginPage() {
       <SiteHeader />
       <main className="container" style={{ maxWidth: 600, paddingBottom: 45 }}>
         <section className="card auth-card panel-glow">
-          <div className="eyebrow">Személyes tanulói felület</div>
+          <div className="eyebrow">Felhasználói fiók</div>
           <h1 style={{ fontSize: 38, marginTop: 10 }}>Folytasd a felkészülést.</h1>
           <p className="muted" style={{ lineHeight: 1.75, fontSize: 14 }}>
             Jelentkezz be a feladatbank, a témakörök és a vizsgaszimuláció eléréséhez.
