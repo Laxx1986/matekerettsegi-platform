@@ -1,13 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PAGE_PATHS = new Set(["/", "/belepes", "/auth/callback"]);
-const PUBLIC_DEMO_TASK = "/feladatok/demo-001";
+const PUBLIC_PAGE_PATHS = new Set(["/", "/belepes", "/auth/callback", "/elofizetes"]);
 const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook"]);
 
 function isProtectedPath(pathname: string) {
   if (pathname.startsWith("/_next/") || pathname === "/favicon.ico") return false;
-  if (PUBLIC_PAGE_PATHS.has(pathname) || pathname === PUBLIC_DEMO_TASK) return false;
+  if (PUBLIC_PAGE_PATHS.has(pathname)) return false;
   if (PUBLIC_API_PATHS.has(pathname)) return false;
   return true;
 }
