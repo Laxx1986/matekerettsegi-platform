@@ -291,3 +291,24 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
   .demo-banner .btn { width:100%; }
   .row { flex-wrap:wrap; }
 }
+
+
+.nav-user {
+  display:inline-flex; align-items:center; max-width:150px; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; color:#aebbd6; font-size:11px; font-weight:750;
+  border:1px solid rgba(157,174,222,.17); border-radius:999px; padding:8px 11px;
+  background:rgba(20,31,54,.55);
+}
+.nav-session-muted { color:#8190ad; font-size:11px; white-space:nowrap; }
+.btn-admin {
+  color:white !important; background:linear-gradient(115deg,#268b75,#3aa98b);
+  border:1px solid rgba(100,230,191,.2); box-shadow:0 8px 22px rgba(32,155,125,.2);
+}
+.btn-admin:hover { background:linear-gradient(115deg,#31a58b,#46bd9d); }
+.nav-logout { padding:9px 12px; font-size:12px; }
+.nav-error { position:absolute; right:24px; top:calc(100% + 8px); color:#ffc0c0; background:#351a2a; border:1px solid #71364a; padding:8px 12px; border-radius:10px; font-size:11px; }
+@media (max-width:760px) {
+  .nav-user { max-width:95px; }
+  .nav-logout { padding:8px 10px; }
+  .nav-error { position:static; display:block; margin-top:6px; }
+}
