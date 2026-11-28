@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { TaskPractice } from "@/components/task-practice";
 import { DatabaseTaskPractice } from "@/components/database-task-practice";
 
 export default async function TaskPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const isPublicDemo = id === "demo-001";
 
   return (
     <div className="shell">
@@ -16,7 +14,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
           ← Vissza a feladatbankhoz
         </Link>
         <div style={{ marginTop: 20 }}>
-          {isPublicDemo ? <TaskPractice taskId={id} /> : <DatabaseTaskPractice taskId={id} />}
+          <DatabaseTaskPractice taskId={id} />
         </div>
       </main>
       <SiteFooter />
