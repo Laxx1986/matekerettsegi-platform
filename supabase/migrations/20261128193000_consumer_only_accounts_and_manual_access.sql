@@ -103,13 +103,6 @@ drop table if exists public.class_members cascade;
 drop table if exists public.classrooms cascade;
 alter table public.task_attempts drop column if exists assignment_id;
 
--- Old helper functions are no longer part of the account or entitlement model.
-drop function if exists private.is_active_teacher();
-drop function if exists private.is_class_teacher(uuid);
-drop function if exists private.is_class_student(uuid);
-drop function if exists private.teacher_can_create_class();
-drop function if exists public.is_student_profile(uuid);
-
 -- Teacher-only account columns and password reset workflow are obsolete.
 alter table public.profiles drop column if exists teacher_max_classes;
 alter table public.profiles drop column if exists teacher_access_expires_at;
@@ -220,6 +213,14 @@ as $$
 $$;
 revoke all on function private.can_access_exam_paper(uuid) from public, anon;
 grant execute on function private.can_access_exam_paper(uuid) to authenticated;
+
+-- Old helper functions are no longer part of the account or entitlement model.
+-- They are dropped after replacing the functions that used to call them.
+drop function if exists private.is_active_teacher();
+drop function if exists private.is_class_teacher(uuid);
+drop function if exists private.is_class_student(uuid);
+drop function if exists private.teacher_can_create_class();
+drop function if exists public.is_student_profile(uuid);
 
 -- Remove anonymous published-content reads. The public demo is a static,
 -- locally authored sample and does not require exposing the paid content tables.
