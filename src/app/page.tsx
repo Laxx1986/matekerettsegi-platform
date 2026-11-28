@@ -9,22 +9,16 @@ const audiences = [
     icon: "⌁",
     title: "8. osztályos központi felvételi",
     description: "Gyakorolj célzottan a középiskolai felvételi matematikafeladataira, lépésről lépésre.",
-    accent: "linear-gradient(135deg,#4e9cff,#657cff)",
-    glow: "rgba(72,139,255,.22)"
   },
   {
     icon: "∑",
     title: "Középszintű érettségi",
     description: "Rendszerezd a tudásod, gyakorold a témaköröket, és készülj a teljes írásbelire.",
-    accent: "linear-gradient(135deg,#697cff,#9a70f5)",
-    glow: "rgba(112,115,255,.22)"
   },
   {
     icon: "ƒ",
     title: "Emelt szintű érettségi",
     description: "Mélyítsd el a tudásod összetettebb feladatokkal és vizsgaszimulációval.",
-    accent: "linear-gradient(135deg,#9a70f5,#d078db)",
-    glow: "rgba(174,105,230,.2)"
   }
 ];
 
@@ -86,7 +80,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-3">
             {audiences.map((item, index) => (
-              <article className="card audience-card" key={item.title} style={{ "--audience-accent": item.accent, "--audience-glow": item.glow } as React.CSSProperties}>
+              <article className={`card audience-card audience-card-${index + 1}`} key={item.title}>
                 <div className="audience-icon">{item.icon}</div>
                 <div className="eyebrow">0{index + 1} · Felkészülési csomag</div>
                 <h3>{item.title}</h3>
