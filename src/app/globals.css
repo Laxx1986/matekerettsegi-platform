@@ -255,3 +255,26 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
   .footer { margin-top:56px; }
   .footer .row { align-items:flex-start; flex-direction:column; }
 }
+
+
+.plan-felveteli { border-top:3px solid #579cff; }
+.plan-kozep { border-top:3px solid #8287ff; }
+.plan-emelt { border-top:3px solid #ba82f5; }
+.plan-price-option {
+  padding:15px; border:1px solid rgba(154,171,220,.15); border-radius:14px;
+  background:rgba(5,12,27,.42);
+}
+.plan-price-option + .plan-price-option { margin-top:10px; }
+.plan-felveteli .plan-meta { color:#8fc5ff; }
+.plan-kozep .plan-meta { color:#b8bdff; }
+.plan-emelt .plan-meta { color:#d8adff; }
+.audience-card-1 .audience-icon { background:linear-gradient(135deg,#4e9cff,#657cff); }
+.audience-card-2 .audience-icon { background:linear-gradient(135deg,#697cff,#9a70f5); }
+.audience-card-3 .audience-icon { background:linear-gradient(135deg,#9a70f5,#d078db); }
+.audience-card-1:after { background:rgba(72,139,255,.2); }
+.audience-card-2:after { background:rgba(112,115,255,.2); }
+.audience-card-3:after { background:rgba(174,105,230,.18); }
+.auth-card { max-width:500px; margin:54px auto 0; }
+@media (max-width:760px) {
+  .auth-card { margin-top:25px; }
+}
