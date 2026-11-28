@@ -36,7 +36,7 @@ export default function LoginPage() {
   }
 
   return <div className="shell"><SiteHeader/><main className="container" style={{maxWidth:520,paddingTop:55}}>
-    <div className="card"><div className="eyebrow">Tanulói fiók</div><h1 style={{fontSize:34}}>Belépés</h1><p className="muted" style={{lineHeight:1.6}}>A Supabase hitelesítés az adatbázis konfigurálása után aktiválható. A bemutató feladatbank belépés nélkül is kipróbálható.</p>
+    <div className="card"><div className="eyebrow">Tanulói fiók</div><h1 style={{fontSize:34}}>Belépés</h1><p className="muted" style={{lineHeight:1.6}}>A teljes feladatbank és a vizsgaszimuláció csak bejelentkezés után érhető el. Egyetlen mintafeladat regisztráció nélkül is kipróbálható.</p>
       <form onSubmit={signIn} className="field-wrap" style={{marginTop:20}}>
         <label className="label" htmlFor="email">E-mail cím</label><input id="email" className="field" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="nev@email.hu"/>
         <label className="label" htmlFor="password" style={{marginTop:8}}>Jelszó</label><input id="password" className="field" type="password" required minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Legalább 8 karakter"/>
@@ -44,7 +44,7 @@ export default function LoginPage() {
         <button className="btn btn-outline" disabled={busy} type="button" onClick={signUp}>Regisztráció</button>
       </form>
       {message&&<div className="callout" style={{marginTop:14}}>{message}</div>}
-      <hr/><Link href="/feladatok" className="small" style={{color:"var(--brand)",fontWeight:700}}>Belépés nélkül gyakorlok →</Link>
+      <hr/><Link href="/feladatok/demo-001" className="small" style={{color:"var(--brand)",fontWeight:700}}>Egy mintafeladat kipróbálása →</Link>
     </div>
   </main><SiteFooter/></div>;
 }
