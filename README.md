@@ -79,7 +79,6 @@ A szerepkört csak adminisztrátori SQL vagy védett szerveroldali útvonal mód
 - `/` – termékbemutató
 - `/belepes` – bejelentkezés és regisztráció
 - `/feladatok` – hozzáférés alapján szűrt feladatbank
-- `/feladatok/demo-001` – egy helyben készített bemutatófeladat
 - `/temakorok` – témakörök
 - `/vizsgak` – elérhető teljes vizsgaszimulációk
 - `/eredmenyeim` – saját tanulási eredmények
@@ -94,7 +93,7 @@ A szerepkört csak adminisztrátori SQL vagy védett szerveroldali útvonal mód
 
 A menük elrejtése nem jogosultságvédelem. A publikált feladatok és vizsgasorok adatbázis-lekérdezését, valamint a válaszbeküldést a Supabase RLS és a szerveroldali jogosultsági függvények korlátozzák. A felhasználó csak olyan kategória tartalmát kaphatja meg, amelyhez aktív Stripe-előfizetése vagy érvényes adminisztrátori ingyenes hozzáférése van.
 
-Az egyetlen nyilvános minta a helyben tárolt `demo-001`; a fizetős adatbázis-tartalom nem válik nyilvánossá a szerzői jogi státusza miatt.
+A nyilvános látogató a termékbemutatót, a bejelentkezést és az árazási oldalt láthatja. Feladat vagy vizsgasor megnyitásához aktív fizetős vagy admin által adott ingyenes hozzáférés kell.
 
 ## Ellenőrzés
 
