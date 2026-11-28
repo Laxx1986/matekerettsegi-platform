@@ -1,10 +1,279 @@
 "use client";
-import Link from "next/link";import{useEffect,useState}from"react";import{createClient}from"@/lib/supabase/client";import{SiteHeader}from"@/components/site-header";import{SiteFooter}from"@/components/site-footer";
-type Price={id:string;amount_huf:number;currency:string;interval:string;interval_count:number;access_until:string|null;active:boolean};type Plan={id:string;code:string;name:string;description:string|null;sort_order:number;access_exam_types:string[];billing_prices:Price[]};type Subscription={status:string;plan_code:string|null;current_period_end:string|null;cancel_at_period_end:boolean;stripe_subscription_id:string|null};
-function intervalLabel(interval:string){return interval==="month"?"havonta megújul":interval==="three_month"?"3 havonta megújul":"egyszeri fizetés"}
-export default function SubscriptionPage(){const[plans,setPlans]=useState<Plan[]>([]);const[role,setRole]=useState<string|null>(null);const[subscription,setSubscription]=useState<Subscription|null>(null);const[message,setMessage]=useState("");const[busyPrice,setBusyPrice]=useState("");const[loading,setLoading]=useState(true);const status=new URLSearchParams(typeof window!=="undefined"?window.location.search:"").get("status");
- useEffect(()=>{async function load(){const supabase=createClient();const {data:{user}}=await supabase.auth.getUser();if(user){const {data:profile}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();setRole(profile?.role??null);if(profile?.role==="student"){const r=await fetch("/api/billing/status");if(r.ok){const j=await r.json();setSubscription(j.subscription)}}}const r=await fetch("/api/billing/plans");const j=await r.json();if(!r.ok)throw new Error(j.error);setPlans(j.plans??[]);setLoading(false)}load().catch(e=>{setMessage(e.message);setLoading(false)})},[]);
- async function checkout(priceId:string){if(role!=="student"){setMessage(role?"A tanári fiók ingyenes; fizetős csomag tanulói fiókkal vásárolható.":"Vásárláshoz jelentkezz be tanulói fiókkal.");return;}setBusyPrice(priceId);setMessage("");try{const r=await fetch("/api/stripe/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({price_id:priceId})});const j=await r.json();if(!r.ok)throw new Error(j.error);if(!j.url)throw new Error("A Stripe Checkout URL nem érkezett meg.");window.location.href=j.url;}catch(e){setMessage(e instanceof Error?e.message:"Checkout indítása sikertelen.")}finally{setBusyPrice("")}}
- return<div className="shell"><SiteHeader/><main className="container" style={{paddingTop:36,paddingBottom:42}}><div className="eyebrow">MatekÉrettségi · hozzáférés</div><h1 style={{fontSize:36}}>Előfizetés és csomagok</h1><p className="lead">Válaszd ki a matematikaérettségi vagy középiskolai felvételi gyakorló feladatbankhoz szükséges hozzáférést.</p>{status==="success"&&<div className="callout" style={{marginTop:18}}>A Stripe Checkout folyamat visszatért. A fizetés véglegesítését a Stripe webhook dolgozza fel; ha a hozzáférés még nem látható, frissíts néhány pillanat múlva.</div>}{status==="cancelled"&&<div className="callout" style={{marginTop:18}}>A fizetést megszakítottad. A csomagot később is kiválaszthatod.</div>}{message&&<div className="callout" style={{marginTop:18}}>{message}</div>}{role==="teacher"&&<div className="callout" style={{marginTop:18}}>A tanári fiókok ingyenesek. Tanári felület: <Link href="/tanar" style={{fontWeight:800}}>Osztályaim →</Link></div>}{subscription&&<section className="card" style={{marginTop:20}}><div className="row"><div><div className="eyebrow">Saját hozzáférés</div><h2 style={{marginTop:5}}>Csomag: {subscription.plan_code??"—"}</h2></div><span className={`pill ${subscription.status==="active"||subscription.status==="trialing"?"pill-green":"pill-amber"}`}>{subscription.status}</span></div>{subscription.current_period_end&&<p className="topic-desc" style={{marginTop:10}}>Érvényesség vége: {new Date(subscription.current_period_end).toLocaleDateString("hu-HU")}{subscription.cancel_at_period_end?" · az időszak végén lemondásra ütemezve":""}</p>}{subscription.stripe_subscription_id&&<button className="btn btn-outline" style={{marginTop:12}} onClick={async()=>{setMessage("");try{const r=await fetch("/api/stripe/portal",{method:"POST"});const j=await r.json();if(!r.ok)throw new Error(j.error);window.location.href=j.url}catch(e){setMessage(e instanceof Error?e.message:"Portal nem nyitható meg.")}}}>Előfizetés kezelése Stripe-ban</button>}</section>}
- <div className="section-head"><div><div className="eyebrow">Aktív csomagok</div><h2 style={{marginTop:6}}>Hozzáférési lehetőségek</h2></div></div>{loading?<p className="muted">Csomagok betöltése…</p>:<section className="grid grid-2">{plans.map(plan=><div className="card" key={plan.id}><div className="row"><h2>{plan.name}</h2><span className="pill pill-green">Aktív</span></div><p className="topic-desc" style={{margin:"10px 0 14px"}}>{plan.description}</p><div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>{plan.access_exam_types.includes("erettsegi")&&<span className="pill">Érettségi</span>}{plan.access_exam_types.includes("kozepiskolai_felveteli")&&<span className="pill">Középiskolai felvételi</span>}</div><div className="task-list">{plan.billing_prices.filter(price=>price.active).map(price=><div className="task-row" key={price.id}><div><div className="task-title">{Number(price.amount_huf).toLocaleString("hu-HU")} Ft</div><div className="task-meta">{intervalLabel(price.interval)}{price.access_until?` · hozzáférés ${new Date(price.access_until).toLocaleDateString("hu-HU")}-ig`:""}</div></div>{role==="teacher"?<span className="pill">Tanári fiók ingyenes</span>:role==="student"?<button className="btn btn-primary" disabled={!!busyPrice} onClick={()=>checkout(price.id)}>{busyPrice===price.id?"Stripe megnyitása…":"Vásárlás"}</button>:<Link className="btn btn-outline" href="/belepes">Belépés és vásárlás</Link>}</div>)}</div></div>)}{!plans.length&&<div className="card muted">Jelenleg nincs aktív fizetős csomag. Az admin később tud árat beállítani.</div>}</section>}
- <div className="callout" style={{marginTop:22}}>A Stripe Checkout teszt/éles fizetéshez szerveroldali Stripe kulcs és beállított webhook szükséges. A hozzáférés státuszát csak a webhook frissíti.</div></main><SiteFooter/></div>}
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+
+type Price = {
+  id: string;
+  amount_huf: number;
+  currency: string;
+  interval: string;
+  interval_count: number;
+  access_until: string | null;
+  active: boolean;
+};
+
+type Plan = {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  sort_order: number;
+  access_exam_types: string[];
+  billing_prices: Price[];
+};
+
+type Subscription = {
+  status: string;
+  plan_code: string | null;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
+  stripe_subscription_id: string | null;
+};
+
+function intervalLabel(interval: string) {
+  if (interval === "month") return "havonta megújuló előfizetés";
+  if (interval === "three_month") return "3 havonta megújuló előfizetés";
+  return "egyszeri fizetés";
+}
+
+function formatPrice(amount: number) {
+  return `${Number(amount).toLocaleString("hu-HU")} Ft`;
+}
+
+function formatDate(value: string) {
+  return new Date(value).toLocaleDateString("hu-HU", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+}
+
+function categoryLabel(plan: Plan) {
+  if (plan.code === "felveteli") return "8. osztályos központi felvételi";
+  if (plan.code === "kozep") return "Középszintű matematikaérettségi";
+  if (plan.code === "emelt") return "Emelt szintű matematikaérettségi";
+  return plan.access_exam_types.includes("kozepiskolai_felveteli") ? "Középiskolai felvételi" : "Matematikaérettségi";
+}
+
+function categoryClass(code: string) {
+  if (code === "felveteli") return "plan-card plan-felveteli";
+  if (code === "emelt") return "plan-card plan-emelt";
+  return "plan-card plan-kozep";
+}
+
+export default function SubscriptionPage() {
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [role, setRole] = useState<string | null>(null);
+  const [subscription, setSubscription] = useState<Subscription | null>(null);
+  const [message, setMessage] = useState("");
+  const [busyPrice, setBusyPrice] = useState("");
+  const [loading, setLoading] = useState(true);
+  const status = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("status");
+
+  useEffect(() => {
+    async function load() {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (user) {
+        const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+        setRole(profile?.role ?? null);
+
+        if (profile?.role === "student") {
+          const response = await fetch("/api/billing/status");
+          if (response.ok) {
+            const json = await response.json();
+            setSubscription(json.subscription);
+          }
+        }
+      }
+
+      const response = await fetch("/api/billing/plans");
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.error ?? "A csomagok nem tölthetők be.");
+      setPlans((json.plans ?? []).filter((plan: Plan) => ["felveteli", "kozep", "emelt"].includes(plan.code)));
+      setLoading(false);
+    }
+
+    load().catch((error) => {
+      setMessage(error instanceof Error ? error.message : "A csomagok betöltése sikertelen.");
+      setLoading(false);
+    });
+  }, []);
+
+  async function checkout(priceId: string) {
+    if (role !== "student") {
+      setMessage(role
+        ? "Ezzel a fiókkal jelenleg nem vásárolható előfizetés."
+        : "A vásárláshoz előbb jelentkezz be vagy hozz létre egy fiókot.");
+      return;
+    }
+
+    setBusyPrice(priceId);
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ price_id: priceId })
+      });
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.error ?? "A fizetés nem indítható el.");
+      if (!json.url) throw new Error("A Stripe Checkout URL nem érkezett meg.");
+      window.location.href = json.url;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "A fizetés indítása sikertelen.");
+    } finally {
+      setBusyPrice("");
+    }
+  }
+
+  return (
+    <div className="shell">
+      <SiteHeader />
+      <main className="container" style={{ paddingBottom: 48 }}>
+        <section className="hero-premium" style={{ gridTemplateColumns: "minmax(0,1fr)", marginTop: 28, padding: "42px clamp(24px,5vw,58px)" }}>
+          <div className="hero-copy">
+            <div className="eyebrow">MatekÉrettségi · hozzáférés</div>
+            <h1 style={{ maxWidth: 850, fontSize: "clamp(36px,5vw,54px)" }}>
+              Válaszd ki a <span className="hero-gradient-text">felkészülési csomagodat.</span>
+            </h1>
+            <p className="lead" style={{ maxWidth: 780 }}>
+              Csak azt a kategóriát fizeted elő, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
+            </p>
+            <div className="task-meta" style={{ marginTop: 18, color: "#aebaff" }}>
+              <span>✓ Havi előfizetés</span><span>·</span>
+              <span>✓ 3 havi előfizetés</span><span>·</span>
+              <span>✓ Egyszeri, határidős hozzáférés</span>
+            </div>
+          </div>
+        </section>
+
+        {status === "success" && (
+          <div className="callout" style={{ marginTop: 18 }}>
+            A Stripe Checkout folyamat visszatért. A fizetés véglegesítését a Stripe webhook dolgozza fel; a hozzáférés a sikeres feldolgozás után jelenik meg.
+          </div>
+        )}
+        {status === "cancelled" && (
+          <div className="callout" style={{ marginTop: 18 }}>A fizetést megszakítottad. A csomagot később is kiválaszthatod.</div>
+        )}
+        {message && <div className="callout" style={{ marginTop: 18 }}>{message}</div>}
+
+        {subscription && (
+          <section className="card panel-glow" style={{ marginTop: 24 }}>
+            <div className="row" style={{ flexWrap: "wrap" }}>
+              <div>
+                <div className="eyebrow">Saját hozzáférés</div>
+                <h2 style={{ marginTop: 7 }}>Aktív csomagod</h2>
+                <p className="muted" style={{ margin: "7px 0 0", fontSize: 13 }}>Kategória: {subscription.plan_code ?? "—"}</p>
+              </div>
+              <span className={`pill ${subscription.status === "active" || subscription.status === "trialing" ? "pill-green" : "pill-amber"}`}>{subscription.status}</span>
+            </div>
+            {subscription.current_period_end && (
+              <p className="topic-desc" style={{ marginTop: 15 }}>
+                Hozzáférés vége: {formatDate(subscription.current_period_end)}
+                {subscription.cancel_at_period_end ? " · a megújítás lemondásra ütemezve" : ""}
+              </p>
+            )}
+            {subscription.stripe_subscription_id && (
+              <button
+                className="btn btn-outline"
+                style={{ marginTop: 8 }}
+                onClick={async () => {
+                  setMessage("");
+                  try {
+                    const response = await fetch("/api/stripe/portal", { method: "POST" });
+                    const json = await response.json();
+                    if (!response.ok) throw new Error(json.error ?? "A kezelőfelület nem nyitható meg.");
+                    window.location.href = json.url;
+                  } catch (error) {
+                    setMessage(error instanceof Error ? error.message : "Az előfizetés kezelése nem sikerült.");
+                  }
+                }}
+              >
+                Előfizetés kezelése
+              </button>
+            )}
+          </section>
+        )}
+
+        <section className="section-heading">
+          <div className="section-kicker">Három cél · három hozzáférés</div>
+          <h2>Találd meg a neked megfelelő csomagot</h2>
+          <p className="section-intro">A kategóriák külön előfizetések. Aktív hozzáférés mellett másik kategóriára nem lehet váltani; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz.</p>
+        </section>
+
+        {loading ? (
+          <div className="card muted">Csomagok betöltése…</div>
+        ) : plans.length === 0 ? (
+          <div className="card">
+            <h3>Még nincsenek elérhető csomagok</h3>
+            <p className="topic-desc" style={{ marginTop: 9 }}>Az aktív előfizetési lehetőségek hamarosan megjelennek ezen az oldalon.</p>
+          </div>
+        ) : (
+          <section className="grid grid-3">
+            {plans.map((plan) => {
+              const prices = (plan.billing_prices ?? []).filter((price) => price.active);
+              return (
+                <article className={categoryClass(plan.code)} id={plan.code} key={plan.id}>
+                  <div className="row" style={{ alignItems: "flex-start", gap: 10 }}>
+                    <div>
+                      <div className="eyebrow">{categoryLabel(plan)}</div>
+                      <h2 style={{ marginTop: 9 }}>{plan.name}</h2>
+                    </div>
+                    <span className="pill">Hozzáférés</span>
+                  </div>
+                  <p className="plan-description">{plan.description ?? "Gyakorlás és felkészülés a választott vizsgatípusra."}</p>
+                  <div className="plan-meta">A csomag az alábbi lehetőségekkel érhető el:</div>
+                  <div className="task-list" style={{ marginTop: 14 }}>
+                    {prices.map((price) => (
+                      <div className="plan-price-option" key={price.id}>
+                        <div className="row" style={{ alignItems: "baseline", gap: 8 }}>
+                          <div className="plan-price">{formatPrice(price.amount_huf)}</div>
+                          <span className="small muted">{price.currency.toUpperCase()}</span>
+                        </div>
+                        <div className="plan-meta">{intervalLabel(price.interval)}</div>
+                        {price.access_until && (
+                          <div className="task-meta" style={{ marginTop: 6 }}>
+                            Hozzáférés eddig: {formatDate(price.access_until)}
+                          </div>
+                        )}
+                        <button
+                          className="btn btn-primary plan-buy"
+                          disabled={!!busyPrice || role !== "student"}
+                          onClick={() => checkout(price.id)}
+                        >
+                          {busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
+                        </button>
+                      </div>
+                    ))}
+                    {!prices.length && <p className="muted small">Ehhez a kategóriához jelenleg nincs aktív ár.</p>}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        )}
+
+        {!role && (
+          <div className="demo-banner" style={{ marginTop: 24 }}>
+            <div>
+              <strong style={{ color: "#e7ebff" }}>Még nincs fiókod?</strong>
+              <p>Regisztrálj, majd válaszd ki a számodra megfelelő hozzáférést.</p>
+            </div>
+            <Link href="/belepes" className="btn btn-outline">Belépés vagy regisztráció →</Link>
+          </div>
+        )}
+        <div className="callout" style={{ marginTop: 24 }}>
+          A bankkártyás fizetést a Stripe kezeli. A hozzáférés státuszát a sikeres fizetésről érkező szerveroldali visszaigazolás frissíti.
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
