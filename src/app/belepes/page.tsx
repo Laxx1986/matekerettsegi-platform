@@ -20,7 +20,19 @@ export default function LoginPage() {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      window.location.href = "/";
+
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role,is_active")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        window.location.href = profile?.role === "admin" && profile.is_active ? "/admin" : "/";
+      } else {
+        window.location.href = "/";
+      }
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Nem sikerült bejelentkezni. Ellenőrizd a Supabase beállításait.");
     } finally {
