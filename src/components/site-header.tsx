@@ -1,6 +1,82 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import type { User } from "@supabase/supabase-js";
+
+type HeaderState = {
+  loading: boolean;
+  email: string | null;
+  fullName: string | null;
+  role: string | null;
+};
 
 export function SiteHeader() {
+  const [account, setAccount] = useState<HeaderState>({
+    loading: true,
+    email: null,
+    fullName: null,
+    role: null
+  });
+  const [logoutError, setLogoutError] = useState("");
+
+  useEffect(() => {
+    const supabase = createClient();
+    let mounted = true;
+
+    async function syncAccount(user: User | null) {
+      if (!user) {
+        if (mounted) {
+          setAccount({ loading: false, email: null, fullName: null, role: null });
+        }
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role,full_name,is_active")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (!mounted) return;
+      setAccount({
+        loading: false,
+        email: user.email ?? null,
+        fullName: profile?.full_name ?? null,
+        role: profile?.is_active ? profile.role : null
+      });
+    }
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      window.setTimeout(() => {
+        void syncAccount(session?.user ?? null);
+      }, 0);
+    });
+
+    void supabase.auth.getSession().then(({ data: { session } }) => {
+      void syncAccount(session?.user ?? null);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  async function signOut() {
+    setLogoutError("");
+    const supabase = createClient();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setLogoutError("A kijelentkezés nem sikerült.");
+      return;
+    }
+    window.location.assign("/");
+  }
+
+  const displayName = account.fullName || account.email;
+
   return (
     <header className="topbar">
       <Link href="/" className="brand" aria-label="MatekÉrettségi – főoldal">
@@ -11,10 +87,25 @@ export function SiteHeader() {
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgaszimuláció</Link>
-        <Link href="/eredmenyeim">Eredményeim</Link>
+        {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
         <Link href="/elofizetes" className="btn btn-primary">Csomagok</Link>
-        <Link href="/belepes">Belépés</Link>
+        {account.loading ? (
+          <span className="nav-session-muted">Fiók ellenőrzése…</span>
+        ) : account.email ? (
+          <>
+            {account.role === "admin" && (
+              <Link href="/admin" className="btn btn-admin">Admin felület</Link>
+            )}
+            <span className="nav-user" title={displayName ?? undefined}>
+              {account.role === "admin" ? "Admin" : displayName}
+            </span>
+            <button type="button" className="btn btn-outline nav-logout" onClick={signOut}>Kilépés</button>
+          </>
+        ) : (
+          <Link href="/belepes" className="btn btn-primary">Belépés</Link>
+        )}
       </nav>
+      {logoutError && <span className="nav-error" role="status">{logoutError}</span>}
     </header>
   );
 }
