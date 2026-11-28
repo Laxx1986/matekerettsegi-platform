@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { demoTasks, topics } from "@/lib/demo-data";
-import { levelLabel } from "@/lib/utils";
+import { topics } from "@/lib/demo-data";
 
 const audiences = [
   {
@@ -114,33 +113,19 @@ export default function HomePage() {
 
         <section>
           <div className="section-heading">
-            <div className="section-kicker">Próbáld ki</div>
-            <h2>Kezdd egy rövid mintafeladattal</h2>
-            <p className="section-intro">Ismerd meg a feladatmegoldó felületet, és nézd meg, hogyan működik az azonnali visszajelzés.</p>
+            <div className="section-kicker">Kezdd el a felkészülést</div>
+            <h2>A saját hozzáférésedhez igazított feladatbank vár.</h2>
+            <p className="section-intro">Regisztrálj, válaszd ki a felkészülési célodat, és gyakorolj témakörönként vagy teljes vizsgaszimulációban.</p>
           </div>
-          <div className="task-list">
-            {demoTasks.slice(0, 1).map((task) => (
-              <Link className="task-row" href={`/feladatok/${task.id}`} key={task.id}>
-                <div>
-                  <div className="task-title">{task.title}</div>
-                  <div className="task-meta">
-                    <span>{task.year}. {task.session}</span><span>·</span>
-                    <span>{levelLabel(task.level)}</span><span>·</span><span>{task.points} pont</span>
-                  </div>
-                </div>
-                <span className="pill">Kipróbálom →</span>
-              </Link>
-            ))}
+          <div className="demo-banner">
+            <div>
+              <strong style={{ color: "#e7ebff" }}>Válassz hozzáférést a három kategória közül</strong>
+              <p>Központi felvételi, középszintű vagy emelt szintű matematikaérettségi – a tartalmak csak aktív előfizetéssel vagy admin által biztosított ingyenes hozzáféréssel nyithatók meg.</p>
+            </div>
+            <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése →</Link>
           </div>
         </section>
 
-        <section className="demo-banner" style={{ marginTop: 42 }}>
-          <div>
-            <strong style={{ color: "#e7ebff" }}>Fejlesztői előnézet</strong>
-            <p>A mintafeladatok bemutató tartalmak. A teljes feladatbank és a vizsgasorok az aktív előfizetésedhez tartozó kategóriában érhetők el.</p>
-          </div>
-          <Link href="/elofizetes" className="btn btn-primary">Hozzáférés választása →</Link>
-        </section>
       </main>
       <SiteFooter />
     </div>
