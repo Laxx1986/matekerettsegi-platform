@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       const priceId = session.metadata?.billingPriceId;
       const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
       if (userId && session.mode === "payment" && session.payment_status === "paid") {
-        await db.from("subscriptions").upsert({ user_id: userId, stripe_customer_id: customerId, stripe_subscription_id: null, stripe_checkout_session_id: session.id, billing_price_id: priceId ?? null, plan_code: session.metadata?.billingPlanCode ?? null, status: "active", current_period_start: null, current_period_end: null, cancel_at_period_end: false, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+        await db.from("subscriptions").upsert({ user_id: userId, stripe_customer_id: customerId, stripe_subscription_id: null, stripe_checkout_session_id: session.id, billing_price_id: priceId ?? null, plan_code: session.metadata?.billingPlanCode ?? null, status: "active", current_period_start: new Date().toISOString(), current_period_end: session.metadata?.accessUntil ?? null, cancel_at_period_end: false, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
       } else if (userId && stripeSubscriptionId) {
         const subscription = await stripe.subscriptions.retrieve(stripeSubscriptionId);
         const firstItem = subscription.items.data[0];
