@@ -156,7 +156,7 @@ export async function POST(request: Request) {
 
   const { data: invitation, error: inviteError } = await db.auth.admin.inviteUserByEmail(email, {
     data: { full_name: fullName },
-    redirectTo: `${new URL(request.url).origin}/auth/callback?next=/`
+    redirectTo: `${new URL(request.url).origin}/auth/callback?next=/jelszo-beallitas`
   });
 
   if (!inviteError && invitation.user) {
