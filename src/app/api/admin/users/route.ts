@@ -49,7 +49,7 @@ export async function GET() {
   }
 
   const db = createAdminClient();
-  const [profiles, attempts, grants, subscriptions, authUsers] = await Promise.all([
+  const [authUsers, profiles, attempts, grants, subscriptions] = await Promise.all([
     db.auth.admin.listUsers({ page: 1, perPage: 1000 }),
     db.from("profiles")
       .select("id,email,full_name,role,is_active,created_at")
