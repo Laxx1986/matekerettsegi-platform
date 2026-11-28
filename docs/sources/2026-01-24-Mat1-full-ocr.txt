@@ -1,0 +1,578 @@
+8. évfolyam — Mat! feladatlap
+
+r
+
+r
+
+r
+
+KÖZPONTI FELVÉTELI ÍRÁSBELI VIZSGA
+
+MATEMATIKA FELADATLAP
+
+a 8. évfolyamosok számára
+
+2026. január 24. 11:00 óra
+
+Időtartam: 45 perc
+
+N
+
+SZÜLETÉSI ÉV:[ILILIL] Hó:LIL] nap: J]
+
+Fontos tudnivalók
+
+Tollal dolgozz! Zsebszámológépet nem használhatsz!
+A feladatokat tetszés szerinti sorrendben oldhatod meg.
+Minden próbálkozást, mellékszámítást a feladatlapon végezz!
+Mellékszámításokra az utolsó oldalt is használhatod.
+Csak azokban a feladatokban kell indokolnod a megoldásokat,
+ahol azt külön kérjük. Indoklásaidat részletesen írd le
+annak érdekében, hogy azokat megfelelően tudjuk értékelni.
+Ha megoldásod ellenőrzésekor észreveszed, hogy hibáztál,
+a végső választ egyértelműen jelöld meg, a hibásat húzd át!
+
+Jó munkát kívánunk!
+
+OKTATÁSI HIVATAL
+
+2026. január 24.
+8. évfolyam — Matl feladatlap / 2
+
+2026. január 24.
+8. évfolyam — Matl feladatlap / 3
+
+Határozd meg az A, B, C és D értékét! a
+b
+a) A egy szabályos hatszög átlóinak száma c
+d
+AZ leesne
+b) B=a 12 ésa 15 legkisebb közös többszöröse
+B
+c) C=a 16; 9; 18; 3; 4 számsokaság mediánja
+Írd le a számolás menetét is!
+D-i
+Tedd igazzá az alábbi egyenlőségeket a hiányzó mérőszámok beírásával! t
+a) 3kg—75dkg=.. c
+d
+
+b) 12,4dm? 4+ oe mm? = 15,1 dm?
+
+2026. január 24.
+
+8. évfolyam — Matl feladatlap / 4
+
+Ezen a térképvázlaton öt ország, Szlovákia (S), Lengyelország (L), Csehország (C), [2 ]
+
+Ausztria (A) és Németország (N) határainak
+
+körvonala látható.
+
+A Kovács család a nyári szünetben olyan Lengyelország
+
+Németország (L)
+
+utazást tervez, amely során ennek az
+
+: ®)
+öt országnak a nevezetességeit szeretnék sehország
+megismerni.
+— Először Németországba (N) repülnek, autót j ? Szlovákia
+bérelnek, és ezzel az autóval utaznak tovább. (5)
+
+— Az utazást Ausztriában (A) vagy Lengyelországban (LL) szeretnék befejezni.
+
+— Egy országból mindig csak egy szomszédos országba utaznak át, minden országba csak
+egyszer látogatnak el.
+
+Milyen sorrendben látogathatják meg ezt az öt országot ezekkel a feltételekkel?
+
+Írd be az alábbi táblázatba az országok összes további megfelelő sorrendjét a betűjelükkel!
+
+Példaként egy sorrendet már beírtunk a táblázatba.
+
+Megoldásaidat a vastag vonallal körülvett részbe kell beírnod, mert csak ezt értékel-
+
+jük. Lehet, hogy több üres ábrát adtunk meg, mint ahány megoldás van. A bekerete-
+
+zett rész alatti területen próbálkozhatsz, de az oda beírt megoldásokat NEM értékel-
+
+jük!
+
+Vigyázz! Ha a megoldásaid közé hibás elrendezést is beírsz, azért pontlevonás jár.
+
+Megoldásaim:
+
+1} 2] 3.) 4) 5. Ww} uya] 4] 5s. Ww} uy a} 4] 5s.
+
+N/LIC)}S/A
+
+LW] 2} 3) 4) 5. 1] 2.) 3.) 4) 5. 1) 2) 3.) 4) 5.
+
+L)2) 3) 4) 5 1] 2) 3.) 4) 5 Lj/2j3.)/4) 5.
+
+1} 2} a) 4] 5s 1] 2) 3) 4) 5. 1.) 2)}3)4) 5.
+
+2026. január 24.
+8. évfolyam — Matl feladatlap / 5
+
+ejaleleTs
+
+Egy cég megkérdezte 15 ügyfelét, egyrészt mennyire elégedettek a szolgáltatással, másrészt
+mennyire ajánlanák azt másoknak.
+Az ügyfelek mindkét kérdésre 0-tól 10-ig egész pontszámot adhatnak, ahol 0 a legrosszabb,
+10 a legjobb érték. A válaszokat az alábbi diagramon ábrázolták.
+Ajánlás
+10 +
+9 . . f
+8 +
+7 +
+6 + .
+5
+4 +
+3
+2
+i++
+o Elégedettség
+012 3 4 5 6 7 8&8 9 10
+
+a-b) Az ügyfelek hány százaléka adott legalább 6 pontot az elégedettségre?
+
+Írd le a számolás menetét is!
+
+Az ügyfelek . százaléka adott legalább 6 pontot az elégedettségre.
+
+c) Hany olyan ügyfél volt, aki az elégedettségre és az ajánlásra összesen kevesebb
+
+mint 17 pontot adott?
+
+d-e) Mennyi volt az ajánlásra adott azon pontszámok átlaga, amelyek nem érték el a 6-ot?
+
+Írd le a számolás menetét is!
+
+2026. január 24.
+
+8. évfolyam — Matl feladatlap / 6
+
+Az alábbi koordinata-rendszerbe berajzoltuk az A(-7; 2), a B(-1; 6) és a C(3; 4) pontot.
+4 c
+d
+B.
+4 Cc
+A
+.
+1
++ x
+
+a) Rajzold be az ábrába az A pont origóra vonatkozó
+
+örképét, ez legyen a 7 pont!
+
+b) Határozd meg a T pont koordinátáit!
+
+T(. )
+
+c) Rajzold be az x-tengelyen azt a D pontot, amelyre az A, B, C és D pontok, ebben a
+
+sorrendben, egy paralelogramma csúcsai!
+
+d) Határozd meg a D pont koordinátáit!
+
+2026. január 24.
+
+8. évfolyam — Matl feladatlap / 7
+
+Egy fiatal mesterlegény elszegődött egy műhelybe.
+Megállapodtak, hogy a mesterlegény bére egy évre 100 tallér és egy öltözet ruha lesz.
+A mesterlegény hét hónap elteltével azonban felmondott, de távozáskor megkapta az
+
+időarányos bérét, ami egy öltözet ruha és 20 tallér volt.
+
+a) Hány tallért ért egy öltözet ruha?
+
+Írd le a számolás menetét is!
+
+Egy öltözet ruha tallért ért.
+
+2026. január 24.
+8. évfolyam — Matl feladatlap / 8
+
+Az alábbi ábrán vázolt ABC háromszögben az f egyenes az AB oldal felezőmerőlegese,
+
+amely az AC oldalt az E pontban metszi.
+
+Az ábrán két szög nagyságát megadtuk, az ACB szög 130"-os, a D pontnál 1209-os szög
+
+elele|=
+
+található.
+
+(Az ábra csak tájékoztató jellegű vázlat, nem pontos méretű.)
+
+a) Mekkora az ECD háromszög C csúcsánál lévő € szög nagysága?
+
+b) Mekkora a CED háromszög E csúcsánál lévő ő szög nagysága?
+
+é
+
+c) Mekkora az ABC háromszög A csúcsánál lévő az szög nagysága?
+
+a=
+
+d) Mekkora az EBC háromszög B csúcsánál lévő y szög nagysága?
+
+2026. január 24.
+
+8. évfolyam — Matl feladatlap / 9
+
+Minden kérdés után karikázd be az egyetlen helyes válasz betűjelét!
+
+5
+
+a) Mennyi lesz a különbség, ha a legkisebb ötjegyű pozitív egész számból kivonjuk a
+
+legnagyobb háromjegyű pozitív egész számot?
+
+(A) 1 (B) 2 (C) 9001 (D) 900 (E) 910
+
+b) Hány embert kell legalább ahhoz kiválasztani, hogy biztosan legyen közöttük legalább
+
+kettő, akik esetében a születési hónapjuknak az utolsó betűje azonos?
+
+(A) 2 (B) 13 (C) 7 (D) 3 (B) 4
+
+c) Melyik állítás nem igaz minden rombuszra?
+(A) Minden oldala egyenlő hosszú.
+(B) Atloi merőlegesen felezik egymást.
+(C) A szemben lévő oldalai párhuzamosak.
+(D) Minden szöge derékszög.
+
+(E) Szemközti szögei egyenlők.
+
+2026. január 24.
+
+8. évfolyam — Mat! feladatlap / 10
+
+5
+
+Öt darab egybevágó négyzet alapú hasáb összeragasztásával az ábrán látható testet kaptuk.
+
+Az összeragasztott test leghosszabb éle 20 dm, legrövidebb éle 2 dm.
+
+(Az ábra csak tájékoztató jellegű vázlat, nem pontos méretű.)
+
+Az összeragasztott testet egy 24 dm hosszú, 10 dm széles és 4 dm magas, felül nyitott
+üvegdobozba tettük. Az üvegdobozt színültig feltöltöttük vízzel, a víz a testet teljesen
+elfedte.
+
+c) Hany dm? víz van az üvegdobozban?
+
+Írd le a számolás menetét is!
+
+dm? víz van.
+
+2026. január 24.
+10.
+
+8. évfolyam — Matl feladatlap / 11
+
+Dorkának, az édesanyjának és a nagymamájának az életkora úgy aránylik egymáshoz,
+mint 2 : 9 : 14.
+Tíz év múlva Dorka és a nagymamája életkorának az összege nyolc évvel lesz kevesebb,
+
+mint Dorka édesanyja akkori életkorának a kétszerese.
+
+a) Hány éves most Dorka nagymamája?
+
+Írd le a számolás menetét is!
+
+Dorka nagymamája ............ éves most.
+
+2026. január 24.
+8. évfolyam — Mat! feladatlap / 12
+
+2026. január 24.
+KÖZPONTI FELVÉTELI ÍRÁSBELI VIZSGA
+
+MATEMATIKA
+
+a 8. évfolyamosok számára
+
+Matl1
+
+JAVITASI-ERTEKELESI
+UTMUTATO
+
+2026. januar 24.
+
+A javitasi-értékelési útmutatóban feltüntetett válaszokra
+a megadott pontszámok adhatók.
+A pontszámok részekre bontása csak ott lehetséges,
+ahol erre külön utalás van.
+
+OKTATÁSI HIVATAL
+
+8. évfolyam — Matl — Javítási-értékelési útmutató / 2
+
+Egyes feladatoknál több megoldás pontozását is megadtuk. Amennyiben azoktól eltérő
+megoldás születik, keresse meg ezen megoldásoknak az útmutató egyes részleteivel
+egyenértékű részeit, és ennek alapján pontozzon.
+
+a) A=9 1 pont
+b) B-60 1 pont
+c) C=9 1 pont
+d) A teljes megoldás. 2 pont
+15
+D=2-—= 1 it
+3 pont
+15(_30_
+ag 1 pont
+Ha a felvételiző csak a helyes végeredményt írta le, akkor a d) itemre csak 1 pontot kap.
+a) 3kg—75 dkg = 225 dkg 1 pont
+b) 12,4 dm? + 27 000 mm? = 15,1 dm? 1 pont
+c) 3300 másodperc + 50 perc = 6 300 másodperc 1 pont
+d) 6300 másodperc = 1,75 (-2 = 13) óra 1 pont
+A d) item esetén a helyes eredmény más alakban történő megadása esetén is jár az 1 pont.
+a) A teljes megoldás. 5 pont
+1]2)])30]4)]5 1.]2]130]4]5 LW) 2) 3) 4) 5.
+N|L C|S\A NICILISJA N/L/S|C/A
+LW} 2] 3) 4) 5 LL] 2] 3) 4) 5. | 2)3)4) 5
+N/ A/C) S|/L NICIAIS ŐL NIAISJCECIL
+A példaként megadottól eltérő minden egyes helyes sorrend felírásáért 1 pont jár.
+Ha a felvételiző Csehország esetén C helyett CS betűt írt, vagy Szlovénia esetén S helyett
+SZ betiit írt, azt is el kell fogadni.
+Ha a felvételiző hibás sorrendet is leírt a megoldások közé, akkor a hibás sorrendek
+számától függetlenül 1 pontot kell levonni a helyes sorrendekért adható pontszámból.
+Ha a levonás következtében -1 pontot érdemelne, akkor is 0 pontot kapjon.
+Nem kell pontot levonni a példaként bemutatott sorrend ismételt beírásáért.
+Ha a felvételiző többször leírt egy jó sorrendet, azt csak egyszer vegyék figyelembe.
+a) 12 (4
+77-17-08 1 pont
+15 (5 ) pon
+b) 80% 1 pont
+c) 10 1 pont
+
+2026. január 24.
+8. évfolyam — Mat! — Javítási-értékelési útmutató / 3
+
+d)
+
+14545+3+4 _
+
+5
+B36)
+Ha a felvételiző az a) itemben hibázott, de az általa kiszámolt arányt jól alakította át
+százalékká, akkor a b) item pontját kapja meg.
+
+Ha a felvételiző az b) itemre minden előzetes számítás leírása nélkül a helyes eredményt
+írta, akkor csak ennek az itemnek a pontját kapja meg, mert a feladat szövege szerint a
+számolás menetét is le kellett írnia.
+
+Ha a felvételiző a d) itemben hibázott, de az általa figyelembe vett értékek arányát helyesen
+számolta ki, akkor az e) item pontját kapja meg.
+
+Ha a felvételiző az e) itemre minden előzetes számítás leírása nélkül a helyes eredményt
+írta, akkor csak ennek az itemnek a pontját kapja meg, mert a feladat szövege szerint a
+számolás menetét is le kellett írnia.
+
+A felvételiző ne veszítsen pontot, ha a megoldását nem írta le a pontozott vonalra, de előtte
+egyértelműen megadta a helyes értéket.
+
+y
+
+A T pont helyes berajzolasa (az AT szakasz megrajzolása nem szükséges)
+T (7; -2)
+A D pont helyes berajzolisa (az ABCD paralelogramma megrajzolása nem szükséges)
+D(-3:0)
+
+A b) item pontja csak mindkét koordináta helyes leolvasásáért jár.
+
+Ha a felvételiző az a) itemben hibázott, de az általa berajzolt pont koordinátáit helyesen
+adta meg, akkor a b) item pontját kapja meg.
+
+A d) itemben helyes koordinátánként jár az 1-1 pont.
+
+De ha a felvételiző a c) itemben hibázott, a d) item 2 pontját csak akkor kaphatja meg, ha
+az általa berajzolt pont az x-tengelyen van, és az általa berajzolt pont koordinátáit helyesen
+olvasta le.
+
+Ha a felvételiző a D pontot nem az x-tengelyre rajzolta, és az általa berajzolt pont mindkét
+koordinátáját helyesen olvasta le, akkor a d) itemre 1 pontot kap.
+
+Minden más esetben a d) itemre 0 pont jár.
+
+2026. január 24.
+
+1 pont
+
+1 pont
+
+1 pont
+1 pont
+1 pont
+2 pont
+8. évfolyam — Matl — Javítási-értékelési útmutató / 4
+
+A felvételiző ne veszítsen pontot, ha a megoldását nem írta le a pontozott vonalra, de előtte
+egyértelműen megadta a helyes értéket.
+
+6. a) A teljes megoldás.
+Egy lehetséges megoldási mód:
+Legyen x tallér a ruha értéke.
+
+A mesterlegény hét havi bére időarányosan: (100+)
+
+A feltétel szerint: az (100-- x)=20+x
+
+700+ 7x = 240 +12x (helyes beszorzds)
+460 = 5x (helyes átrendezés)
+x =92 (tallér a ruha értéke)
+
+Másik lehetséges megoldási mód:
+
+700 ,
+A mesterlegényt + tallér és -— rész ruha illette volna meg.
+
+Pénzből 720 tallérral kapott kevesebbet,
+
+ami az 4 rész ruha értéke, amennyivel a ruhából többet kapott.
+
+Így a ruha értéke (5-2) 5
+
+12
+
+92 tallér.
+
+Ha a felvételiző valamelyik lépésben hibásan számolt, de a rossz részeredménnyel a következő
+lépésben helyesen számolt, akkor arra az itemre jár a pont.
+
+Ha a felvételiző nem írt le egy lépést, de a következő leírt lépéséből kiderül, hogy a le nem írt
+lépése helyes, akkor kapja meg a le nem írt lépésre járó pontot is.
+
+Amennyiben a felvételiző a megadottól eltérő módon oldotta meg a feladatot, akkor ezen
+megoldás részpontjaival kell megfeleltetni a felvételiző megoldását, és ennek alapján kell
+pontozni.
+
+A felvételiző ne veszítsen pontot, ha a megoldását nem írta le a pontozott vonalra, de előtte
+egyértelműen megadta a helyes értéket.
+
+Ha a felvételiző mindenféle indoklás nélkül adta meg a helyes végeredményt, akkor 1 pontot
+kap.
+
+7. a) 50°
+b) 70° (= 120°-e)
+c) 20° (= 90° - ő)
+d) 10° = 180° — 130° — (180 — 25) = 180° — 60° — (180° — ő)
+Ha a felvételiző megoldasabél egyértelműen kiderül, hogy valamelyik szög értékét rosszul
+számolta ki, de azzal a továbbiakban helyesen számolt, akkor is kapja meg a megfelelő pontokat.
+Ha a szögek értékét csak az ábrába írta bele, akkor is kapja meg a megfelelő pontokat.
+
+8. a) C
+b) D
+9 D
+
+2026. január 24.
+
+5 pont
+
+1 pont
+
+1 pont
+
+1 pont
+1 pont
+1 pont
+
+1 pont
+
+1 pont
+
+1 pont
+
+1 pont
+
+1 pont
+
+1 pont
+1 pont
+1 pont
+1 pont
+
+1 pont
+1 pont
+1 pont
+10.
+
+8. évfolyam — Mat! — Javítási-értékelési útmutató / 5
+
+a) a=2dm
+b) b=8dm
+c) A teljes megoldás.
+Egy négyzetes oszlop térfogata: 2-2-8 (= a:a:b = 32 dm?) =
+Az összeragasztott test térfogata: 5-2-2-8
+= 160 (dm?)
+Az iivegdoboz térfogata 24-10-4 =
+960 (dm*)
+A viz térfogata az tivegdoboz térfogata — az dsszeragasztott test térfogata = 800 (dm?)
+
+Ha a felvételiző rossz értéket kapott a-ra és/vagy b-re, de azokkal helyesen számolt tovább,
+akkor is járnak a megfelelő további részpontok.
+
+Ha a felvételiző valamelyik lépésben hibásan számolt, de a rossz részeredménnyel a következő
+lépésben helyesen számolt, akkor arra az itemre jár a pont.
+
+Ha a felvételiző nem írt le egy lépést, de a következő leírt lépéséből kiderül, hogy a le nem írt
+lépése helyes, akkor kapja meg a le nem írt lépésre járó pontot is.
+
+A felvételiző ne veszítsen pontot, ha a megoldását nem írta le a pontozott vonalra, de előtte
+egyértelműen megadta a helyes értéket.
+
+Ha a felvételiző mindenféle indoklás nélkül adta meg a végeredményt, akkor 1 pontot kapjon.
+
+a) A teljes megoldás.
+Egy lehetséges megoldási mód:
+Dorkának, az édesanyjának és a nagymamájának az életkora 2x, 9x, 14x.
+10 év múlva
+Dorka életkora 2x +10, édesanyja életkora 9x + 10, nagymamája életkora 14x + 10.
+A feltétel szerint:
+(2x + 10) + (14x + 10) + 8 = 2-(9x + 10)
+16x + 28 = 18x + 20 (beszorzds, összevonás)
+x-4
+Dorka nagymamája 56 éves (= 14x)
+
+Ha a felvételiző valamelyik lépésben hibásan számolt, de a rossz részeredménnyel a következő
+lépésben helyesen számolt, akkor arra az itemre jár a pont.
+
+Ha a felvételiző nem írt le egy lépést, de a következő leírt lépéséből kiderül, hogy a le nem írt
+lépése helyes, akkor kapja meg a le nem írt lépésre járó pontot is.
+
+Amennyiben a felvételiző a megadottól eltérő módon oldotta meg a feladatot, akkor ezen
+megoldás részpontjaival kell megfeleltetni a felvételiző megoldását, és ennek alapján kell
+pontozni.
+
+A felvételiző ne veszítsen pontot, ha a megoldását nem írta le a pontozott vonalra, de előtte
+egyértelműen megadta a helyes értéket.
+
+Ha a felvételiző mindenféle indoklás nélkül adta meg a végeredményt, akkor a helyes értékre
+1 pontot kapjon.
+
+2026. január 24.
+
+1 pont
+1 pont
+6 pont
+1 pont
+1 pont
+1 pont
+1 pont
+1 pont
+1 pont
+
+6 pont
+1 pont
+1 pont
+1 pont
+1 pont
+
+1 pont
+1 pont
