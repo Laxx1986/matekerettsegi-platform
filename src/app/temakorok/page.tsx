@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { topics, demoTasks } from "@/lib/demo-data";
+import { topics } from "@/lib/demo-data";
 
 export default function TopicsPage() {
   return (
@@ -11,7 +11,7 @@ export default function TopicsPage() {
         <section className="page-heading">
           <div className="eyebrow">Rendszerezett tanulás</div>
           <h1>Építs biztos alapokat, témakörről témakörre.</h1>
-          <p className="lead">Válassz ki egy területet, nézd át a kapcsolódó feladatokat, és haladj a saját tempódban.</p>
+          <p className="lead">Válassz egy területet, és a fiókodhoz tartozó hozzáférés alapján gyakorolj célzottan.</p>
         </section>
         <section className="grid grid-3" style={{ marginTop: 12 }}>
           {topics.map((topic, index) => (
@@ -23,7 +23,7 @@ export default function TopicsPage() {
               <h3>{topic.name}</h3>
               <p className="topic-desc">{topic.description}</p>
               <div className="row" style={{ marginTop: "auto" }}>
-                <span className="small muted">{demoTasks.filter(task => task.topic === topic.slug).length} mintafeladat</span>
+                <span className="small muted">Hozzáférhető feladatok</span>
                 <span className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Megnyitás →</span>
               </div>
             </Link>
