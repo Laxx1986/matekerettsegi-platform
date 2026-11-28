@@ -121,6 +121,26 @@ export default function AdminUsersPage() {
     }
   }
 
+  async function deleteUser(user: User) {
+    if (user.role === "admin") return;
+    const identity = user.email || user.full_name || user.id;
+    if (!window.confirm(`Biztosan véglegesen törlöd ezt a felhasználót: ${identity}? A hozzá tartozó próbálkozások és ingyenes hozzáférések is törlődnek.`)) return;
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/users", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.id })
+      });
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.error ?? "A felhasználó törlése sikertelen.");
+      setMessage(`A felhasználót töröltük: ${identity}`);
+      await load();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Törlési hiba.");
+    }
+  }
+
   async function revokeGrant(grant: ManualGrant) {
     if (!window.confirm(`Visszavonod ezt az ingyenes hozzáférést: ${accessNames[grant.access_level]}?`)) return;
     setMessage("");
@@ -250,6 +270,9 @@ export default function AdminUsersPage() {
                     <div style={{ marginTop: 16 }}>
                       <button className="btn btn-outline" onClick={() => updateUser(user, { is_active: !user.is_active })}>
                         {user.is_active ? "Felhasználó letiltása" : "Felhasználó aktiválása"}
+                      </button>
+                      <button className="btn btn-outline" style={{ borderColor: "#d45b67", color: "#ff8d98" }} onClick={() => deleteUser(user)}>
+                        Felhasználó törlése
                       </button>
                     </div>
                   )}
