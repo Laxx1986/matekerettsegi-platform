@@ -177,8 +177,7 @@ as $$
     where t.id = p_task_id
       and t.status = 'published'
       and (
-        t.is_demo
-        or private.is_admin()
+        private.is_admin()
         or (
           t.paper_id is not null
           and exists (
