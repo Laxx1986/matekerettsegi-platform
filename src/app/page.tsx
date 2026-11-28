@@ -119,7 +119,7 @@ export default function HomePage() {
             <p className="section-intro">Ismerd meg a feladatmegoldó felületet, és nézd meg, hogyan működik az azonnali visszajelzés.</p>
           </div>
           <div className="task-list">
-            {demoTasks.slice(0, 3).map((task) => (
+            {demoTasks.slice(0, 1).map((task) => (
               <Link className="task-row" href={`/feladatok/${task.id}`} key={task.id}>
                 <div>
                   <div className="task-title">{task.title}</div>
