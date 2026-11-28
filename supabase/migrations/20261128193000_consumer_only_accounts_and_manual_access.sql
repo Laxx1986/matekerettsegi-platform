@@ -181,11 +181,11 @@ as $$
     select 1
     from public.tasks t
     where t.id = p_task_id
-      and t.status = 'published'
       and (
         private.is_admin()
         or (
-          t.paper_id is not null
+          t.status = 'published'
+          and t.paper_id is not null
           and exists (
             select 1
             from public.exam_papers ep
@@ -208,11 +208,11 @@ as $$
     select 1
     from public.exam_papers ep
     where ep.id = p_paper_id
-      and ep.status = 'published'
       and (
         private.is_admin()
         or (
-          ep.rights_status in ('licensed','permission_granted','public_domain')
+          ep.status = 'published'
+          and ep.rights_status in ('licensed','permission_granted','public_domain')
           and private.has_exam_access(ep.exam_type, coalesce(ep.level::text, ''))
         )
       )
