@@ -7,7 +7,6 @@ export function SiteHeader() {
       <nav className="nav">
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgaszimuláció</Link>
-        <Link href="/feladataim">Feladataim</Link>
         <Link href="/elofizetes">Csomagok</Link>
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/eredmenyeim">Eredményeim</Link>
