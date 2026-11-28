@@ -29,6 +29,7 @@ type User = {
     subscription_end: string | null;
   };
   manual_access_grants: ManualGrant[];
+  invitation_pending?: boolean;
 };
 
 const accessNames: Record<ManualGrant["access_level"], string> = {
@@ -118,6 +119,23 @@ export default function AdminUsersPage() {
       await load();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Mentési hiba.");
+    }
+  }
+
+  async function resendInvitation(user: User) {
+    if (!user.email) return;
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "resend_invite", email: user.email })
+      });
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.error ?? "A meghívó újraküldése sikertelen.");
+      setMessage(`A meghívót újraküldtük erre a címre: ${json.email}`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "A meghívó újraküldése sikertelen.");
     }
   }
 
@@ -267,7 +285,12 @@ export default function AdminUsersPage() {
                   )}
 
                   {!isAdmin && (
-                    <div style={{ marginTop: 16 }}>
+                    <div style={{ marginTop: 16, display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      {user.invitation_pending && user.email && (
+                        <button className="btn btn-outline" onClick={() => resendInvitation(user)}>
+                          Meghívó újraküldése
+                        </button>
+                      )}
                       <button className="btn btn-outline" onClick={() => updateUser(user, { is_active: !user.is_active })}>
                         {user.is_active ? "Felhasználó letiltása" : "Felhasználó aktiválása"}
                       </button>
