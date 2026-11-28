@@ -293,8 +293,8 @@ begin
     v_tolerance := coalesce(nullif(v_key.grading_config ->> 'tolerance', '')::numeric, 0);
     v_correct := abs(v_input::numeric - v_expected::numeric) <= v_tolerance;
   elsif v_task.answer_type = 'text' then
-    v_input := lower(trim(regexp_replace(coalesce(p_answer ->> 'value', ''), '\\s+', ' ', 'g')));
-    v_expected := lower(trim(regexp_replace(coalesce(v_key.expected_answer ->> 'value', ''), '\\s+', ' ', 'g')));
+    v_input := lower(trim(regexp_replace(coalesce(p_answer ->> 'value', ''), '\s+', ' ', 'g')));
+    v_expected := lower(trim(regexp_replace(coalesce(v_key.expected_answer ->> 'value', ''), '\s+', ' ', 'g')));
     v_correct := v_input = v_expected;
   elsif v_task.answer_type = 'multiple_choice' then
     v_input := trim(coalesce(p_answer ->> 'option_id', p_answer ->> 'value', ''));
