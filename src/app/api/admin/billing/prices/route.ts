@@ -2,6 +2,24 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+ 
+function budapestEndOfDay(date: string) {
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new Error("A lejárati dátum formátuma YYYY-MM-DD legyen.");
+  const parsed = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("Érvénytelen lejárati dátum.");
+  }
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Budapest",
+    timeZoneName: "longOffset"
+  }).formatToParts(parsed);
+  const zone = parts.find(part => part.type === "timeZoneName")?.value ?? "GMT+01:00";
+  const match = zone.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
+  if (!match) throw new Error("A magyar időzóna nem határozható meg.");
+  const minutes = (Number(match[2]) * 60 + Number(match[3] ?? 0)) * (match[1] === "-" ? -1 : 1);
+  return new Date(Date.parse(`${date}T23:59:59.999Z`) - minutes * 60_000).toISOString();
+}
+
 
 export async function POST(request: Request) {
   const auth = await requireRole(["admin"]);
@@ -14,11 +32,18 @@ export async function POST(request: Request) {
   if (!body?.plan_id || !Number.isSafeInteger(body.amount_huf) || (body.amount_huf ?? -1) < 1 || !validInterval || (body.interval === "one_time" && (!fixedExpiry || !/^\\d{4}-\\d{2}-\\d{2}$/.test(fixedExpiry)))) {
     return NextResponse.json({ error: "Válassz csomagot, pozitív HUF árat és érvényes időszakot. Egyszeri fizetésnél a hozzáférés lejárati dátuma kötelező." }, { status: 400 });
   }
-  const accessUntilIso = fixedExpiry ? new Date(fixedExpiry + "T23:59:59.999Z").toISOString() : null;
+  let accessUntilIso: string | null = null;
+  try {
+    accessUntilIso = fixedExpiry ? budapestEndOfDay(fixedExpiry) : null;
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Érvénytelen lejárati dátum." }, { status: 400 });
+  }
   if (accessUntilIso && new Date(accessUntilIso) <= new Date()) return NextResponse.json({ error: "A fix hozzáférés lejárati dátuma csak jövőbeli dátum lehet." }, { status: 400 });
   const db = createAdminClient();
   const { data: plan, error: planError } = await db.from("billing_plans").select("*").eq("id", body.plan_id).single();
-  if (planError || !plan) return NextResponse.json({ error: "A csomag nem található." }, { status: 404 });
+  if (planError || !plan || !["felveteli", "kozep", "emelt"].includes(plan.code) || plan.status === "archived") {
+    return NextResponse.json({ error: "A kiválasztott hozzáférési kategória nem található vagy archivált." }, { status: 404 });
+  }
   const stripe = new Stripe(secret);
   let productId = plan.stripe_product_id as string | null;
   if (!productId) {
