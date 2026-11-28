@@ -89,18 +89,20 @@ create policy attempts_read_own_or_admin
   on public.task_attempts for select to authenticated
   using (user_id = (select auth.uid()) or private.is_admin());
 
+-- Remove classroom and assignment tables first so their policies no longer
+-- depend on the teacher helper functions.
+drop table if exists public.assignment_items cascade;
+drop table if exists public.assignments cascade;
+drop table if exists public.class_members cascade;
+drop table if exists public.classrooms cascade;
+alter table public.task_attempts drop column if exists assignment_id;
+
 -- Old helper functions are no longer part of the account or entitlement model.
 drop function if exists private.is_active_teacher();
 drop function if exists private.is_class_teacher(uuid);
 drop function if exists private.is_class_student(uuid);
 drop function if exists private.teacher_can_create_class();
 drop function if exists public.is_student_profile(uuid);
-
-drop table if exists public.assignment_items cascade;
-drop table if exists public.assignments cascade;
-drop table if exists public.class_members cascade;
-drop table if exists public.classrooms cascade;
-alter table public.task_attempts drop column if exists assignment_id;
 
 -- Teacher-only account columns and password reset workflow are obsolete.
 alter table public.profiles drop column if exists teacher_max_classes;
