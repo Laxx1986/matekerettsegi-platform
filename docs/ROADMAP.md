@@ -2,21 +2,21 @@
 
 | Fázis | Tartalom | Kimenet |
 |---|---|---|
-| 0 | Starter, design rendszer, séma | Tesztelhető frontend + SQL |
-| 1 | Auth, profil, RLS hardening | Valós felhasználói fiókok |
-| 2 | Feladat API + admin CRUD | Adatbázisból működő feladatbank |
-| 3 | PDF import és review | Feladatlapból strukturált feladatok |
-| 4 | Válaszellenőrzés | Mentett próbálkozások, pontozás |
-| 5 | Matematikai motor | Kifejezések és részfeladatok ellenőrzése |
-| 6 | Statisztikák | Tanulói fejlődés és célzott gyakorlás |
-| 7 | Fizetés | Előfizetés és hozzáférés |
-| 8 | Vizsgaszimuláció | Időzített teljes vizsga |
-| 9 | Élesítés | Monitoring, jogi és biztonsági audit |
+| 0 | Termék és adatmodell | Egy admin és önálló felhasználói fiókok |
+| 1 | Auth, szerepkörök, RLS | Regisztráció, admin és user fiókok |
+| 2 | Előfizetés és ingyenes hozzáférés | Három kategória, Stripe és admin grant |
+| 3 | Feladatbank és témakörök | Hozzáférés alapján szűrt feladatok |
+| 4 | Feladatmegoldás és értékelés | Mentett próbálkozások, visszajelzés |
+| 5 | Vizsgaszimuláció | Időzített teljes vizsga |
+| 6 | Admin tartalomkezelés | PDF/web import, review, publikálás |
+| 7 | Eredmények és statisztikák | Felhasználói fejlődési nézet |
+| 8 | Élesítés | Monitoring, jogi és biztonsági audit |
 
 ## Következő konkrét sprint
 
-1. Supabase projekt létrehozása és migráció futtatása.
-2. Supabase Auth működésének ellenőrzése.
-3. Publikált feladatok biztonságos olvasási nézete / API kialakítása.
-4. Admin CRUD megépítése.
-5. Első saját, kézzel felvitt feladat teljes adatbázis-életciklusa.
+1. A két új fogyasztói Supabase-migráció alkalmazása és ellenőrzése.
+2. Admin felhasználómeghívás és ingyenes kategória-hozzáférés végpontjainak tesztelése.
+3. Stripe havi, háromhavi és egyszeri fizetési folyamatának tesztelése.
+4. RLS teszt: a felhasználó csak a saját hozzáférési kategóriájának feladatait érheti el.
+5. Feladatmegoldás, vizsgaszimuláció és saját eredmények végponttól végpontig történő tesztelése.
+6. Typecheck, lint, build és reszponzív böngészős ellenőrzés.
