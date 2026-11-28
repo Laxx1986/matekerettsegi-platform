@@ -49,7 +49,8 @@ export async function GET() {
   }
 
   const db = createAdminClient();
-  const [profiles, attempts, grants, subscriptions] = await Promise.all([
+  const [profiles, attempts, grants, subscriptions, authUsers] = await Promise.all([
+    db.auth.admin.listUsers({ page: 1, perPage: 1000 }),
     db.from("profiles")
       .select("id,email,full_name,role,is_active,created_at")
       .order("created_at", { ascending: false }),
@@ -62,6 +63,8 @@ export async function GET() {
 
   if (profiles.error) return NextResponse.json({ error: profiles.error.message }, { status: 500 });
   if (grants.error) return NextResponse.json({ error: grants.error.message }, { status: 500 });
+  if (authUsers.error) return NextResponse.json({ error: authUsers.error.message }, { status: 500 });
+  const authUsersById = new Map(authUsers.data.users.map(user => [user.id, user]));
 
   const activity = new Map<string, {
     attempts: number;
@@ -115,6 +118,7 @@ export async function GET() {
   return NextResponse.json({
     users: (profiles.data ?? []).map(profile => ({
       ...profile,
+      invitation_pending: !authUsersById.get(profile.id)?.email_confirmed_at,
       role: profile.role === "admin" ? "admin" : "user",
       activity: activity.get(profile.id),
       manual_access_grants: grantsByUser.get(profile.id) ?? []
@@ -128,7 +132,41 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
   }
 
-  const body = await request.json().catch(() => null) as CreateUserBody | null;
+  const body = await request.json().catch(() => null) as (CreateUserBody & { action?: string }) | null;
+  if (body?.action === "resend_invite") {
+    const email = body.email?.trim().toLowerCase();
+    if (!email || !/^\\S+@\\S+\\.\\S+$/.test(email)) {
+      return NextResponse.json({ error: "Érvényes e-mail cím szükséges." }, { status: 400 });
+    }
+    const db = createAdminClient();
+    const { data: authUsers, error: listError } = await db.auth.admin.listUsers({ page: 1, perPage: 1000 });
+    if (listError) return NextResponse.json({ error: listError.message }, { status: 500 });
+    const invitedUser = authUsers.users.find(user => user.email?.toLowerCase() === email);
+    if (!invitedUser) return NextResponse.json({ error: "Ehhez az e-mail címhez nem található felhasználó." }, { status: 404 });
+    if (invitedUser.email_confirmed_at) {
+      return NextResponse.json({ error: "A felhasználó e-mail címe már meg van erősítve; új meghívóra nincs szükség." }, { status: 409 });
+    }
+    const { error } = await db.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: `${new URL(request.url).origin}/auth/callback?next=/jelszo-beallitas` }
+    });
+    if (error) {
+      const rateLimited = /rate.?limit|email rate limit/i.test(error.message);
+      return NextResponse.json({
+        error: rateLimited ? "A Supabase e-mail-küldési korlátja még aktív. Később próbáld újra, vagy állíts be saját SMTP-t." : error.message
+      }, { status: rateLimited ? 429 : 400 });
+    }
+    await db.from("admin_audit_log").insert({
+      admin_id: auth.user!.id,
+      action: "user_invitation_resent",
+      entity_type: "profile",
+      entity_id: invitedUser.id,
+      details: { email }
+    });
+    return NextResponse.json({ ok: true, email });
+  }
+
   const email = body?.email?.trim().toLowerCase();
   const fullName = body?.full_name?.trim() ?? "";
   const accessLevel = body?.access_level;
