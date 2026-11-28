@@ -8,6 +8,12 @@ where role in ('student'::public.app_role, 'teacher'::public.app_role);
 
 alter table public.profiles alter column role set default 'user'::public.app_role;
 
+-- Earlier one-time prices were stored as UTC end-of-day. Reinterpret their
+-- calendar date as the Hungarian local end-of-day to avoid extending access.
+update public.billing_prices
+set access_until = (((access_until at time zone 'UTC')::date + time '23:59:59.999') at time zone 'Europe/Budapest')
+where interval = 'one_time' and access_until is not null;
+
 -- Admin-granted free access is independent from Stripe billing and can be
 -- granted per product category. A NULL expiry means no expiry.
 create table if not exists public.manual_access_grants (
