@@ -307,3 +307,69 @@ export async function PATCH(request: Request) {
 
   return NextResponse.json({ profile });
 }
+
+
+export async function DELETE(request: Request) {
+  const auth = await requireRole(["admin"]);
+  if (auth.status !== 200) {
+    return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
+  }
+
+  const body = await request.json().catch(() => null) as { user_id?: string } | null;
+  if (!body?.user_id) {
+    return NextResponse.json({ error: "Felhasználóazonosító szükséges." }, { status: 400 });
+  }
+  if (body.user_id === auth.user!.id) {
+    return NextResponse.json({ error: "A saját adminisztrátori fiókodat nem törölheted." }, { status: 409 });
+  }
+
+  const db = createAdminClient();
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("id,email,role")
+    .eq("id", body.user_id)
+    .maybeSingle();
+
+  if (profileError) {
+    return NextResponse.json({ error: profileError.message }, { status: 500 });
+  }
+  if (!profile) {
+    return NextResponse.json({ error: "A felhasználó nem található." }, { status: 404 });
+  }
+  if (profile.role === "admin") {
+    return NextResponse.json({ error: "Adminisztrátori fiókot innen nem lehet törölni." }, { status: 409 });
+  }
+
+  const { data: subscription, error: subscriptionError } = await db
+    .from("subscriptions")
+    .select("status,stripe_subscription_id,current_period_end")
+    .eq("user_id", body.user_id)
+    .maybeSingle();
+
+  if (subscriptionError) {
+    return NextResponse.json({ error: subscriptionError.message }, { status: 500 });
+  }
+  if (subscription?.stripe_subscription_id && ["active", "trialing", "past_due", "incomplete"].includes(subscription.status)) {
+    return NextResponse.json({
+      error: "A felhasználónak még Stripe-előfizetése van. Előbb mondd le az előfizetést, majd a törlés újra megpróbálható."
+    }, { status: 409 });
+  }
+
+  const { error: auditError } = await db.from("admin_audit_log").insert({
+    admin_id: auth.user!.id,
+    action: "user_account_deleted",
+    entity_type: "profile",
+    entity_id: body.user_id,
+    details: { email: profile.email, role: profile.role }
+  });
+  if (auditError) {
+    return NextResponse.json({ error: "A törlés naplózása nem sikerült: " + auditError.message }, { status: 500 });
+  }
+
+  const { error: deleteError } = await db.auth.admin.deleteUser(body.user_id);
+  if (deleteError) {
+    return NextResponse.json({ error: "A felhasználó törlése nem sikerült: " + deleteError.message }, { status: 500 });
+  }
+
+  return NextResponse.json({ ok: true, user_id: body.user_id });
+}
