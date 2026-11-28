@@ -1,5 +1,309 @@
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-export async function GET(){const auth=await requireRole(["admin"]);if(auth.status!==200)return NextResponse.json({error:"Admin jogosultság szükséges."},{status:auth.status});const db=createAdminClient();const [profiles,attempts,members,subs]=await Promise.all([db.from("profiles").select("id,email,full_name,role,is_active,teacher_max_classes,teacher_access_expires_at,must_change_password,created_at").order("created_at",{ascending:false}),db.from("task_attempts").select("user_id,awarded_points,attempted_at"),db.from("class_members").select("student_id,classroom_id,status"),db.from("subscriptions").select("user_id,status,plan_code,current_period_end")]);if(profiles.error)return NextResponse.json({error:profiles.error.message},{status:500});const activity=new Map<string,{attempts:number;points:number;last_attempt:string|null;class_count:number;subscription_status:string|null;plan_code:string|null;subscription_end:string|null}>();for(const p of profiles.data??[])activity.set(p.id,{attempts:0,points:0,last_attempt:null,class_count:0,subscription_status:null,plan_code:null,subscription_end:null});for(const a of attempts.data??[]){const x=activity.get(a.user_id);if(x){x.attempts++;x.points+=Number(a.awarded_points||0);if(!x.last_attempt||a.attempted_at>x.last_attempt)x.last_attempt=a.attempted_at;}}for(const m of members.data??[]){const x=activity.get(m.student_id);if(x&&m.status==="active")x.class_count++;}for(const s of subs.data??[]){const x=activity.get(s.user_id);if(x){x.subscription_status=s.status;x.plan_code=s.plan_code;x.subscription_end=s.current_period_end;}}return NextResponse.json({users:(profiles.data??[]).map(p=>({...p,activity:activity.get(p.id)}))});}
-export async function PATCH(request:Request){const auth=await requireRole(["admin"]);if(auth.status!==200)return NextResponse.json({error:"Admin jogosultság szükséges."},{status:auth.status});const body=await request.json().catch(()=>null) as {user_id?:string;is_active?:boolean;teacher_max_classes?:number;teacher_access_expires_at?:string|null}|null;if(!body?.user_id)return NextResponse.json({error:"Felhasználó azonosító szükséges."},{status:400});const patch:Record<string,unknown>={};if(typeof body.is_active==="boolean")patch.is_active=body.is_active;if(body.teacher_max_classes!==undefined){const n=Number(body.teacher_max_classes);if(!Number.isInteger(n)||n<0||n>50)return NextResponse.json({error:"Az osztálylimit 0 és 50 közötti egész szám."},{status:400});patch.teacher_max_classes=n;}if(body.teacher_access_expires_at!==undefined){const value=body.teacher_access_expires_at||null;patch.teacher_access_expires_at=value&&/^\d{4}-\d{2}-\d{2}$/.test(value)?`${value}T23:59:59.999Z`:value;}const db=createAdminClient();const {data:target,error:targetError}=await db.from("profiles").select("id,role").eq("id",body.user_id).maybeSingle();if(targetError||!target)return NextResponse.json({error:"Felhasználó nem található."},{status:404});const hasTeacherSettings=body.teacher_max_classes!==undefined||body.teacher_access_expires_at!==undefined;if(hasTeacherSettings&&target.role!=="teacher")return NextResponse.json({error:"Osztálylimit és lejárat csak tanári fióknál módosítható."},{status:409});if(body.is_active===false&&target.id===auth.user!.id)return NextResponse.json({error:"A saját admin fiókodat nem tilthatod le innen."},{status:409});const {data,error}=await db.from("profiles").update(patch).eq("id",body.user_id).select("id,email,role,is_active,teacher_max_classes,teacher_access_expires_at").single();if(error)return NextResponse.json({error:error.message},{status:400});await db.from("admin_audit_log").insert({admin_id:auth.user!.id,action:hasTeacherSettings?"teacher_settings_updated":"user_account_updated",entity_type:"profile",entity_id:body.user_id,details:patch});return NextResponse.json({profile:data});}
+
+type CreateUserBody = {
+  email?: string;
+  full_name?: string;
+  access_level?: "felveteli" | "kozep" | "emelt";
+  access_until?: string | null;
+  reason?: string | null;
+};
+
+async function findAuthUserByEmail(admin: ReturnType<typeof createAdminClient>, email: string) {
+  for (let page = 1; page <= 10; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    const found = data.users.find(user => user.email?.toLowerCase() === email);
+    if (found) return found;
+    if (data.users.length < 1000) break;
+  }
+  return null;
+}
+
+function budapestEndOfDay(date: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error("A lejárati dátum formátuma YYYY-MM-DD legyen.");
+  }
+  const parsed = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("Érvénytelen lejárati dátum.");
+  }
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Budapest",
+    timeZoneName: "longOffset"
+  }).formatToParts(parsed);
+  const zone = parts.find(part => part.type === "timeZoneName")?.value ?? "GMT+01:00";
+  const match = zone.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!match) throw new Error("A magyar időzóna nem határozható meg.");
+
+  const minutes = (Number(match[2]) * 60 + Number(match[3] ?? 0)) * (match[1] === "-" ? -1 : 1);
+  return new Date(Date.parse(`${date}T23:59:59.999Z`) - minutes * 60_000).toISOString();
+}
+
+export async function GET() {
+  const auth = await requireRole(["admin"]);
+  if (auth.status !== 200) {
+    return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
+  }
+
+  const db = createAdminClient();
+  const [profiles, attempts, grants, subscriptions] = await Promise.all([
+    db.from("profiles")
+      .select("id,email,full_name,role,is_active,created_at")
+      .order("created_at", { ascending: false }),
+    db.from("task_attempts").select("user_id,awarded_points,attempted_at"),
+    db.from("manual_access_grants")
+      .select("id,user_id,access_level,access_until,reason,created_at,revoked_at")
+      .is("revoked_at", null),
+    db.from("subscriptions").select("user_id,status,plan_code,current_period_end")
+  ]);
+
+  if (profiles.error) return NextResponse.json({ error: profiles.error.message }, { status: 500 });
+  if (grants.error) return NextResponse.json({ error: grants.error.message }, { status: 500 });
+
+  const activity = new Map<string, {
+    attempts: number;
+    points: number;
+    last_attempt: string | null;
+    subscription_status: string | null;
+    plan_code: string | null;
+    subscription_end: string | null;
+  }>();
+
+  for (const profile of profiles.data ?? []) {
+    activity.set(profile.id, {
+      attempts: 0,
+      points: 0,
+      last_attempt: null,
+      subscription_status: null,
+      plan_code: null,
+      subscription_end: null
+    });
+  }
+
+  for (const attempt of attempts.data ?? []) {
+    const item = activity.get(attempt.user_id);
+    if (!item) continue;
+    item.attempts += 1;
+    item.points += Number(attempt.awarded_points || 0);
+    if (!item.last_attempt || attempt.attempted_at > item.last_attempt) {
+      item.last_attempt = attempt.attempted_at;
+    }
+  }
+
+  for (const subscription of subscriptions.data ?? []) {
+    const item = activity.get(subscription.user_id);
+    if (!item) continue;
+    item.subscription_status = subscription.status;
+    item.plan_code = subscription.plan_code;
+    item.subscription_end = subscription.current_period_end;
+  }
+
+  const now = Date.now();
+  const activeGrants = (grants.data ?? []).filter(grant =>
+    !grant.access_until || new Date(grant.access_until).getTime() > now
+  );
+  const grantsByUser = new Map<string, typeof activeGrants>();
+  for (const grant of activeGrants) {
+    const list = grantsByUser.get(grant.user_id) ?? [];
+    list.push(grant);
+    grantsByUser.set(grant.user_id, list);
+  }
+
+  return NextResponse.json({
+    users: (profiles.data ?? []).map(profile => ({
+      ...profile,
+      role: profile.role === "admin" ? "admin" : "user",
+      activity: activity.get(profile.id),
+      manual_access_grants: grantsByUser.get(profile.id) ?? []
+    }))
+  });
+}
+
+export async function POST(request: Request) {
+  const auth = await requireRole(["admin"]);
+  if (auth.status !== 200) {
+    return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
+  }
+
+  const body = await request.json().catch(() => null) as CreateUserBody | null;
+  const email = body?.email?.trim().toLowerCase();
+  const fullName = body?.full_name?.trim() ?? "";
+  const accessLevel = body?.access_level;
+
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+    return NextResponse.json({ error: "Érvényes e-mail cím szükséges." }, { status: 400 });
+  }
+  if (!["felveteli", "kozep", "emelt"].includes(accessLevel ?? "")) {
+    return NextResponse.json({ error: "Válaszd ki, melyik kategóriához járjon az ingyenes hozzáférés." }, { status: 400 });
+  }
+
+  let accessUntil: string | null = null;
+  try {
+    accessUntil = body?.access_until ? budapestEndOfDay(body.access_until) : null;
+    if (accessUntil && new Date(accessUntil) <= new Date()) {
+      return NextResponse.json({ error: "A lejárati dátum csak jövőbeli nap lehet." }, { status: 400 });
+    }
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Érvénytelen dátum." }, { status: 400 });
+  }
+
+  const db = createAdminClient();
+  let user = null as Awaited<ReturnType<typeof findAuthUserByEmail>>;
+  let invitationSent = false;
+
+  const { data: invitation, error: inviteError } = await db.auth.admin.inviteUserByEmail(email, {
+    data: { full_name: fullName },
+    redirectTo: `${new URL(request.url).origin}/auth/callback?next=/`
+  });
+
+  if (!inviteError && invitation.user) {
+    user = invitation.user;
+    invitationSent = true;
+  } else {
+    try {
+      user = await findAuthUserByEmail(db, email);
+    } catch (error) {
+      return NextResponse.json({
+        error: error instanceof Error ? error.message : "A meglévő fiók keresése sikertelen."
+      }, { status: 500 });
+    }
+  }
+
+  if (!user) {
+    return NextResponse.json({
+      error: inviteError?.message ?? "A meghívó létrehozása sikertelen."
+    }, { status: 400 });
+  }
+
+  const { data: existingProfile } = await db.from("profiles")
+    .select("id,role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (existingProfile?.role === "admin") {
+    return NextResponse.json({ error: "Az adminisztrátori fióknak nem adható felhasználói hozzáférés." }, { status: 409 });
+  }
+
+  const { error: profileError } = await db.from("profiles").upsert({
+    id: user.id,
+    email,
+    full_name: fullName || user.user_metadata?.full_name || "",
+    role: "user",
+    is_active: true
+  }, { onConflict: "id" });
+
+  if (profileError) {
+    if (invitationSent) await db.auth.admin.deleteUser(user.id);
+    return NextResponse.json({ error: "A felhasználói profil mentése nem sikerült: " + profileError.message }, { status: 500 });
+  }
+
+  const { error: revokeError } = await db.from("manual_access_grants")
+    .update({ revoked_at: new Date().toISOString() })
+    .eq("user_id", user.id)
+    .eq("access_level", accessLevel!)
+    .is("revoked_at", null);
+
+  if (revokeError) {
+    return NextResponse.json({ error: "A korábbi hozzáférés frissítése nem sikerült: " + revokeError.message }, { status: 500 });
+  }
+
+  const { data: grant, error: grantError } = await db.from("manual_access_grants")
+    .insert({
+      user_id: user.id,
+      access_level: accessLevel,
+      access_until: accessUntil,
+      granted_by: auth.user!.id,
+      reason: body?.reason?.trim() || "Adminisztrátor által biztosított ingyenes hozzáférés"
+    })
+    .select("id,access_level,access_until")
+    .single();
+
+  if (grantError) {
+    return NextResponse.json({ error: "A profil létrejött, de a hozzáférés kiosztása sikertelen: " + grantError.message }, { status: 500 });
+  }
+
+  await db.from("admin_audit_log").insert({
+    admin_id: auth.user!.id,
+    action: invitationSent ? "user_invited_with_free_access" : "free_access_granted",
+    entity_type: "manual_access_grant",
+    entity_id: grant.id,
+    details: { user_id: user.id, email, access_level: accessLevel, access_until: accessUntil }
+  });
+
+  return NextResponse.json({
+    ok: true,
+    user_id: user.id,
+    email,
+    invitation_sent: invitationSent,
+    grant
+  });
+}
+
+export async function PATCH(request: Request) {
+  const auth = await requireRole(["admin"]);
+  if (auth.status !== 200) {
+    return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
+  }
+
+  const body = await request.json().catch(() => null) as {
+    user_id?: string;
+    is_active?: boolean;
+    revoke_grant_id?: string;
+  } | null;
+
+  const db = createAdminClient();
+
+  if (body?.revoke_grant_id) {
+    const { data: grant, error } = await db.from("manual_access_grants")
+      .update({ revoked_at: new Date().toISOString() })
+      .eq("id", body.revoke_grant_id)
+      .is("revoked_at", null)
+      .select("id,user_id,access_level")
+      .maybeSingle();
+
+    if (error || !grant) {
+      return NextResponse.json({ error: error?.message ?? "Aktív ingyenes hozzáférés nem található." }, { status: 404 });
+    }
+
+    await db.from("admin_audit_log").insert({
+      admin_id: auth.user!.id,
+      action: "manual_access_revoked",
+      entity_type: "manual_access_grant",
+      entity_id: grant.id,
+      details: { user_id: grant.user_id, access_level: grant.access_level }
+    });
+
+    return NextResponse.json({ ok: true, grant });
+  }
+
+  if (!body?.user_id || typeof body.is_active !== "boolean") {
+    return NextResponse.json({ error: "Felhasználóazonosító és aktív állapot szükséges." }, { status: 400 });
+  }
+  if (body.is_active === false && body.user_id === auth.user!.id) {
+    return NextResponse.json({ error: "A saját admin fiókodat nem tilthatod le innen." }, { status: 409 });
+  }
+
+  const { data: profile, error } = await db.from("profiles")
+    .update({ is_active: body.is_active })
+    .eq("id", body.user_id)
+    .neq("role", "admin")
+    .select("id,email,role,is_active")
+    .maybeSingle();
+
+  if (error || !profile) {
+    return NextResponse.json({ error: error?.message ?? "Felhasználó nem található, vagy adminisztrátor." }, { status: 404 });
+  }
+
+  await db.from("admin_audit_log").insert({
+    admin_id: auth.user!.id,
+    action: "user_account_updated",
+    entity_type: "profile",
+    entity_id: body.user_id,
+    details: { is_active: body.is_active }
+  });
+
+  return NextResponse.json({ profile });
+}
