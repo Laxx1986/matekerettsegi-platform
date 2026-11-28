@@ -82,8 +82,8 @@ export default function LoginPage() {
           </form>
           {message && <div className="callout" style={{ marginTop: 16 }}>{message}</div>}
           <div className="row" style={{ borderTop: "1px solid var(--line)", marginTop: 23, paddingTop: 18 }}>
-            <span className="muted small">Előbb kipróbálnád?</span>
-            <Link href="/feladatok/demo-001" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Mintafeladat megnyitása →</Link>
+            <span className="muted small">Még nincs hozzáférésed?</span>
+            <Link href="/elofizetes" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Csomagok megtekintése →</Link>
           </div>
         </section>
       </main>
