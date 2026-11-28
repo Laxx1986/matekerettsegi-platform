@@ -34,6 +34,14 @@ type Subscription = {
   stripe_subscription_id: string | null;
 };
 
+type AccessGrant = {
+  id: string;
+  access_level: string;
+  access_until: string | null;
+  reason: string | null;
+  created_at: string;
+};
+
 function intervalLabel(interval: string) {
   if (interval === "month") return "havonta megújuló előfizetés";
   if (interval === "three_month") return "3 havonta megújuló előfizetés";
@@ -69,6 +77,7 @@ export default function SubscriptionPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
   const [role, setRole] = useState<string | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
+  const [manualGrants, setManualGrants] = useState<AccessGrant[]>([]);
   const [message, setMessage] = useState("");
   const [busyPrice, setBusyPrice] = useState("");
   const [loading, setLoading] = useState(true);
@@ -83,11 +92,12 @@ export default function SubscriptionPage() {
         const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
         setRole(profile?.role ?? null);
 
-        if (profile?.role === "student") {
+        if (profile?.role === "user") {
           const response = await fetch("/api/billing/status");
           if (response.ok) {
             const json = await response.json();
             setSubscription(json.subscription);
+            setManualGrants(json.manual_access_grants ?? []);
           }
         }
       }
@@ -106,7 +116,7 @@ export default function SubscriptionPage() {
   }, []);
 
   async function checkout(priceId: string) {
-    if (role !== "student") {
+    if (role !== "user") {
       setMessage(role
         ? "Ezzel a fiókkal jelenleg nem vásárolható előfizetés."
         : "A vásárláshoz előbb jelentkezz be vagy hozz létre egy fiókot.");
@@ -202,6 +212,32 @@ export default function SubscriptionPage() {
           </section>
         )}
 
+
+        {manualGrants.length > 0 && (
+          <section className="card panel-glow" style={{ marginTop: 24 }}>
+            <div className="eyebrow">Adminisztrátori hozzáférés</div>
+            <h2 style={{ marginTop: 8 }}>Ingyenes hozzáférésed aktív</h2>
+            <p className="topic-desc" style={{ marginTop: 8 }}>
+              Ezt a hozzáférést a platform adminisztrátora biztosította számodra.
+            </p>
+            <div className="task-list" style={{ marginTop: 14 }}>
+              {manualGrants.map((grant) => (
+                <div className="task-row" key={grant.id}>
+                  <div>
+                    <div className="task-title">
+                      {grant.access_level === "felveteli" ? "Központi felvételi" : grant.access_level === "emelt" ? "Emelt szintű érettségi" : "Középszintű érettségi"}
+                    </div>
+                    <div className="task-meta">
+                      {grant.access_until ? `Érvényes eddig: ${formatDate(grant.access_until)}` : "Lejárat nélküli hozzáférés"}
+                    </div>
+                  </div>
+                  <span className="pill pill-green">Ingyenes hozzáférés</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="section-heading">
           <div className="section-kicker">Három cél · három hozzáférés</div>
           <h2>Találd meg a neked megfelelő csomagot</h2>
@@ -245,7 +281,7 @@ export default function SubscriptionPage() {
                         )}
                         <button
                           className="btn btn-primary plan-buy"
-                          disabled={!!busyPrice || role !== "student"}
+                          disabled={!!busyPrice || role !== "user"}
                           onClick={() => checkout(price.id)}
                         >
                           {busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
