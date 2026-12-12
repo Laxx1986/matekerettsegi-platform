@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,6 +11,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+
+  useEffect(() => {
+    const error = new URLSearchParams(window.location.search).get("auth_error");
+    if (error) {
+      setMessage("A megerősítő vagy meghívó hivatkozás nem érvényes, vagy már felhasználták. Ha új fiókot hoztál létre, kérj új levelet; ha elfelejtetted a jelszavad, használd az Elfelejtett jelszó linket.");
+    }
+  }, []);
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
@@ -42,6 +50,10 @@ export default function LoginPage() {
 
   async function signUp() {
     setMessage("");
+    if (!accepted) {
+      setMessage("A regisztrációhoz fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.");
+      return;
+    }
     setBusy(true);
     try {
       const supabase = createClient();
@@ -75,6 +87,15 @@ export default function LoginPage() {
             <input id="email" className="field" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nev@email.hu" />
             <label className="label" htmlFor="password" style={{ marginTop: 8 }}>Jelszó</label>
             <input id="password" className="field" type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Legalább 8 karakter" />
+            <div style={{ textAlign: "right" }}>
+              <Link href="/elfelejtett-jelszo" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Elfelejtett jelszó</Link>
+            </div>
+            <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6, marginTop: 6 }}>
+              <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} style={{ marginTop: 3 }} />
+              <span>
+                Regisztrációhoz: elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 16 éves, vagy a szülőm, gondviselőm hozzájárult a regisztrációhoz.
+              </span>
+            </label>
             <button className="btn btn-primary" disabled={busy} type="submit" style={{ marginTop: 12 }}>
               {busy ? "Folyamatban…" : "Bejelentkezés"}
             </button>

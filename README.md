@@ -1,4 +1,4 @@
-# MatekÉrettségi
+# Tudástér
 
 Előfizetéses matematika-felkészítő platform a 8. osztályos központi felvételire, valamint a közép- és emelt szintű matematikaérettségire.
 

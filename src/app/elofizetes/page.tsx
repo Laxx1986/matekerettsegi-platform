@@ -75,6 +75,7 @@ function categoryClass(code: string) {
 
 export default function SubscriptionPage() {
   const [plans, setPlans] = useState<Plan[]>([]);
+  const [accepted, setAccepted] = useState(false);
   const [role, setRole] = useState<string | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [manualGrants, setManualGrants] = useState<AccessGrant[]>([]);
@@ -120,6 +121,10 @@ export default function SubscriptionPage() {
   }, []);
 
   async function checkout(priceId: string) {
+    if (!accepted) {
+      setMessage("A vásárláshoz fogadd el az ÁSZF-et, és jelöld be a digitális tartalomra vonatkozó nyilatkozatot.");
+      return;
+    }
     if (role !== "user") {
       setMessage(role
         ? "Ezzel a fiókkal jelenleg nem vásárolható előfizetés."
@@ -153,7 +158,7 @@ export default function SubscriptionPage() {
       <main className="container" style={{ paddingBottom: 48 }}>
         <section className="hero-premium" style={{ gridTemplateColumns: "minmax(0,1fr)", marginTop: 28, padding: "42px clamp(24px,5vw,58px)" }}>
           <div className="hero-copy">
-            <div className="eyebrow">MatekÉrettségi · hozzáférés</div>
+            <div className="eyebrow">Tudástér · hozzáférés</div>
             <h1 style={{ maxWidth: 850, fontSize: "clamp(36px,5vw,54px)" }}>
               Válaszd ki a <span className="hero-gradient-text">felkészülési csomagodat.</span>
             </h1>
@@ -308,6 +313,14 @@ export default function SubscriptionPage() {
             </div>
             <Link href="/belepes" className="btn btn-outline">Belépés vagy regisztráció →</Link>
           </div>
+        )}
+        {role === "user" && (
+          <label className="callout small" style={{ marginTop: 24, display: "flex", gap: 10, alignItems: "flex-start", lineHeight: 1.7 }}>
+            <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} style={{ marginTop: 4 }} />
+            <span>
+              Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et. Tudomásul veszem, hogy a digitális tartalom teljesítése a fizetés után azonnal megkezdődik, és ezzel elveszítem az elállási jogomat, ahogy az ÁSZF 6. pontja részletezi.
+            </span>
+          </label>
         )}
         <div className="callout" style={{ marginTop: 24 }}>
           A bankkártyás fizetést a Stripe kezeli. A hozzáférés státuszát a sikeres fizetésről érkező szerveroldali visszaigazolás frissíti.

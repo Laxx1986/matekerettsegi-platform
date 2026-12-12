@@ -30,7 +30,7 @@ export default function SetPasswordPage() {
       const supabase = createClient();
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (userError || !user) {
-        throw new Error("A meghívó már nem érvényes, vagy lejárt. Kérj új meghívót az adminisztrátortól.");
+        throw new Error("A hivatkozás már nem érvényes, vagy lejárt. Kérj új levelet az Elfelejtett jelszó oldalon, vagy új meghívót az adminisztrátortól.");
       }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
@@ -48,10 +48,10 @@ export default function SetPasswordPage() {
       <SiteHeader />
       <main className="container" style={{ maxWidth: 600, paddingBottom: 45 }}>
         <section className="card auth-card panel-glow">
-          <div className="eyebrow">Ingyenes hozzáférés</div>
-          <h1 style={{ fontSize: 36, marginTop: 10 }}>Állítsd be a jelszavadat</h1>
+          <div className="eyebrow">Fiók</div>
+          <h1 style={{ fontSize: 36, marginTop: 10 }}>Állítsd be az új jelszavadat</h1>
           <p className="muted" style={{ lineHeight: 1.75, fontSize: 14 }}>
-            A meghívó elfogadásához hozz létre egy jelszót. Ezután be tudsz jelentkezni, és eléred az adminisztrátor által biztosított hozzáférést.
+            Adj meg egy új jelszót. Meghívó esetén ezután be tudsz jelentkezni, és eléred az adminisztrátor által biztosított hozzáférést.
           </p>
           <form onSubmit={savePassword} className="field-wrap" style={{ marginTop: 24 }}>
             <label className="label" htmlFor="password">Új jelszó</label>
@@ -59,7 +59,7 @@ export default function SetPasswordPage() {
             <label className="label" htmlFor="confirm-password" style={{ marginTop: 8 }}>Jelszó megerősítése</label>
             <input id="confirm-password" className="field" type="password" minLength={8} autoComplete="new-password" required value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} placeholder="Írd be újra a jelszót" />
             <button className="btn btn-primary" type="submit" disabled={busy} style={{ marginTop: 14 }}>
-              {busy ? "Mentés…" : "Meghívó elfogadása és jelszó mentése"}
+              {busy ? "Mentés…" : "Jelszó mentése"}
             </button>
           </form>
           {message && <div className="callout" role="alert" style={{ marginTop: 16 }}>{message}</div>}
