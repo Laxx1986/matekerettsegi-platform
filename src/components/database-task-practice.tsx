@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { SolutionView } from "@/components/solution-view";
 
 type AnswerOption = {
   id?: string;
@@ -202,7 +203,7 @@ export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
           <strong>{result.requires_manual_review ? "Kézi értékelés szükséges" : result.is_correct ? "Helyes válasz!" : "A válasz nem helyes."}</strong>
           <div>{result.feedback}</div>
           <div style={{ marginTop: 6 }}>Elért pont: <strong>{result.awarded_points} / {result.max_points}</strong></div>
-          {result.sample_solution && <div className="callout" style={{ marginTop: 12, whiteSpace: "pre-wrap" }}>{result.sample_solution}</div>}
+          {result.sample_solution && <SolutionView markdown={result.sample_solution} open={!result.is_correct} />}
         </div>
       )}
     </div>
