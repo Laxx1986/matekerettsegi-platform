@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:scoring": "node --experimental-strip-types --no-warnings --test src/lib/exam-scoring.test.ts",
     "db:push": "supabase db push",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --project-id dnpucuyaxivkorhjzhrq > src/lib/supabase/database.types.ts"
