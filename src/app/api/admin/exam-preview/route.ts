@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   if (!paperId) return NextResponse.json({ error: "Feladatsor-azonosító hiányzik." }, { status: 400 });
   const db = createAdminClient();
   const { data: paper, error: paperError } = await db.from("exam_papers")
-    .select("id,title,year,session,exam_type,subject,status,rights_status")
+    .select("id,title,year,session,exam_type,subject,status")
     .eq("id", paperId).single();
   if (paperError || !paper) return NextResponse.json({ error: "Feladatsor nem található." }, { status: 404 });
   const { data: tasks, error } = await db.from("tasks")

@@ -48,7 +48,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const chunks = splitIntoLikelyTasks(rawText);
   if (!chunks.length) return NextResponse.json({ error: "Nem találtam feldolgozható szöveget." }, { status: 422 });
 
-  const { data: paper, error: paperError } = await db.from("exam_papers").insert({ year, session, exam_type: examType, subject, level, title, source_file_path: job.source_type === "pdf" ? job.source_storage_path : null, source_url: job.source_url, rights_status: "unverified", status: "draft", created_by: auth.user!.id }).select("id").single();
+  const { data: paper, error: paperError } = await db.from("exam_papers").insert({ year, session, exam_type: examType, subject, level, title, source_file_path: job.source_type === "pdf" ? job.source_storage_path : null, source_url: job.source_url, status: "draft", created_by: auth.user!.id }).select("id").single();
   if (paperError || !paper) return NextResponse.json({ error: paperError?.message ?? "Feladatsor létrehozása sikertelen." }, { status: 500 });
   const tasks = chunks.map(chunk => ({ paper_id: paper.id, task_number: chunk.number, title: `Importált feladat ${chunk.number}`, statement_md: chunk.text, statement_json: { import_job_id: job.id, auto_segmented: true, review_required: true }, answer_type: "manual", max_points: 0, source_reference: job.source_url || job.original_filename, status: "review", created_by: auth.user!.id }));
   const { data: createdTasks, error: tasksError } = await db.from("tasks").insert(tasks).select("id,task_number");

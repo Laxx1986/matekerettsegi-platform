@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 type Option = { id: string; label: string };
 type Task = { id: string; task_number: string; title: string; statement_md: string; statement_json: { options?: Option[] }; answer_type: string; max_points: number; source_page: number | null; answer_key: { expected_answer: Record<string,string|number>; solution_md: string|null; grading_config: Record<string,unknown> } | null };
-type Paper = { id: string; title: string; year: number; session: string; exam_type: string; subject: string; status: string; rights_status: string };
+type Paper = { id: string; title: string; year: number; session: string; exam_type: string; subject: string; status: string };
 type Result = { correct: boolean | null; message: string; reveal: boolean };
 
 export default function AdminExamPreviewPage() {
