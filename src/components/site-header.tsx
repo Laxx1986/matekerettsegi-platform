@@ -79,9 +79,9 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
-      <Link href="/" className="brand" aria-label="MatekÉrettségi – főoldal">
-        <span className="brand-mark">M</span>
-        <span>MatekÉrettségi</span>
+      <Link href="/" className="brand" aria-label="Tudástér – főoldal">
+        <span className="brand-mark">T</span>
+        <span>Tudástér</span>
       </Link>
       <nav className="nav" aria-label="Fő navigáció">
         <Link href="/temakorok">Témakörök</Link>
