@@ -3,8 +3,8 @@
 -- not official examination items.
 with topic as (select id from public.topics where slug='algebra' limit 1),
 paper as (
-  insert into public.exam_papers(year,session,level,title,status,rights_status)
-  values(2025,'majusi','kozep','Bemutató feladatsor – középszint','published','original_demo')
+  insert into public.exam_papers(year,session,level,title,status)
+  values(2025,'majusi','kozep','Bemutató feladatsor – középszint','published')
   on conflict(year,session,level,title) do update set title=excluded.title
   returning id
 )
