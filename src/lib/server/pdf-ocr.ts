@@ -40,7 +40,9 @@ export async function recognizePdf(buffer: Buffer, sparsePageNumbers?: number[])
         }
         const canvas = createCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
         const context = canvas.getContext("2d");
-        await page.render({ canvas: canvas as unknown as HTMLCanvasElement, canvasContext: context as unknown as CanvasRenderingContext2D, viewport }).promise;
+        // A pdfjs-dist 4.x típusai nem ismerik a "canvas" paramétert (az 5.x igen), futásidőben ártalmatlan.
+        const renderParams = { canvas: canvas as unknown as HTMLCanvasElement, canvasContext: context as unknown as CanvasRenderingContext2D, viewport } as Parameters<typeof page.render>[0];
+        await page.render(renderParams).promise;
         const result = await worker.recognize(canvas.toBuffer("image/png"));
         const pageText = (result.data.text ?? "").trim();
         chunks.push(`--- OCR oldal ${pageNumber} ---\n${pageText}`);
