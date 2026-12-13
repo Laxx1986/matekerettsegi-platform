@@ -87,6 +87,7 @@ export function SiteHeader() {
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgaszimuláció</Link>
+        <Link href="/napi-feladvany">Napi feladvány</Link>
         {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
         <Link href="/elofizetes" className="btn btn-primary">Csomagok</Link>
         {account.loading ? (
