@@ -158,7 +158,7 @@ export default function SubscriptionPage() {
       <main className="container" style={{ paddingBottom: 48 }}>
         <section className="hero-premium" style={{ gridTemplateColumns: "minmax(0,1fr)", marginTop: 28, padding: "42px clamp(24px,5vw,58px)" }}>
           <div className="hero-copy">
-            <div className="eyebrow">EduUp · hozzáférés</div>
+            <div className="eyebrow">Tudora · hozzáférés</div>
             <h1 style={{ maxWidth: 850, fontSize: "clamp(36px,5vw,54px)" }}>
               Válaszd ki a <span className="hero-gradient-text">felkészülési csomagodat.</span>
             </h1>

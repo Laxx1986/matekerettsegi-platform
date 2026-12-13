@@ -1,7 +1,7 @@
 // A jogi oldalak szolgáltatói adatai egy helyen. A [KITÖLTENDŐ] mezőket élesítés előtt ki kell tölteni.
 // Az oldalak szövege tervezet, jogász vagy könyvelő hagyja jóvá publikálás előtt.
 export const LEGAL = {
-  brand: "EduUp",
+  brand: "Tudora",
   site: "[KITÖLTENDŐ: domain]",
   companyName: "[KITÖLTENDŐ: szolgáltató neve]",
   legalForm: "[KITÖLTENDŐ: egyéni vállalkozó / kft. stb.]",

@@ -28,7 +28,7 @@ export default function HomePage() {
       <main className="container">
         <section className="hero-premium">
           <div className="hero-copy">
-            <div className="eyebrow">EduUp · érettségi felkészítő</div>
+            <div className="eyebrow">Tudora · online tanulási platform</div>
             <h1>
               A biztos tudás <span className="hero-gradient-text">gyakorlással</span> épül.
             </h1>

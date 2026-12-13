@@ -79,9 +79,9 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
-      <Link href="/" className="brand" aria-label="EduUp – főoldal">
-        <span className="brand-mark">E</span>
-        <span>EduUp</span>
+      <Link href="/" className="brand" aria-label="Tudora – főoldal">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/tudora-wordmark-light.png" alt="Tudora" width={640} height={249} style={{ height: 44, width: "auto", display: "block" }} />
       </Link>
       <nav className="nav" aria-label="Fő navigáció">
         <Link href="/temakorok">Témakörök</Link>

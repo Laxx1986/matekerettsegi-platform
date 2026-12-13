@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Sütitájékoztató | EduUp" };
+export const metadata: Metadata = { title: "Sütitájékoztató | Tudora" };
 
 export default function CookiesPage() {
   return (
     <LegalPage title="Sütitájékoztató">
       <p>
-        Az EduUp jelenleg csak a működéshez szükséges sütiket és böngészőtárolót használ. Marketing- vagy
+        A Tudora jelenleg csak a működéshez szükséges sütiket és böngészőtárolót használ. Marketing- vagy
         követő sütit, statisztikai szkriptet nem alkalmazunk. Ha ez később változik, a bevezetés előtt
         frissítjük ezt a tájékoztatót, és ahol szükséges, hozzájárulást kérünk.
       </p>
