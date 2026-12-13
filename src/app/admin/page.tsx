@@ -45,6 +45,12 @@ const adminSections = [
     icon: "✓",
     title: "Feladatsor tesztelése",
     description: "Feladatok válaszbeadásának és értékelésének adminisztrátori ellenőrzése."
+  },
+  {
+    href: "/admin/hirlevel",
+    icon: "✉",
+    title: "Hírlevél",
+    description: "Levél megírása, előnézet, tesztküldés és kiküldés a feliratkozóknak (Brevo)."
   }
 ];
 

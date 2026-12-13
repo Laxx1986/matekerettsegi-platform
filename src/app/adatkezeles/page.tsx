@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         Hírlevelet vagy marketing célú megkeresést csak külön, önkéntes hozzájárulás alapján küldünk.
-        {" "}{"[KITÖLTENDŐ: ha van hírlevél, itt külön pontban kell leírni a feliratkozás részleteit.]"}
+        {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. A leveleket a Brevo (Sendinblue SAS) küldi adatfeldolgozóként.{" "}{"[KITÖLTENDŐ: megőrzési idő, a Brevo adatfeldolgozói szerződése és székhelye, jogász jóváhagyása.]"}
       </p>
 
       <h2>3. Megőrzési idők</h2>

@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_PAGE_PATHS = new Set(["/", "/belepes", "/auth/callback", "/jelszo-beallitas", "/elofizetes", "/elfelejtett-jelszo", "/aszf", "/adatkezeles", "/sutik", "/impresszum"]);
-const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook"]);
+const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook"]);
 
 function isProtectedPath(pathname: string) {
   if (pathname.startsWith("/_next/") || pathname === "/favicon.ico") return false;
