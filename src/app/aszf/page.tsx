@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { LEGAL } from "@/lib/legal-config";
 
-export const metadata: Metadata = { title: "ÁSZF | Tudástér" };
+export const metadata: Metadata = { title: "ÁSZF | EduUp" };
 
 export default function TermsPage() {
   return (
@@ -15,7 +15,7 @@ export default function TermsPage() {
 
       <h2>1. A szolgáltató és a szabályzat hatálya</h2>
       <p>
-        A {LEGAL.brand} ({LEGAL.site}) szolgáltatója: {LEGAL.companyName}, székhely: {LEGAL.seat},
+        Az {LEGAL.brand} ({LEGAL.site}) szolgáltatója: {LEGAL.companyName}, székhely: {LEGAL.seat},
         adószám: {LEGAL.taxNumber}, e-mail: {LEGAL.email} (a továbbiakban: Szolgáltató). Jelen feltételek a
         {" "}{LEGAL.site} oldalon elérhető online matematika-felkészítő szolgáltatás használatára és az ahhoz
         kapcsolódó hozzáférések megvásárlására vonatkoznak. A szolgáltatás magyar nyelvű, a szerződés nyelve
@@ -24,7 +24,7 @@ export default function TermsPage() {
 
       <h2>2. A szolgáltatás tartalma</h2>
       <p>
-        A Tudástér matematika feladatokat ad témakörök szerint, valamint teljes vizsgaszimulációt kínál a
+        Az EduUp matematika feladatokat ad témakörök szerint, valamint teljes vizsgaszimulációt kínál a
         8. osztályos felvételi, a középszintű és az emelt szintű érettségi felkészüléséhez. A felhasználó
         beadja a válaszait, a rendszer automatikusan ellenőrzi azokat, és visszajelzést ad az eredményről.
         A szolgáltatás gyakorlásra szolgál. A megoldások levezetését, magyarázatát a szolgáltatás jelenleg
@@ -84,7 +84,7 @@ export default function TermsPage() {
 
       <h2>7. A tartalom jellege és a felelősség</h2>
       <p>
-        A Tudástér mintafeladatsorokat és gyakorlófeladatokat kínál. A feladatsorok nem hivatalos
+        Az EduUp mintafeladatsorokat és gyakorlófeladatokat kínál. A feladatsorok nem hivatalos
         vizsgasorok, és részben vagy egészben automatizált eszközökkel is készülnek. A hivatalos
         feladatsorokat és a hivatalos pontozási útmutatókat az Oktatási Hivatal teszi közzé. A vizsgaszimuláció
         gyakorlási célú, a kapott pontszám nem hivatalos eredmény, és nem jelzi előre a tényleges

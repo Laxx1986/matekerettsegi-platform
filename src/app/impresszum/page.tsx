@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { LEGAL } from "@/lib/legal-config";
 
-export const metadata: Metadata = { title: "Impresszum | Tudástér" };
+export const metadata: Metadata = { title: "Impresszum | EduUp" };
 
 export default function ImprintPage() {
   return (
