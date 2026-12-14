@@ -2,7 +2,7 @@
 // Az oldalak szövege tervezet, jogász vagy könyvelő hagyja jóvá publikálás előtt.
 export const LEGAL = {
   brand: "EduUp",
-  site: "[KITÖLTENDŐ: weboldal címe]",
+  site: "eduup.hu",
   companyName: "[KITÖLTENDŐ: szolgáltató neve]",
   legalForm: "[KITÖLTENDŐ: egyéni vállalkozó / kft. stb.]",
   seat: "[KITÖLTENDŐ: székhely]",
