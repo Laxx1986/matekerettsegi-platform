@@ -17,6 +17,7 @@
 - `profiles` 1:N `task_attempts`
 - `profiles` 1:N `topic_progress`
 - `profiles` 1:N `import_jobs`
+- `daily_puzzles` – napi feladvány szintenként (`felveteli`, `kozep`, `emelt`), lásd `docs/DAILY_PUZZLE.md`
 
 Iskolai, osztály-, tanár-, roster- és assignment táblák nem részei az aktív adatmodellnek.
 
