@@ -106,3 +106,22 @@ npm run build
 ```
 
 A mostani GitHub-módosítások után build és éles böngészős ellenőrzés még nem történt. A Stripe end-to-end tesztjéhez tesztkulcsok és webhook konfiguráció szükséges.
+
+## Hírlevél (Brevo)
+
+Admin felület: `/admin/hirlevel`. Brevo nélkül is lehet levelet írni, menteni és előnézni; küldeni a bekötés után lehet.
+
+Feliratkozó csak az lesz, aki regisztrációkor bepipálja a (nem kötelező) hírlevél-jelölőnégyzetet, és megerősíti az e-mail címét.
+
+Szerveroldali környezeti változók (Vercel > Settings > Environment Variables, soha ne a repóba):
+
+| Változó | Mi ez |
+|---|---|
+| `BREVO_API_KEY` | Brevo > SMTP & API > API Keys |
+| `BREVO_LIST_ID` | a Brevo lista száma, ide szinkronizálja a feliratkozókat |
+| `NEWSLETTER_SENDER_EMAIL` | a Brevóban hitelesített feladó cím (a domain SPF/DKIM beállításával) |
+| `NEWSLETTER_SENDER_NAME` | feladó neve |
+| `NEWSLETTER_REPLY_TO` | opcionális válaszcím |
+| `BREVO_WEBHOOK_SECRET` | opcionális; a leiratkozás-webhookhoz: `https://<domain>/api/newsletter/brevo-webhook?token=<titok>` |
+
+Adatbázis: `supabase/migrations/20261213090000_newsletter.sql`.

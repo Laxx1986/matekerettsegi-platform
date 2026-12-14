@@ -6,12 +6,16 @@ import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
+
+const NEWSLETTER_CONSENT_TEXT = "Kérek hírlevelet e-mailben a platform újdonságairól és gyakorlási tippekről. Bármikor leiratkozhatok a levelek alján lévő linkkel.";
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [newsletter, setNewsletter] = useState(false);
 
   useEffect(() => {
     const error = new URLSearchParams(window.location.search).get("auth_error");
@@ -60,7 +64,10 @@ export default function LoginPage() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback` }
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+          data: newsletter ? { newsletter_opt_in: true, newsletter_consent_text: NEWSLETTER_CONSENT_TEXT } : {}
+        }
       });
       if (error) throw error;
       setMessage("Ha az e-mail cím érvényes, küldtünk egy megerősítő levelet.");
@@ -95,6 +102,10 @@ export default function LoginPage() {
               <span>
                 Regisztrációhoz: elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 16 éves, vagy a szülőm, gondviselőm hozzájárult a regisztrációhoz.
               </span>
+            </label>
+            <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6 }}>
+              <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} style={{ marginTop: 3 }} />
+              <span>Regisztrációhoz, nem kötelező: {NEWSLETTER_CONSENT_TEXT}</span>
             </label>
             <button className="btn btn-primary" disabled={busy} type="submit" style={{ marginTop: 12 }}>
               {busy ? "Folyamatban…" : "Bejelentkezés"}
