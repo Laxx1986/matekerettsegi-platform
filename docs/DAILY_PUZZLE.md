@@ -40,3 +40,18 @@ on conflict (puzzle_date, level) do update
 - Válasz beadása és javítás a feladványhoz.
 - Admin felület a feladványok szerkesztéséhez (jelenleg csak adatbázison keresztül).
 - Streak, ranglista vagy értesítés.
+
+## Automatikus generálás (minden nap 6:00, Europe/Budapest)
+
+- `src/lib/daily-puzzle-generator.ts`: szintenként (`felveteli`, `kozep`, `emelt`) 6-8 feladattípus. A típust a napi sorszám forgatja, a paramétereket a dátumból és a szintből képzett mag adja, ezért ugyanarra a napra mindig ugyanaz készül. Minden típus kiszámolja a választ, majd független módon (felsorolás, próbálgatás, numerikus integrálás) ellenőrzi. Eltérésnél hibával leáll, hibás feladvány nem kerül ki.
+- `scripts/generate-daily-puzzles.ts`: a három szintre beírja a mai napot `published` állapotban, `source = napi-generator:<típus>`. A már meglévő sort nem írja felül (kézi feltöltés elsőbbséget élvez). `--dry-run` kiírja, `--date` más napot generál, `--force` a 6:00 előtti korlátot kapcsolja ki.
+- `.github/workflows/daily-puzzles.yml`: 04:05 és 05:05 UTC-kor indul (téli és nyári idő), a script Budapesten 6:00 előtt nem csinál semmit. Kézzel is indítható (`workflow_dispatch`, opcionális dátummal).
+- Szükséges GitHub titkok: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+- Teszt: `npm run test:puzzles`.
+
+Korlát: a feladványok sablonosak, a szám- és szövegértékek változnak, a típusok ismétlődnek (felvételi 6, közép 7, emelt 8 típus). Nincs kézi jóváhagyás a publikálás előtt, a helyességet a generátor belső ellenőrzése adja.
+
+## Megőrzés: 30 nap
+
+- A felület a mai feladvány mellett az elmúlt 30 nap feladványait mutatja megoldással ("Korábbi feladványok"). A `get_daily_puzzles()` az `archive` listában adja ki őket.
+- A 30 napnál régebbi sorokat a `public.purge_old_daily_puzzles()` törli (csak service role hívhatja). A feltöltő script minden futásnál meghívja. Ha a script egy napig nem fut, a felület akkor sem mutat 30 napnál régebbit.

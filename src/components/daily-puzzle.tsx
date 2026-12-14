@@ -26,6 +26,7 @@ type LevelEntry = {
   level: "felveteli" | "kozep" | "emelt";
   today: TodayPuzzle | null;
   previous: PreviousPuzzle | null;
+  archive?: PreviousPuzzle[];
 };
 
 const levelLabels: Record<LevelEntry["level"], string> = {
@@ -158,6 +159,33 @@ export function DailyPuzzle() {
               {entry.previous.solution_md && (
                 <SolutionView markdown={entry.previous.solution_md} title="Megoldás" />
               )}
+            </>
+          )}
+
+          {entry.archive && entry.archive.length > 1 && (
+            <>
+              <hr />
+              <details>
+                <summary style={{ cursor: "pointer", fontWeight: 800 }}>
+                  Korábbi feladványok (utolsó 30 nap, {entry.archive.length} db)
+                </summary>
+                <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+                  {entry.archive.map(item => (
+                    <details key={item.id}>
+                      <summary style={{ cursor: "pointer" }}>
+                        {formatDate(item.date)} · {item.title}
+                      </summary>
+                      <div className="prose" style={{ marginTop: 8, fontSize: 15, whiteSpace: "pre-wrap" }}>
+                        {item.statement_md}
+                      </div>
+                      {item.final_answer && (
+                        <p style={{ marginTop: 10 }}>Végeredmény: <strong>{item.final_answer}</strong></p>
+                      )}
+                      {item.solution_md && <SolutionView markdown={item.solution_md} title="Megoldás" />}
+                    </details>
+                  ))}
+                </div>
+              </details>
             </>
           )}
         </article>
