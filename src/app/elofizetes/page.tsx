@@ -247,6 +247,12 @@ export default function SubscriptionPage() {
           </section>
         )}
 
+        {hasCurrentAccess ? (
+          <div className="callout" style={{ marginTop: 24 }}>
+            Van aktív hozzáférésed, ezért új csomagot most nem kell vásárolnod. A lejárat után itt tudsz újat választani.
+          </div>
+        ) : (
+          <>
         <section className="section-heading">
           <div className="section-kicker">Három cél · három hozzáférés</div>
           <h2>Találd meg a neked megfelelő csomagot</h2>
@@ -322,9 +328,12 @@ export default function SubscriptionPage() {
             </span>
           </label>
         )}
+
         <div className="callout" style={{ marginTop: 24 }}>
           A bankkártyás fizetést a Stripe kezeli. A hozzáférés státuszát a sikeres fizetésről érkező szerveroldali visszaigazolás frissíti.
         </div>
+          </>
+        )}
       </main>
       <SiteFooter />
     </div>
