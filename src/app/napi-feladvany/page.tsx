@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { DailyPuzzle } from "@/components/daily-puzzle";
 
 export const metadata = {
-  title: "Napi feladvány | Tudástér"
+  title: "Napi feladvány | EduUp"
 };
 
 export default function DailyPuzzlePage() {
