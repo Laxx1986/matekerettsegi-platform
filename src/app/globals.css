@@ -312,3 +312,11 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
   .nav-logout { padding:8px 10px; }
   .nav-error { position:static; display:block; margin-top:6px; }
 }
+
+/* Csoportos feladatkártyák */
+.task-group-card { align-items:flex-start; }
+.task-preview { margin:6px 0 0; color:#b6c2dd; font-size:13px; line-height:1.55; }
+.task-focus { margin:6px 0 0; color:#9fb0d4; font-size:12px; line-height:1.55; }
+.task-focus strong { color:#c5ceff; font-weight:700; }
+.section-sub { margin:34px 0 12px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.section-sub h2 { font-size:20px; }
