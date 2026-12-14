@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { getPreviousVisit } from "@/lib/last-visit";
 import type { User } from "@supabase/supabase-js";
 
 type HeaderState = {
@@ -32,6 +33,8 @@ export function SiteHeader() {
         }
         return;
       }
+
+      void getPreviousVisit();
 
       const { data: profile } = await supabase
         .from("profiles")
@@ -87,6 +90,7 @@ export function SiteHeader() {
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgaszimuláció</Link>
+        <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>
         {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
         <Link href="/elofizetes" className="btn btn-primary">Csomagok</Link>
         {account.loading ? (
