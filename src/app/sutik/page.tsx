@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Sütitájékoztató | Tudástér" };
+export const metadata: Metadata = { title: "Sütitájékoztató | EduUp" };
 
 export default function CookiesPage() {
   return (
     <LegalPage title="Sütitájékoztató">
       <p>
-        A Tudástér jelenleg csak a működéshez szükséges sütiket és böngészőtárolót használ. Marketing- vagy
+        Az EduUp jelenleg csak a működéshez szükséges sütiket és böngészőtárolót használ. Marketing- vagy
         követő sütit, statisztikai szkriptet nem alkalmazunk. Ha ez később változik, a bevezetés előtt
         frissítjük ezt a tájékoztatót, és ahol szükséges, hozzájárulást kérünk.
       </p>

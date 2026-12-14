@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+function appUrl() {
+  try { return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"); }
+  catch { return new URL("http://localhost:3000"); }
+}
+
 export const metadata: Metadata = {
-  title: "Tudástér | Érettségi felkészítő",
+  metadataBase: appUrl(),
+  title: "EduUp | Online tanulási platform",
   description: "Interaktív matematika felkészülés a 8. osztályos központi felvételire, valamint a közép- és emelt szintű érettségire. Gyakorlás témakörök szerint és vizsgaszimuláció."
 };
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { BrandLogo } from "@/components/brand-logo";
 import { getPreviousVisit } from "@/lib/last-visit";
 import type { User } from "@supabase/supabase-js";
 
@@ -94,9 +95,8 @@ export function SiteHeader() {
 
   return (
     <header className="topbar">
-      <Link href="/" className="brand" aria-label="Tudástér – főoldal">
-        <span className="brand-mark">T</span>
-        <span>Tudástér</span>
+      <Link href="/" className="brand" aria-label="EduUp – főoldal">
+        <BrandLogo />
       </Link>
       <nav className="nav" aria-label="Fő navigáció">
         <Link href="/napi-feladvany">Napi feladvány</Link>
