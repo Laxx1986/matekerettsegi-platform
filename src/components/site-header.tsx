@@ -21,6 +21,7 @@ export function SiteHeader() {
     role: null
   });
   const [logoutError, setLogoutError] = useState("");
+  const [hasPackage, setHasPackage] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -43,6 +44,17 @@ export function SiteHeader() {
         .maybeSingle();
 
       if (!mounted) return;
+      if (profile?.is_active && profile.role === "user") {
+        void fetch("/api/billing/status")
+          .then(res => (res.ok ? res.json() : null))
+          .then(status => {
+            if (!mounted || !status) return;
+            const sub = status.subscription;
+            const subscribed = !!sub && ["active", "trialing", "past_due"].includes(sub.status);
+            setHasPackage(subscribed || (status.manual_access_grants?.length ?? 0) > 0);
+          })
+          .catch(() => {});
+      }
       setAccount({
         loading: false,
         email: user.email ?? null,
@@ -87,12 +99,13 @@ export function SiteHeader() {
         <span>Tudástér</span>
       </Link>
       <nav className="nav" aria-label="Fő navigáció">
+        <Link href="/napi-feladvany">Napi feladvány</Link>
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/feladatok">Feladatbank</Link>
-        <Link href="/vizsgak">Vizsgaszimuláció</Link>
+        <Link href="/vizsgak">Vizsgák</Link>
         <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>
         {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
-        <Link href="/elofizetes" className="btn btn-primary">Csomagok</Link>
+        <Link href="/elofizetes" className={hasPackage ? "btn btn-outline" : "btn btn-primary"}>{hasPackage ? "Előfizetésem" : "Csomagok"}</Link>
         {account.loading ? (
           <span className="nav-session-muted">Fiók ellenőrzése…</span>
         ) : account.email ? (

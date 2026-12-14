@@ -1,0 +1,42 @@
+# Napi feladvány
+
+Az oldalon (`/napi-feladvany` és a főoldal) a bejelentkezett felhasználó azt a napi feladványt látja, amelyik szintre hozzáférése van (előfizetés vagy admin által adott ingyenes hozzáférés). Admin mindhárom szintet látja. Kijelentkezett vagy hozzáférés nélküli látogató nem lát feladványt, csak felhívást.
+
+## Tábla: `public.daily_puzzles`
+
+| Oszlop | Jelentés |
+|---|---|
+| `puzzle_date` | A feladvány napja, magyar (Europe/Budapest) naptári nap. Szintenként naponta egy sor (`unique (puzzle_date, level)`). |
+| `level` | `felveteli`, `kozep` vagy `emelt` (ugyanaz a kód, mint a `billing_plans.access_levels`). |
+| `title` | Rövid cím. |
+| `statement_md` | A feladat szövege (sima szöveg, a sortörések megmaradnak, HTML nem értelmeződik). |
+| `hint_md` | Opcionális segítség, a feladványnál lenyitható. |
+| `final_answer` | Opcionális végeredmény, a következő naptól látszik. |
+| `solution_md` | Opcionális megoldás, a következő naptól látszik. A `SolutionView` formátumát érti (`## Cím`, számozott lista, `- ` felsorolás, `**félkövér**`). |
+| `status` | `draft` vagy `published`. Csak a `published` jelenik meg. |
+| `source` | Szabad szöveg, például az automatizmus neve. |
+
+## Szabályok
+
+- A mai napra szóló feladvány megoldás nélkül jelenik meg. A legutóbbi korábbi nap feladványa a megoldásával együtt látszik ("Az előző feladvány").
+- A felhasználók a táblát közvetlenül nem olvashatják (RLS: csak admin). A tartalmat a `public.get_daily_puzzles()` függvény adja ki, hozzáférés-ellenőrzéssel. A megoldás emiatt nem szivárog ki a mai nap előtt.
+- Az automatizmus service role kulccsal vagy admin fiókkal írhat. Ajánlott az `upsert` a `(puzzle_date, level)` kulcsra, így az újrafuttatás nem duplikál.
+- Matematikai tartalmat publikálás előtt ellenőrizni kell. Ha az automatizmus közvetlenül `published` állapotban ír, a helyességet ott kell biztosítani.
+
+## Példa beszúrásra
+
+```sql
+insert into public.daily_puzzles (puzzle_date, level, title, statement_md, hint_md, final_answer, solution_md, status, source)
+values ('2026-12-14', 'kozep', 'Százalék', 'Egy termék árát 20%-kal megemelték, majd 20%-kal csökkentették. Hány százalékkal változott az ár az eredetihez képest?',
+        'Számolj 100 forinttal.', '4%-kal csökkent', E'1. A 100 Ft 120 Ft lesz.\n2. A 120 Ft 20%-os csökkentése után 96 Ft.\n3. Az ár 4%-kal lett alacsonyabb.', 'published', 'automatizmus')
+on conflict (puzzle_date, level) do update
+  set title = excluded.title, statement_md = excluded.statement_md, hint_md = excluded.hint_md,
+      final_answer = excluded.final_answer, solution_md = excluded.solution_md,
+      status = excluded.status, source = excluded.source, updated_at = now();
+```
+
+## Nincs még
+
+- Válasz beadása és javítás a feladványhoz.
+- Admin felület a feladványok szerkesztéséhez (jelenleg csak adatbázison keresztül).
+- Streak, ranglista vagy értesítés.
