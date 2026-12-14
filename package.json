@@ -11,6 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:puzzles": "node --experimental-strip-types --no-warnings --test src/lib/daily-puzzle-generator.test.ts",
+    "puzzles:generate": "node --experimental-strip-types --no-warnings scripts/generate-daily-puzzles.ts",
     "test:scoring": "node --experimental-strip-types --no-warnings --test src/lib/exam-scoring.test.ts",
     "db:push": "supabase db push",
     "db:reset": "supabase db reset",
