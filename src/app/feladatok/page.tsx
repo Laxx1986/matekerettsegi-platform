@@ -4,40 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { TaskGroupCard } from "@/components/task-group-card";
 import { createClient } from "@/lib/supabase/client";
-import { topics } from "@/lib/demo-data";
-
-type Paper = {
-  title: string;
-  year: number;
-  session: string;
-  level: "kozep" | "emelt" | null;
-  exam_type: "erettsegi" | "kozepiskolai_felveteli";
-};
-
-type Topic = { name: string; slug: string };
-type Task = {
-  id: string;
-  task_number: string;
-  title: string;
-  statement_md: string;
-  max_points: number;
-  exam_papers: Paper | Paper[] | null;
-  topics: Topic | Topic[] | null;
-};
-
-function relation<T>(value: T | T[] | null): T | null {
-  return Array.isArray(value) ? value[0] ?? null : value;
-}
-
-function levelName(paper: Paper | null) {
-  if (!paper) return "Gyakorlófeladat";
-  if (paper.exam_type === "kozepiskolai_felveteli") return "Központi felvételi";
-  return paper.level === "emelt" ? "Emelt szint" : "Középszint";
-}
+import { getPreviousVisit } from "@/lib/last-visit";
+import { TASK_SELECT, fetchAllRows, groupTasks, relation, type TaskRow } from "@/lib/task-groups";
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<TaskRow[]>([]);
+  const [previousVisit, setPreviousVisit] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [category, setCategory] = useState("mind");
@@ -50,24 +24,27 @@ export default function TasksPage() {
 
     async function load() {
       const supabase = createClient();
-      const { data, error } = await supabase
-        .from("tasks")
-        .select("id,task_number,title,statement_md,max_points,exam_papers(title,year,session,level,exam_type),topics(name,slug)")
-        .eq("status", "published")
-        .order("created_at", { ascending: false });
-
+      const [rows, previous] = await Promise.all([
+        fetchAllRows<TaskRow>((from, to) =>
+          supabase
+            .from("tasks")
+            .select(TASK_SELECT)
+            .eq("status", "published")
+            .order("created_at", { ascending: false })
+            .order("id")
+            .range(from, to)
+        ),
+        getPreviousVisit()
+      ]);
       if (!active) return;
-      if (error) {
-        setMessage("A feladatbank betöltése nem sikerült.");
-      } else {
-        setTasks((data ?? []) as unknown as Task[]);
-      }
+      setTasks(rows);
+      setPreviousVisit(previous);
       setLoading(false);
     }
 
     load().catch(error => {
       if (active) {
-        setMessage(error instanceof Error ? error.message : "A feladatbank nem érhető el.");
+        setMessage(error instanceof Error ? "A feladatbank betöltése nem sikerült." : "A feladatbank nem érhető el.");
         setLoading(false);
       }
     });
@@ -79,6 +56,15 @@ export default function TasksPage() {
     return Array.from(new Set(tasks.map(task => relation(task.exam_papers)?.year).filter((value): value is number => typeof value === "number"))).sort((a, b) => b - a);
   }, [tasks]);
 
+  const topicOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const task of tasks) {
+      const topic = relation(task.topics);
+      if (topic) seen.set(topic.slug, topic.name);
+    }
+    return Array.from(seen, ([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, "hu"));
+  }, [tasks]);
+
   const filtered = useMemo(() => tasks.filter(task => {
     const paper = relation(task.exam_papers);
     const topic = relation(task.topics);
@@ -86,12 +72,23 @@ export default function TasksPage() {
       || (category === "felveteli" && paper?.exam_type === "kozepiskolai_felveteli")
       || (category === "kozep" && paper?.exam_type === "erettsegi" && paper.level === "kozep")
       || (category === "emelt" && paper?.exam_type === "erettsegi" && paper.level === "emelt");
+    const haystack = `${task.title} ${task.group_title ?? ""} ${task.group_intro ?? ""} ${task.statement_md}`.toLocaleLowerCase("hu-HU");
 
     return levelMatches
       && (year === "mind" || String(paper?.year ?? "") === year)
       && (topicSlug === "mind" || topic?.slug === topicSlug)
-      && (`${task.title} ${task.statement_md}`.toLocaleLowerCase("hu-HU").includes(query.toLocaleLowerCase("hu-HU")));
+      && haystack.includes(query.toLocaleLowerCase("hu-HU"));
   }), [tasks, category, year, topicSlug, query]);
+
+  const groups = useMemo(() => groupTasks(filtered), [filtered]);
+  const newGroups = useMemo(
+    () => (previousVisit ? groups.filter(group => group.createdAt > previousVisit) : []),
+    [groups, previousVisit]
+  );
+  const regularGroups = useMemo(
+    () => (previousVisit ? groups.filter(group => group.createdAt <= previousVisit) : groups),
+    [groups, previousVisit]
+  );
 
   function resetFilters() {
     setCategory("mind");
@@ -143,7 +140,7 @@ export default function TasksPage() {
               <label className="label">Témakör</label>
               <select className="select" value={topicSlug} onChange={e => setTopicSlug(e.target.value)}>
                 <option value="mind">Összes témakör</option>
-                {topics.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+                {topicOptions.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
               </select>
             </div>
           </div>
@@ -151,12 +148,12 @@ export default function TasksPage() {
 
         {message && <div className="callout" style={{ marginTop: 18 }}>{message}</div>}
         <div className="row" style={{ margin: "25px 0 13px" }}>
-          <div><strong>{filtered.length} elérhető feladat</strong><span className="muted small"> · a hozzáférésed alapján</span></div>
+          <div><strong>{groups.length} elérhető feladat</strong><span className="muted small"> · {filtered.length} feladatrész, a hozzáférésed alapján</span></div>
         </div>
 
         {loading ? (
           <div className="card muted">Feladatok betöltése…</div>
-        ) : filtered.length === 0 ? (
+        ) : groups.length === 0 ? (
           <div className="card" style={{ textAlign: "center", padding: 34 }}>
             <div className="topic-icon" style={{ margin: "0 auto 14px" }}>∑</div>
             <h3>Most nincs megjeleníthető feladat</h3>
@@ -169,26 +166,23 @@ export default function TasksPage() {
             </div>
           </div>
         ) : (
-          <div className="task-list">
-            {filtered.map(task => {
-              const paper = relation(task.exam_papers);
-              const topic = relation(task.topics);
-              return (
-                <Link className="task-row" href={`/feladatok/${task.id}`} key={task.id}>
-                  <div>
-                    <div className="task-title">{task.task_number}. {task.title}</div>
-                    <div className="task-meta">
-                      <span>{paper?.year ?? "Gyakorlás"}</span><span>·</span>
-                      <span>{levelName(paper)}</span>
-                      {topic && <><span>·</span><span>{topic.name}</span></>}
-                      <span>·</span><span>{Number(task.max_points)} pont</span>
-                    </div>
-                  </div>
-                  <span className="pill">Feladat megnyitása →</span>
-                </Link>
-              );
-            })}
-          </div>
+          <>
+            {newGroups.length > 0 && (
+              <section aria-labelledby="uj-feladatok">
+                <div className="section-sub" style={{ marginTop: 0 }}>
+                  <h2 id="uj-feladatok">Utolsó belépés óta új feladat</h2>
+                  <span className="muted small">{newGroups.length} új feladat</span>
+                </div>
+                <div className="task-list">
+                  {newGroups.map(group => <TaskGroupCard group={group} isNew key={group.key} />)}
+                </div>
+                <div className="section-sub"><h2>Minden feladat</h2></div>
+              </section>
+            )}
+            <div className="task-list">
+              {regularGroups.map(group => <TaskGroupCard group={group} key={group.key} />)}
+            </div>
+          </>
         )}
       </main>
       <SiteFooter />

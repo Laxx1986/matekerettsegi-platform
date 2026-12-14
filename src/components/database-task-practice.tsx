@@ -25,8 +25,11 @@ type TopicInfo = {
   slug: string;
 };
 
+type Sibling = { id: string; task_number: string };
+
 type DatabaseTask = {
   id: string;
+  paper_id: string;
   task_number: string;
   title: string;
   statement_md: string;
@@ -56,6 +59,7 @@ function optionText(option: AnswerOption, fallback: string) {
 
 export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
   const [task, setTask] = useState<DatabaseTask | null>(null);
+  const [siblings, setSiblings] = useState<Sibling[]>([]);
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -78,7 +82,7 @@ export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
 
       const { data, error } = await supabase
         .from("tasks")
-        .select("id,task_number,title,statement_md,statement_json,answer_type,max_points,exam_papers(title,year,session,level,exam_type),topics(name,slug)")
+        .select("id,paper_id,task_number,title,statement_md,statement_json,answer_type,max_points,exam_papers(title,year,session,level,exam_type),topics(name,slug)")
         .eq("id", taskId)
         .eq("status", "published")
         .maybeSingle();
@@ -89,7 +93,20 @@ export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
       } else if (!data) {
         setMessage("Ez a feladat nem érhető el a fiókodhoz. Ellenőrizd az aktív hozzáférésedet.");
       } else {
-        setTask(data as unknown as DatabaseTask);
+        const loaded = data as unknown as DatabaseTask;
+        setTask(loaded);
+        const main = loaded.task_number.split("/")[0];
+        if (loaded.task_number.includes("/")) {
+          const { data: parts } = await supabase
+            .from("tasks")
+            .select("id,task_number")
+            .eq("paper_id", loaded.paper_id)
+            .eq("status", "published")
+            .like("task_number", `${main}/%`);
+          if (active && parts) {
+            setSiblings((parts as Sibling[]).sort((a, b) => a.task_number.localeCompare(b.task_number, "hu", { numeric: true })));
+          }
+        }
       }
       setLoading(false);
     }
@@ -106,6 +123,10 @@ export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
 
   const paper = useMemo(() => firstRelation(task?.exam_papers ?? null), [task]);
   const topic = useMemo(() => firstRelation(task?.topics ?? null), [task]);
+  const groupIntro = useMemo(() => {
+    const raw = task?.statement_json?.group_intro;
+    return typeof raw === "string" && raw.trim() ? raw : "";
+  }, [task]);
   const options = useMemo(() => {
     const raw = task?.statement_json?.options;
     return Array.isArray(raw) ? raw as AnswerOption[] : [];
@@ -165,6 +186,17 @@ export function DatabaseTaskPractice({ taskId }: { taskId: string }) {
       </div>
 
       <h1 style={{ fontSize: 32, marginTop: 20 }}>{task.task_number}. {task.title}</h1>
+      {groupIntro && <div className="callout" style={{ marginTop: 16, whiteSpace: "pre-wrap" }}>{groupIntro}</div>}
+      {siblings.length > 1 && (
+        <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap", marginTop: 14, gap: 8 }}>
+          <span className="muted small">A feladat részei:</span>
+          {siblings.map(part => (
+            part.id === task.id
+              ? <span className="pill" key={part.id} aria-current="true">{part.task_number.split("/")[1] ?? part.task_number}</span>
+              : <Link className="pill pill-green" href={`/feladatok/${part.id}`} key={part.id}>{part.task_number.split("/")[1] ?? part.task_number}</Link>
+          ))}
+        </div>
+      )}
       <div className="prose" style={{ marginTop: 16, fontSize: 16, whiteSpace: "pre-wrap" }}>{task.statement_md}</div>
 
       <hr />

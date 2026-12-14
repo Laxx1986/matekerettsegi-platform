@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { LEGAL } from "@/lib/legal-config";
 
-export const metadata: Metadata = { title: "Adatkezelési tájékoztató | Tudástér" };
+export const metadata: Metadata = { title: "Adatkezelési tájékoztató | EduUp" };
 
 export default function PrivacyPage() {
   return (

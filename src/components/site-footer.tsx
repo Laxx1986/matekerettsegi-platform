@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 
 export function SiteFooter() {
   return (
@@ -6,7 +7,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
           <div>
-            <div className="brand"><span className="brand-mark">T</span><span>Tudástér</span></div>
+            <div className="brand"><BrandLogo /></div>
             <p style={{ color: "#8795b3", maxWidth: 360, lineHeight: 1.7, margin: "12px 0 0" }}>
               Tudatos felkészülés a központi felvételire és a matematikaérettségire.
             </p>
@@ -19,7 +20,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="row" style={{ borderTop: "1px solid var(--line)", paddingTop: 18, marginTop: 25, color: "#71809f", fontSize: 11 }}>
-          <span>© {new Date().getFullYear()} Tudástér · érettségi felkészítő</span>
+          <span>© {new Date().getFullYear()} EduUp · online tanulási platform</span>
           <nav aria-label="Jogi információk" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <Link href="/aszf">ÁSZF</Link>
             <Link href="/adatkezeles">Adatkezelés</Link>
