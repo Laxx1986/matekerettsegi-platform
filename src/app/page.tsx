@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { DailyPuzzle } from "@/components/daily-puzzle";
 import { topics } from "@/lib/demo-data";
 
 const audiences = [
@@ -69,6 +70,15 @@ export default function HomePage() {
             <div className="value-icon">↗</div>
             <div><strong>Kövesd a fejlődésed</strong><span>Az eredményeid segítenek látni, miben érdemes tovább gyakorolnod.</span></div>
           </div>
+        </section>
+
+        <section>
+          <div className="section-heading">
+            <div className="section-kicker">Napi feladvány</div>
+            <h2>Egy feladvány minden napra</h2>
+            <p className="section-intro">Az előfizetett szintedhez igazított feladványt itt látod. A megoldás másnap kerül ki.</p>
+          </div>
+          <DailyPuzzle />
         </section>
 
         <section>

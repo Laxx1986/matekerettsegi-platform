@@ -1,0 +1,37 @@
+name: Napi feladvány
+
+# 6:00 Europe/Budapest. A cron UTC-ben megy, ezért két időpont kell (téli és nyári idő);
+# a script hajnali 6 előtt nem generál, és a meglévő sort nem írja felül.
+on:
+  schedule:
+    - cron: "5 4 * * *"
+    - cron: "5 5 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Dátum (YYYY-MM-DD), üresen a mai nap"
+        required: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --experimental-strip-types --no-warnings --test src/lib/daily-puzzle-generator.test.ts
+      - name: Feladványok feltöltése
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PUZZLE_DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$PUZZLE_DATE" ]; then
+            node --experimental-strip-types --no-warnings scripts/generate-daily-puzzles.ts --date "$PUZZLE_DATE"
+          else
+            node --experimental-strip-types --no-warnings scripts/generate-daily-puzzles.ts
+          fi
