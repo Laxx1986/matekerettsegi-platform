@@ -50,3 +50,8 @@ on conflict (puzzle_date, level) do update
 - Teszt: `npm run test:puzzles`.
 
 Korlát: a feladványok sablonosak, a szám- és szövegértékek változnak, a típusok ismétlődnek (felvételi 6, közép 7, emelt 8 típus). Nincs kézi jóváhagyás a publikálás előtt, a helyességet a generátor belső ellenőrzése adja.
+
+## Megőrzés: 30 nap
+
+- A felület a mai feladvány mellett az elmúlt 30 nap feladványait mutatja megoldással ("Korábbi feladványok"). A `get_daily_puzzles()` az `archive` listában adja ki őket.
+- A 30 napnál régebbi sorokat a `public.purge_old_daily_puzzles()` törli (csak service role hívhatja). A feltöltő script minden futásnál meghívja. Ha a script egy napig nem fut, a felület akkor sem mutat 30 napnál régebbit.

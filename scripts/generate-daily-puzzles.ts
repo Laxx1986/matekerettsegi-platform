@@ -79,3 +79,11 @@ if (error) {
 }
 const created = (data ?? []).map((r) => r.level);
 console.log(`${date}: új sor ${created.length}/${rows.length} (${created.join(", ") || "mind már létezett"}).`);
+
+// Megőrzés: a 30 napnál régebbi napi feladványokat töröljük (a felület is csak 30 napot mutat).
+const { data: purged, error: purgeError } = await supabase.rpc("purge_old_daily_puzzles");
+if (purgeError) {
+  console.error("Takarítási hiba:", purgeError.message);
+  process.exit(1);
+}
+console.log(`Törölt, 30 napnál régebbi sor: ${purged ?? 0}.`);
