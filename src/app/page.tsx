@@ -2,6 +2,27 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { topics } from "@/lib/demo-data";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+// Aktív előfizetés vagy érvényes kézi hozzáférés = a felhasználónak már van csomagja.
+async function userHasAccess(): Promise<boolean> {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+    const db = createAdminClient();
+    const [subscription, grants] = await Promise.all([
+      db.from("subscriptions").select("status").eq("user_id", user.id).maybeSingle(),
+      db.from("manual_access_grants").select("id").eq("user_id", user.id).is("revoked_at", null)
+        .or(`access_until.is.null,access_until.gt.${new Date().toISOString()}`).limit(1)
+    ]);
+    const subscribed = !!subscription.data && ["active", "trialing", "past_due"].includes(subscription.data.status);
+    return subscribed || (grants.data?.length ?? 0) > 0;
+  } catch {
+    return false;
+  }
+}
 
 const audiences = [
   {
@@ -21,7 +42,8 @@ const audiences = [
   }
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const hasAccess = await userHasAccess();
   return (
     <div className="shell">
       <SiteHeader />
@@ -37,8 +59,17 @@ export default function HomePage() {
               Válassz témakört, oldj meg feladatokat, vagy próbáld ki magad teljes vizsgaszimulációban.
             </p>
             <div className="hero-actions">
-              <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése <span>→</span></Link>
-              <Link href="/feladatok/demo-001" className="btn btn-outline">Mintafeladat kipróbálása</Link>
+              {hasAccess ? (
+                <>
+                  <Link href="/feladatok" className="btn btn-primary">Tovább a feladatokhoz <span>→</span></Link>
+                  <Link href="/temakorok" className="btn btn-outline">Témakörök</Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése <span>→</span></Link>
+                  <Link href="/feladatok/demo-001" className="btn btn-outline">Mintafeladat kipróbálása</Link>
+                </>
+              )}
             </div>
             <div className="task-meta" style={{ marginTop: 20, color: "#98a7c7" }}>
               <span>✓ Saját tempójú gyakorlás</span><span>·</span>
@@ -71,6 +102,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {!hasAccess && (
         <section>
           <div className="section-heading">
             <div className="section-kicker">Válaszd ki a célodat</div>
@@ -89,6 +121,7 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+        )}
 
         <section>
           <div className="section-heading">
@@ -111,6 +144,19 @@ export default function HomePage() {
           </div>
         </section>
 
+        {hasAccess ? (
+          <section>
+            <div className="section-heading">
+              <div className="section-kicker">Folytasd a felkészülést</div>
+              <h2>Merre tovább?</h2>
+            </div>
+            <div className="grid grid-3">
+              <Link href="/feladatok" className="card topic-card"><h3>Feladatbank</h3><div className="topic-desc">Keress és gyakorolj a saját célod szerint.</div></Link>
+              <Link href="/vizsgak" className="card topic-card"><h3>Vizsgaszimuláció</h3><div className="topic-desc">Oldj meg egy teljes feladatsort a vizsgaidő keretei között.</div></Link>
+              <Link href="/kesz-vizsgaim" className="card topic-card"><h3>Kész vizsgáim</h3><div className="topic-desc">A beadott feladatsoraid az eredményeddel.</div></Link>
+            </div>
+          </section>
+        ) : (
         <section>
           <div className="section-heading">
             <div className="section-kicker">Kezdd el a felkészülést</div>
@@ -125,6 +171,7 @@ export default function HomePage() {
             <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése →</Link>
           </div>
         </section>
+        )}
 
       </main>
       <SiteFooter />
