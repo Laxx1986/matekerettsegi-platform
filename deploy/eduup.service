@@ -1,0 +1,17 @@
+[Unit]
+Description=EduUp (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=eduup
+Group=eduup
+WorkingDirectory=/var/www/eduup
+EnvironmentFile=/var/www/eduup/.env.production
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
