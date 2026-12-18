@@ -59,3 +59,13 @@ Korlát: a feladványok sablonosak, a szám- és szövegértékek változnak, a 
 ## Nehézség (2026-12-14)
 
 A típusok többlépéses, a szintnek megfelelő feladatok (felvételi: szöveges és geometriai feladatok, közép: 3-4 lépéses érettségi feladatok, emelt: összetett, 4-5 lépéses feladatok, például szélsőérték-szöveges feladat, két görbe közötti terület, gyökös egyenlet hamis gyökkel, másodfokú trigonometrikus egyenlet). A generátor kikényszeríti a minimális megoldási lépésszámot (felvételi, közép: 3, emelt: 4). A tényleges nehézséget tanár még nem vetette össze hivatalos feladatsorokkal, ezt a kimenetek áttekintésével kell ellenőrizni.
+
+## Éles automatika: Supabase (2026-12-18)
+
+A napi feltöltést a Supabase végzi, külön titok nélkül:
+- `supabase/functions/daily-puzzles/`: Edge Function (`verify_jwt = false`), a `daily-puzzle-generator.ts` a `src/lib/daily-puzzle-generator.ts` másolata, a kettőnek egyeznie kell. Generálja a mai és a hiányzó utolsó 2 nap feladványait, törli a 30 napnál régebbieket. Idempotens, meglévő sort nem ír felül, Budapesten 6:00 előtt nem csinál semmit (`?force=1` felülírja).
+- `pg_cron`: `daily-puzzles-0405` (04:05 UTC) és `daily-puzzles-0505` (05:05 UTC) hívja a függvényt `pg_net`-tel, így téli és nyári időben is 6:00 után fut.
+- Ellenőrzés: `select jobname, schedule, active from cron.job;` és `select * from net._http_response order by id desc limit 5;`.
+- Kézi indítás: `select net.http_post(url := 'https://dnpucuyaxivkorhjzhrq.supabase.co/functions/v1/daily-puzzles', headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb);`
+- Ha a generátort módosítod, a függvényt újra kell telepíteni (a másolattal együtt).
+- A GitHub Actions workflow már csak kézi tartalék, az ütemezése megszűnt (titkok nélkül hibára futott).

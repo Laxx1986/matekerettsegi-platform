@@ -1,11 +1,8 @@
 name: Napi feladvány
 
-# 6:00 Europe/Budapest. A cron UTC-ben megy, ezért két időpont kell (téli és nyári idő);
-# a script hajnali 6 előtt nem generál, és a meglévő sort nem írja felül.
+# A napi automatika a Supabase-ben fut (pg_cron + a daily-puzzles Edge Function, lásd docs/DAILY_PUZZLE.md).
+# Ez a workflow csak kézi tartalék: Run workflow, titkokkal (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY).
 on:
-  schedule:
-    - cron: "5 4 * * *"
-    - cron: "5 5 * * *"
   workflow_dispatch:
     inputs:
       date:
