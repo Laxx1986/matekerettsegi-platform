@@ -498,6 +498,61 @@
     "Csonkakúpot"
    ],
    "why": "A szemközti oldal a palást alkotója, az érintkező oldalak az alapkörök sugarai."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kocka testátlója a√3?",
+   "correct": "Az alap lapátlója a√2 (Pitagorasz), erre és a kocka élére merőleges derékszögű háromszögben a testátló √(2a² + a²) = a√3",
+   "wrong": [
+    "Az alap lapátlója a√3, a testátló a√2",
+    "A testátló az él háromszorosa, 3a",
+    "A testátló az él és a lapátló összege"
+   ],
+   "why": "A Pitagorasz-tétel kétszeri alkalmazása."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az Euler-poliédertétel kockára?",
+   "correct": "Megszámoljuk: 8 csúcs, 12 él, 6 lap, és 8 − 12 + 6 = 2",
+   "wrong": [
+    "A kocka 6 lapjának számát elosztjuk a csúcsok számával",
+    "A kocka éleit négyzetre emeljük és összeadjuk",
+    "Csak tetraéderre igaz, kockára nem"
+   ],
+   "why": "Kockánál egyszerű számlálással ellenőrizhető."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a henger palástja kiterítve téglalap, területe 2πrm?",
+   "correct": "Az alapkör kerülete 2πr, a magasság m, a kiterített palást 2πr · m területű téglalap",
+   "wrong": [
+    "A palást kört alkot, területe πr²",
+    "A kiterített palást háromszög, területe πrm",
+    "A palást területe 2π(r + m)"
+   ],
+   "why": "A téglalap egyik oldala az alapkör kerülete."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kúp palástjának területe πrl?",
+   "correct": "A kiterített palást l sugarú, 2πr ívhosszú körcikk; területe (1/2) · l · 2πr = πrl",
+   "wrong": [
+    "A kiterített palást r sugarú kör, területe πr²",
+    "A kiterített palást téglalap, területe 2πrl",
+    "A kiterített palást háromszög, területe rl/2"
+   ],
+   "why": "A körcikk területe az ívhossz és a sugár szorzatának fele."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a gömb felszíne 4πr²?",
+   "correct": "A gömbfelszín a gömbsüveg palástjának (2πRm) képletéből, teljes gömbre m = 2R helyettesítéssel adódik: 4πR²",
+   "wrong": [
+    "A gömbfelszín a főkör területének kétszerese",
+    "A gömbfelszín a főkör területéből, πr²-ből kapható 2-vel szorzással",
+    "A gömbfelszín a henger palástja"
+   ],
+   "why": "Egyúttal megfelel a térfogat r szerinti deriváltjának: (4πr³/3)′ = 4πr²."
   }
  ]
 }

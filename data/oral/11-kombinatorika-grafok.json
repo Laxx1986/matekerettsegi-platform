@@ -509,6 +509,61 @@
     "15"
    ],
    "why": "5³ = 125."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n különböző elem permutációinak száma n!?",
+   "correct": "Az első helyre n, a másodikra n − 1, …, az utolsóra 1 elem közül választhatunk, a szorzási szabály szerint n · (n − 1) · … · 1",
+   "wrong": [
+    "Az első helyre n, a másodikra n − 1 elem közül választhatunk, ezért n + (n − 1) + … + 1",
+    "Az elemeket n-szer kiválasztjuk, így n · n",
+    "Az első helyre n elem közül választunk, a többi sorrend már adott"
+   ],
+   "why": "Minden hely kiválasztása független a többitől."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy C(n, k) = n! / (k! (n − k)!)?",
+   "correct": "A k elemű sorrendes kiválasztások száma n!/(n − k)!, és minden k elemű halmazt k!-félképpen rendezhetünk sorba, ezért osztunk k!-sal",
+   "wrong": [
+    "A k elemű sorrendes kiválasztások száma n!, osztva k-val",
+    "A k elemű sorrendes kiválasztások száma nᵏ, osztva k!-sal",
+    "A k elemű sorrendes kiválasztások száma n!/(n − k)!, szorozva k!-sal"
+   ],
+   "why": "A sorrendet elhagyva minden halmazt k!-szor számoltunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a binomiális tétel indukcióval a Pascal-szabály segítségével?",
+   "correct": "(a + b)ⁿ⁺¹ = (a + b)(a + b)ⁿ, a tagokat összevonva a C(n, k) + C(n, k − 1) = C(n + 1, k) azonosság adja az új együtthatókat",
+   "wrong": [
+    "(a + b)ⁿ⁺¹ = (a + b)ⁿ + 1",
+    "(a + b)ⁿ⁺¹ = aⁿ⁺¹ + bⁿ⁺¹",
+    "(a + b)ⁿ⁺¹ = (a + b)ⁿ · (a + b)ⁿ"
+   ],
+   "why": "Az együtthatók a Pascal-háromszög következő sorát adják."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a skatulyaelv?",
+   "correct": "Indirekt: ha minden skatulyában legfeljebb 1 tárgy lenne, akkor legfeljebb n tárgyat tettünk volna el, ez ellentmond az n + 1 tárgynak",
+   "wrong": [
+    "Ha minden skatulyában legalább 2 tárgy lenne, akkor n + 1 tárgy kevés lenne",
+    "A tárgyak számát osztjuk a skatulyák számával, és az eredmény egész",
+    "Teljes indukcióval a skatulyák színeire"
+   ],
+   "why": "A feltevés szerint minden skatulyában legfeljebb egy tárgy van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n csúcsú fának n − 1 éle van?",
+   "correct": "Indukcióval: egy levelet (1 fokú csúcsot) elhagyva n − 1 csúcsú fát kapunk, amelynek (n − 2) éle van, a levél élével együtt n − 1",
+   "wrong": [
+    "Minden csúcsnak 2 szomszédja van, így az élek száma n",
+    "A fa összes csúcsa párosával össze van kötve, így n(n − 1)/2 él van",
+    "A fa éleinek száma a magasságától függ"
+   ],
+   "why": "Minden véges fában van legalább két 1 fokú csúcs."
   }
  ]
 }

@@ -553,6 +553,50 @@
     "∞"
    ],
    "why": "A 2^(1/n) kitevője 0-hoz tart, ezért az érték 1-hez tart."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az (1 + 1/n)ⁿ sorozat monoton növekvő?",
+   "correct": "A számtani–mértani közép egyenlőtlenséget alkalmazzuk az 1, 1 + 1/n, …, 1 + 1/n (n darab) számokra",
+   "wrong": [
+    "A (a + b)² = a² + 2ab + b² azonosságot alkalmazzuk",
+    "A Cauchy-féle konvergenciakritériumot alkalmazzuk",
+    "A sorozat tagjainak különbségét számítjuk, ami mindig 0"
+   ],
+   "why": "Az n + 1 szám számtani és mértani közepét összehasonlítva kapjuk a növekedést."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 2ⁿ > n minden n ≥ 1 egészre?",
+   "correct": "n = 1-re 2 > 1. Ha 2ᵏ > k, akkor 2ᵏ⁺¹ = 2 · 2ᵏ > 2k ≥ k + 1",
+   "wrong": [
+    "n = 1-re 2 > 1. Ha 2ᵏ > k, akkor 2ᵏ⁺¹ = 2ᵏ + 1 > k + 1",
+    "n = 0-ra 1 > 0, és ennyi elég",
+    "Minden n-re behelyettesítéssel"
+   ],
+   "why": "Az indukciós lépésben 2k ≥ k + 1 minden k ≥ 1-re."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 1² + 2² + … + n² = n(n + 1)(2n + 1)/6?",
+   "correct": "n = 1-re 1 = 1. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(2k + 1)/6 + (k + 1)² = (k + 1)(k + 2)(2k + 3)/6",
+   "wrong": [
+    "n = 1-re 1 = 6. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(2k + 1)/6 + (k + 1) = (k + 1)(k + 2)(2k + 3)/6",
+    "n = 2-re 5 = 5, és ez elég",
+    "Számtani sorozat összegképletéből"
+   ],
+   "why": "Az indukciós lépésben a (k + 1)-edik négyzetet adjuk hozzá, és (k + 1)-et kiemelünk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Cauchy-féle konvergenciakritérium?",
+   "correct": "Egy sorozat pontosan akkor konvergens, ha bármely ε > 0-hoz van olyan N, hogy m, n > N esetén |aₘ − aₙ| < ε",
+   "wrong": [
+    "Egy sorozat pontosan akkor konvergens, ha monoton",
+    "Egy sorozat pontosan akkor konvergens, ha minden tagja pozitív",
+    "Egy sorozat pontosan akkor konvergens, ha |aₙ₊₁ − aₙ| = 1"
+   ],
+   "why": "A tagok egymáshoz közeliek lesznek, határérték ismerete nélkül."
   }
  ]
 }

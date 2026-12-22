@@ -421,6 +421,182 @@
     "x² · cos x / 2"
    ],
    "why": "Parciális integrálással: −x cos x + ∫ cos x dx = −x cos x + sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀² (x + 1) dx?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "3"
+   ],
+   "why": "[x²/2 + x]₀² = 2 + 2 = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ eˣ dx?",
+   "correct": "e − 1",
+   "wrong": [
+    "e",
+    "1",
+    "e + 1"
+   ],
+   "why": "[eˣ]₀¹ = e − 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁⁴ √x dx?",
+   "correct": "14/3",
+   "wrong": [
+    "7/3",
+    "2",
+    "3"
+   ],
+   "why": "[(2/3) x^(3/2)]₁⁴ = (2/3)(8 − 1) = 14/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/2) cos x dx?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "−1",
+    "π/2"
+   ],
+   "why": "[sin x]₀^(π/2) = 1 − 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫ 1/x² dx (x ≠ 0)?",
+   "correct": "−1/x + C",
+   "wrong": [
+    "1/x + C",
+    "ln x² + C",
+    "−2/x³ + C"
+   ],
+   "why": "1/x² = x⁻², primitívja x⁻¹ / (−1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ (3x² − 2x) dx?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "2",
+    "−1"
+   ],
+   "why": "[x³ − x²]₀¹ = 1 − 1 = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x² és y = 2x által közrefogott terület?",
+   "correct": "4/3",
+   "wrong": [
+    "8/3",
+    "2",
+    "4"
+   ],
+   "why": "A metszéspontok 0 és 2, ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = sin x grafikonja és az x tengely közötti terület [0; π]-n?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "0",
+    "π"
+   ],
+   "why": "∫₀^π sin x dx = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az ∫₋₁¹ x³ dx értéke?",
+   "correct": "0",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "2"
+   ],
+   "why": "Páratlan függvény szimmetrikus intervallumon vett integrálja 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a páros függvény integráljáról a szimmetrikus intervallumon?",
+   "correct": "∫₋ₐᵃ f = 2 · ∫₀ᵃ f",
+   "wrong": [
+    "∫₋ₐᵃ f = 0",
+    "∫₋ₐᵃ f = ∫₀ᵃ f",
+    "∫₋ₐᵃ f = −∫₀ᵃ f"
+   ],
+   "why": "A grafikon az y tengelyre szimmetrikus, a két fél terület egyenlő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = √x görbe x tengely körüli forgatásával kapott test térfogata [0; 4]-en?",
+   "correct": "8π",
+   "wrong": [
+    "16π",
+    "4π",
+    "2π"
+   ],
+   "why": "V = π ∫₀⁴ x dx = π · 8 = 8π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/x primitív függvénye x < 0-ra?",
+   "correct": "ln|x| + C",
+   "wrong": [
+    "ln x + C",
+    "−ln x + C",
+    "1/x² + C"
+   ],
+   "why": "A ln|x| deriváltja minden x ≠ 0-ra 1/x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy test sebessége v(t) = 3t m/s. Mekkora utat tesz meg 0-tól 4 s-ig?",
+   "correct": "24 m",
+   "wrong": [
+    "12 m",
+    "48 m",
+    "6 m"
+   ],
+   "why": "s = ∫₀⁴ 3t dt = [1,5t²]₀⁴ = 24."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Riemann-integrál alsó és felső közelítő összege?",
+   "correct": "A függvény minimumával, illetve maximumával számolt téglalapok területének összege az osztás részintervallumain",
+   "wrong": [
+    "A függvény átlagával számolt téglalapok összege",
+    "A függvény deriváltjának összege",
+    "A függvény zérushelyeinek összege"
+   ],
+   "why": "Ha a két összeg közös határértéke létezik, ez a határozott integrál."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ 2x · (x² + 1)³ dx?",
+   "correct": "15/4",
+   "wrong": [
+    "1/4",
+    "4",
+    "7/4"
+   ],
+   "why": "u = x² + 1, ∫₁² u³ du = (16 − 1) / 4 = 15/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az xⁿ primitív függvénye xⁿ⁺¹/(n + 1) (n ≠ −1)?",
+   "correct": "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = (n + 1) · xⁿ / (n + 1) = xⁿ",
+   "wrong": [
+    "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = xⁿ / (n + 1)",
+    "Integráljuk: ∫ xⁿ dx = xⁿ · x",
+    "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = xⁿ⁺¹"
+   ],
+   "why": "A primitív függvény definíciója szerint a deriváltnak kell visszaadnia az eredeti függvényt."
   }
  ]
 }

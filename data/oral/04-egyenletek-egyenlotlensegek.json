@@ -630,6 +630,39 @@
     "Nincs különbség"
    ],
    "why": "Például (a + b)² = a² + 2ab + b² azonosság, mert minden a, b-re igaz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az x² − 2 = 0 egyenletnek nincs racionális gyöke?",
+   "correct": "Ha p/q (törtalak, egyszerűsítve) gyök, akkor p² = 2q², így p páros, p = 2r, majd q² = 2r², tehát q is páros, ami ellentmond az egyszerűsítettségnek",
+   "wrong": [
+    "Ha p/q gyök, akkor p = 2 és q = 1",
+    "A diszkrimináns negatív, ezért nincs valós gyök",
+    "Az egyenlet fokszáma páros, ezért nincs racionális gyök"
+   ],
+   "why": "Indirekt bizonyítás: a feltételezett törtről kiderül, hogy nem lehet egyszerűsített."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az |a + b| ≤ |a| + |b| háromszög-egyenlőtlenség?",
+   "correct": "−|a| ≤ a ≤ |a| és −|b| ≤ b ≤ |b| összeadásával −(|a| + |b|) ≤ a + b ≤ |a| + |b|",
+   "wrong": [
+    "|a + b| = |a| · |b|",
+    "Mindkét oldalt négyzetre emelve |a + b|² = a² + b²",
+    "Az a és b mindig azonos előjelű"
+   ],
+   "why": "A kapott kettős egyenlőtlenség az abszolút értéket korlátozza."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a > 0 és b > 0, akkor a² + b² ≥ 2ab?",
+   "correct": "(a − b)² ≥ 0, kifejtve a² − 2ab + b² ≥ 0",
+   "wrong": [
+    "(a + b)² ≥ 0, kifejtve a² + 2ab + b² ≥ 0, ezért a² + b² ≥ 2ab",
+    "a² ≥ 0 és b² ≥ 0 összeadásával",
+    "a > b feltételezésével, mindkét oldal a-val osztva"
+   ],
+   "why": "Az egyenlőség akkor áll, ha a = b."
   }
  ]
 }

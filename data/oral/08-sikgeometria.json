@@ -520,6 +520,116 @@
     "Kerület 28, terület 24"
    ],
    "why": "Az oldal √(3² + 4²) = 5, a kerület 20, a terület 6 · 8 / 2 = 24."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög belső szögeinek összege 180°?",
+   "correct": "A egyik csúcson át párhuzamost húzunk a szemközti oldallal; a váltószögek miatt a három szög egy egyenesszöget (180°) alkot",
+   "wrong": [
+    "A csúcson át merőlegest húzunk a szemközti oldalra; a két derékszög összege 180°",
+    "A háromszöget két egyenlő szárú háromszögre bontjuk, és szögeik összege 360°",
+    "A kerületi és középponti szögek tételéből közvetlenül"
+   ],
+   "why": "A párhuzamos szögpárok (váltószögek) egyenlősége adja az összefüggést."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög középvonala párhuzamos a harmadik oldallal és annak fele?",
+   "correct": "A háromszög és a középvonal által levágott kis háromszög hasonló (közös szög, arány 1 : 2), így a megfelelő oldalak aránya is 1 : 2 és a megfelelő szögek egyenlők",
+   "wrong": [
+    "A középvonal és a harmadik oldal egyenlő hosszú, mert mindkettő átmérő",
+    "A középvonal merőleges a harmadik oldalra, mert felezi azt",
+    "A középvonal a háromszög súlyvonala, ezért felezi a harmadik oldalt"
+   ],
+   "why": "A párhuzamosság a megfelelő szögek egyenlőségéből következik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kerületi szög fele a középponti szögnek (ha a középpont a szögtartományban van)?",
+   "correct": "A kerületi szög csúcsát a középponttal összekötve két egyenlő szárú háromszög keletkezik, a külső szögtétel szerint a középponti szög a két alapszögpár összege, azaz a kerületi szög kétszerese",
+   "wrong": [
+    "A kerületi szög csúcsát a középponttal összekötve két derékszögű háromszög keletkezik, ezért a középponti szög 90°",
+    "A kerületi szöget kétszer megmérjük, az eredmény a középponti szög",
+    "A középponti szög mindig 180°, a kerületi szög 90°"
+   ],
+   "why": "Az egyenlő szárú háromszögek alapszögei egyenlők."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a húrnégyszög szemközti szögeinek összege 180°?",
+   "correct": "A két szemközti szög két, egymást 360°-ra kiegészítő ívhez tartozó kerületi szög; ezek fele-fele, így összegük 180°",
+   "wrong": [
+    "A szemközti szögek egyenlők, mert a négyszög szimmetrikus",
+    "A négyszög belső szögeinek összege 180°",
+    "A szemközti szögek egymás váltószögei"
+   ],
+   "why": "A kerületi szög az ív felének megfelelő."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög magasságvonalai egy pontban metszik egymást?",
+   "correct": "A csúcsokon át a szemközti oldalakkal párhuzamost húzunk; a magasságvonalak az így kapott nagy háromszög oldalfelező merőlegesei, amelyek egy pontban (a körülírt kör középpontjában) metszik egymást",
+   "wrong": [
+    "A magasságvonalak a háromszög szögfelezői, ezért metszik egymást egy pontban",
+    "A magasságvonalak mind a súlypontot érintik",
+    "A magasságvonalak egyenlő hosszúak, ezért metszik egymást"
+   ],
+   "why": "A nagy háromszög oldalfelezői éppen az eredeti magasságvonalak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a szögfelezőtétel?",
+   "correct": "A szögfelezőt a szemközti oldalon túl párhuzamosan eltoljuk egy csúcson átmenő egyenesig, és hasonló háromszögeket használunk az aránypárhoz",
+   "wrong": [
+    "A szögfelező derékszögű háromszögeket alkot, és Pitagorasz-tételt használunk",
+    "A szögfelező mindig felezi a szemközti oldalt",
+    "A szögfelező hossza egyenlő a magassággal"
+   ],
+   "why": "A keletkező egyenlő szárú háromszög adja az arányt."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a derékszögű háromszögben az átfogóhoz tartozó súlyvonal fele az átfogónak?",
+   "correct": "A háromszög Thalész-köre az átfogó mint átmérő fölött áll; a derékszögű csúcs a körön van, az átfogó felezőpontja a középpont, így a súlyvonal a sugár",
+   "wrong": [
+    "A súlyvonal egybeesik a magassággal",
+    "A súlyvonal és az átfogó párhuzamos",
+    "A súlyvonal a befogók számtani közepe"
+   ],
+   "why": "A Thalész-tétel megfordítása."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a körülírt kör sugarára R = a / (2 sin α)?",
+   "correct": "A kör egy átmérőjét az a oldal egyik végpontjából húzzuk; Thalész tétele és az azonos ívhez tartozó kerületi szögek miatt a / (2R) = sin α",
+   "wrong": [
+    "A kör egy átmérőjét az a oldal egyik végpontjából húzzuk; így a · 2R = sin α",
+    "A magasság és az átfogó hányadosából, R = m / sin α",
+    "A koszinusztételből közvetlenül"
+   ],
+   "why": "Ez a szinusztétel második fele."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Menelaosz-tétel?",
+   "correct": "Ha egy egyenes metszi a háromszög oldalait (vagy meghosszabbításait) A₁, B₁, C₁ pontokban, akkor (AC₁/C₁B) · (BA₁/A₁C) · (CB₁/B₁A) = 1 (előjeles hosszakkal −1)",
+   "wrong": [
+    "Három egyenes mindig egy pontban metszi egymást",
+    "A szögfelezők metszéspontja egybeesik a súlyponttal",
+    "A háromszög területe a három oldal szorzata"
+   ],
+   "why": "A Ceva-tétel párja egyenesre vonatkozik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Feuerbach-kör (kilencpontos kör) tétele?",
+   "correct": "Az oldalfelező pontok, a magasságok talppontjai és a csúcsokat a magasságponttal összekötő szakaszok felezőpontjai egy körön vannak",
+   "wrong": [
+    "Az oldalfelező pontok egy egyenesen vannak",
+    "A háromszög három csúcsa egy körön van",
+    "A beírt kör érinti a körülírt kört"
+   ],
+   "why": "A kör sugara a körülírt kör sugarának fele."
   }
  ]
 }

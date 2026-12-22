@@ -509,6 +509,72 @@
     "Folytonos függvény deriválható"
    ],
    "why": "A zártság és a folytonosság is lényeges: (0; 1)-en az f(x) = x nem veszi fel a maximumát."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy páros függvény deriváltja páratlan?",
+   "correct": "f(−x) = f(x) mindkét oldalát deriválva a láncszabállyal −f′(−x) = f′(x), vagyis f′(−x) = −f′(x)",
+   "wrong": [
+    "f(−x) = f(x) mindkét oldalát deriválva f′(−x) = f′(x)",
+    "f(−x) = f(x) mindkét oldalát integrálva f páratlan lesz",
+    "f(−x) = f(x) értékeit x = 0-ban kiértékelve"
+   ],
+   "why": "A láncszabályból −f′(−x) = f′(x) adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a szigorúan monoton függvény kölcsönösen egyértelmű?",
+   "correct": "Ha x₁ ≠ x₂, például x₁ < x₂, akkor f(x₁) < f(x₂) (vagy >), tehát különböző x-hez különböző f-érték tartozik",
+   "wrong": [
+    "Ha x₁ ≠ x₂, akkor f(x₁) = f(x₂), mert monoton",
+    "A szigorú monotonitás a függvény folytonosságát jelenti",
+    "A szigorúan monoton függvény mindig páros"
+   ],
+   "why": "Az injektivitás pont ezt jelenti."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = 2x + 3 szigorúan monoton növekvő?",
+   "correct": "x₁ < x₂ esetén f(x₂) − f(x₁) = 2(x₂ − x₁) > 0",
+   "wrong": [
+    "x₁ < x₂ esetén f(x₂) − f(x₁) = 3(x₂ − x₁) < 0",
+    "f(0) = 3 > 0",
+    "f deriváltja 2x + 3"
+   ],
+   "why": "A különbség előjele adja a monotonitást."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a szélsőérték-vizsgálat a másodfokú függvényre (a > 0)?",
+   "correct": "A függvénynek az x = −b/(2a) helyen van minimuma, ami c − b²/(4a)",
+   "wrong": [
+    "A függvénynek az x = b/(2a) helyen van minimuma",
+    "A függvénynek az x = −b/(2a) helyen van maximuma",
+    "A függvénynek nincs szélsőértéke"
+   ],
+   "why": "A teljes négyzetes alakból a(x + b/(2a))² + c − b²/(4a) látható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az ax² + bx + c minimumhelye teljes négyzetté alakítással?",
+   "correct": "ax² + bx + c = a(x + b/(2a))² + c − b²/(4a), az első tag nemnegatív, és 0 az x = −b/(2a) helyen",
+   "wrong": [
+    "ax² + bx + c = a(x + b/a)² + c − b²/a",
+    "ax² + bx + c = (ax + b)² + c",
+    "ax² + bx + c = a(x − b/(2a))² + c + b²/(4a)"
+   ],
+   "why": "A négyzetes tag minimuma 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az aˣ függvény szigorúan monoton növekvő, ha a > 1?",
+   "correct": "x₁ < x₂ esetén aˣ² / aˣ¹ = a^(x₂ − x₁) > 1, mert a > 1 és a kitevő pozitív",
+   "wrong": [
+    "x₁ < x₂ esetén aˣ² · aˣ¹ > 1",
+    "x₁ < x₂ esetén aˣ² − aˣ¹ = a",
+    "aˣ deriváltja 0"
+   ],
+   "why": "A hányados 1-nél nagyobb, tehát aˣ² > aˣ¹."
   }
  ]
 }

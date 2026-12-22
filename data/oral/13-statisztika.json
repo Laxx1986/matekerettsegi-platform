@@ -399,6 +399,182 @@
     "0 és 20 között"
    ],
    "why": "Egy szórásnyi távolságon belül az értékek kb. 68%-a van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1, 2, 3, 4, 100 adatsor átlaga és mediánja?",
+   "correct": "Átlag 22, medián 3",
+   "wrong": [
+    "Átlag 3, medián 22",
+    "Átlag 22, medián 22",
+    "Átlag 3, medián 3"
+   ],
+   "why": "Az átlag (110 / 5 = 22) érzékeny a kiugró 100-ra, a medián nem."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy adatsor szórása 0. Mit jelent ez?",
+   "correct": "Minden adat egyenlő",
+   "wrong": [
+    "Az átlag 0",
+    "A medián 0",
+    "Az adatok szimmetrikusak"
+   ],
+   "why": "Csak akkor nulla a szórásnégyzet, ha minden eltérés nulla."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1, 2, 3, 4, 5 adatsor szórása?",
+   "correct": "√2",
+   "wrong": [
+    "2",
+    "1",
+    "√10"
+   ],
+   "why": "Az átlag 3, az eltérések négyzeteinek átlaga (4 + 1 + 0 + 1 + 4) / 5 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy évfolyam 40 tanulójának átlaga 3,5, a másik 60 tanulóé 4,0. Mennyi az összevont átlag?",
+   "correct": "3,8",
+   "wrong": [
+    "3,75",
+    "3,9",
+    "4,0"
+   ],
+   "why": "(40 · 3,5 + 60 · 4) / 100 = 380 / 100 = 3,8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy adatsor átlaga 12, szórása 3. Hány lesz az átlag és a szórás, ha minden adatot megszorzunk 2-vel és hozzáadunk 1-et?",
+   "correct": "Átlag 25, szórás 6",
+   "wrong": [
+    "Átlag 25, szórás 7",
+    "Átlag 24, szórás 6",
+    "Átlag 25, szórás 3"
+   ],
+   "why": "Az átlag lineárisan változik, a szórás csak a szorzótól függ."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az osztályköz?",
+   "correct": "Folytonos adatok csoportosításánál az értékek egy intervalluma",
+   "wrong": [
+    "Az átlag és a medián különbsége",
+    "A legnagyobb adat",
+    "Az adatok száma"
+   ],
+   "why": "Az osztályközös gyakorisági táblázat a hisztogram alapja."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan közelítjük osztályközös gyakorisági táblázatból az átlagot?",
+   "correct": "Az osztályközepeket a gyakoriságokkal súlyozva átlagoljuk",
+   "wrong": [
+    "A legnagyobb osztályköz közepét vesszük",
+    "Az osztályhatárok átlagát vesszük",
+    "A leggyakoribb osztályköz alsó határát vesszük"
+   ],
+   "why": "A közelítés feltételezi, hogy az osztályon belüli adatok az osztályközép körül oszlanak el."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik jellemzőre nem hat egyetlen kiugró adat sem jelentősen?",
+   "correct": "Medián",
+   "wrong": [
+    "Átlag",
+    "Szórás",
+    "Terjedelem"
+   ],
+   "why": "A medián a rendezett sor közepe, kiugró érték nem mozdítja el számottevően."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a ferdeség (aszimmetria) szemléletes jelentése?",
+   "correct": "Az eloszlás jobbra vagy balra elnyúló farka",
+   "wrong": [
+    "Az átlag és a szórás hányadosa",
+    "Az adatok száma",
+    "Az adatok terjedelme"
+   ],
+   "why": "Jobbra ferde eloszlásnál az átlag nagyobb a mediánnál."
+  },
+  {
+   "kind": "keplet",
+   "q": "Jobbra ferde eloszlásnál mi a helyes sorrend?",
+   "correct": "módusz < medián < átlag",
+   "wrong": [
+    "átlag < medián < módusz",
+    "medián < módusz < átlag",
+    "módusz < átlag < medián"
+   ],
+   "why": "A hosszú jobb oldali farok az átlagot jobbra húzza."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az ötszám-összefoglaló?",
+   "correct": "Minimum, Q₁, medián, Q₃, maximum",
+   "wrong": [
+    "Átlag, szórás, medián, módusz, terjedelem",
+    "Az öt legnagyobb adat",
+    "Az első öt adat"
+   ],
+   "why": "Ezt ábrázolja a doboz-ábra."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a mintavétel reprezentativitása?",
+   "correct": "Az a tulajdonság, hogy a minta a sokaság összetételét jól tükrözi",
+   "wrong": [
+    "Az, hogy a minta nagyobb 30 elemnél",
+    "Az, hogy a minta átlaga 0",
+    "Az, hogy a minta csak átlagos elemeket tartalmaz"
+   ],
+   "why": "Nem reprezentatív minta torzított következtetésekhez vezet."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mit mutat a pontdiagram (szóródási diagram)?",
+   "correct": "Két mennyiség összetartozó értékeit pontokként a síkon",
+   "wrong": [
+    "Egy mennyiség gyakoriságait oszlopokkal",
+    "Az adatok százalékos megoszlását körrel",
+    "Az adatok időbeli átlagát"
+   ],
+   "why": "Ebből látható a kapcsolat jellege (pozitív, negatív, nincs)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mit jelent az r = −0,95 korrelációs együttható?",
+   "correct": "Erős negatív lineáris kapcsolat",
+   "wrong": [
+    "Gyenge pozitív lineáris kapcsolat",
+    "Nincs kapcsolat",
+    "Az adatok 95%-a negatív"
+   ],
+   "why": "Az |r| közel 1, az előjel negatív."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az átlagtól mért eltérések összege 0?",
+   "correct": "Σ(xᵢ − x̄) = Σxᵢ − n · x̄ = n · x̄ − n · x̄ = 0",
+   "wrong": [
+    "Σ(xᵢ − x̄) = Σxᵢ + n · x̄ = 2n · x̄",
+    "Σ(xᵢ − x̄) = Σxᵢ² − x̄²",
+    "Σ(xᵢ − x̄) = n · (xᵢ − x̄)"
+   ],
+   "why": "Az átlag definíciója: x̄ = Σxᵢ / n."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan látható be, hogy a számtani közép minimalizálja az eltérések négyzetösszegét?",
+   "correct": "f(c) = Σ(xᵢ − c)² másodfokú c-ben, deriváltja −2Σ(xᵢ − c) = 0, ahonnan c = x̄",
+   "wrong": [
+    "f(c) = Σ(xᵢ − c) deriváltja 0 minden c-re",
+    "f(c) = Σ|xᵢ − c| deriváltja 0, ahol c = x̄",
+    "Az eltérések négyzetösszege c-től nem függ"
+   ],
+   "why": "A második derivált 2n > 0, tehát minimum."
   }
  ]
 }

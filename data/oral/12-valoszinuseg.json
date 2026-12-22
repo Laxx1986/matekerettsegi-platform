@@ -443,6 +443,226 @@
     "≈ 99,7%"
    ],
    "why": "A 68–95–99,7 szabály: 1, 2, illetve 3 szórásnyi távolságon belül kb. ennyi az értékek aránya."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Bernoulli-kísérletsorozat?",
+   "correct": "Független, azonos feltételű kísérletek sorozata, amelyekben csak két kimenetel (siker, kudarc) van, a siker valószínűsége állandó",
+   "wrong": [
+    "Kísérletek sorozata, ahol a siker valószínűsége minden lépésben változik",
+    "Olyan kísérletsorozat, amelyben a kimenetelek száma végtelen",
+    "Olyan kísérletsorozat, ahol az események kizárják egymást"
+   ],
+   "why": "A binomiális eloszlás ilyen kísérletsorozat sikereinek számát adja."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk visszatevéses mintavételnek?",
+   "correct": "Minden húzás után a kihúzott elemet visszatesszük, így a húzások függetlenek",
+   "wrong": [
+    "A kihúzott elemet nem tesszük vissza",
+    "A mintát sorba rendezzük",
+    "Egyszerre több elemet húzunk ki, és mindet megtartjuk"
+   ],
+   "why": "Visszatevéses mintavételnél a valószínűségek a húzások között nem változnak."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk visszatevés nélküli mintavételnek?",
+   "correct": "A kihúzott elemet nem tesszük vissza, így a húzások nem függetlenek",
+   "wrong": [
+    "Minden húzás után visszatesszük az elemet",
+    "Csak egy elemet húzunk",
+    "Az elemeket véletlenszerűen megszámozzuk"
+   ],
+   "why": "Ilyenkor a valószínűség kombinációkkal számolható: kedvező / összes."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 4 piros és 6 kék golyó van. Hármat húzunk visszatevés nélkül. Mi a valószínűsége, hogy mind kék?",
+   "correct": "1/6",
+   "wrong": [
+    "1/4",
+    "27/125",
+    "1/3"
+   ],
+   "why": "C(6; 3) / C(10; 3) = 20 / 120 = 1/6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy érmét ötször dobunk fel. Mi a valószínűsége, hogy pontosan háromszor lesz fej?",
+   "correct": "5/16",
+   "wrong": [
+    "3/16",
+    "1/2",
+    "3/5"
+   ],
+   "why": "C(5; 3) / 2⁵ = 10 / 32 = 5/16."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két kockával dobva mi a valószínűsége, hogy az összeg legalább 10?",
+   "correct": "1/6",
+   "wrong": [
+    "1/12",
+    "5/36",
+    "1/4"
+   ],
+   "why": "Kedvező: (4;6), (5;5), (6;4), (5;6), (6;5), (6;6), összesen 6 a 36-ból."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy lottón 5 számot húznak 90-ből. Mi a valószínűsége, hogy egy adott szelvényen mind az 5 szám találat?",
+   "correct": "1 / 43 949 268",
+   "wrong": [
+    "1 / 90⁵",
+    "5 / 90",
+    "1 / 5!"
+   ],
+   "why": "Az összes lehetséges húzás C(90; 5) = 43 949 268, és ebből egy kedvező."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a valószínűsége, hogy három kockával dobva mindhárom ugyanazt mutatja?",
+   "correct": "1/36",
+   "wrong": [
+    "1/216",
+    "1/6",
+    "1/18"
+   ],
+   "why": "6 kedvező eset van 216-ból."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 5 jó és 3 hibás termék van. Két terméket húzunk visszatevés nélkül. Mi a valószínűsége, hogy pontosan egy hibás?",
+   "correct": "15/28",
+   "wrong": [
+    "3/8",
+    "5/14",
+    "9/28"
+   ],
+   "why": "C(5; 1) · C(3; 1) / C(8; 2) = 15/28."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a szorzási szabály függetlenségre három eseményre?",
+   "correct": "P(A ∩ B ∩ C) = P(A) · P(B) · P(C), ha az események (páronként és együttesen) függetlenek",
+   "wrong": [
+    "P(A ∩ B ∩ C) = P(A) + P(B) + P(C)",
+    "P(A ∩ B ∩ C) = P(A) · P(B) + P(C)",
+    "P(A ∩ B ∩ C) = 0"
+   ],
+   "why": "A teljes függetlenség erősebb a páronkénti függetlenségnél."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a valószínűsége, hogy egy 0,6 és egy 0,5 találati valószínűségű lövő is talál (függetlenek)?",
+   "correct": "0,3",
+   "wrong": [
+    "1,1",
+    "0,1",
+    "0,55"
+   ],
+   "why": "0,6 · 0,5 = 0,3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a valószínűsége, hogy egy 0,6 és egy 0,5 találati valószínűségű lövő közül legalább az egyik talál (függetlenek)?",
+   "correct": "0,8",
+   "wrong": [
+    "1,1",
+    "0,3",
+    "0,55"
+   ],
+   "why": "1 − (1 − 0,6)(1 − 0,5) = 1 − 0,2 = 0,8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 10 kérdéses tesztben mindegyiknél 4 választási lehetőség van, találgatunk. Mennyi a helyes válaszok várható száma?",
+   "correct": "2,5",
+   "wrong": [
+    "4",
+    "5",
+    "10"
+   ],
+   "why": "Binomiális eloszlás: n · p = 10 · 1/4 = 2,5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a binomiális eloszlás szórásnégyzete, ha n = 20, p = 0,5?",
+   "correct": "5",
+   "wrong": [
+    "10",
+    "2,5",
+    "20"
+   ],
+   "why": "n · p · (1 − p) = 20 · 0,25 = 5."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a valószínűségi változó szórása?",
+   "correct": "A szórásnégyzet négyzetgyöke",
+   "wrong": [
+    "A szórásnégyzet kétszerese",
+    "A várható érték négyzete",
+    "A legnagyobb és legkisebb érték különbsége"
+   ],
+   "why": "D(X) = √(D²(X))."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a várható érték linearitása?",
+   "correct": "E(aX + b) = a · E(X) + b",
+   "wrong": [
+    "E(aX + b) = a · E(X)",
+    "E(aX + b) = E(X) + b",
+    "E(aX + b) = a² · E(X) + b"
+   ],
+   "why": "A lineáris transzformáció a várható értéket ugyanúgy transzformálja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan változik a szórásnégyzet, ha X-et a-val szorozzuk és b-t hozzáadunk?",
+   "correct": "D²(aX + b) = a² · D²(X)",
+   "wrong": [
+    "D²(aX + b) = a · D²(X) + b",
+    "D²(aX + b) = a² · D²(X) + b",
+    "D²(aX + b) = D²(X) + b"
+   ],
+   "why": "Az eltolás nem változtatja a szóródást, a szorzó négyzetesen hat."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy fogadás nyerési valószínűsége 0,3, nyeremény 200 Ft, vesztés esetén 50 Ft a veszteség. Mennyi a várható nyereség?",
+   "correct": "25 Ft",
+   "wrong": [
+    "60 Ft",
+    "−35 Ft",
+    "150 Ft"
+   ],
+   "why": "0,3 · 200 − 0,7 · 50 = 60 − 35 = 25."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy független A és B esetén A és B komplementere is független?",
+   "correct": "P(A ∩ B̅) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A) · P(B̅)",
+   "wrong": [
+    "P(A ∩ B̅) = P(A) + P(A ∩ B) = P(A)(1 + P(B))",
+    "P(A ∩ B̅) = 1 − P(A) · P(B)",
+    "P(A ∩ B̅) = P(B̅) − P(A)"
+   ],
+   "why": "Az A eseményt A ∩ B és A ∩ B̅ kizáró részekre bontjuk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Bayes-tétel?",
+   "correct": "P(B | A) = P(A ∩ B) / P(A) = P(B) · P(A | B) / P(A), mert P(A ∩ B) = P(B) · P(A | B)",
+   "wrong": [
+    "P(B | A) = P(A ∩ B) / P(B) = P(A) · P(B | A) / P(B)",
+    "P(B | A) = P(A) · P(B)",
+    "P(B | A) = P(A | B) + P(B) − P(A)"
+   ],
+   "why": "A feltételes valószínűség definíciójából és a szorzási szabályból adódik."
   }
  ]
 }

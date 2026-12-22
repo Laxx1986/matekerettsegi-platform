@@ -465,6 +465,215 @@
     "A skaláris szorzat |a||b| cos φ, és ha ez 0, akkor φ = 0°"
    ],
    "why": "A koszinusz akkor nulla, ha a szög 90°."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a P(2; 3) pont tükörképe az x tengelyre?",
+   "correct": "(2; −3)",
+   "wrong": [
+    "(−2; 3)",
+    "(−2; −3)",
+    "(3; 2)"
+   ],
+   "why": "Az x tengelyre tükrözve az y koordináta előjelet vált."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a P(2; 3) pont tükörképe az origóra?",
+   "correct": "(−2; −3)",
+   "wrong": [
+    "(2; −3)",
+    "(−2; 3)",
+    "(3; 2)"
+   ],
+   "why": "Az origóra tükrözve mindkét koordináta előjelet vált."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a P(2; 3) pont tükörképe az y = x egyenesre?",
+   "correct": "(3; 2)",
+   "wrong": [
+    "(−3; −2)",
+    "(2; −3)",
+    "(−2; 3)"
+   ],
+   "why": "Az y = x-re tükrözve a koordináták felcserélődnek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (x − 2)² + (y + 3)² = 16 kör középpontja és sugara?",
+   "correct": "K(2; −3), r = 4",
+   "wrong": [
+    "K(−2; 3), r = 4",
+    "K(2; −3), r = 16",
+    "K(2; 3), r = 4"
+   ],
+   "why": "A kör egyenletéből a középpont koordinátái (u; v), a sugár √16."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kör egyenlete, ha középpontja K(1; −2) és átmegy a P(4; 2) ponton?",
+   "correct": "(x − 1)² + (y + 2)² = 25",
+   "wrong": [
+    "(x + 1)² + (y − 2)² = 25",
+    "(x − 1)² + (y + 2)² = 5",
+    "(x − 4)² + (y − 2)² = 25"
+   ],
+   "why": "A sugár KP = √(9 + 16) = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol metszi az y = 2x − 4 egyenes a koordinátatengelyeket?",
+   "correct": "x tengelyt (2; 0), y tengelyt (0; −4)",
+   "wrong": [
+    "x tengelyt (−2; 0), y tengelyt (0; 4)",
+    "x tengelyt (4; 0), y tengelyt (0; −2)",
+    "x tengelyt (2; 0), y tengelyt (0; 4)"
+   ],
+   "why": "y = 0-nál x = 2, x = 0-nál y = −4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az A(1; 2), B(3; 6) pontokon átmenő egyenes meredeksége?",
+   "correct": "2",
+   "wrong": [
+    "1/2",
+    "4",
+    "−2"
+   ],
+   "why": "(6 − 2) / (3 − 1) = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a háromszög területe, ha A(0; 0), B(4; 0), C(0; 3)?",
+   "correct": "6",
+   "wrong": [
+    "12",
+    "7",
+    "3,5"
+   ],
+   "why": "Derékszögű háromszög, befogói 4 és 3, T = 4 · 3 / 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² + y² = 9 körhöz a (0; 3) pontban húzott érintő egyenlete?",
+   "correct": "y = 3",
+   "wrong": [
+    "x = 3",
+    "y = −3",
+    "x + y = 3"
+   ],
+   "why": "Az érintő merőleges a sugárra, és a pont az y tengelyen van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány közös pontja van az x² + y² = 4 körnek és az y = x + 4 egyenesnek?",
+   "correct": "Nincs",
+   "wrong": [
+    "Egy",
+    "Kettő",
+    "Három"
+   ],
+   "why": "A kör középpontjának távolsága az egyenestől 4/√2 ≈ 2,83 > 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x²/9 + y²/4 = 1 ellipszis nagytengelyének hossza?",
+   "correct": "6",
+   "wrong": [
+    "3",
+    "9",
+    "4"
+   ],
+   "why": "a = 3, a nagytengely hossza 2a = 6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y² = 8x parabola fókuszpontja?",
+   "correct": "(2; 0)",
+   "wrong": [
+    "(4; 0)",
+    "(0; 2)",
+    "(1; 0)"
+   ],
+   "why": "2p = 8, p = 4, F(p/2; 0) = (2; 0)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x²/16 − y²/9 = 1 hiperbola aszimptotáinak egyenlete?",
+   "correct": "y = ±3x/4",
+   "wrong": [
+    "y = ±4x/3",
+    "y = ±x",
+    "y = ±9x/16"
+   ],
+   "why": "Az aszimptoták meredeksége ±b/a = ±3/4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az a(1; 2) és b(3; −1) vektorok skaláris szorzata?",
+   "correct": "1",
+   "wrong": [
+    "5",
+    "−1",
+    "0"
+   ],
+   "why": "1 · 3 + 2 · (−1) = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az a(3; 4) vektor hossza és egységvektora?",
+   "correct": "5 és (3/5; 4/5)",
+   "wrong": [
+    "7 és (3/7; 4/7)",
+    "5 és (3; 4)",
+    "√7 és (3/√7; 4/√7)"
+   ],
+   "why": "|a| = 5, az egységvektor a/|a|."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen szöget zár be a(1; 0) és b(1; 1) vektor?",
+   "correct": "45°",
+   "wrong": [
+    "30°",
+    "60°",
+    "90°"
+   ],
+   "why": "cos φ = (1 · 1) / (1 · √2) = √2/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor merőleges két egyenes, ha meredekségük m₁ és m₂ (egyik sem függőleges)?",
+   "correct": "m₁ · m₂ = −1",
+   "wrong": [
+    "m₁ = m₂",
+    "m₁ + m₂ = 0",
+    "m₁ · m₂ = 1"
+   ],
+   "why": "A normálvektorok skaláris szorzata 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a kör egyenlete?",
+   "correct": "A kör pontjai a K(u; v) középponttól r távolságra vannak, így a távolságképlet négyzetre emelésével (x − u)² + (y − v)² = r²",
+   "wrong": [
+    "A kör pontjai a K(u; v) középponttól r távolságra vannak, így (x − u) + (y − v) = r",
+    "A kör pontjai az origótól r távolságra vannak, így x + y = r",
+    "A kör pontjai K-tól r² távolságra vannak, így (x − u)² + (y − v)² = r"
+   ],
+   "why": "A távolságképletből indulunk: √((x − u)² + (y − v)²) = r."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög súlypontja a súlyvonalakat 2 : 1 arányban osztja (koordinátákkal)?",
+   "correct": "A csúcsot a szemközti oldal felezőpontjával összekötő szakasz (2 : 1)-es osztópontja ((x₁ + x₂ + x₃)/3; (y₁ + y₂ + y₃)/3), ami mindhárom súlyvonalra ugyanaz",
+   "wrong": [
+    "A súlypont a csúcsok koordinátáinak szorzata",
+    "A súlypont minden súlyvonalat 1 : 1 arányban oszt, mert felezőpont",
+    "A súlypont a magasságvonalak metszéspontja, így oszt 2 : 1-ben"
+   ],
+   "why": "Az osztópont koordinátáit a k : l arányú osztás képletéből kapjuk."
   }
  ]
 }
