@@ -1,0 +1,470 @@
+{
+ "slug": "koordinatageometria-vektorok",
+ "name": "Koordinátageometria és vektorok",
+ "description": "Pontok, egyenesek, körök, kúpszeletek, vektorműveletek és skaláris szorzat.",
+ "sort": 10,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Hogyan számítjuk ki az A(x₁; y₁) és B(x₂; y₂) pontok távolságát?",
+   "correct": "√((x₂ − x₁)² + (y₂ − y₁)²)",
+   "wrong": [
+    "(x₂ − x₁)² + (y₂ − y₁)²",
+    "|x₂ − x₁| + |y₂ − y₁|",
+    "√(x₂² − x₁² + y₂² − y₁²)"
+   ],
+   "why": "A Pitagorasz-tételből adódik a derékszögű háromszög átfogójaként."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az A(x₁; y₁) és B(x₂; y₂) pontok által meghatározott szakasz felezőpontja?",
+   "correct": "((x₁ + x₂)/2; (y₁ + y₂)/2)",
+   "wrong": [
+    "((x₂ − x₁)/2; (y₂ − y₁)/2)",
+    "(x₁ + x₂; y₁ + y₂)",
+    "((x₁ · x₂)/2; (y₁ · y₂)/2)"
+   ],
+   "why": "A felezőpont koordinátái a végpontok koordinátáinak számtani közepei."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az A(x₁; y₁), B(x₂; y₂), C(x₃; y₃) pontok által alkotott háromszög súlypontja?",
+   "correct": "((x₁ + x₂ + x₃)/3; (y₁ + y₂ + y₃)/3)",
+   "wrong": [
+    "((x₁ + x₂ + x₃)/2; (y₁ + y₂ + y₃)/2)",
+    "(x₁ + x₂ + x₃; y₁ + y₂ + y₃)",
+    "((x₁ · x₂ · x₃)/3; (y₁ · y₂ · y₃)/3)"
+   ],
+   "why": "A súlypont koordinátái a csúcsok koordinátáinak számtani közepei."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan számítjuk az AB szakaszt k : l arányban osztó pont koordinátáit (A-tól számítva)?",
+   "correct": "((l · x₁ + k · x₂) / (k + l); (l · y₁ + k · y₂) / (k + l))",
+   "wrong": [
+    "((k · x₁ + l · x₂) / (k + l); (k · y₁ + l · y₂) / (k + l))",
+    "((l · x₁ + k · x₂) / (k − l); (l · y₁ + k · y₂) / (k − l))",
+    "((x₁ + x₂) / (k + l); (y₁ + y₂) / (k + l))"
+   ],
+   "why": "Az osztópont az A-hoz közelebb esik, ha k kisebb, ezért az A koordinátáját l-lel súlyozzuk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a meredekség fogalma?",
+   "correct": "Az egyenes irányszögének tangense: m = (y₂ − y₁) / (x₂ − x₁)",
+   "wrong": [
+    "Az egyenes irányszögének szinusza",
+    "Az egyenes irányszögének koszinusza",
+    "Az egyenes és az x tengely metszéspontja"
+   ],
+   "why": "A függőleges egyeneseknek nincs meredekségük."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az egyenes iránytangenses egyenlete?",
+   "correct": "y = mx + b",
+   "wrong": [
+    "y = m + bx",
+    "y − m = bx",
+    "y = b / mx"
+   ],
+   "why": "Az m a meredekség, a b az y tengelyen levágott szakasz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a P₀(x₀; y₀) ponton átmenő, m meredekségű egyenes egyenlete?",
+   "correct": "y − y₀ = m(x − x₀)",
+   "wrong": [
+    "y + y₀ = m(x + x₀)",
+    "y − y₀ = m(x + x₀)",
+    "y − x₀ = m(x − y₀)"
+   ],
+   "why": "A meredekség definíciójából adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az n(A; B) normálvektorú egyenes egyenlete, ha P₀(x₀; y₀) rajta van?",
+   "correct": "Ax + By = Ax₀ + By₀",
+   "wrong": [
+    "Ax − By = Ax₀ − By₀",
+    "Ax + By = A + B",
+    "Ax + By = x₀ + y₀"
+   ],
+   "why": "Az egyenes pontjaira P₀P merőleges n-re, azaz n · P₀P = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az egyenes egyenlete, ha normálvektora (3; 4) és átmegy a P(1; 2) ponton?",
+   "correct": "3x + 4y = 11",
+   "wrong": [
+    "3x + 4y = 7",
+    "3x − 4y = −5",
+    "4x + 3y = 10"
+   ],
+   "why": "3 · 1 + 4 · 2 = 11."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az ax + by + c = 0 egyenesre merőleges egyenes meredeksége, ha az eredeti meredeksége m ≠ 0?",
+   "correct": "−1/m",
+   "wrong": [
+    "1/m",
+    "−m",
+    "m"
+   ],
+   "why": "Merőleges egyenesek meredekségének szorzata −1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi két párhuzamos egyenes meredekségére igaz?",
+   "correct": "Egyenlők",
+   "wrong": [
+    "Szorzatuk −1",
+    "Összegük 0",
+    "Különbségük 1"
+   ],
+   "why": "A párhuzamos egyenesek iránytangense megegyezik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az ax + by + c = 0 egyenes és a P(x₀; y₀) pont távolsága?",
+   "correct": "|ax₀ + by₀ + c| / √(a² + b²)",
+   "wrong": [
+    "(ax₀ + by₀ + c) / √(a² + b²)",
+    "|ax₀ + by₀ + c| / (a² + b²)",
+    "|ax₀ + by₀ + c| / √(a + b)"
+   ],
+   "why": "A normálvektor irányában mért távolságot számoljuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az origó távolsága a 3x + 4y − 10 = 0 egyenestől?",
+   "correct": "2",
+   "wrong": [
+    "10",
+    "10/7",
+    "5/2"
+   ],
+   "why": "|−10| / √(9 + 16) = 10/5 = 2."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a kör egyenlete, ha középpontja K(u; v), sugara r?",
+   "correct": "(x − u)² + (y − v)² = r²",
+   "wrong": [
+    "(x + u)² + (y + v)² = r²",
+    "(x − u)² + (y − v)² = r",
+    "x² + y² = r²"
+   ],
+   "why": "A kör pontjai a középponttól r távolságra vannak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kör középpontja és sugara az x² + y² − 2x + 4y − 20 = 0 egyenlet esetén?",
+   "correct": "K(1; −2), r = 5",
+   "wrong": [
+    "K(−1; 2), r = 5",
+    "K(1; −2), r = 25",
+    "K(1; 2), r = 5"
+   ],
+   "why": "Teljes négyzetté alakítás: (x − 1)² + (y + 2)² = 25."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² + y² = 25 körhöz a (3; 4) pontban húzott érintő egyenlete?",
+   "correct": "3x + 4y = 25",
+   "wrong": [
+    "4x + 3y = 25",
+    "3x − 4y = 25",
+    "3x + 4y = 5"
+   ],
+   "why": "Az érintő merőleges a sugárra: x₀x + y₀y = r²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan döntjük el, hogy egy egyenes és egy kör hány közös pontot tartalmaz?",
+   "correct": "A kör középpontjának az egyeneshez mért távolságát r-rel hasonlítjuk össze",
+   "wrong": [
+    "A kör sugarát az egyenes meredekségével hasonlítjuk",
+    "A kör területét az egyenes hosszával hasonlítjuk",
+    "Az egyenes meredekségét 1-gyel hasonlítjuk"
+   ],
+   "why": "Ha d < r, akkor két metszéspont van, d = r esetén egy (érintés), d > r esetén nincs közös pont."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az ellipszis definíciója?",
+   "correct": "Azon pontok halmaza, amelyeknek két adott ponttól (fókuszpont) mért távolságösszege állandó",
+   "wrong": [
+    "Azon pontok halmaza, amelyeknek két adott ponttól mért távolságkülönbsége állandó",
+    "Azon pontok halmaza, amelyek egy ponttól és egy egyenestől egyenlő távolságra vannak",
+    "Azon pontok halmaza, amelyek egy ponttól állandó távolságra vannak"
+   ],
+   "why": "Az állandó összeg 2a, ahol a a nagytengely fele."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x²/a² + y²/b² = 1 (a > b > 0) ellipszis fókuszpontjainak távolsága az origótól?",
+   "correct": "c = √(a² − b²)",
+   "wrong": [
+    "c = √(a² + b²)",
+    "c = a − b",
+    "c = a + b"
+   ],
+   "why": "A fókuszpontok (±c; 0), ahol c² = a² − b²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x²/25 + y²/9 = 1 ellipszis fókusztávolsága az origótól (c)?",
+   "correct": "4",
+   "wrong": [
+    "√34",
+    "2",
+    "16"
+   ],
+   "why": "c = √(25 − 9) = 4."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a hiperbola definíciója?",
+   "correct": "Azon pontok halmaza, amelyeknek két adott ponttól mért távolságkülönbségének abszolút értéke állandó",
+   "wrong": [
+    "Azon pontok halmaza, amelyeknek két adott ponttól mért távolságösszege állandó",
+    "Azon pontok halmaza, amelyek egy ponttól és egy egyenestől egyenlő távolságra vannak",
+    "Azon pontok halmaza, amelyek egy ponttól állandó távolságra vannak"
+   ],
+   "why": "Az állandó különbség 2a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x²/a² − y²/b² = 1 hiperbola fókuszpontjainak távolsága az origótól?",
+   "correct": "c = √(a² + b²)",
+   "wrong": [
+    "c = √(a² − b²)",
+    "c = a + b",
+    "c = a − b"
+   ],
+   "why": "A fókuszpontok (±c; 0), ahol c² = a² + b²."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a parabola definíciója?",
+   "correct": "Azon pontok halmaza, amelyek egy adott ponttól (fókusz) és egy adott egyenestől (vezéregyenes) egyenlő távolságra vannak",
+   "wrong": [
+    "Azon pontok halmaza, amelyeknek két adott ponttól mért távolságösszege állandó",
+    "Azon pontok halmaza, amelyeknek két adott ponttól mért távolságkülönbsége állandó",
+    "Azon pontok halmaza, amelyek két adott egyenestől egyenlő távolságra vannak"
+   ],
+   "why": "A parabola csúcsa a fókusz és a vezéregyenes között félúton van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y² = 2px parabola fókuszpontja?",
+   "correct": "F(p/2; 0)",
+   "wrong": [
+    "F(p; 0)",
+    "F(0; p/2)",
+    "F(−p/2; 0)"
+   ],
+   "why": "A vezéregyenes x = −p/2, a fókusz a tengelyen p/2-nél van."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a vektor fogalma?",
+   "correct": "Irányított szakasz, amelyet nagysága (hossza) és iránya határoz meg",
+   "wrong": [
+    "Szakasz, amelynek csak hossza van",
+    "Pont és egyenes párja",
+    "Két pont távolsága"
+   ],
+   "why": "A vektor nagyságát abszolút értékkel jelöljük."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az a(a₁; a₂) vektor hossza?",
+   "correct": "|a| = √(a₁² + a₂²)",
+   "wrong": [
+    "|a| = a₁ + a₂",
+    "|a| = a₁² + a₂²",
+    "|a| = √(a₁² − a₂²)"
+   ],
+   "why": "A Pitagorasz-tételből adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az a(a₁; a₂) és b(b₁; b₂) vektorok skaláris szorzata?",
+   "correct": "a · b = a₁b₁ + a₂b₂",
+   "wrong": [
+    "a · b = a₁b₂ + a₂b₁",
+    "a · b = a₁b₂ − a₂b₁",
+    "a · b = (a₁ + b₁)(a₂ + b₂)"
+   ],
+   "why": "Koordinátás alak. Szorzat hossza és az általuk bezárt szög koszinusza is felírható: |a| · |b| · cos φ."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a két vektor skaláris szorzatának geometriai jelentése?",
+   "correct": "a · b = |a| · |b| · cos φ",
+   "wrong": [
+    "a · b = |a| · |b| · sin φ",
+    "a · b = |a| + |b|",
+    "a · b = |a| · |b|"
+   ],
+   "why": "φ a két vektor által bezárt szög."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor merőleges két (nem nulla) vektor egymásra?",
+   "correct": "Ha skaláris szorzatuk 0",
+   "wrong": [
+    "Ha összegük 0",
+    "Ha hosszuk egyenlő",
+    "Ha koordinátáik egyenlők"
+   ],
+   "why": "cos 90° = 0, ezért a · b = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az a(3; 4) és b(−4; 3) vektorok skaláris szorzata?",
+   "correct": "0",
+   "wrong": [
+    "25",
+    "24",
+    "−24"
+   ],
+   "why": "3 · (−4) + 4 · 3 = 0, tehát merőlegesek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor kollineáris két vektor?",
+   "correct": "Ha az egyik a másiknak skalárszorosa",
+   "wrong": [
+    "Ha skaláris szorzatuk 0",
+    "Ha hosszuk egyenlő",
+    "Ha összegük nullvektor"
+   ],
+   "why": "Kollineáris vektorok koordinátái arányosak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az AB vektor, ha A(x₁; y₁) és B(x₂; y₂)?",
+   "correct": "(x₂ − x₁; y₂ − y₁)",
+   "wrong": [
+    "(x₁ − x₂; y₁ − y₂)",
+    "(x₁ + x₂; y₁ + y₂)",
+    "(x₂ + x₁; y₂ − y₁)"
+   ],
+   "why": "A végpont koordinátáiból levonjuk a kezdőpont koordinátáit."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő AB + BC (vektorok)?",
+   "correct": "AC",
+   "wrong": [
+    "CA",
+    "AB − BC",
+    "BC"
+   ],
+   "why": "Háromszög-szabály vektorok összeadására."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan számítjuk két egyenes hajlásszögét a meredekségekből (m₁ ≠ −1/m₂)?",
+   "correct": "tg φ = |(m₁ − m₂) / (1 + m₁m₂)|",
+   "wrong": [
+    "tg φ = |(m₁ + m₂) / (1 − m₁m₂)|",
+    "tg φ = (m₁ − m₂) · (1 + m₁m₂)",
+    "tg φ = |m₁ − m₂|"
+   ],
+   "why": "A tg(α − β) összegzési képletből, az α és β irányszögekből."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a parabola y = ax² + bx + c alakú egyenletéből a csúcs x koordinátája?",
+   "correct": "x = −b/(2a)",
+   "wrong": [
+    "x = b/(2a)",
+    "x = −b/a",
+    "x = −c/(2a)"
+   ],
+   "why": "A parabola szimmetriatengelye a gyökök számtani közepén átmenő függőleges egyenes."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen alakzatot ír le az |x| + |y| = 1 egyenlet?",
+   "correct": "Négyzetet, amelynek csúcsai (±1; 0) és (0; ±1)",
+   "wrong": [
+    "Kört",
+    "Négyzetet, amelynek csúcsai (±1; ±1)",
+    "Egyenest"
+   ],
+   "why": "A négy szakasz a négy síknegyedben húzódik, csúcsai (±1; 0) és (0; ±1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány metszéspontja van az y = x² parabolának és az y = x + 2 egyenesnek?",
+   "correct": "Kettő",
+   "wrong": [
+    "Egy",
+    "Nincs",
+    "Három"
+   ],
+   "why": "x² − x − 2 = 0, D = 9 > 0, gyökök 2 és −1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = 2x + 3 egyenessel párhuzamos, a P(1; 1) ponton átmenő egyenes egyenlete?",
+   "correct": "y = 2x − 1",
+   "wrong": [
+    "y = 2x + 1",
+    "y = −x/2 + 3/2",
+    "y = −2x + 3"
+   ],
+   "why": "Párhuzamos egyenes meredeksége is 2, y − 1 = 2(x − 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = 2x + 3 egyenesre merőleges, a P(1; 1) ponton átmenő egyenes egyenlete?",
+   "correct": "y = −x/2 + 3/2",
+   "wrong": [
+    "y = −2x + 3",
+    "y = x/2 + 1/2",
+    "y = −x/2 + 1"
+   ],
+   "why": "Merőleges egyenes meredeksége −1/2, y − 1 = −(x − 1)/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög-egyenlőtlenség vektorokra?",
+   "correct": "|a + b| ≤ |a| + |b|",
+   "wrong": [
+    "|a + b| = |a| + |b| mindig",
+    "|a + b| ≥ |a| + |b|",
+    "|a + b| = |a| · |b|"
+   ],
+   "why": "A háromszög-egyenlőtlenség vektorokra."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a koordinátás távolságképlet?",
+   "correct": "Az A(x₁; y₁) és B(x₂; y₂) pontokból derékszögű háromszöget szerkesztünk, befogói |x₂ − x₁| és |y₂ − y₁|, az átfogó AB, így a Pitagorasz-tétel adja az AB² = (x₂ − x₁)² + (y₂ − y₁)²-t",
+   "wrong": [
+    "Az A(x₁; y₁) és B(x₂; y₂) pontokból derékszögű háromszöget szerkesztünk, befogói x₂ − x₁ és y₂ − y₁, az átfogó AB, így AB = (x₂ − x₁) + (y₂ − y₁)",
+    "A koszinusztétel alapján AB² = x₁² + y₁² + x₂² + y₂²",
+    "A szinusztétel alapján AB = x₂ − x₁"
+   ],
+   "why": "A derékszögű háromszög befogói a két pont koordinátáinak különbségei, így a Pitagorasz-tétel adja a távolságot."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két vektor merőleges, ha skaláris szorzatuk 0?",
+   "correct": "A skaláris szorzat |a||b| cos φ, és ha ez 0, akkor cos φ = 0 (a nem nulla vektoroknál), vagyis φ = 90°",
+   "wrong": [
+    "A skaláris szorzat |a||b| sin φ, és ha ez 0, akkor φ = 90°",
+    "A skaláris szorzat |a| + |b|, és ha ez 0, akkor a két vektor ellentett",
+    "A skaláris szorzat |a||b| cos φ, és ha ez 0, akkor φ = 0°"
+   ],
+   "why": "A koszinusz akkor nulla, ha a szög 90°."
+  }
+ ]
+}

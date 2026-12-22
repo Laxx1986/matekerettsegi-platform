@@ -1,0 +1,646 @@
+{
+ "slug": "trigonometria",
+ "name": "Trigonometria",
+ "description": "Szögfüggvények, azonosságok, addíciós képletek, szinusz- és koszinusztétel, trigonometrikus egyenletek.",
+ "sort": 7,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk a hegyesszög szinuszát derékszögű háromszögben?",
+   "correct": "Szemközti befogó / átfogó",
+   "wrong": [
+    "Melletti befogó / átfogó",
+    "Szemközti befogó / melletti befogó",
+    "Átfogó / szemközti befogó"
+   ],
+   "why": "sin α = a / c, ahol a az α-val szemközti befogó, c az átfogó."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk a hegyesszög koszinuszát derékszögű háromszögben?",
+   "correct": "Melletti befogó / átfogó",
+   "wrong": [
+    "Szemközti befogó / átfogó",
+    "Melletti befogó / szemközti befogó",
+    "Átfogó / melletti befogó"
+   ],
+   "why": "cos α = b / c, ahol b az α melletti befogó."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk a hegyesszög tangensét derékszögű háromszögben?",
+   "correct": "Szemközti befogó / melletti befogó",
+   "wrong": [
+    "Melletti befogó / szemközti befogó",
+    "Szemközti befogó / átfogó",
+    "Átfogó / melletti befogó"
+   ],
+   "why": "tg α = a / b = sin α / cos α."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk tetszőleges α szög szinuszát az egységkörön?",
+   "correct": "Az α szöghöz tartozó pont y koordinátája",
+   "wrong": [
+    "Az α szöghöz tartozó pont x koordinátája",
+    "Az α szöghöz tartozó pont távolsága az origótól",
+    "Az y/x hányados"
+   ],
+   "why": "Az egységkör P pontja (cos α; sin α) koordinátájú."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk tetszőleges α szög koszinuszát az egységkörön?",
+   "correct": "Az α szöghöz tartozó pont x koordinátája",
+   "wrong": [
+    "Az α szöghöz tartozó pont y koordinátája",
+    "Az α szöghöz tartozó pont távolsága az origótól",
+    "Az x/y hányados"
+   ],
+   "why": "Az egységkör P pontja (cos α; sin α) koordinátájú."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hány radián a 180°?",
+   "correct": "π",
+   "wrong": [
+    "2π",
+    "π/2",
+    "180"
+   ],
+   "why": "Egy teljes kör 2π radián, ezért a félkör π radián."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány fok az 1 radián (közelítőleg)?",
+   "correct": "57,3°",
+   "wrong": [
+    "90°",
+    "180°",
+    "3,14°"
+   ],
+   "why": "180° / π ≈ 57,3°."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 30°?",
+   "correct": "1/2",
+   "wrong": [
+    "√3/2",
+    "√2/2",
+    "1"
+   ],
+   "why": "sin 30° = sin(π/6) = 1/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 60°?",
+   "correct": "1/2",
+   "wrong": [
+    "√3/2",
+    "√2/2",
+    "0"
+   ],
+   "why": "cos 60° = cos(π/3) = 1/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 45°?",
+   "correct": "√2/2",
+   "wrong": [
+    "1/2",
+    "√3/2",
+    "1"
+   ],
+   "why": "sin 45° = cos 45° = √2/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 30°?",
+   "correct": "√3/2",
+   "wrong": [
+    "1/2",
+    "√2/2",
+    "√3/3"
+   ],
+   "why": "cos 30° = sin 60° = √3/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi tg 45°?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "√3",
+    "√3/3"
+   ],
+   "why": "tg 45° = sin 45° / cos 45° = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi tg 60°?",
+   "correct": "√3",
+   "wrong": [
+    "√3/3",
+    "1",
+    "1/2"
+   ],
+   "why": "tg 60° = sin 60° / cos 60° = (√3/2) / (1/2) = √3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a trigonometrikus Pitagorasz-tétel?",
+   "correct": "sin² α + cos² α = 1",
+   "wrong": [
+    "sin α + cos α = 1",
+    "sin² α − cos² α = 1",
+    "tg² α + ctg² α = 1"
+   ],
+   "why": "Az egységkör pontja kielégíti az x² + y² = 1 egyenletet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a sin² α + cos² α = 1 azonosság?",
+   "correct": "Az egységkör P(cos α; sin α) pontja eleget tesz az x² + y² = 1 egyenletnek (Pitagorasz-tétel az origóval alkotott derékszögű háromszögben)",
+   "wrong": [
+    "A P(cos α; sin α) pont eleget tesz az x + y = 1 egyenletnek",
+    "A tg α = sin α / cos α definícióból, mindkét oldal négyzetre emelésével",
+    "A sin 2α = 2 sin α cos α képletből, α = 0-t helyettesítve"
+   ],
+   "why": "Az egységkör sugara 1, ezért a pont koordinátáinak négyzetösszege 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő 1 + tg² α, ha cos α ≠ 0?",
+   "correct": "1 / cos² α",
+   "wrong": [
+    "1 / sin² α",
+    "1 / cos α",
+    "cos² α"
+   ],
+   "why": "A sin² α + cos² α = 1 azonosságot cos² α-val osztva kapjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(π/2 − α)?",
+   "correct": "cos α",
+   "wrong": [
+    "sin α",
+    "−cos α",
+    "−sin α"
+   ],
+   "why": "A kiegészítő szögek szinusza és koszinusza egymással egyenlő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(π − α)?",
+   "correct": "sin α",
+   "wrong": [
+    "−sin α",
+    "cos α",
+    "−cos α"
+   ],
+   "why": "A pótszög szinusza megegyezik az eredeti szög szinuszával."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos(π − α)?",
+   "correct": "−cos α",
+   "wrong": [
+    "cos α",
+    "sin α",
+    "−sin α"
+   ],
+   "why": "A cos α az x koordináta, ami az y tengelyre tükrözve előjelet vált."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(−α)?",
+   "correct": "−sin α",
+   "wrong": [
+    "sin α",
+    "cos α",
+    "−cos α"
+   ],
+   "why": "A szinusz páratlan függvény."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos(−α)?",
+   "correct": "cos α",
+   "wrong": [
+    "−cos α",
+    "sin α",
+    "−sin α"
+   ],
+   "why": "A koszinusz páros függvény."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(α + π)?",
+   "correct": "−sin α",
+   "wrong": [
+    "sin α",
+    "cos α",
+    "−cos α"
+   ],
+   "why": "Fél kör elforgatás a pontot az origóra tükrözi, mindkét koordináta ellentettjére változik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(α + β)?",
+   "correct": "sin α cos β + cos α sin β",
+   "wrong": [
+    "sin α cos β − cos α sin β",
+    "sin α sin β + cos α cos β",
+    "cos α cos β − sin α sin β"
+   ],
+   "why": "Az összegzési képlet szinuszra."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin(α − β)?",
+   "correct": "sin α cos β − cos α sin β",
+   "wrong": [
+    "sin α cos β + cos α sin β",
+    "cos α cos β + sin α sin β",
+    "sin α sin β − cos α cos β"
+   ],
+   "why": "A β-t −β-ra cserélve, a páros/páratlan tulajdonságokat felhasználva adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos(α + β)?",
+   "correct": "cos α cos β − sin α sin β",
+   "wrong": [
+    "cos α cos β + sin α sin β",
+    "sin α cos β + cos α sin β",
+    "sin α cos β − cos α sin β"
+   ],
+   "why": "Az összegzési képlet koszinuszra: az előjel a szinuszos szorzat előtt mínusz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos(α − β)?",
+   "correct": "cos α cos β + sin α sin β",
+   "wrong": [
+    "cos α cos β − sin α sin β",
+    "sin α cos β − cos α sin β",
+    "sin α cos β + cos α sin β"
+   ],
+   "why": "A különbségi képlet koszinuszra: az előjel plusz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő tg(α + β)?",
+   "correct": "(tg α + tg β) / (1 − tg α · tg β)",
+   "wrong": [
+    "(tg α + tg β) / (1 + tg α · tg β)",
+    "(tg α − tg β) / (1 + tg α · tg β)",
+    "tg α + tg β"
+   ],
+   "why": "A szinusz és koszinusz összegzési képleteit osztjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin 2α?",
+   "correct": "2 sin α cos α",
+   "wrong": [
+    "sin² α − cos² α",
+    "2 sin α",
+    "sin α + cos α"
+   ],
+   "why": "Az összegzési képletben β = α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos 2α (három alak közül az egyik)?",
+   "correct": "cos² α − sin² α",
+   "wrong": [
+    "sin² α − cos² α",
+    "2 cos α − 1",
+    "1 + 2 sin² α"
+   ],
+   "why": "cos 2α = cos² α − sin² α = 2 cos² α − 1 = 1 − 2 sin² α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos 2α, ha csak a cos α ismert?",
+   "correct": "2 cos² α − 1",
+   "wrong": [
+    "1 − 2 cos² α",
+    "2 cos α − 1",
+    "cos² α + 1"
+   ],
+   "why": "A cos 2α = cos² α − sin² α képletben sin² α = 1 − cos² α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin² α?",
+   "correct": "(1 − cos 2α) / 2",
+   "wrong": [
+    "(1 + cos 2α) / 2",
+    "1 − cos 2α",
+    "(1 − cos α) / 2"
+   ],
+   "why": "A cos 2α = 1 − 2 sin² α képletből rendezéssel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos² α?",
+   "correct": "(1 + cos 2α) / 2",
+   "wrong": [
+    "(1 − cos 2α) / 2",
+    "1 + cos 2α",
+    "(1 + cos α) / 2"
+   ],
+   "why": "A cos 2α = 2 cos² α − 1 képletből rendezéssel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin α + sin β?",
+   "correct": "2 sin((α + β)/2) cos((α − β)/2)",
+   "wrong": [
+    "2 sin((α − β)/2) cos((α + β)/2)",
+    "2 cos((α + β)/2) cos((α − β)/2)",
+    "sin((α + β)/2) cos((α − β)/2)"
+   ],
+   "why": "Az összegzési képletek összeadásából adódó szorzattá alakítás."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos α + cos β?",
+   "correct": "2 cos((α + β)/2) cos((α − β)/2)",
+   "wrong": [
+    "2 sin((α + β)/2) sin((α − β)/2)",
+    "2 cos((α + β)/2) sin((α − β)/2)",
+    "cos((α + β)/2) cos((α − β)/2)"
+   ],
+   "why": "A koszinusz összegzési képleteinek összeadásából adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a sin 2α = 2 sin α cos α képletet?",
+   "correct": "A sin(α + β) összegzési képletben β = α-t helyettesítünk: sin 2α = sin α cos α + cos α sin α",
+   "wrong": [
+    "A cos(α + β) összegzési képletben β = α-t helyettesítünk: sin 2α = cos α cos α − sin α sin α",
+    "A sin(α − β) összegzési képletben β = α-t helyettesítünk: sin 2α = sin α cos α − cos α sin α",
+    "A sin² α + cos² α = 1 azonosságból négyzetgyökvonással"
+   ],
+   "why": "A sin(α + β) képletben a két tag megegyezik, így összeadva 2 sin α cos α-t kapunk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a szinusztétel?",
+   "correct": "a / sin α = b / sin β = c / sin γ = 2R",
+   "wrong": [
+    "a / cos α = b / cos β = c / cos γ = 2R",
+    "a · sin α = b · sin β = c · sin γ",
+    "a / sin α = b / sin β = c / sin γ = R"
+   ],
+   "why": "A háromszög oldalainak és a szemközti szögek szinuszainak hányadosa állandó, egyenlő a körülírt kör átmérőjével."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a koszinusztétel az a oldalra?",
+   "correct": "a² = b² + c² − 2bc · cos α",
+   "wrong": [
+    "a² = b² + c² + 2bc · cos α",
+    "a² = b² + c² − bc · cos α",
+    "a = b + c − 2 · cos α"
+   ],
+   "why": "Derékszögnél cos 90° = 0, és a tétel a Pitagorasz-tételbe megy át."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a koszinusztételt?",
+   "correct": "A háromszög C csúcsból a B oldalra bocsátott magassága alapján: a² = (b sin α)² + (c − b cos α)² = b² + c² − 2bc cos α",
+   "wrong": [
+    "A háromszög magassága alapján: a² = (b sin α)² + (c + b cos α)² = b² + c² + 2bc cos α",
+    "A szinusztételből négyzetre emeléssel és összeadással",
+    "A háromszög területképletéből, a T = ½ · b · c · sin α helyettesítésével"
+   ],
+   "why": "A derékszögű háromszög Pitagorasz-tételét alkalmazzuk a magasság által kialakított két háromszögre."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög oldalai 5, 7, 8. Mekkora a 7 cm-es oldallal szemközti szög koszinusza?",
+   "correct": "1/2",
+   "wrong": [
+    "1/7",
+    "11/14",
+    "−1/2"
+   ],
+   "why": "cos β = (5² + 8² − 7²) / (2 · 5 · 8) = 40/80 = 1/2, tehát β = 60°."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a háromszög területe a két oldalból és a közbezárt szögből?",
+   "correct": "T = ½ · a · b · sin γ",
+   "wrong": [
+    "T = ½ · a · b · cos γ",
+    "T = a · b · sin γ",
+    "T = ½ · (a + b) · sin γ"
+   ],
+   "why": "Az m = b · sin γ magasság alapján T = ½ · a · m."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a Héron-képlet?",
+   "correct": "T = √(s(s − a)(s − b)(s − c)), ahol s a kerület fele",
+   "wrong": [
+    "T = √(s(s + a)(s + b)(s + c)), ahol s a kerület fele",
+    "T = s · (s − a)(s − b)(s − c)",
+    "T = √((s − a)(s − b)(s − c))"
+   ],
+   "why": "A háromszög területe az oldalakból közvetlenül kiszámolható."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a háromszög körülírt körének sugara az oldalakból és a területből?",
+   "correct": "R = abc / (4T)",
+   "wrong": [
+    "R = abc / (2T)",
+    "R = 4T / abc",
+    "R = T / s"
+   ],
+   "why": "Az 5, 7, 8 oldalú háromszögre T = 10√3, R = 280 / (40√3) = 7/√3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a háromszög beírt körének sugara?",
+   "correct": "r = T / s",
+   "wrong": [
+    "r = T / R",
+    "r = 2T / s",
+    "r = s / T"
+   ],
+   "why": "T = r · s, ahol s a kerület fele."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π) intervallumon: sin x = 1/2.",
+   "correct": "x = π/6 vagy x = 5π/6",
+   "wrong": [
+    "x = π/6",
+    "x = π/3 vagy x = 2π/3",
+    "x = π/6 vagy x = 7π/6"
+   ],
+   "why": "A szinusz pozitív az első és második negyedben, a két megoldás π/6 és π − π/6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π) intervallumon: cos x = 1/2.",
+   "correct": "x = π/3 vagy x = 5π/3",
+   "wrong": [
+    "x = π/3 vagy x = 2π/3",
+    "x = π/6 vagy x = 11π/6",
+    "x = π/3"
+   ],
+   "why": "A koszinusz pozitív az első és negyedik negyedben: π/3 és 2π − π/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az általános megoldása a sin x = sin α egyenletnek?",
+   "correct": "x = α + 2kπ vagy x = π − α + 2kπ (k egész)",
+   "wrong": [
+    "x = α + kπ (k egész)",
+    "x = α + 2kπ vagy x = −α + 2kπ (k egész)",
+    "x = ±α + kπ (k egész)"
+   ],
+   "why": "A szinusz értékét két szög veszi fel egy teljes körben."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az általános megoldása a cos x = cos α egyenletnek?",
+   "correct": "x = α + 2kπ vagy x = −α + 2kπ (k egész)",
+   "wrong": [
+    "x = α + 2kπ vagy x = π − α + 2kπ (k egész)",
+    "x = α + kπ (k egész)",
+    "x = ±α + kπ (k egész)"
+   ],
+   "why": "A koszinusz értékét α és −α veszi fel egy teljes körben."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az általános megoldása a tg x = tg α egyenletnek?",
+   "correct": "x = α + kπ (k egész)",
+   "wrong": [
+    "x = α + 2kπ (k egész)",
+    "x = α + 2kπ vagy x = π − α + 2kπ (k egész)",
+    "x = ±α + kπ (k egész)"
+   ],
+   "why": "A tangens π szerint periodikus."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π) intervallumon: sin x = cos x.",
+   "correct": "x = π/4 vagy x = 5π/4",
+   "wrong": [
+    "x = π/4",
+    "x = π/4 vagy x = 3π/4",
+    "x = π/2 vagy x = 3π/2"
+   ],
+   "why": "Ha cos x ≠ 0, akkor tg x = 1, innen x = π/4 + kπ."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π) intervallumon: 2 sin² x − sin x − 1 = 0.",
+   "correct": "x = π/2 vagy x = 7π/6 vagy x = 11π/6",
+   "wrong": [
+    "x = π/2",
+    "x = π/6 vagy x = 5π/6",
+    "x = π/2 vagy x = 3π/2"
+   ],
+   "why": "Legyen y = sin x: 2y² − y − 1 = 0, y = 1 vagy y = −1/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a periódusa az y = sin 3x függvénynek?",
+   "correct": "2π/3",
+   "wrong": [
+    "6π",
+    "π/3",
+    "3π"
+   ],
+   "why": "A 3x argumentum 2π-t akkor fut be, ha x 2π/3-mal változik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = 2 sin(x − π/3) + 1 függvény értékkészlete?",
+   "correct": "[−1; 3]",
+   "wrong": [
+    "[−2; 2]",
+    "[0; 2]",
+    "[−1; 1]"
+   ],
+   "why": "A szinusz értékkészlete [−1; 1], 2-vel szorozva [−2; 2], 1-gyel eltolva [−1; 3]."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 15°?",
+   "correct": "(√6 − √2) / 4",
+   "wrong": [
+    "(√6 + √2) / 4",
+    "(√3 − 1) / 2",
+    "(√2 − 1) / 2"
+   ],
+   "why": "sin(45° − 30°) = sin 45° cos 30° − cos 45° sin 30° = (√6 − √2) / 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 75°?",
+   "correct": "(√6 − √2) / 4",
+   "wrong": [
+    "(√6 + √2) / 4",
+    "(√3 − 1) / 2",
+    "(√2 − 1) / 4"
+   ],
+   "why": "cos 75° = sin 15° = (√6 − √2) / 4."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan értelmezzük a szögfüggvényeket negatív és 90°-nál nagyobb szögekre?",
+   "correct": "Az egységkör pontjának koordinátáin keresztül",
+   "wrong": [
+    "A derékszögű háromszög oldalaival, ha a szög nagyobb 90°-nál is",
+    "Csak periodikusan, 0°–90° között",
+    "Nem értelmezhetők"
+   ],
+   "why": "Az egységkör segítségével az egész valós számegyenesre kiterjesztjük."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az arkusz szinusz (arcsin) definíciója?",
+   "correct": "Az a [−π/2; π/2] intervallumbeli szög, amelynek szinusza az adott érték",
+   "wrong": [
+    "Az a [0; π] intervallumbeli szög, amelynek szinusza az adott érték",
+    "Az a szög, amelynek koszinusza az adott érték",
+    "A szinusz reciproka"
+   ],
+   "why": "A főérték egyértelművé teszi az inverz függvényt."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a tangens kétszeres szögre, ha cos 2α ≠ 0?",
+   "correct": "tg 2α = 2 tg α / (1 − tg² α)",
+   "wrong": [
+    "tg 2α = 2 tg α / (1 + tg² α)",
+    "tg 2α = 2 tg α",
+    "tg 2α = (1 − tg² α) / 2 tg α"
+   ],
+   "why": "A tg(α + β) képletből β = α-val."
+  },
+  {
+   "kind": "keplet",
+   "q": "A koszinusz-függvény melyik szakaszon szigorúan monoton csökkenő?",
+   "correct": "[0; π]",
+   "wrong": [
+    "[0; π/2]",
+    "[−π/2; π/2]",
+    "[π; 2π]"
+   ],
+   "why": "A koszinusz értéke 0-tól π-ig 1-ről −1-re csökken."
+  }
+ ]
+}

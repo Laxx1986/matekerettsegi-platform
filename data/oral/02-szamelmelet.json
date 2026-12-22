@@ -1,0 +1,756 @@
+{
+ "slug": "szamelmelet",
+ "name": "Számelmélet",
+ "description": "Oszthatóság, prímszámok, legnagyobb közös osztó, számrendszerek, kongruencia.",
+ "sort": 2,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy az a egész szám osztója a b egész számnak (a | b)?",
+   "correct": "Van olyan c egész szám, amelyre b = a · c",
+   "wrong": [
+    "Van olyan c egész szám, amelyre a = b · c",
+    "Van olyan c egész szám, amelyre b = a + c",
+    "Van olyan c pozitív egész szám, amelyre a = b + c"
+   ],
+   "why": "Az a | b jelentése: b az a egész számú többszöröse. Például 3 | 12, mert 12 = 3 · 4."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik szám minden egész szám többszöröse, illetve melyik szám osztója minden egész számnak?",
+   "correct": "A 0 minden egész szám többszöröse, az 1 osztója minden egész számnak",
+   "wrong": [
+    "Az 1 minden egész szám többszöröse, a 0 osztója minden egész számnak",
+    "A 0 minden egész szám osztója, az 1 többszöröse minden egész számnak",
+    "Az 1 minden egész szám osztója és többszöröse is"
+   ],
+   "why": "Mivel 0 = a · 0 minden a-ra, a 0 minden egész szám többszöröse. A 0 viszont nem osztója semmilyen nem nulla számnak."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk prímszámnak?",
+   "correct": "Olyan 1-nél nagyobb egész számot, amelynek pontosan két pozitív osztója van: az 1 és önmaga",
+   "wrong": [
+    "Olyan 1-nél nagyobb egész számot, amelynek pontosan három pozitív osztója van",
+    "Olyan pozitív egész számot, amelynek csak az 1 az osztója",
+    "Olyan páratlan számot, amely csak önmagával osztható"
+   ],
+   "why": "A 2 az egyetlen páros prím. Az 1 nem prím, mert csak egy pozitív osztója van."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik állítás igaz az 1-es számra?",
+   "correct": "Nem prím és nem összetett szám",
+   "wrong": [
+    "Prímszám",
+    "Összetett szám",
+    "Prímszám is és összetett szám is"
+   ],
+   "why": "Az 1-nek egyetlen pozitív osztója van, ezért nem prím. Az összetett szám legalább három osztójú, ezért az 1 nem összetett."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számelmélet alaptétele?",
+   "correct": "Minden 1-nél nagyobb egész szám a tényezők sorrendjétől eltekintve egyértelműen felírható prímszámok szorzataként",
+   "wrong": [
+    "Minden 1-nél nagyobb egész szám felírható két prímszám szorzataként",
+    "Minden páros szám felírható két prímszám összegeként",
+    "Minden 1-nél nagyobb egész szám felírható prímszámok szorzataként, de a felbontás nem egyértelmű"
+   ],
+   "why": "A tétel két részből áll: a felbontás létezik, és a sorrendtől eltekintve egyértelmű."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha n = p₁^a₁ · p₂^a₂ · … · pₖ^aₖ a prímtényezős felbontás, hány pozitív osztója van n-nek?",
+   "correct": "(a₁ + 1)(a₂ + 1)…(aₖ + 1)",
+   "wrong": [
+    "a₁ · a₂ · … · aₖ",
+    "a₁ + a₂ + … + aₖ + 1",
+    "(a₁ − 1)(a₂ − 1)…(aₖ − 1)"
+   ],
+   "why": "Egy osztóban minden pᵢ kitevője 0 és aᵢ között lehet, ez aᵢ + 1 lehetőség, a választások függetlenek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív osztója van a 360-nak?",
+   "correct": "24",
+   "wrong": [
+    "18",
+    "30",
+    "12"
+   ],
+   "why": "360 = 2³ · 3² · 5, ezért az osztók száma (3 + 1)(2 + 1)(1 + 1) = 24."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 28 pozitív osztóinak összege?",
+   "correct": "56",
+   "wrong": [
+    "28",
+    "42",
+    "60"
+   ],
+   "why": "A 28 osztói: 1, 2, 4, 7, 14, 28. Ezek összege 56, ami kétszerese 28-nak, ezért a 28 tökéletes szám."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk tökéletes számnak?",
+   "correct": "Olyan pozitív egész számot, amely egyenlő a nála kisebb pozitív osztóinak összegével",
+   "wrong": [
+    "Olyan pozitív egész számot, amely egyenlő az összes pozitív osztójának összegével",
+    "Olyan pozitív egész számot, amelynek pontosan két osztója van",
+    "Olyan pozitív egész számot, amely négyzetszám"
+   ],
+   "why": "A 6 = 1 + 2 + 3 és a 28 = 1 + 2 + 4 + 7 + 14 tökéletes szám."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk két egész szám legnagyobb közös osztójának?",
+   "correct": "A közös pozitív osztóik közül a legnagyobbat",
+   "wrong": [
+    "A közös többszöröseik közül a legkisebbet",
+    "Az osztóik összegét",
+    "A két szám szorzatának egy osztóját"
+   ],
+   "why": "A legnagyobb közös osztó jele lnko(a; b) vagy (a; b)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk két pozitív egész szám legkisebb közös többszörösének?",
+   "correct": "A közös pozitív többszöröseik közül a legkisebbet",
+   "wrong": [
+    "A közös osztóik közül a legnagyobbat",
+    "A két szám szorzatát",
+    "A két szám összegét"
+   ],
+   "why": "A legkisebb közös többszörös jele lkkt(a; b) vagy [a; b]."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az összefüggés két pozitív egész szám legnagyobb közös osztója, legkisebb közös többszöröse és szorzata között?",
+   "correct": "lnko(a; b) · lkkt(a; b) = a · b",
+   "wrong": [
+    "lnko(a; b) + lkkt(a; b) = a + b",
+    "lnko(a; b) · lkkt(a; b) = a + b",
+    "lkkt(a; b) = lnko(a; b) · a · b"
+   ],
+   "why": "A prímtényezős felbontásban az lnko a kisebb, az lkkt a nagyobb kitevőt veszi, így a kitevők összege a két szám kitevőinek összege."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 84 és a 126 legnagyobb közös osztója, illetve legkisebb közös többszöröse?",
+   "correct": "lnko = 42, lkkt = 252",
+   "wrong": [
+    "lnko = 21, lkkt = 504",
+    "lnko = 42, lkkt = 504",
+    "lnko = 21, lkkt = 252"
+   ],
+   "why": "84 = 2² · 3 · 7 és 126 = 2 · 3² · 7. Az lnko 2 · 3 · 7 = 42, az lkkt 2² · 3² · 7 = 252, és 42 · 252 = 84 · 126."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk két egész számot relatív prímnek?",
+   "correct": "Ha legnagyobb közös osztójuk 1",
+   "wrong": [
+    "Ha mindkettő prímszám",
+    "Ha legkisebb közös többszörösük 1",
+    "Ha egyiknek sincs osztója"
+   ],
+   "why": "Relatív prím számok nem feltétlenül prímek, például a 8 és a 15 relatív prímek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az euklideszi algoritmus alapja?",
+   "correct": "lnko(a; b) = lnko(b; r), ahol r az a-nak b-vel való osztási maradéka",
+   "wrong": [
+    "lnko(a; b) = lnko(a; r), ahol r az a-nak b-vel való osztási maradéka",
+    "lnko(a; b) = lnko(b; q), ahol q az a-nak b-vel való osztási hányadosa",
+    "lnko(a; b) = lnko(a + b; r), ahol r az a-nak b-vel való osztási maradéka"
+   ],
+   "why": "Az a = b · q + r felbontásból következik, hogy a és b közös osztói megegyeznek b és r közös osztóival."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lnko(1071; 462) az euklideszi algoritmussal?",
+   "correct": "21",
+   "wrong": [
+    "42",
+    "7",
+    "3"
+   ],
+   "why": "1071 = 2 · 462 + 147, 462 = 3 · 147 + 21, 147 = 7 · 21. Az utolsó nem nulla maradék 21."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Miért igaz, hogy a = b · q + r esetén lnko(a; b) = lnko(b; r)?",
+   "correct": "Mert minden közös osztó d-re d | a és d | b esetén d | r = a − b · q, és ha d | b és d | r, akkor d | a = b · q + r",
+   "wrong": [
+    "Mert minden közös osztó d-re d | a és d | b esetén d | r = a + b · q, és ha d | b és d | r, akkor d | a = b · q − r",
+    "Mert d | a és d | b esetén d | r = a · b · q, és ha d | b és d | r, akkor d | a",
+    "Mert d | a és d | b esetén d | q, ezért d | r"
+   ],
+   "why": "A két pár közös osztói ugyanazok, ezért legnagyobb elemük is megegyezik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az osztóság tranzitivitására?",
+   "correct": "Ha a | b és b | c, akkor a | c",
+   "wrong": [
+    "Ha a | b és a | c, akkor b | c",
+    "Ha a | c és b | c, akkor a | b",
+    "Ha a | b és b | c, akkor c | a"
+   ],
+   "why": "Ha b = a · k és c = b · m, akkor c = a · (k · m), tehát a | c."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz akkor, ha a | b és a | c?",
+   "correct": "a | (b + c) és a | (b − c)",
+   "wrong": [
+    "a | (b · c), de a b + c nem feltétlenül osztható a-val",
+    "b | c",
+    "a | (b + c), de a b − c nem feltétlenül osztható a-val"
+   ],
+   "why": "Ha b = a · k és c = a · m, akkor b ± c = a · (k ± m)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 3-mal való oszthatóság szabálya?",
+   "correct": "A szám osztható 3-mal, ha a számjegyeinek összege osztható 3-mal",
+   "wrong": [
+    "A szám osztható 3-mal, ha az utolsó számjegye osztható 3-mal",
+    "A szám osztható 3-mal, ha az utolsó két számjegyéből alkotott szám osztható 3-mal",
+    "A szám osztható 3-mal, ha a számjegyei váltakozó előjellel vett összege osztható 3-mal"
+   ],
+   "why": "A 10 minden hatványa 1 maradékot ad 3-mal osztva, ezért a szám és a számjegyösszeg azonos maradékot ad."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 9-cel való oszthatóság szabálya?",
+   "correct": "A szám osztható 9-cel, ha a számjegyeinek összege osztható 9-cel",
+   "wrong": [
+    "A szám osztható 9-cel, ha a számjegyeinek összege osztható 3-mal",
+    "A szám osztható 9-cel, ha az utolsó számjegye 0 vagy 9",
+    "A szám osztható 9-cel, ha a számjegyei váltakozó előjellel vett összege osztható 9-cel"
+   ],
+   "why": "A 10 minden hatványa 1 maradékot ad 9-cel osztva, ezért a szám 9-es maradéka a számjegyösszeg maradéka."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 11-gyel való oszthatóság szabálya?",
+   "correct": "A szám osztható 11-gyel, ha számjegyeinek váltakozó előjelű összege osztható 11-gyel",
+   "wrong": [
+    "A szám osztható 11-gyel, ha számjegyeinek összege osztható 11-gyel",
+    "A szám osztható 11-gyel, ha az utolsó két számjegyéből alkotott szám osztható 11-gyel",
+    "A szám osztható 11-gyel, ha az utolsó számjegye 1"
+   ],
+   "why": "A 10 ≡ −1 (mod 11), ezért a 10 hatványai váltakozva 1 és −1 maradékot adnak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 4-gyel való oszthatóság szabálya?",
+   "correct": "A szám osztható 4-gyel, ha az utolsó két számjegyéből alkotott szám osztható 4-gyel",
+   "wrong": [
+    "A szám osztható 4-gyel, ha az utolsó számjegye osztható 4-gyel",
+    "A szám osztható 4-gyel, ha az utolsó három számjegyéből alkotott szám osztható 4-gyel",
+    "A szám osztható 4-gyel, ha a számjegyeinek összege osztható 4-gyel"
+   ],
+   "why": "A 100 osztható 4-gyel, ezért csak az utolsó két számjegy számít."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 8-cal való oszthatóság szabálya?",
+   "correct": "A szám osztható 8-cal, ha az utolsó három számjegyéből alkotott szám osztható 8-cal",
+   "wrong": [
+    "A szám osztható 8-cal, ha az utolsó két számjegyéből alkotott szám osztható 8-cal",
+    "A szám osztható 8-cal, ha az utolsó számjegye osztható 8-cal",
+    "A szám osztható 8-cal, ha a számjegyeinek összege osztható 8-cal"
+   ],
+   "why": "A 1000 osztható 8-cal, ezért az utolsó három számjegy dönt."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor osztható egy szám 6-tal?",
+   "correct": "Ha páros és osztható 3-mal",
+   "wrong": [
+    "Ha páros vagy osztható 3-mal",
+    "Ha osztható 2-vel és 4-gyel",
+    "Ha a számjegyeinek összege osztható 6-tal"
+   ],
+   "why": "A 6 = 2 · 3 és az 2, 3 relatív prímek, ezért a két oszthatóság együtt szükséges és elégséges."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a maradékos osztás tétele?",
+   "correct": "Minden a egész és b pozitív egész esetén egyértelműen létezik q és r egész, hogy a = b · q + r és 0 ≤ r < b",
+   "wrong": [
+    "Minden a egész és b pozitív egész esetén létezik q és r egész, hogy a = b · q + r és 0 < r ≤ b",
+    "Minden a és b pozitív egész esetén létezik q és r egész, hogy a = b · q + r és r < 0",
+    "Minden a és b pozitív egész esetén a = b · q, ha r = 0, különben nem írható fel"
+   ],
+   "why": "A maradék nemnegatív és kisebb az osztónál, a hányados és a maradék egyértelmű."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor mondjuk, hogy a ≡ b (mod m)?",
+   "correct": "Ha m | (a − b)",
+   "wrong": [
+    "Ha m | (a + b)",
+    "Ha a − b = m",
+    "Ha a · b osztható m-mel"
+   ],
+   "why": "Két szám pontosan akkor kongruens m-mel, ha m-mel osztva ugyanazt a maradékot adják."
+  },
+  {
+   "kind": "tetel",
+   "q": "Két páratlan szám összege milyen paritású?",
+   "correct": "Páros",
+   "wrong": [
+    "Páratlan",
+    "Páros vagy páratlan, a számoktól függően",
+    "Mindig osztható 4-gyel"
+   ],
+   "why": "(2k + 1) + (2m + 1) = 2(k + m + 1) páros."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Mi bizonyítja, hogy három egymást követő egész szám szorzata osztható 6-tal?",
+   "correct": "Három egymást követő szám között van páros, és van 3-mal osztható, a 2 és a 3 relatív prím, ezért a szorzat osztható 6-tal",
+   "wrong": [
+    "Három egymást követő szám között van páros és van 4-gyel osztható, ezért a szorzat osztható 6-tal",
+    "Három egymást követő szám összege osztható 6-tal, ezért a szorzat is",
+    "Három egymást követő szám között van 6-tal osztható, ezért a szorzat is"
+   ],
+   "why": "Mivel a szorzatban van páros tényező és 3-mal osztható tényező is, a szorzat osztható 2-vel és 3-mal. Relatív prím osztók szorzata is osztja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Két egymást követő egész szám legnagyobb közös osztója mennyi?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "A kisebb szám",
+    "A nagyobb szám"
+   ],
+   "why": "Ha d | n és d | n + 1, akkor d | (n + 1) − n = 1, tehát d = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk Euklidész tételét, hogy végtelen sok prímszám van?",
+   "correct": "Tegyük fel, hogy csak p₁, …, pₙ prímek vannak. A p₁ · … · pₙ + 1 szám egyik pᵢ-vel sem osztható, ezért van új prímosztója, ellentmondás",
+   "wrong": [
+    "Tegyük fel, hogy csak p₁, …, pₙ prímek vannak. A p₁ · … · pₙ − 1 szám minden pᵢ-vel osztható, ezért nincs új prímosztója, ellentmondás",
+    "Tegyük fel, hogy csak p₁, …, pₙ prímek vannak. A p₁ + … + pₙ + 1 szám egyik pᵢ-vel sem osztható, ezért van új prímosztója, ellentmondás",
+    "Tegyük fel, hogy csak p₁, …, pₙ prímek vannak. A p₁ · … · pₙ szám összetett, ezért van új prímosztója, ellentmondás"
+   ],
+   "why": "A szorzat + 1 minden pᵢ-vel 1 maradékot ad. Ha prím, új prímet kaptunk, ha összetett, van prímosztója, amely nem lehet egyik pᵢ sem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az összetett számok legkisebb prímosztójáról szóló tétel?",
+   "correct": "Ha n összetett szám, akkor van olyan prímosztója, amely nem nagyobb √n-nél",
+   "wrong": [
+    "Ha n összetett szám, akkor van olyan prímosztója, amely nagyobb n/2-nél",
+    "Ha n összetett szám, akkor minden prímosztója nagyobb √n-nél",
+    "Ha n összetett szám, akkor van olyan prímosztója, amely pontosan √n"
+   ],
+   "why": "Ha n = a · b és 1 < a ≤ b, akkor a² ≤ n, tehát a ≤ √n, és a legkisebb prímosztó nem nagyobb ennél."
+  },
+  {
+   "kind": "keplet",
+   "q": "Elég-e a 97 prímségének eldöntéséhez a 2, 3, 5, 7 prímekkel való oszthatóságot vizsgálni?",
+   "correct": "Igen, mert √97 < 10, és a 97 egyikkel sem osztható",
+   "wrong": [
+    "Nem, a 11-gyel is meg kell vizsgálni",
+    "Igen, de csak a 2 és a 3 szükséges",
+    "Nem, minden 97-nél kisebb prímmel meg kell vizsgálni"
+   ],
+   "why": "Elég a √97 ≈ 9,85-nél nem nagyobb prímeket vizsgálni: 2, 3, 5, 7. A 97 egyikkel sem osztható, tehát prím."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az Eratoszthenész-féle szita lényege?",
+   "correct": "Egy adott határig az összetett számokat kihúzzuk a prímek többszöröseinek törlésével, a megmaradt számok a prímek",
+   "wrong": [
+    "Egy adott határig a prímeket kihúzzuk, a megmaradók az összetett számok",
+    "Egy adott határig csak a páratlan számokat tartjuk meg",
+    "Egy adott határig minden harmadik számot kihúzunk"
+   ],
+   "why": "A szita sorban a 2, 3, 5, … prímek többszöröseit húzza ki, az 1-et is."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány prímszám van 100-ig?",
+   "correct": "25",
+   "wrong": [
+    "24",
+    "26",
+    "30"
+   ],
+   "why": "100-ig a prímek: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, összesen 25."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány páros prímszám van?",
+   "correct": "Pontosan egy, a 2",
+   "wrong": [
+    "Egy sincs",
+    "Pontosan kettő, a 2 és a 4",
+    "Végtelen sok"
+   ],
+   "why": "Minden páros szám osztható 2-vel, ezért csak a 2 lehet prím a párosak közül."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk négyzetszámnak?",
+   "correct": "Egy egész szám négyzetét",
+   "wrong": [
+    "Egy páros szám négyzetét",
+    "Két egymást követő prím szorzatát",
+    "Egy szám kétszeresét"
+   ],
+   "why": "Négyzetszám például a 49 = 7²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik tulajdonsága jellemző a négyzetszámokra az osztók számát illetően?",
+   "correct": "Osztóik száma páratlan",
+   "wrong": [
+    "Osztóik száma páros",
+    "Osztóik száma mindig 3",
+    "Osztóik száma mindig prím"
+   ],
+   "why": "A négyzetszámban minden prím kitevője páros, így (a + 1) tényezők páratlanok, szorzatuk is páratlan."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az n! végződő nullái számának képlete?",
+   "correct": "⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …",
+   "wrong": [
+    "⌊n/2⌋ + ⌊n/4⌋ + ⌊n/8⌋ + …",
+    "⌊n/10⌋ + ⌊n/100⌋ + …",
+    "⌊n/5⌋ · ⌊n/25⌋ · …"
+   ],
+   "why": "A nullák számát az 5 kitevője határozza meg a felbontásban, mert a 2 többször előfordul. Ez Legendre képlete."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány nullára végződik a 100! szám?",
+   "correct": "24",
+   "wrong": [
+    "20",
+    "25",
+    "22"
+   ],
+   "why": "⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 45 kettes számrendszerbeli alakja?",
+   "correct": "101101",
+   "wrong": [
+    "100101",
+    "101011",
+    "110101"
+   ],
+   "why": "45 = 32 + 8 + 4 + 1 = 2⁵ + 2³ + 2² + 2⁰, ezért 101101."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 37 kettes számrendszerbeli alakja?",
+   "correct": "100101",
+   "wrong": [
+    "101001",
+    "100011",
+    "110001"
+   ],
+   "why": "37 = 32 + 4 + 1 = 2⁵ + 2² + 2⁰, ezért 100101."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent a bₙ₋₁…b₁b₀ jelsorozat a g alapú számrendszerben?",
+   "correct": "bₙ₋₁ · gⁿ⁻¹ + … + b₁ · g + b₀",
+   "wrong": [
+    "bₙ₋₁ · n + … + b₁ · 2 + b₀",
+    "bₙ₋₁ + … + b₁ + b₀",
+    "bₙ₋₁ · g + … + b₁ · g + b₀"
+   ],
+   "why": "A számjegyek helyi értéke az alap hatványa, a legkisebb helyi érték a g⁰ = 1."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik racionális szám tizedes tört alakja véges, ha egyszerűsített p/q alakban írjuk fel?",
+   "correct": "Ha q prímtényezői között csak a 2 és az 5 szerepel",
+   "wrong": [
+    "Ha q prím",
+    "Ha p páros",
+    "Ha q páros"
+   ],
+   "why": "Ha q = 2^a · 5^b, akkor a tört 10 hatványa nevezőjű törtté bővíthető."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik tört tizedes alakja végtelen szakaszos?",
+   "correct": "1/7",
+   "wrong": [
+    "3/8",
+    "7/20",
+    "9/25"
+   ],
+   "why": "A 7 prímtényezője nem 2 vagy 5, a többi nevező csak 2 és 5 prímtényezőt tartalmaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít √p irracionalitásáról a tétel, ha p prímszám?",
+   "correct": "Minden p prímre √p irracionális",
+   "wrong": [
+    "Csak p = 2 esetén irracionális",
+    "Csak p > 100 esetén irracionális",
+    "Minden p prímre √p racionális"
+   ],
+   "why": "Ha √p = a/b lenne, akkor p · b² = a², így p | a, majd p | b, ami ellentmond annak, hogy az a/b tört egyszerűsített alakú."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk racionális számnak?",
+   "correct": "Olyan számot, amely felírható két egész szám hányadosaként, ahol a nevező nem 0",
+   "wrong": [
+    "Olyan számot, amelynek tizedes tört alakja véges",
+    "Olyan számot, amely felírható két prím hányadosaként",
+    "Olyan számot, amely egész szám négyzetgyöke"
+   ],
+   "why": "A racionális számok tizedes alakja véges vagy végtelen szakaszos."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan nevezzük azokat a valós számokat, amelyek tizedes tört alakja végtelen és nem szakaszos?",
+   "correct": "Irracionális számok",
+   "wrong": [
+    "Racionális számok",
+    "Egész számok",
+    "Természetes számok"
+   ],
+   "why": "Az irracionális számok nem írhatók fel két egész szám hányadosaként, például √2 és π."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan írható fel a 0,(3) szakaszos tizedes tört közönséges törtként?",
+   "correct": "1/3",
+   "wrong": [
+    "3/10",
+    "3/9,9",
+    "33/100"
+   ],
+   "why": "Ha x = 0,333…, akkor 10x − x = 3, így x = 3/9 = 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 0,2(4) szakaszos tizedes tört közönséges tört alakja?",
+   "correct": "11/45",
+   "wrong": [
+    "22/90",
+    "12/50",
+    "24/99"
+   ],
+   "why": "x = 0,2444…; 100x − 10x = 24,444… − 2,444… = 22, tehát x = 22/90 = 11/45."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mely x egész számokra igaz, hogy 17 ≡ x (mod 5)?",
+   "correct": "Pontosan azokra, amelyek 5-tel osztva 2 maradékot adnak, például 2, 7, 12, −3",
+   "wrong": [
+    "Csak az x = 2 számra",
+    "Pontosan azokra, amelyek 5-tel osztva 3 maradékot adnak, például 3, 8, 13",
+    "Pontosan azokra, amelyek 5-tel osztva 17-et adnak"
+   ],
+   "why": "A 17 öttel osztva 2 maradékot ad, ezért az x is 2 maradékot ad 5-tel osztva."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 7²⁰²⁶ utolsó számjegye?",
+   "correct": "9",
+   "wrong": [
+    "7",
+    "3",
+    "1"
+   ],
+   "why": "A 7 hatványainak utolsó számjegye 7, 9, 3, 1 sorrendben ismétlődik. A 2026 = 4 · 506 + 2, ezért a második elem, 9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen maradékot ad 7⁵⁰ 6-tal osztva?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "3",
+    "5"
+   ],
+   "why": "7 ≡ 1 (mod 6), ezért 7⁵⁰ ≡ 1⁵⁰ = 1 (mod 6)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a legnagyobb közös osztója a 0-nak és a 0-tól különböző a számnak?",
+   "correct": "|a|",
+   "wrong": [
+    "0",
+    "1",
+    "a²"
+   ],
+   "why": "Minden szám osztója a 0-nak, és a közös osztók közül a legnagyobb az |a|."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit mondhatunk két páros szám szorzatáról?",
+   "correct": "Páros, és osztható 4-gyel",
+   "wrong": [
+    "Páros, de nem feltétlenül osztható 4-gyel",
+    "Páratlan",
+    "Osztható 8-cal"
+   ],
+   "why": "(2k)(2m) = 4km, ezért osztható 4-gyel."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk egy páratlan szám négyzetének 8-cal való osztási maradékáról?",
+   "correct": "Mindig 1",
+   "wrong": [
+    "Mindig 3",
+    "Mindig 7",
+    "0 vagy 1"
+   ],
+   "why": "(2k + 1)² = 4k(k + 1) + 1, és k(k + 1) páros, ezért a szám 8-cal osztva 1 maradékot ad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk, hogy a páratlan szám négyzete 8-cal osztva 1 maradékot ad?",
+   "correct": "(2k + 1)² = 4k² + 4k + 1 = 4k(k + 1) + 1, és k(k + 1) két egymást követő szám szorzata, ezért páros, így 8 | 4k(k + 1)",
+   "wrong": [
+    "(2k + 1)² = 4k² + 1 = 4k · k + 1, és k · k páros, ezért 8 | 4k²",
+    "(2k + 1)² = 4k² + 4k + 1 = 4k(k + 1) + 1, és k(k + 1) páratlan, ezért 8 | 4k(k + 1)",
+    "(2k + 1)² = 2k² + 2k + 1 = 2k(k + 1) + 1, és k(k + 1) páros, ezért 8 | 2k(k + 1)"
+   ],
+   "why": "Két egymást követő szám szorzata páros, ezért 4k(k + 1) osztható 8-cal."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mennyi a d(n) osztószám-függvény értéke, ha n prímszám?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "n",
+    "n − 1"
+   ],
+   "why": "Egy prímnek két pozitív osztója van: 1 és önmaga."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a legkisebb pozitív összetett szám?",
+   "correct": "4",
+   "wrong": [
+    "1",
+    "6",
+    "9"
+   ],
+   "why": "Az összetett szám legalább három pozitív osztójú. A 2 és a 3 prím, a 4 osztói 1, 2, 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az első olyan pozitív egész szám, amely osztható 2, 3, 4, 5, 6, 7, 8, 9 és 10 mindegyikével?",
+   "correct": "2520",
+   "wrong": [
+    "1260",
+    "5040",
+    "720"
+   ],
+   "why": "lkkt(1; 2; …; 10) = 2³ · 3² · 5 · 7 = 2520."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív osztója van a 100-nak?",
+   "correct": "9",
+   "wrong": [
+    "10",
+    "6",
+    "8"
+   ],
+   "why": "100 = 2² · 5², tehát (2 + 1)(2 + 1) = 9 osztója van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lnko(48; 180)?",
+   "correct": "12",
+   "wrong": [
+    "6",
+    "24",
+    "36"
+   ],
+   "why": "48 = 2⁴ · 3 és 180 = 2² · 3² · 5. A közös részben 2² · 3 = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lkkt(12; 18; 30)?",
+   "correct": "180",
+   "wrong": [
+    "90",
+    "360",
+    "60"
+   ],
+   "why": "12 = 2² · 3, 18 = 2 · 3², 30 = 2 · 3 · 5. A legnagyobb kitevők: 2² · 3² · 5 = 180."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy téglalap oldalai 84 cm és 126 cm. Legfeljebb mekkora oldalú négyzetekkel lehet kirakni hézag és vágás nélkül?",
+   "correct": "42 cm",
+   "wrong": [
+    "21 cm",
+    "36 cm",
+    "84 cm"
+   ],
+   "why": "A négyzet oldala közös osztó, a legnagyobb közös osztó 42."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két busz 12, illetve 18 percenként indul egy megállóból, és most együtt indultak. Hány perc múlva indulnak legközelebb együtt?",
+   "correct": "36",
+   "wrong": [
+    "6",
+    "72",
+    "216"
+   ],
+   "why": "A közös indulások ideje a 12 és 18 közös többszöröse, a legkisebb 36."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van 1 és 100 között, amely osztható 3-mal vagy 5-tel?",
+   "correct": "47",
+   "wrong": [
+    "40",
+    "53",
+    "60"
+   ],
+   "why": "⌊100/3⌋ + ⌊100/5⌋ − ⌊100/15⌋ = 33 + 20 − 6 = 47."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az n! (n faktoriális) értelmezése pozitív egész n-re?",
+   "correct": "1 · 2 · … · n",
+   "wrong": [
+    "n · n · … · n (n darab)",
+    "1 + 2 + … + n",
+    "n · (n + 1)"
+   ],
+   "why": "A 0! definíció szerint 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Igaz-e, hogy két egymást követő egész szám négyzete közt mindig van négyzetszám?",
+   "correct": "Nem, szomszédos négyzetszámok között nincs másik négyzetszám",
+   "wrong": [
+    "Igen, mindig pontosan egy",
+    "Igen, mindig kettő",
+    "Csak páros számok esetén nincs"
+   ],
+   "why": "Ha n² < m² < (n + 1)², akkor n < m < n + 1, ami egész m-re lehetetlen."
+  }
+ ]
+}

@@ -1,0 +1,514 @@
+{
+ "slug": "kombinatorika-grafok",
+ "name": "Kombinatorika és gráfok",
+ "description": "Permutáció, variáció, kombináció, binomiális tétel, skatulyaelv, szita, gráfelmélet.",
+ "sort": 11,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az n! (n faktoriális)?",
+   "correct": "1 · 2 · 3 · … · n",
+   "wrong": [
+    "n · (n − 1)",
+    "1 + 2 + … + n",
+    "nⁿ"
+   ],
+   "why": "Az n elem sorrendjeinek (permutációinak) a száma n!. Megállapodás szerint 0! = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen lehet sorba rendezni n különböző elemet?",
+   "correct": "n!",
+   "wrong": [
+    "nⁿ",
+    "2ⁿ",
+    "n²"
+   ],
+   "why": "Az első helyre n, a másodikra n − 1 elem közül választhatunk, és így tovább."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen lehet sorba rendezni az A, A, B, C betűket?",
+   "correct": "12",
+   "wrong": [
+    "24",
+    "6",
+    "8"
+   ],
+   "why": "4! / 2! = 12, mert az A betű kétszer szerepel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen rendezhető sorba n elem, ha k₁, k₂, …, kₘ egyforma van közöttük (k₁ + … + kₘ = n)?",
+   "correct": "n! / (k₁! · k₂! · … · kₘ!)",
+   "wrong": [
+    "n! · k₁! · k₂! · … · kₘ!",
+    "n! / (k₁ + k₂ + … + kₘ)",
+    "n! / (k₁ · k₂ · … · kₘ)"
+   ],
+   "why": "Az ismétléses permutáció képlete."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen választható ki n elemből k elem sorrenddel (ismétlés nélkül)?",
+   "correct": "n! / (n − k)!",
+   "wrong": [
+    "n! / k!",
+    "n! / (k! · (n − k)!)",
+    "nᵏ"
+   ],
+   "why": "Az első helyre n, a másodikra n − 1, … elem közül választhatunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen választható ki n elemből k elem sorrend nélkül (ismétlés nélkül)?",
+   "correct": "n! / (k! · (n − k)!)",
+   "wrong": [
+    "n! / (n − k)!",
+    "n! / k!",
+    "nᵏ / k!"
+   ],
+   "why": "Ez a kombináció, jelölése C(n, k) vagy (n alatt k)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen választható ki n elemből k elem sorrenddel, ismétléssel?",
+   "correct": "nᵏ",
+   "wrong": [
+    "n!/(n − k)!",
+    "C(n + k − 1, k)",
+    "k!"
+   ],
+   "why": "Minden helyre n lehetőség közül választhatunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen választható ki n elemből k elem sorrend nélkül, ismétléssel?",
+   "correct": "C(n + k − 1, k)",
+   "wrong": [
+    "C(n, k)",
+    "nᵏ",
+    "C(n + k, k)"
+   ],
+   "why": "Az ismétléses kombináció képlete."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi C(10; 3)?",
+   "correct": "120",
+   "wrong": [
+    "720",
+    "30",
+    "1000"
+   ],
+   "why": "10 · 9 · 8 / (3 · 2 · 1) = 120."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 5 elem 2-es variációinak (sorrenddel, ismétlés nélkül) száma?",
+   "correct": "20",
+   "wrong": [
+    "10",
+    "25",
+    "32"
+   ],
+   "why": "5 · 4 = 20."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a binomiális együtthatók szimmetriatulajdonsága?",
+   "correct": "C(n, k) = C(n, n − k)",
+   "wrong": [
+    "C(n, k) = C(n, k + 1)",
+    "C(n, k) = n · C(n, k − 1)",
+    "C(n, k) = C(n − 1, k)"
+   ],
+   "why": "Ha kiválasztunk k elemet, a ki nem választott n − k elemet is kiválasztjuk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Pascal-háromszög szabálya?",
+   "correct": "C(n, k) + C(n, k + 1) = C(n + 1, k + 1)",
+   "wrong": [
+    "C(n, k) + C(n, k + 1) = C(n, k + 2)",
+    "C(n, k) · C(n, k + 1) = C(n + 1, k + 1)",
+    "C(n, k) + C(n + 1, k) = C(n + 2, k)"
+   ],
+   "why": "Minden szám a fölötte levő két szám összege."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a C(n, k) + C(n, k + 1) = C(n + 1, k + 1) azonosságot kombinatorikusan?",
+   "correct": "(n + 1) elemből (k + 1)-et választunk: az utolsó elemet vagy kiválasztjuk (C(n, k) lehetőség), vagy nem (C(n, k + 1) lehetőség)",
+   "wrong": [
+    "(n + 1) elemből (k + 1)-et választunk: az utolsó elemet vagy kiválasztjuk (C(n, k + 1) lehetőség), vagy nem (C(n, k) lehetőség)",
+    "(n + 1) elemből (k + 1)-et választunk: az utolsó elemet kiválasztjuk, és C(n, k) · C(n, k + 1) lehetőség van",
+    "n elemből k elemet választunk kétszer, és az eredményeket összeadjuk"
+   ],
+   "why": "A két eset kizárja egymást, és együtt lefedi az összes választást."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a binomiális tétel?",
+   "correct": "(a + b)ⁿ = Σ C(n, k) · aⁿ⁻ᵏ · bᵏ, k = 0-tól n-ig",
+   "wrong": [
+    "(a + b)ⁿ = aⁿ + bⁿ",
+    "(a + b)ⁿ = Σ C(n, k) · aᵏ · bᵏ",
+    "(a + b)ⁿ = Σ k · aⁿ⁻ᵏ · bᵏ"
+   ],
+   "why": "A kifejtésben a tagok száma n + 1, az együtthatók a Pascal-háromszög n-edik sorában szerepelnek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik az (a + b)⁴ kifejtésének együtthatói?",
+   "correct": "1, 4, 6, 4, 1",
+   "wrong": [
+    "1, 3, 3, 1",
+    "1, 4, 4, 1",
+    "1, 5, 10, 10, 5, 1"
+   ],
+   "why": "A Pascal-háromszög 4. sora."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a C(n, 0) + C(n, 1) + … + C(n, n) összeg?",
+   "correct": "2ⁿ",
+   "wrong": [
+    "n!",
+    "2n",
+    "n²"
+   ],
+   "why": "A binomiális tételben a = b = 1 helyettesítéssel (1 + 1)ⁿ = 2ⁿ."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy n elemű halmaz részhalmazainak száma 2ⁿ?",
+   "correct": "Minden elemről eldöntjük, hogy benne van-e a részhalmazban (2 lehetőség), így 2 · 2 · … · 2 = 2ⁿ",
+   "wrong": [
+    "Minden elemről eldöntjük, hogy benne van-e a részhalmazban (2 lehetőség), így 2 + 2 + … + 2 = 2n",
+    "Az elemeket sorba rendezzük, így n! lehetőség van",
+    "Minden részhalmaz mérete 2, így n/2 részhalmaz van"
+   ],
+   "why": "A szorzási szabály: n független döntés, mindegyik 2 kimenetelű."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány 3 elemű részhalmaza van egy 7 elemű halmaznak?",
+   "correct": "35",
+   "wrong": [
+    "21",
+    "210",
+    "343"
+   ],
+   "why": "C(7; 3) = 7 · 6 · 5 / 6 = 35."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit mond ki a szorzási szabály (a kombinatorika alapelve)?",
+   "correct": "Ha egy kiválasztás k lépésben történik, és az i-edik lépésben nᵢ lehetőség van, akkor összesen n₁ · n₂ · … · nₖ lehetőség van",
+   "wrong": [
+    "Ha egy kiválasztás k lépésben történik, akkor összesen n₁ + n₂ + … + nₖ lehetőség van",
+    "A lehetőségek számát mindig faktoriálissal kell számolni",
+    "A lehetőségek számát mindig hatványozással kell számolni"
+   ],
+   "why": "Az összeadási szabály az, amikor különböző, egymást kizáró esetek lehetőségeit adjuk össze."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a skatulyaelv?",
+   "correct": "Ha n + 1 tárgyat n skatulyába teszünk, van olyan skatulya, amelyben legalább két tárgy van",
+   "wrong": [
+    "Ha n tárgyat n skatulyába teszünk, minden skatulyában pontosan egy tárgy van",
+    "Ha n + 1 tárgyat n skatulyába teszünk, van üres skatulya",
+    "Ha n tárgyat n + 1 skatulyába teszünk, van olyan skatulya, amelyben két tárgy van"
+   ],
+   "why": "A skatulyaelv létezési bizonyításokban használatos."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a logikai szita (befogás-kizárás) két halmazra?",
+   "correct": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+   "wrong": [
+    "|A ∪ B| = |A| + |B| + |A ∩ B|",
+    "|A ∪ B| = |A| · |B|",
+    "|A ∪ B| = |A| + |B|"
+   ],
+   "why": "A közös elemeket kétszer számoltuk, ezért egyszer le kell vonni."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány szám van 1-től 100-ig, amely osztható 2-vel vagy 3-mal?",
+   "correct": "67",
+   "wrong": [
+    "83",
+    "50",
+    "66"
+   ],
+   "why": "50 + 33 − 16 = 67, ahol 16 a 6-tal osztható számok száma."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a gráf?",
+   "correct": "Pontok (csúcsok) és az őket összekötő vonalak (élek) halmaza",
+   "wrong": [
+    "Függvény grafikonja",
+    "Egy egyenletrendszer megoldáshalmaza",
+    "Egy sorozat tagjainak halmaza"
+   ],
+   "why": "A gráf csúcsainak és éleinek száma jellemzi."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egy csúcs fokszámának?",
+   "correct": "Az adott csúcsból kiinduló élek számát",
+   "wrong": [
+    "A gráf éleinek számát",
+    "A szomszédos csúcsok sorszámát",
+    "A csúcs kerületét"
+   ],
+   "why": "A hurokél kétszer számít."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a kézfogási lemma?",
+   "correct": "A gráf csúcsai fokszámának összege az élek számának kétszerese",
+   "wrong": [
+    "A gráf csúcsai fokszámának összege az élek száma",
+    "A gráfban a páros fokú csúcsok száma páratlan",
+    "A gráfban minden fok páros"
+   ],
+   "why": "Minden él két csúcsot köt össze, ezért kétszer számítjuk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a kézfogási lemma?",
+   "correct": "Minden él pontosan két csúcs fokszámához ad 1-et, így a fokszámok összege az élek számának kétszerese",
+   "wrong": [
+    "Minden él pontosan egy csúcs fokszámához ad 1-et, így a fokszámok összege megegyezik az élek számával",
+    "A gráfban minden csúcs fokszáma páros, ezért az összeg is páros",
+    "Az élek számát indukcióval növeljük, és a csúcsok számát fixáljuk"
+   ],
+   "why": "Következménye, hogy a páratlan fokú csúcsok száma páros."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány éle van az n csúcsú teljes gráfnak?",
+   "correct": "n(n − 1) / 2",
+   "wrong": [
+    "n(n + 1) / 2",
+    "n²",
+    "n − 1"
+   ],
+   "why": "Bármely két csúcs között éppen egy él van, ez C(n, 2) pár."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a fa (gráfelméletben)?",
+   "correct": "Összefüggő, körmentes gráf",
+   "wrong": [
+    "Olyan gráf, amelyben minden fokszám páros",
+    "Olyan gráf, amelyben minden pont össze van kötve mindegyikkel",
+    "Olyan gráf, amelynek van köre"
+   ],
+   "why": "A fa tulajdonságai: n csúcsú fának n − 1 éle van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány éle van az n csúcsú fának?",
+   "correct": "n − 1",
+   "wrong": [
+    "n",
+    "n + 1",
+    "n(n − 1) / 2"
+   ],
+   "why": "Ez a fa egyik alaptulajdonsága: összefüggő és körmentes, ezért minden további él kört hozna létre."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van a gráfban Euler-kör (zárt út, amely minden élen pontosan egyszer megy át)?",
+   "correct": "Ha a gráf összefüggő, és minden csúcs foka páros",
+   "wrong": [
+    "Ha a gráf összefüggő, és minden csúcs foka páratlan",
+    "Ha a gráf teljes",
+    "Ha a gráfban legalább egy csúcs foka 1"
+   ],
+   "why": "Euler tétele a königsbergi hidak problémájából ered."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van a gráfban Euler-út (de nem feltétlenül kör)?",
+   "correct": "Ha összefüggő, és pontosan 0 vagy 2 páratlan fokú csúcsa van",
+   "wrong": [
+    "Ha összefüggő, és pontosan 1 páratlan fokú csúcsa van",
+    "Ha összefüggő, és minden csúcs foka páratlan",
+    "Ha összefüggő, és legalább 3 páratlan fokú csúcsa van"
+   ],
+   "why": "A két páratlan fokú csúcs lehet az út kezdete és vége."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Hamilton-kör?",
+   "correct": "Olyan kör, amely a gráf minden csúcsán pontosan egyszer megy át",
+   "wrong": [
+    "Olyan kör, amely a gráf minden élén pontosan egyszer megy át",
+    "Olyan kör, amely a legtöbb élet tartalmazza",
+    "Olyan kör, amelynek hossza páros"
+   ],
+   "why": "A Hamilton-kör a csúcsokra, az Euler-kör az élekre vonatkozik."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk egy gráfot síkbarajzolhatónak?",
+   "correct": "Ha lerajzolható a síkra úgy, hogy az élek nem metszik egymást",
+   "wrong": [
+    "Ha a gráfnak nincs köre",
+    "Ha minden fokszám 2",
+    "Ha összefüggő"
+   ],
+   "why": "A K₅ és a K₃,₃ gráf nem síkbarajzolható."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az Euler-féle poliédertétel síkgráfokra?",
+   "correct": "C − É + T = 2, ahol T a tartományok száma (a külső tartománnyal együtt)",
+   "wrong": [
+    "C + É + T = 2",
+    "C − É − T = 2",
+    "C · É = T"
+   ],
+   "why": "Összefüggő síkgráfokra érvényes."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a gráf színezése?",
+   "correct": "Csúcsok olyan színezése, hogy szomszédos csúcsok különböző színűek",
+   "wrong": [
+    "Élek színezése, hogy minden él azonos színű legyen",
+    "A gráf csúcsainak fokszám szerinti rendezése",
+    "A gráf élei hosszának összege"
+   ],
+   "why": "A kromatikus szám a legkisebb szükséges színek száma."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a négyszíntétel?",
+   "correct": "Minden síkgráf csúcsai kiszínezhetők legfeljebb négy színnel úgy, hogy szomszédos csúcsok különböző színűek legyenek",
+   "wrong": [
+    "Minden gráf kiszínezhető két színnel",
+    "Minden fa kiszínezhető legalább négy színnel",
+    "Minden gráf kiszínezhető négy színnel"
+   ],
+   "why": "A tétel síkgráfokra vonatkozik, térképek színezésére is használható."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az összefüggő gráf?",
+   "correct": "Olyan gráf, amelyben bármely két csúcs között van út",
+   "wrong": [
+    "Olyan gráf, amelyben minden csúcs foka 2",
+    "Olyan gráf, amelyben nincs kör",
+    "Olyan gráf, amelynek minden éle ugyanolyan hosszú"
+   ],
+   "why": "A nem összefüggő gráf több komponensből áll."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen ülhet le 5 ember egy kerek asztal köré, ha a forgatással egymásba vihető elrendezéseket azonosnak tekintjük?",
+   "correct": "24",
+   "wrong": [
+    "120",
+    "60",
+    "12"
+   ],
+   "why": "Egy embert rögzítve a többi 4 sorrendje 4! = 24."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan 4 jegyű szám van, amelyben a számjegyek különbözők (0-val nem kezdődhet)?",
+   "correct": "4536",
+   "wrong": [
+    "5040",
+    "3024",
+    "9000"
+   ],
+   "why": "9 · 9 · 8 · 7 = 4536."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan 5 jegyű szám van, amelynek számjegyei csupa páratlan számjegyek (1, 3, 5, 7, 9)?",
+   "correct": "3125",
+   "wrong": [
+    "625",
+    "15625",
+    "45"
+   ],
+   "why": "Minden helyre 5 lehetőség: 5⁵ = 3125."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 10 fős osztályból hányféleképpen választható ki 3 fős bizottság?",
+   "correct": "120",
+   "wrong": [
+    "720",
+    "1000",
+    "30"
+   ],
+   "why": "C(10; 3) = 120."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 10 fős osztályból hányféleképpen választható ki elnök, titkár és pénztáros (különböző személyek)?",
+   "correct": "720",
+   "wrong": [
+    "120",
+    "1000",
+    "30"
+   ],
+   "why": "10 · 9 · 8 = 720."
+  },
+  {
+   "kind": "keplet",
+   "q": "A lottó (5 szám 90-ből): hányféleképpen húzható ki 5 különböző szám sorrend nélkül?",
+   "correct": "C(90; 5) = 43 949 268",
+   "wrong": [
+    "90⁵",
+    "90 · 89 · 88 · 87 · 86",
+    "5!"
+   ],
+   "why": "C(90; 5) = 90 · 89 · 88 · 87 · 86 / 120 = 43 949 268."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány különböző szó (értelmes vagy értelmetlen) képezhető a MATEK betűinek átrendezésével?",
+   "correct": "120",
+   "wrong": [
+    "60",
+    "24",
+    "720"
+   ],
+   "why": "5 különböző betű: 5! = 120."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan sorrend van 4 különböző könyv polcra rendezésére, ha két adott könyv egymás mellett áll (felcserélhetők)?",
+   "correct": "12",
+   "wrong": [
+    "6",
+    "24",
+    "4"
+   ],
+   "why": "A két könyvet egy egységnek vesszük: 3! · 2! = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány darab 3 elemű ismétléses variáció képezhető az 1, 2, 3, 4, 5 számokból?",
+   "correct": "125",
+   "wrong": [
+    "60",
+    "10",
+    "15"
+   ],
+   "why": "5³ = 125."
+  }
+ ]
+}

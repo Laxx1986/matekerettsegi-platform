@@ -1,0 +1,503 @@
+{
+ "slug": "tergeometria",
+ "name": "Térgeometria",
+ "description": "Testek felszíne és térfogata, szögek, szabályos testek, forgástestek, hasonlóság térben.",
+ "sort": 9,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk szabályos testnek (platóni testnek)?",
+   "correct": "Olyan konvex testet, amelynek lapjai egybevágó szabályos sokszögek, és minden csúcsban ugyanannyi él találkozik",
+   "wrong": [
+    "Olyan testet, amelynek minden lapja négyzet",
+    "Olyan testet, amelynek minden éle egyenlő hosszú",
+    "Olyan testet, amelynek lapjai háromszögek"
+   ],
+   "why": "Pontosan öt ilyen test létezik: tetraéder, kocka, oktaéder, dodekaéder, ikozaéder."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány szabályos test (platóni test) létezik?",
+   "correct": "Öt",
+   "wrong": [
+    "Négy",
+    "Hat",
+    "Végtelen sok"
+   ],
+   "why": "Tetraéder, kocka (hexaéder), oktaéder, dodekaéder és ikozaéder."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az Euler-féle poliédertétel konvex testre?",
+   "correct": "A csúcsok, élek és lapok száma között: C − É + L = 2",
+   "wrong": [
+    "C + É + L = 2",
+    "C − É − L = 2",
+    "C + L − É = 0"
+   ],
+   "why": "Kockánál C = 8, É = 12, L = 6, tehát 8 − 12 + 6 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi egy kocka felszíne és térfogata, ha éle a?",
+   "correct": "A = 6a² és V = a³",
+   "wrong": [
+    "A = 4a² és V = a³",
+    "A = 6a² és V = 3a",
+    "A = 6a és V = a³"
+   ],
+   "why": "A kocka 6 négyzetlapból áll, mindegyiknek a² a területe."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a kocka testátlója a él esetén?",
+   "correct": "a√3",
+   "wrong": [
+    "a√2",
+    "2a",
+    "a/√3"
+   ],
+   "why": "Az alap átlója a√2, a testátló √(a² + 2a²) = a√3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a kocka lapátlója a él esetén?",
+   "correct": "a√2",
+   "wrong": [
+    "a√3",
+    "2a",
+    "a/√2"
+   ],
+   "why": "Pitagorasz-tétel a lap oldalaira: √(a² + a²) = a√2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a téglatest testátlója, ha élei a, b, c?",
+   "correct": "√(a² + b² + c²)",
+   "wrong": [
+    "a + b + c",
+    "√(a + b + c)",
+    "√(a² + b²) + c"
+   ],
+   "why": "A Pitagorasz-tételt kétszer alkalmazzuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a téglatest felszíne és térfogata?",
+   "correct": "A = 2(ab + bc + ac) és V = abc",
+   "wrong": [
+    "A = ab + bc + ac és V = abc",
+    "A = 2(a + b + c) és V = abc",
+    "A = 2(ab + bc + ac) és V = a + b + c"
+   ],
+   "why": "A téglatest hat lapja három egybevágó párt alkot."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a hasáb térfogata?",
+   "correct": "V = Tₐ · m",
+   "wrong": [
+    "V = Tₐ · m / 3",
+    "V = Tₐ + m",
+    "V = 2Tₐ · m"
+   ],
+   "why": "A Tₐ az alap területe, m a magasság."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a gúla térfogata?",
+   "correct": "V = Tₐ · m / 3",
+   "wrong": [
+    "V = Tₐ · m",
+    "V = Tₐ · m / 2",
+    "V = (Tₐ + m) / 3"
+   ],
+   "why": "A gúla térfogata az azonos alapú és magasságú hasáb harmada."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a négyzet alapú egyenes gúla térfogata, ha az alapél 6 és a magasság 4?",
+   "correct": "48",
+   "wrong": [
+    "144",
+    "24",
+    "72"
+   ],
+   "why": "V = 6² · 4 / 3 = 48."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a henger térfogata és palástjának területe?",
+   "correct": "V = πr²m és P = 2πrm",
+   "wrong": [
+    "V = πr²m és P = πrm",
+    "V = πrm és P = 2πr²",
+    "V = 2πrm és P = πr²m"
+   ],
+   "why": "A palást kiterített téglalap, oldalai 2πr és m."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a henger felszíne?",
+   "correct": "A = 2πr(r + m)",
+   "wrong": [
+    "A = πr(r + m)",
+    "A = 2πr²m",
+    "A = 2πr + 2πrm"
+   ],
+   "why": "A felszín = 2 alapkör + palást = 2πr² + 2πrm."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kúp térfogata?",
+   "correct": "V = πr²m / 3",
+   "wrong": [
+    "V = πr²m",
+    "V = πrm / 3",
+    "V = πr² · l / 3"
+   ],
+   "why": "A kúp térfogata az azonos alapú és magasságú henger harmada."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kúp palástjának területe (l az alkotó)?",
+   "correct": "P = πrl",
+   "wrong": [
+    "P = 2πrl",
+    "P = πr²l",
+    "P = πl²"
+   ],
+   "why": "A kiterített palást r sugarú ív és l sugarú körcikk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kúp felszíne?",
+   "correct": "A = πr(r + l)",
+   "wrong": [
+    "A = πr(r + m)",
+    "A = 2πr(r + l)",
+    "A = πr² + 2πrl"
+   ],
+   "why": "A felszín = alapkör + palást = πr² + πrl."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az alkotó hossza, ha a kúp sugara 3 és magassága 4?",
+   "correct": "5",
+   "wrong": [
+    "7",
+    "√7",
+    "12"
+   ],
+   "why": "l = √(r² + m²) = √(9 + 16) = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a gömb térfogata?",
+   "correct": "V = 4πr³ / 3",
+   "wrong": [
+    "V = 4πr² / 3",
+    "V = 4πr³",
+    "V = πr³ / 3"
+   ],
+   "why": "A gömb térfogata (4/3)πr³."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a gömb felszíne?",
+   "correct": "A = 4πr²",
+   "wrong": [
+    "A = 2πr²",
+    "A = 4πr³ / 3",
+    "A = πr²"
+   ],
+   "why": "A gömb felszíne a főkör területének négyszerese."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi egy 3 egység sugarú gömb térfogata?",
+   "correct": "36π",
+   "wrong": [
+    "12π",
+    "108π",
+    "27π"
+   ],
+   "why": "V = 4π · 27 / 3 = 36π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a csonkakúp térfogata (R, r az alapkörök sugara, m a magasság)?",
+   "correct": "V = πm(R² + Rr + r²) / 3",
+   "wrong": [
+    "V = πm(R² + r²) / 3",
+    "V = πm(R + r)² / 3",
+    "V = πm(R² + Rr + r²)"
+   ],
+   "why": "Ha r = 0, kúp térfogatát kapjuk, R = r esetén pedig a henger térfogatát."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a csonkagúla térfogata (T₁, T₂ az alapok területe, m a magasság)?",
+   "correct": "V = m(T₁ + √(T₁T₂) + T₂) / 3",
+   "wrong": [
+    "V = m(T₁ + T₂) / 3",
+    "V = m(T₁ + T₂) / 2",
+    "V = m(T₁ + √(T₁T₂) + T₂)"
+   ],
+   "why": "Ha T₂ = 0, akkor a gúla térfogatát kapjuk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egyenes hasábnak?",
+   "correct": "Olyan hasábot, amelynek oldalélei merőlegesek az alaplapra",
+   "wrong": [
+    "Olyan hasábot, amelynek alaplapja szabályos sokszög",
+    "Olyan hasábot, amelynek minden éle egyenlő",
+    "Olyan hasábot, amelynek minden lapja téglalap"
+   ],
+   "why": "Az egyenes hasáb oldallapjai téglalapok."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk szabályos gúlának?",
+   "correct": "Olyan gúlát, amelynek alapja szabályos sokszög, és a csúcs vetülete az alap középpontja",
+   "wrong": [
+    "Olyan gúlát, amelynek minden éle egyenlő",
+    "Olyan gúlát, amelynek alapja négyzet",
+    "Olyan gúlát, amelynek oldallapjai derékszögű háromszögek"
+   ],
+   "why": "A szabályos gúla oldallapjai egybevágó egyenlő szárú háromszögek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi két kitérő egyenes?",
+   "correct": "Olyan egyenesek, amelyeknek nincs közös pontjuk és nem párhuzamosak",
+   "wrong": [
+    "Olyan egyenesek, amelyek metszik egymást",
+    "Olyan egyenesek, amelyek merőlegesek egymásra",
+    "Olyan egyenesek, amelyek egy síkban vannak"
+   ],
+   "why": "Kitérő egyenesek nem fekszenek közös síkban."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egy egyenes és egy sík hajlásszögének?",
+   "correct": "Az egyenes és a síkra vett merőleges vetülete által bezárt szöget",
+   "wrong": [
+    "Az egyenes és a sík normálvektora által bezárt szöget",
+    "Az egyenes és a sík egy tetszőleges egyenese által bezárt szöget",
+    "Az egyenes és a sík metszéspontjában mért derékszöget"
+   ],
+   "why": "A hajlásszög a megfelelő szögek közül a legkisebb."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk két sík hajlásszögének?",
+   "correct": "A metszésvonalukra merőleges síkmetszet két egyenese által bezárt szöget",
+   "wrong": [
+    "A két sík normálvektorainak különbségét",
+    "A két sík metszésvonalának és egy sík egyenesének szögét",
+    "A két sík egy-egy tetszőleges egyenese által bezárt szöget"
+   ],
+   "why": "Két síknak a közös élére merőleges síkmetszetekben vett szögét mérjük."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor merőleges egy egyenes egy síkra?",
+   "correct": "Ha merőleges a sík két különböző irányú egyenesére",
+   "wrong": [
+    "Ha merőleges a sík egy egyenesére",
+    "Ha párhuzamos a sík egy egyenesével",
+    "Ha a síkot metszi"
+   ],
+   "why": "Elég két, metsző egyenesre való merőlegesség."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a három merőleges tétele?",
+   "correct": "Ha egy egyenes merőleges egy síkra, és a sík egy egyenesére merőleges, akkor a vetületére is merőleges",
+   "wrong": [
+    "Három egyenes mindig merőleges egymásra",
+    "Három sík mindig egy pontban metszi egymást",
+    "A merőleges és a párhuzamos egyenes ugyanazt jelenti"
+   ],
+   "why": "A három merőleges tétele a szögek és távolságok számolását segíti."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a szabályos tetraéder (a élű) magassága?",
+   "correct": "a · √(2/3)",
+   "wrong": [
+    "a · √3 / 2",
+    "a · √2",
+    "a / 3"
+   ],
+   "why": "A magasság az alap súlypontjából induló merőleges: m = √(a² − (a√3/3)²) = a√6/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a szabályos tetraéder (a élű) térfogata?",
+   "correct": "a³√2 / 12",
+   "wrong": [
+    "a³√3 / 12",
+    "a³ / 6",
+    "a³√2 / 6"
+   ],
+   "why": "V = Tₐ · m / 3 = (a²√3/4) · (a√6/3) / 3 = a³√2/12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány csúcsa, éle és lapja van a kockának?",
+   "correct": "8 csúcs, 12 él, 6 lap",
+   "wrong": [
+    "6 csúcs, 12 él, 8 lap",
+    "8 csúcs, 6 él, 12 lap",
+    "12 csúcs, 8 él, 6 lap"
+   ],
+   "why": "Az Euler-tétel: 8 − 12 + 6 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány csúcsa, éle és lapja van az oktaédernek?",
+   "correct": "6 csúcs, 12 él, 8 lap",
+   "wrong": [
+    "8 csúcs, 12 él, 6 lap",
+    "6 csúcs, 8 él, 12 lap",
+    "4 csúcs, 6 él, 4 lap"
+   ],
+   "why": "Az oktaéder nyolc szabályos háromszög lapból áll. Euler: 6 − 12 + 8 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan változik a térfogat, ha a testet λ arányban nagyítjuk?",
+   "correct": "λ³-szorosára",
+   "wrong": [
+    "λ-szorosára",
+    "λ²-szeresére",
+    "λ⁴-szeresére"
+   ],
+   "why": "A hosszak λ-szorosra, a felszín λ²-szeresére, a térfogat λ³-szorosára változik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan változik a felszín, ha a testet λ arányban nagyítjuk?",
+   "correct": "λ²-szeresére",
+   "wrong": [
+    "λ-szorosára",
+    "λ³-szorosára",
+    "2λ-szorosára"
+   ],
+   "why": "A felszín két hosszúság szorzata jellegű mennyiség."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a gömbbe írt kocka éle, ha a gömb sugara R?",
+   "correct": "2R / √3",
+   "wrong": [
+    "R√3",
+    "R / √3",
+    "2R√3"
+   ],
+   "why": "A kocka testátlója a gömb átmérője: a√3 = 2R."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a kockába írt gömb sugara, ha a kocka éle a?",
+   "correct": "a / 2",
+   "wrong": [
+    "a√3 / 2",
+    "a√2 / 2",
+    "a / 3"
+   ],
+   "why": "A beírt gömb átmérője egyenlő a kocka élével."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a gömbsüveg térfogata (m magasság, R gömbsugár)?",
+   "correct": "V = πm²(3R − m) / 3",
+   "wrong": [
+    "V = πm(3R − m) / 3",
+    "V = πm²(R − m) / 3",
+    "V = 2πR²m / 3"
+   ],
+   "why": "Gömbsüveg: gömb egy síkkal elmetszett kisebb része."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a gömbsüveg felszíne (palástja) (m magasság, R gömbsugár)?",
+   "correct": "P = 2πRm",
+   "wrong": [
+    "P = πRm",
+    "P = 2πR²m",
+    "P = 4πRm"
+   ],
+   "why": "A gömbsüveg palástja a gömb felszínének m/(2R)-ed része."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan indokolható, hogy a háromszög alapú gúla térfogata az azonos alapú és magasságú hasáb térfogatának harmada?",
+   "correct": "A hasábot három, egyenlő térfogatú háromszög alapú gúlára bontjuk, mert az egyenlő alapterületű és magasságú gúlák térfogata egyenlő",
+   "wrong": [
+    "A hasábot két, egyenlő térfogatú háromszög alapú gúlára bontjuk, mert az egyenlő alapterületű és magasságú gúlák térfogata egyenlő",
+    "A hasábot négy, egyenlő térfogatú háromszög alapú gúlára bontjuk, mert az egyenlő alapterületű és magasságú gúlák térfogata egyenlő",
+    "A hasábot három, egyenlő felszínű gúlára bontjuk, mert az egyenlő alapterületű gúlák felszíne egyenlő"
+   ],
+   "why": "A felbontásban a három gúla közös csúcsa a hasáb egyik csúcsa, és páronként egyenlő alapterületű, egyenlő magasságú gúlák adódnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a gömb térfogata a Cavalieri-elvvel?",
+   "correct": "A félgömböt az R sugarú, R magas hengerből kivágott kúppal hasonlítjuk össze: azonos magasságban a metszetek területe megegyezik, így V(félgömb) = πR³ − πR³/3 = 2πR³/3",
+   "wrong": [
+    "A félgömböt az R sugarú, R magas hengerrel hasonlítjuk össze: azonos magasságban a metszetek területe megegyezik, így V(félgömb) = πR³",
+    "A félgömböt az R sugarú, R magas hengerből kivágott kúppal hasonlítjuk össze: azonos magasságban a metszetek területe megegyezik, így V(félgömb) = πR³ + πR³/3 = 4πR³/3",
+    "A félgömböt az R sugarú, R magas kúppal hasonlítjuk össze: azonos magasságban a metszetek területe megegyezik, így V(félgömb) = πR³/3"
+   ],
+   "why": "A h magasságban a félgömb metszete π(R² − h²), a kivágott kúpos henger gyűrűjéé ugyanennyi. A félgömb térfogata tehát a henger és a kúp térfogatának különbsége."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szabályos háromoldalú gúla alapéle 6, oldaléle 5. Mennyi a gúla magassága?",
+   "correct": "√13",
+   "wrong": [
+    "√19",
+    "5",
+    "4"
+   ],
+   "why": "Az alapháromszög súlypontja a csúcstól 2√3 távolságra van, így m = √(25 − 12) = √13."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a forgástest?",
+   "correct": "Egy síkidom egyenes körül való körbeforgatásával keletkező test",
+   "wrong": [
+    "Olyan test, amelynek minden lapja kör",
+    "Olyan test, amely gömbbe írható",
+    "Olyan test, amelynek keresztmetszete négyzet"
+   ],
+   "why": "Forgástest például a henger, a kúp és a gömb."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen forgástestet kapunk, ha egy derékszögű háromszöget az egyik befogója körül forgatunk?",
+   "correct": "Kúpot",
+   "wrong": [
+    "Hengert",
+    "Gömböt",
+    "Csonkakúpot"
+   ],
+   "why": "A forgástengely a magasság, a másik befogó az alapkör sugara."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen forgástestet kapunk, ha egy téglalapot az egyik oldala körül forgatunk?",
+   "correct": "Hengert",
+   "wrong": [
+    "Kúpot",
+    "Gömböt",
+    "Csonkakúpot"
+   ],
+   "why": "A szemközti oldal a palást alkotója, az érintkező oldalak az alapkörök sugarai."
+  }
+ ]
+}

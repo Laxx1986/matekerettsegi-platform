@@ -16,7 +16,9 @@
     "test:scoring": "node --experimental-strip-types --no-warnings --test src/lib/exam-scoring.test.ts",
     "db:push": "supabase db push",
     "db:reset": "supabase db reset",
-    "db:types": "supabase gen types typescript --project-id dnpucuyaxivkorhjzhrq > src/lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --project-id dnpucuyaxivkorhjzhrq > src/lib/supabase/database.types.ts",
+    "oral:check": "node scripts/build-oral-seed.mjs --check",
+    "oral:build": "node scripts/build-oral-seed.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

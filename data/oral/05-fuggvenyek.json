@@ -1,0 +1,514 @@
+{
+ "slug": "fuggvenyek",
+ "name": "Függvények",
+ "description": "A függvény fogalma, tulajdonságai, transzformációk, elemi függvények, inverz és összetett függvény.",
+ "sort": 5,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mi a függvény definíciója?",
+   "correct": "Egy hozzárendelés, amely az értelmezési tartomány minden elemhez pontosan egy értéket rendel",
+   "wrong": [
+    "Egy hozzárendelés, amely minden elemhez legalább egy értéket rendel",
+    "Egy hozzárendelés, amely minden értékhez pontosan egy elemet rendel az értelmezési tartományból",
+    "Egy olyan egyenlet, amelyben két ismeretlen szerepel"
+   ],
+   "why": "A függvény egyértelmű hozzárendelés: egy x-hez nem tartozhat két különböző y érték."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egy függvény értékkészletének?",
+   "correct": "Azon értékek halmazát, amelyeket a függvény ténylegesen felvesz",
+   "wrong": [
+    "Azon x értékek halmazát, amelyekre a függvény értelmezett",
+    "A függvény legnagyobb értékét",
+    "A függvény zérushelyeinek halmazát"
+   ],
+   "why": "Az értelmezési tartomány az x-ek halmaza, az értékkészlet a ténylegesen felvett y-ok halmaza."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk a függvény zérushelyének?",
+   "correct": "Azt az x értéket az értelmezési tartományban, ahol f(x) = 0",
+   "wrong": [
+    "Azt az y értéket, ahol x = 0",
+    "A függvény legkisebb értékét",
+    "Azt a pontot, ahol a függvény a legnagyobb"
+   ],
+   "why": "A zérushelyeknél a grafikon metszi vagy érinti az x tengelyt."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk egy függvényt szigorúan monoton növekvőnek egy intervallumon?",
+   "correct": "Ha x₁ < x₂ esetén f(x₁) < f(x₂)",
+   "wrong": [
+    "Ha x₁ < x₂ esetén f(x₁) ≤ f(x₂)",
+    "Ha x₁ < x₂ esetén f(x₁) > f(x₂)",
+    "Ha x₁ < x₂ esetén f(x₁) = f(x₂)"
+   ],
+   "why": "A ≤ esetén gyengén (nem csökkenő) monoton növekvőről beszélünk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor páros egy függvény?",
+   "correct": "Ha f(−x) = f(x) minden x-re az értelmezési tartományban",
+   "wrong": [
+    "Ha f(−x) = −f(x) minden x-re az értelmezési tartományban",
+    "Ha f(x + 2) = f(x) minden x-re",
+    "Ha f(0) = 0"
+   ],
+   "why": "A páros függvény grafikonja az y tengelyre szimmetrikus, például f(x) = x²."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor páratlan egy függvény?",
+   "correct": "Ha f(−x) = −f(x) minden x-re az értelmezési tartományban",
+   "wrong": [
+    "Ha f(−x) = f(x) minden x-re az értelmezési tartományban",
+    "Ha f(x) csak páratlan x-re értelmezett",
+    "Ha f(1) = 1"
+   ],
+   "why": "A páratlan függvény grafikonja az origóra szimmetrikus, például f(x) = x³."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent, hogy egy f függvény periodikus p periódussal?",
+   "correct": "f(x + p) = f(x) minden x-re az értelmezési tartományban",
+   "wrong": [
+    "f(x + p) = −f(x) minden x-re",
+    "f(x · p) = f(x) minden x-re",
+    "f(p) = 0"
+   ],
+   "why": "A periodikus függvény p hosszúságú szakaszonként ismétlődik."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egy függvény inverzének?",
+   "correct": "Azt a függvényt, amely az y értékhez azt az x-et rendeli, amelyre f(x) = y",
+   "wrong": [
+    "Az 1/f(x) függvényt",
+    "A −f(x) függvényt",
+    "Azt a függvényt, amelyet f(f(x)) ad"
+   ],
+   "why": "Az inverz létezéséhez f-nek kölcsönösen egyértelműnek (szigorúan monotonnak) kell lenni."
+  },
+  {
+   "kind": "tetel",
+   "q": "Milyen függvénynek van inverze?",
+   "correct": "Kölcsönösen egyértelmű (injektív) függvénynek",
+   "wrong": [
+    "Minden függvénynek",
+    "Csak páros függvénynek",
+    "Csak páratlan függvénynek"
+   ],
+   "why": "Ha két különböző x-hez ugyanaz az y tartozna, az inverz nem lenne egyértelmű hozzárendelés."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan áll elő f⁻¹ grafikonja f grafikonjából?",
+   "correct": "Az y = x egyenesre való tükrözéssel",
+   "wrong": [
+    "Az y tengelyre való tükrözéssel",
+    "Az x tengelyre való tükrözéssel",
+    "Az origóra való tükrözéssel"
+   ],
+   "why": "A (a; b) pont tükörképe az y = x egyenesre (b; a)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 2x + 3 inverze?",
+   "correct": "f⁻¹(x) = (x − 3)/2",
+   "wrong": [
+    "f⁻¹(x) = (x + 3)/2",
+    "f⁻¹(x) = 2x − 3",
+    "f⁻¹(x) = (x − 2)/3"
+   ],
+   "why": "y = 2x + 3 ⇒ x = (y − 3)/2, majd x és y felcserélése."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x² − 4x + 1 függvény minimumhelye és minimuma?",
+   "correct": "Minimumhely x = 2, minimum −3",
+   "wrong": [
+    "Minimumhely x = −2, minimum −3",
+    "Minimumhely x = 2, minimum 1",
+    "Minimumhely x = 4, minimum 1"
+   ],
+   "why": "f(x) = (x − 2)² − 3, ezért x = 2-nél a minimum −3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = ax² + bx + c (a ≠ 0) parabola tengelyének egyenlete?",
+   "correct": "x = −b/(2a)",
+   "wrong": [
+    "x = b/(2a)",
+    "x = −b/a",
+    "x = −c/(2a)"
+   ],
+   "why": "A csúcs x koordinátája a gyökök számtani közepe, vagyis −b/(2a)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az ax² + bx + c (a ≠ 0) parabola csúcsának y koordinátája?",
+   "correct": "c − b²/(4a)",
+   "wrong": [
+    "c + b²/(4a)",
+    "−b²/(4a)",
+    "c − b²/(2a)"
+   ],
+   "why": "Behelyettesítve x = −b/(2a)-t: c − b²/(4a) adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor nyílik a parabola lefelé az y = ax² + bx + c függvény esetén?",
+   "correct": "a < 0",
+   "wrong": [
+    "a > 0",
+    "b < 0",
+    "c < 0"
+   ],
+   "why": "Az a előjele határozza meg a nyílás irányát."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = |x| függvény értékkészlete?",
+   "correct": "y ≥ 0",
+   "wrong": [
+    "y > 0",
+    "Minden valós szám",
+    "y ≤ 0"
+   ],
+   "why": "Az abszolút érték nemnegatív, és a 0-t felveszi x = 0-nál."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 1/x függvény értelmezési tartománya és értékkészlete?",
+   "correct": "Mindkettő a nullától különböző valós számok halmaza",
+   "wrong": [
+    "Értelmezési tartomány minden valós szám, értékkészlet y ≠ 0",
+    "Mindkettő a pozitív valós számok halmaza",
+    "Értelmezési tartomány x ≠ 0, értékkészlet minden valós szám"
+   ],
+   "why": "A 0-nak nincs reciproka, és az 1/x soha nem veszi fel a 0 értéket."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √x függvény értelmezési tartománya és értékkészlete?",
+   "correct": "Mindkettő a nemnegatív valós számok halmaza",
+   "wrong": [
+    "Mindkettő a pozitív valós számok halmaza",
+    "Értelmezési tartomány minden valós szám, értékkészlet y ≥ 0",
+    "Értelmezési tartomány x ≥ 0, értékkészlet minden valós szám"
+   ],
+   "why": "A √x csak x ≥ 0-ra értelmezett, és értéke nemnegatív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk az f(x − a) grafikonját az f(x) grafikonjából (a > 0)?",
+   "correct": "a-val jobbra tolással",
+   "wrong": [
+    "a-val balra tolással",
+    "a-val felfelé tolással",
+    "a-val lefelé tolással"
+   ],
+   "why": "Az f(x − a) függvényben az x helyett x − a kerül, ezért a grafikon jobbra mozog."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk az f(x) + b grafikonját az f(x) grafikonjából (b > 0)?",
+   "correct": "b-vel felfelé tolással",
+   "wrong": [
+    "b-vel lefelé tolással",
+    "b-vel jobbra tolással",
+    "b-vel balra tolással"
+   ],
+   "why": "Az f(x) + b minden függvényértéket b-vel növel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk a −f(x) grafikonját az f(x) grafikonjából?",
+   "correct": "Az x tengelyre való tükrözéssel",
+   "wrong": [
+    "Az y tengelyre való tükrözéssel",
+    "Az origóra való tükrözéssel",
+    "Az y = x egyenesre való tükrözéssel"
+   ],
+   "why": "Minden y érték ellentettjére változik, a pont az x tengely túloldalára kerül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk az f(−x) grafikonját az f(x) grafikonjából?",
+   "correct": "Az y tengelyre való tükrözéssel",
+   "wrong": [
+    "Az x tengelyre való tükrözéssel",
+    "Az origóra való tükrözéssel",
+    "Az y = x egyenesre való tükrözéssel"
+   ],
+   "why": "Az (x; y) pont helyett a (−x; y) pont szerepel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk a 2 · f(x) grafikonját az f(x) grafikonjából?",
+   "correct": "Függőleges irányú kétszeres nyújtással",
+   "wrong": [
+    "Vízszintes irányú kétszeres nyújtással",
+    "Függőleges irányú felezéssel",
+    "Vízszintes irányú felezéssel"
+   ],
+   "why": "Minden függvényérték kétszeresére nő, az x tengelyen a zérushelyek nem változnak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan kapjuk az |f(x)| grafikonját az f(x) grafikonjából?",
+   "correct": "Az x tengely alatti részeket az x tengelyre tükrözzük",
+   "wrong": [
+    "Az x tengely feletti részeket az x tengelyre tükrözzük",
+    "Az y tengelytől balra lévő részeket az y tengelyre tükrözzük",
+    "Az egész grafikont tükrözzük az x tengelyre"
+   ],
+   "why": "Az abszolút érték a negatív értékeket ellentettjükre cseréli, így az x tengely alatti részek felfelé tükröződnek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az exponenciális függvény általános alakja?",
+   "correct": "f(x) = aˣ, ahol a > 0 és a ≠ 1",
+   "wrong": [
+    "f(x) = xᵃ, ahol a > 0",
+    "f(x) = a · x, ahol a ≠ 0",
+    "f(x) = log_a x"
+   ],
+   "why": "Az exponenciális függvény változója a kitevőben szerepel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = aˣ (a > 0, a ≠ 1) függvény értékkészlete?",
+   "correct": "Pozitív valós számok",
+   "wrong": [
+    "Nemnegatív valós számok",
+    "Minden valós szám",
+    "Az 1-nél nagyobb valós számok"
+   ],
+   "why": "aˣ > 0 minden valós x-re."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor szigorúan monoton csökkenő az aˣ függvény?",
+   "correct": "Ha 0 < a < 1",
+   "wrong": [
+    "Ha a > 1",
+    "Ha a < 0",
+    "Ha a = 1"
+   ],
+   "why": "Ha 0 < a < 1, akkor növekvő x esetén aˣ csökken."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik ponton megy át minden f(x) = aˣ (a > 0, a ≠ 1) exponenciális függvény grafikonja?",
+   "correct": "(0; 1)",
+   "wrong": [
+    "(1; 0)",
+    "(0; 0)",
+    "(1; 1)"
+   ],
+   "why": "a⁰ = 1."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a logaritmusfüggvény és az exponenciális függvény kapcsolata?",
+   "correct": "Egymás inverzei",
+   "wrong": [
+    "Egymás reciprokai",
+    "Egymás ellentettjei",
+    "Egymás deriváltjai"
+   ],
+   "why": "Az aˣ és a log_a x ugyanazon alap esetén inverz függvénypárt alkotnak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = log_a x (a > 1) függvény értelmezési tartománya és értékkészlete?",
+   "correct": "Értelmezési tartomány x > 0, értékkészlet minden valós szám",
+   "wrong": [
+    "Értelmezési tartomány x ≥ 0, értékkészlet minden valós szám",
+    "Értelmezési tartomány minden valós szám, értékkészlet y > 0",
+    "Mindkettő a pozitív valós számok halmaza"
+   ],
+   "why": "A logaritmus argumentuma pozitív, értéke bármi lehet."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik ponton megy át minden f(x) = log_a x függvény grafikonja?",
+   "correct": "(1; 0)",
+   "wrong": [
+    "(0; 1)",
+    "(0; 0)",
+    "(a; 0)"
+   ],
+   "why": "log_a 1 = 0 minden érvényes alapra."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a trigonometrikus függvények közül az y = sin x és az y = cos x legkisebb pozitív periódusa?",
+   "correct": "2π",
+   "wrong": [
+    "π",
+    "π/2",
+    "4π"
+   ],
+   "why": "A szinusz és a koszinusz is 2π szerint periodikus."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = tg x függvény legkisebb pozitív periódusa?",
+   "correct": "π",
+   "wrong": [
+    "2π",
+    "π/2",
+    "4π"
+   ],
+   "why": "tg(x + π) = tg x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = sin x függvény értékkészlete?",
+   "correct": "−1 ≤ y ≤ 1",
+   "wrong": [
+    "y ≥ 0",
+    "Minden valós szám",
+    "−2 ≤ y ≤ 2"
+   ],
+   "why": "A szinusz korlátos, értékeit a [−1; 1] intervallumban veszi fel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = tg x függvény értékkészlete?",
+   "correct": "Minden valós szám",
+   "wrong": [
+    "−1 ≤ y ≤ 1",
+    "y > 0",
+    "y ≠ 0"
+   ],
+   "why": "A tangens függvény nincs korlátozva alulról és felülről sem."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = a · sin(bx) (a, b > 0) függvény periódusa és amplitúdója?",
+   "correct": "Periódus 2π/b, amplitúdó a",
+   "wrong": [
+    "Periódus 2π · b, amplitúdó a",
+    "Periódus 2π/a, amplitúdó b",
+    "Periódus b, amplitúdó a"
+   ],
+   "why": "A bx argumentum 2π-t 2π/b alatt fut be, az a a függőleges nyújtás."
+  },
+  {
+   "kind": "keplet",
+   "q": "Páros vagy páratlan az y = cos x függvény?",
+   "correct": "Páros",
+   "wrong": [
+    "Páratlan",
+    "Sem páros, sem páratlan",
+    "Páros és páratlan is"
+   ],
+   "why": "cos(−x) = cos x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Páros vagy páratlan az y = sin x függvény?",
+   "correct": "Páratlan",
+   "wrong": [
+    "Páros",
+    "Sem páros, sem páratlan",
+    "Páros és páratlan is"
+   ],
+   "why": "sin(−x) = −sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x³ függvény monotonitása?",
+   "correct": "Szigorúan monoton növekvő",
+   "wrong": [
+    "Szigorúan monoton csökkenő",
+    "Páros, ezért nem monoton",
+    "Csak x > 0-ra monoton növekvő"
+   ],
+   "why": "Ha x₁ < x₂, akkor x₁³ < x₂³, minden valós számra."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az összetett függvény (f∘g)(x) jelentése?",
+   "correct": "f(g(x))",
+   "wrong": [
+    "g(f(x))",
+    "f(x) · g(x)",
+    "f(x) + g(x)"
+   ],
+   "why": "Először g-t alkalmazzuk, utána f-et."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha f(x) = 2x + 1 és g(x) = x², mi az f(g(x))?",
+   "correct": "2x² + 1",
+   "wrong": [
+    "(2x + 1)²",
+    "2x² + 2x",
+    "x² + 2x + 1"
+   ],
+   "why": "f(g(x)) = 2 · g(x) + 1 = 2x² + 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha f(x) = 2x + 1 és g(x) = x², mi a g(f(x))?",
+   "correct": "(2x + 1)²",
+   "wrong": [
+    "2x² + 1",
+    "4x² + 1",
+    "2x² + 2x + 1"
+   ],
+   "why": "g(f(x)) = (f(x))² = (2x + 1)²."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a függvény helyi (lokális) maximuma?",
+   "correct": "Olyan pont, amelynek egy környezetében a függvény értéke nem nagyobb a pontbeli értéknél",
+   "wrong": [
+    "Olyan pont, ahol a függvény értéke a legnagyobb az egész értelmezési tartományon",
+    "Olyan pont, ahol a függvény értéke 0",
+    "Olyan pont, ahol a függvény értéke pozitív"
+   ],
+   "why": "A lokális maximum csak a környezetre vonatkozik, az abszolút maximum az egész értelmezési tartományra."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy egy függvény korlátos?",
+   "correct": "Értékkészlete alulról és felülről is korlátos",
+   "wrong": [
+    "Értelmezési tartománya korlátos",
+    "Zérushelyeinek száma véges",
+    "Minden értéke egész szám"
+   ],
+   "why": "Korlátos például a sin x, mert −1 ≤ sin x ≤ 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Bolzano-tétel?",
+   "correct": "Ha f folytonos [a; b]-n, és f(a) · f(b) < 0, akkor van olyan c ∈ (a; b), amelyre f(c) = 0",
+   "wrong": [
+    "Ha f folytonos [a; b]-n, akkor f(a) = f(b)",
+    "Ha f folytonos [a; b]-n, akkor f minden x-re pozitív",
+    "Ha f(a) · f(b) < 0, akkor f nem folytonos"
+   ],
+   "why": "A tétel azt garantálja, hogy előjelváltás esetén van zérushely."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Weierstrass-tétel?",
+   "correct": "Zárt intervallumon folytonos függvény felveszi a legnagyobb és legkisebb értékét",
+   "wrong": [
+    "Folytonos függvény mindig monoton",
+    "Minden függvény felveszi a legnagyobb értékét",
+    "Folytonos függvény deriválható"
+   ],
+   "why": "A zártság és a folytonosság is lényeges: (0; 1)-en az f(x) = x nem veszi fel a maximumát."
+  }
+ ]
+}

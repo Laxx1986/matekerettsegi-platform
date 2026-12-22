@@ -1,0 +1,635 @@
+{
+ "slug": "egyenletek-egyenlotlensegek",
+ "name": "Egyenletek, egyenlőtlenségek, egyenletrendszerek",
+ "description": "Ekvivalens átalakítások, másodfokú, gyökös, abszolútértékes, exponenciális és logaritmusos egyenletek, egyenletrendszerek.",
+ "sort": 4,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk egy egyenlet gyökének (megoldásának)?",
+   "correct": "Az alaphalmaz azon elemét, amelyet az ismeretlen helyére írva igaz egyenlőséget kapunk",
+   "wrong": [
+    "Az egyenlet bal oldalának értékét",
+    "Az egyenlet jobb oldalának értékét",
+    "Az alaphalmaz bármely elemét"
+   ],
+   "why": "Az egyenlet megoldása az alaphalmaz azon elemeinek halmaza, amelyekre az egyenlőség igaz."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor ekvivalens két egyenlet?",
+   "correct": "Ha ugyanazon az alaphalmazon megoldáshalmazuk megegyezik",
+   "wrong": [
+    "Ha mindkettőnek pontosan egy megoldása van",
+    "Ha ugyanannyi tagjuk van",
+    "Ha az egyik megoldáshalmaza része a másikénak"
+   ],
+   "why": "Az ekvivalens egyenletek megoldáshalmaza azonos. Az átalakításnál ekvivalens lépésekre törekszünk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk egy átalakítást következményátalakításnak?",
+   "correct": "Ha az új egyenlet megoldáshalmaza tartalmazza az eredeti megoldáshalmazát, de nagyobb is lehet",
+   "wrong": [
+    "Ha az új egyenlet megoldáshalmaza része az eredetinek, de kisebb is lehet",
+    "Ha az új egyenlet megoldáshalmaza az eredetivel megegyezik",
+    "Ha az új egyenletnek nincs megoldása"
+   ],
+   "why": "Következményátalakításnál hamis gyök keletkezhet, ezért a kapott gyököket ellenőrizni kell."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik átalakítás nem ekvivalens, ezért ellenőrzés kell?",
+   "correct": "Mindkét oldal négyzetre emelése",
+   "wrong": [
+    "Mindkét oldalhoz ugyanazt a számot hozzáadni",
+    "Mindkét oldalt nullától különböző számmal szorozni",
+    "Az egyenlet két oldalának felcserélése"
+   ],
+   "why": "A négyzetre emelés következményátalakítás: például x = 2 négyzetre emelve x² = 4, aminek x = −2 is megoldása."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van az ax = b egyenletnek a valós számok halmazán, ha a = 0 és b ≠ 0?",
+   "correct": "Nincs megoldás",
+   "wrong": [
+    "Egy megoldás",
+    "Két megoldás",
+    "Végtelen sok megoldás"
+   ],
+   "why": "A 0 · x = b egyenlet bal oldala mindig 0, ami b ≠ 0 miatt nem lehet egyenlő a jobb oldallal."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van az ax = b egyenletnek a valós számok halmazán, ha a = 0 és b = 0?",
+   "correct": "Végtelen sok",
+   "wrong": [
+    "Nincs megoldás",
+    "Egy megoldás",
+    "Két megoldás"
+   ],
+   "why": "A 0 · x = 0 egyenlet minden valós x-re igaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az ax² + bx + c = 0 (a ≠ 0, b² − 4ac ≥ 0) másodfokú egyenlet megoldóképlete?",
+   "correct": "x₁,₂ = (−b ± √(b² − 4ac)) / (2a)",
+   "wrong": [
+    "x₁,₂ = (−b ± √(b² + 4ac)) / (2a)",
+    "x₁,₂ = (b ± √(b² − 4ac)) / (2a)",
+    "x₁,₂ = (−b ± √(b² − 4ac)) / a"
+   ],
+   "why": "A teljes négyzetté alakításból adódik. A diszkrimináns b² − 4ac, a nevező 2a, és a számlálóban −b áll."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a másodfokú egyenlet megoldóképlete?",
+   "correct": "Az ax² + bx + c = 0 egyenletet a-val osztva, majd teljes négyzetté alakítva (x + b/(2a))² = (b² − 4ac)/(4a²), amiből gyökvonással x = (−b ± √(b² − 4ac))/(2a)",
+   "wrong": [
+    "Az ax² + bx + c = 0 egyenletet a-val osztva, majd teljes négyzetté alakítva (x + b/a)² = (b² − 4ac)/(4a²), amiből gyökvonással x = (−b ± √(b² − 4ac))/(2a)",
+    "Az ax² + bx + c = 0 egyenletet a-val szorozva, majd teljes négyzetté alakítva (x + b/(2a))² = (b² + 4ac)/(4a²), amiből gyökvonással x = (−b ± √(b² + 4ac))/(2a)",
+    "Az ax² + bx + c = 0 egyenletben x-et kiemelve x(ax + b) = −c, amiből x = −c/(ax + b)"
+   ],
+   "why": "Az a-val osztott egyenlet x² + (b/a)x + c/a = 0. A teljes négyzet x² + 2 · (b/(2a)) · x + (b/(2a))², ezért mindkét oldalhoz hozzá kell adni (b/(2a))² − c/a-t."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mit mondanak ki a Viète-formulák az ax² + bx + c = 0 (a ≠ 0) egyenlet x₁ és x₂ gyökeire?",
+   "correct": "x₁ + x₂ = −b/a és x₁ · x₂ = c/a",
+   "wrong": [
+    "x₁ + x₂ = b/a és x₁ · x₂ = c/a",
+    "x₁ + x₂ = −b/a és x₁ · x₂ = −c/a",
+    "x₁ + x₂ = −b/(2a) és x₁ · x₂ = c/a"
+   ],
+   "why": "Az a(x − x₁)(x − x₂) alakot kifejtve az x együtthatója −a(x₁ + x₂), a konstans tag a · x₁x₂. Ezt kell összevetni b-vel és c-vel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a Viète-formulákat?",
+   "correct": "Az ax² + bx + c = a(x − x₁)(x − x₂) = ax² − a(x₁ + x₂)x + a · x₁x₂ azonosság együtthatóit összehasonlítjuk",
+   "wrong": [
+    "Az ax² + bx + c = a(x + x₁)(x + x₂) = ax² + a(x₁ + x₂)x + a · x₁x₂ azonosság együtthatóit összehasonlítjuk",
+    "Az ax² + bx + c = (x − x₁)(x − x₂) azonosság együtthatóit összehasonlítjuk",
+    "A megoldóképletből kivonjuk a két gyököt, és az eredményt a-val szorozzuk"
+   ],
+   "why": "Az együtthatók összevetéséből −a(x₁ + x₂) = b és a · x₁x₂ = c adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy másodfokú egyenlet diszkriminánsa 0. Hány valós gyöke van?",
+   "correct": "Egy (kettős gyök)",
+   "wrong": [
+    "Kettő különböző",
+    "Nincs",
+    "Végtelen sok"
+   ],
+   "why": "D = 0 esetén a megoldóképletben a ± tag eltűnik, így x = −b/(2a)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² − 7x + 10 = 0 egyenlet gyökeinek összege és szorzata?",
+   "correct": "7 és 10",
+   "wrong": [
+    "−7 és 10",
+    "7 és −10",
+    "−7 és −10"
+   ],
+   "why": "A Viète-formulák szerint x₁ + x₂ = 7 és x₁ · x₂ = 10, a gyökök 2 és 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mely m értékekre van az x² + mx + 9 = 0 egyenletnek két különböző valós gyöke?",
+   "correct": "m < −6 vagy m > 6",
+   "wrong": [
+    "−6 < m < 6",
+    "m ≥ 6",
+    "m = ±6"
+   ],
+   "why": "D = m² − 36 > 0, ami m < −6 vagy m > 6 esetén teljesül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldáshalmaza az x² − 5x + 6 ≥ 0 egyenlőtlenségnek?",
+   "correct": "x ≤ 2 vagy x ≥ 3",
+   "wrong": [
+    "2 ≤ x ≤ 3",
+    "x ≥ 3",
+    "x ≤ 2"
+   ],
+   "why": "A gyökök 2 és 3, a parabola felfelé nyílik, ezért a gyökökön kívül (és a gyökökben) nemnegatív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldáshalmaza az x² − 5x + 6 < 0 egyenlőtlenségnek?",
+   "correct": "2 < x < 3",
+   "wrong": [
+    "x < 2 vagy x > 3",
+    "x ≤ 2",
+    "x ≥ 3"
+   ],
+   "why": "A felfelé nyíló parabola a két gyök között negatív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása a −2x > 6 egyenlőtlenségnek?",
+   "correct": "x < −3",
+   "wrong": [
+    "x > −3",
+    "x < 3",
+    "x > 3"
+   ],
+   "why": "Negatív számmal osztva az egyenlőtlenség iránya megfordul."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi történik az egyenlőtlenség irányával, ha mindkét oldalt negatív számmal szorozzuk?",
+   "correct": "Megfordul",
+   "wrong": [
+    "Nem változik",
+    "Egyenlőtlenségből egyenlet lesz",
+    "Az egyenlőtlenség ellentmondásossá válik"
+   ],
+   "why": "Negatív számmal szorozva a rendezés sorrendje megfordul, például 2 < 3, de −2 > −3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldáshalmaza az (x − 1)/(x + 2) > 0 egyenlőtlenségnek?",
+   "correct": "x < −2 vagy x > 1",
+   "wrong": [
+    "−2 < x < 1",
+    "x > 1",
+    "x < 1, x ≠ −2"
+   ],
+   "why": "A hányados pozitív, ha a számláló és a nevező azonos előjelű: mindkettő pozitív (x > 1) vagy mindkettő negatív (x < −2)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit kell mindig megvizsgálni egy törtes egyenlet megoldásakor?",
+   "correct": "Hogy a nevező egyik gyöknél sem nulla",
+   "wrong": [
+    "Hogy a számláló páros-e",
+    "Hogy a nevező pozitív-e",
+    "Hogy a megoldás egész szám-e"
+   ],
+   "why": "A nevező nulla értéke nem megengedett, az ilyen gyök kiesik."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az értelmezési tartománya a √(x − 2) kifejezésnek a valós számokon?",
+   "correct": "x ≥ 2",
+   "wrong": [
+    "x > 2",
+    "x ≤ 2",
+    "Minden valós szám"
+   ],
+   "why": "A négyzetgyök alatt nemnegatív szám állhat."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Milyen feltételnek kell teljesülnie a log_a (f(x)) kifejezés értelmezéséhez?",
+   "correct": "f(x) > 0",
+   "wrong": [
+    "f(x) ≥ 0",
+    "f(x) < 0",
+    "f(x) ≠ 0"
+   ],
+   "why": "A logaritmus argumentuma pozitív kell legyen."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: √(x + 6) = x.",
+   "correct": "x = 3",
+   "wrong": [
+    "x = −2",
+    "x = 3 és x = −2",
+    "Nincs megoldás"
+   ],
+   "why": "Négyzetre emelés után x² − x − 6 = 0, gyökei 3 és −2. Az x = −2 hamis gyök, mert √4 = 2 ≠ −2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: |2x − 3| = 5.",
+   "correct": "x = 4 vagy x = −1",
+   "wrong": [
+    "x = 4",
+    "x = 1 vagy x = −4",
+    "x = −1"
+   ],
+   "why": "2x − 3 = 5, azaz x = 4, vagy 2x − 3 = −5, azaz x = −1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldáshalmaza az |x| < a egyenlőtlenségnek, ha a > 0?",
+   "correct": "−a < x < a",
+   "wrong": [
+    "x < −a vagy x > a",
+    "x < a",
+    "x > −a"
+   ],
+   "why": "Az |x| < a azt jelenti, hogy x 0-tól mért távolsága kisebb, mint a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldáshalmaza az |x| > a egyenlőtlenségnek, ha a > 0?",
+   "correct": "x < −a vagy x > a",
+   "wrong": [
+    "−a < x < a",
+    "x > a",
+    "x < −a"
+   ],
+   "why": "Az |x| > a azt jelenti, hogy x távolsága 0-tól nagyobb, mint a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: 2^(x + 1) = 32.",
+   "correct": "x = 4",
+   "wrong": [
+    "x = 5",
+    "x = 3",
+    "x = 16"
+   ],
+   "why": "32 = 2⁵, ezért x + 1 = 5, x = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: 9ˣ − 4 · 3ˣ + 3 = 0.",
+   "correct": "x = 0 vagy x = 1",
+   "wrong": [
+    "x = 1 vagy x = 3",
+    "x = 0",
+    "x = 1"
+   ],
+   "why": "Legyen y = 3ˣ > 0. Ekkor y² − 4y + 3 = 0, y = 1 vagy y = 3, vagyis x = 0 vagy x = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: log₂ (x − 1) = 3.",
+   "correct": "x = 9",
+   "wrong": [
+    "x = 7",
+    "x = 8",
+    "x = 4"
+   ],
+   "why": "A logaritmus definíciója szerint x − 1 = 2³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: log₂ x + log₂ (x − 2) = 3.",
+   "correct": "x = 4",
+   "wrong": [
+    "x = −2",
+    "x = 4 és x = −2",
+    "x = 8"
+   ],
+   "why": "A feltétel x > 2. Az egyenlet log₂ (x(x − 2)) = 3, így x² − 2x − 8 = 0, gyökei 4 és −2. Csak a 4 felel meg a feltételnek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az egyenlőtlenség iránya log_a x < log_a y esetén, ha 0 < a < 1 és x, y > 0?",
+   "correct": "x > y",
+   "wrong": [
+    "x < y",
+    "x = y",
+    "Nem következtethetünk"
+   ],
+   "why": "Ha 0 < a < 1, a logaritmusfüggvény szigorúan csökkenő, ezért az egyenlőtlenség iránya megfordul."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van a következő egyenletrendszernek: x + y = 4 és 2x + 2y = 8?",
+   "correct": "Végtelen sok",
+   "wrong": [
+    "Egy",
+    "Kettő",
+    "Nincs"
+   ],
+   "why": "A második egyenlet az első kétszerese, ezért minden olyan (x; y) megoldás, amelyre x + y = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van a következő egyenletrendszernek: x + y = 4 és x + y = 5?",
+   "correct": "Nincs",
+   "wrong": [
+    "Egy",
+    "Végtelen sok",
+    "Kettő"
+   ],
+   "why": "Egyszerre nem lehet x + y értéke 4 és 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg: x + y = 5 és x · y = 6.",
+   "correct": "(2; 3) és (3; 2)",
+   "wrong": [
+    "(2; 3)",
+    "(1; 6) és (6; 1)",
+    "(−2; −3) és (−3; −2)"
+   ],
+   "why": "Az x és y az t² − 5t + 6 = 0 egyenlet gyökei, azaz 2 és 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: x⁴ − 5x² + 4 = 0.",
+   "correct": "x = ±1 vagy x = ±2",
+   "wrong": [
+    "x = 1 vagy x = 4",
+    "x = ±1",
+    "x = ±2"
+   ],
+   "why": "Legyen y = x². Ekkor y² − 5y + 4 = 0, y = 1 vagy y = 4, így x = ±1 vagy x = ±2."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az egyenlet alaphalmaza?",
+   "correct": "Azon számok halmaza, amelyek között a megoldást keressük",
+   "wrong": [
+    "Az egyenlet megoldásainak halmaza",
+    "Az egyenlet értelmezési tartományának komplementere",
+    "A bal oldal értékkészlete"
+   ],
+   "why": "Ugyanazt az egyenletet különböző alaphalmazokon különbözően oldhatjuk meg, például egész vagy valós számok között."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor mondjuk, hogy egy egyenlőtlenségrendszer megoldáshalmaza az egyenlőtlenségek megoldáshalmazainak metszete?",
+   "correct": "Ha minden egyenlőtlenségnek egyszerre kell teljesülnie",
+   "wrong": [
+    "Ha legalább az egyik teljesül",
+    "Ha pontosan az egyik teljesül",
+    "Ha az utolsó teljesül"
+   ],
+   "why": "Az „és” kapcsolat a megoldáshalmazok metszetét jelenti."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása az 1/x < 1 egyenlőtlenségnek a valós számokon?",
+   "correct": "x < 0 vagy x > 1",
+   "wrong": [
+    "x > 1",
+    "0 < x < 1",
+    "x < 1"
+   ],
+   "why": "x > 0 esetén 1 < x. x < 0 esetén a bal oldal negatív, tehát mindig kisebb 1-nél. Így x < 0 vagy x > 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: (x − 3)(x + 1) = 0.",
+   "correct": "x = 3 vagy x = −1",
+   "wrong": [
+    "x = 3 és x = −1 egyszerre",
+    "x = −3 vagy x = 1",
+    "x = 2"
+   ],
+   "why": "Egy szorzat akkor 0, ha valamelyik tényezője 0."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk paraméteres egyenletnek?",
+   "correct": "Olyan egyenletet, amelyben az ismeretlenen kívül más betű is szerepel, amelynek értékétől függ a megoldás",
+   "wrong": [
+    "Olyan egyenletet, amelynek nincs megoldása",
+    "Olyan egyenletet, amelyben nincs ismeretlen",
+    "Olyan egyenletet, amelynek minden valós szám megoldása"
+   ],
+   "why": "A paraméter értékétől függően az egyenletnek lehet nulla, egy, két vagy akárhány megoldása."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor ekvivalens a kétoldali négyzetre emelés?",
+   "correct": "Ha mindkét oldal nemnegatív",
+   "wrong": [
+    "Ha mindkét oldal egész szám",
+    "Ha mindkét oldal pozitív és egész",
+    "Mindig ekvivalens"
+   ],
+   "why": "Nemnegatív a és b esetén a = b ⇔ a² = b²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: x² = 5x.",
+   "correct": "x = 0 vagy x = 5",
+   "wrong": [
+    "x = 5",
+    "x = 0",
+    "x = ±5"
+   ],
+   "why": "x² − 5x = 0, x(x − 5) = 0. Osztással az x = 0 gyök elveszne."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a gyökvesztés oka lehet egy egyenlet átalakításakor?",
+   "correct": "Az ismeretlent tartalmazó kifejezéssel való osztás, amely 0 is lehet",
+   "wrong": [
+    "Két oldal összeadása",
+    "Hasonló tagok összevonása",
+    "Tagok átvitele az egyenlet másik oldalára"
+   ],
+   "why": "Ha x-szel osztunk, az x = 0 megoldás elveszhet."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van az x² + 1 = 0 egyenletnek a valós számokon?",
+   "correct": "Nincs",
+   "wrong": [
+    "Egy",
+    "Kettő",
+    "Végtelen sok"
+   ],
+   "why": "x² ≥ 0, ezért x² + 1 ≥ 1 > 0 minden valós x-re."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása az x/(x − 2) = 2/(x − 2) egyenletnek a valós számokon?",
+   "correct": "Nincs megoldás",
+   "wrong": [
+    "x = 2",
+    "x = 0",
+    "Minden valós szám"
+   ],
+   "why": "A feltétel x ≠ 2. A nevezőkkel szorozva x = 2 adódik, ami nem megengedett, így nincs megoldás."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása a 2^x > 8 egyenlőtlenségnek?",
+   "correct": "x > 3",
+   "wrong": [
+    "x < 3",
+    "x > 8",
+    "x > 4"
+   ],
+   "why": "A 2ˣ szigorúan növekvő, és 2³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása a (1/2)ˣ > 4 egyenlőtlenségnek?",
+   "correct": "x < −2",
+   "wrong": [
+    "x > −2",
+    "x > 2",
+    "x < 2"
+   ],
+   "why": "(1/2)ˣ = 2⁻ˣ > 2², tehát −x > 2, azaz x < −2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása a log₃ x > 2 egyenlőtlenségnek?",
+   "correct": "x > 9",
+   "wrong": [
+    "0 < x < 9",
+    "x > 6",
+    "x > 3"
+   ],
+   "why": "A 3-as alapú logaritmusfüggvény növekvő, és log₃ 9 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg: x + y = 7 és x − y = 1.",
+   "correct": "(4; 3)",
+   "wrong": [
+    "(3; 4)",
+    "(8; 6)",
+    "(5; 2)"
+   ],
+   "why": "A két egyenlet összegéből 2x = 8, x = 4, és y = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg: 2x + 3y = 12 és x − y = 1.",
+   "correct": "(3; 2)",
+   "wrong": [
+    "(2; 3)",
+    "(6; 5)",
+    "(1; 0)"
+   ],
+   "why": "y = x − 1-et behelyettesítve 5x − 3 = 12, x = 3 és y = 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az a(x − x₁)(x − x₂) alak neve és mikor írható fel?",
+   "correct": "Gyöktényezős alak, ha az egyenletnek vannak valós gyökei",
+   "wrong": [
+    "Teljes négyzetes alak, ha a diszkrimináns 0",
+    "Standard alak, ha a diszkrimináns negatív",
+    "Kifejtett alak, ha a = 1"
+   ],
+   "why": "A gyöktényezős alak a másodfokú függvény zérushelyeit mutatja meg."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az algebra alaptétele a polinomok gyökeiről?",
+   "correct": "Minden n-edfokú, komplex együtthatós polinomnak (multiplicitással számolva) n komplex gyöke van",
+   "wrong": [
+    "Minden n-edfokú polinomnak n valós gyöke van",
+    "Minden polinomnak van egész gyöke",
+    "Minden páratlan fokú polinomnak három gyöke van"
+   ],
+   "why": "A tétel a komplex számok körében érvényes, valósban nem mindig van valós gyök (például x² + 1)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a racionális gyökökre vonatkozó tétel egész együtthatós aₙxⁿ + … + a₀ polinomra?",
+   "correct": "Ha p/q (egyszerűsített alakú) gyök, akkor p | a₀ és q | aₙ",
+   "wrong": [
+    "Ha p/q (egyszerűsített alakú) gyök, akkor p | aₙ és q | a₀",
+    "Ha p/q gyök, akkor p = a₀ és q = aₙ",
+    "Minden gyök egész szám"
+   ],
+   "why": "Így a lehetséges racionális gyökök listája véges."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a lehetséges racionális gyökök listája a 2x³ − 3x² − 3x + 2 polinomnál?",
+   "correct": "±1, ±2, ±1/2",
+   "wrong": [
+    "±1, ±3",
+    "±1, ±2, ±3, ±6",
+    "±1/2, ±1/3"
+   ],
+   "why": "p osztója a 2-nek (±1, ±2), q osztója a 2-nek (1, 2), ezért p/q ∈ {±1, ±2, ±1/2}."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a megoldása az x³ − x = 0 egyenletnek a valós számokon?",
+   "correct": "x = 0, x = 1 vagy x = −1",
+   "wrong": [
+    "x = 1 vagy x = −1",
+    "x = 0",
+    "x = 1"
+   ],
+   "why": "x(x − 1)(x + 1) = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az x² − 6x + 9 = 0 egyenlet gyökeinek száma?",
+   "correct": "Egy (kettős) gyök, x = 3",
+   "wrong": [
+    "Két különböző gyök",
+    "Nincs valós gyök",
+    "Három gyök"
+   ],
+   "why": "x² − 6x + 9 = (x − 3)², ezért x = 3 kettős gyök."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² + 4x + 5 = 0 egyenlet megoldáshalmaza a valós számokon?",
+   "correct": "Üres halmaz",
+   "wrong": [
+    "{−2}",
+    "{−1; −5}",
+    "{−2 + i; −2 − i}"
+   ],
+   "why": "D = 16 − 20 = −4 < 0, ezért nincs valós gyök."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a különbség az azonosság és az egyenlet között?",
+   "correct": "Az azonosság az értelmezési tartomány minden elemére igaz, az egyenlet csak bizonyos értékekre",
+   "wrong": [
+    "Az azonosság mindig hamis",
+    "Az egyenletnek nincs megoldása, az azonosságnak van",
+    "Nincs különbség"
+   ],
+   "why": "Például (a + b)² = a² + 2ab + b² azonosság, mert minden a, b-re igaz."
+  }
+ ]
+}
