@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { safeNextPath } from "@/lib/safe-redirect";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -15,9 +16,7 @@ function ConfirmInviteContent() {
   const tokenHash = searchParams.get("token_hash");
   const tokenType = searchParams.get("type");
   const requestedNext = searchParams.get("next");
-  const next = requestedNext?.startsWith("/") && !requestedNext.startsWith("//")
-    ? requestedNext
-    : "/jelszo-beallitas";
+  const next = safeNextPath(requestedNext, "/jelszo-beallitas");
 
   async function acceptInvite() {
     if (!tokenHash || tokenType !== "invite") {
