@@ -1,0 +1,723 @@
+{
+ "slug": "hatvany-gyok-logaritmus",
+ "name": "Hatvány, gyök, logaritmus és azonosságok",
+ "description": "Hatványozás, gyökvonás, logaritmus, nevezetes azonosságok, középértékek, polinomok.",
+ "sort": 3,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent a⁰, ha a ≠ 0?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "a",
+    "nem értelmezett"
+   ],
+   "why": "A hatványozás azonosságai miatt aᵐ / aᵐ = a⁰ = 1, ha a ≠ 0. A 0⁰ nincs értelmezve."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan értelmezzük a negatív egész kitevőt, ha a ≠ 0 és n pozitív egész?",
+   "correct": "a⁻ⁿ = 1 / aⁿ",
+   "wrong": [
+    "a⁻ⁿ = −aⁿ",
+    "a⁻ⁿ = aⁿ",
+    "a⁻ⁿ = n / a"
+   ],
+   "why": "A negatív kitevő a reciprokot jelenti, például 2⁻³ = 1/8."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan értelmezzük a racionális kitevőt, ha a > 0, p egész, q pozitív egész?",
+   "correct": "a^(p/q) = (q-adik gyök a)ᵖ",
+   "wrong": [
+    "a^(p/q) = q-adik gyök a · p",
+    "a^(p/q) = (p-edik gyök a)^q",
+    "a^(p/q) = a^p / a^q"
+   ],
+   "why": "Például 8^(2/3) = (∛8)² = 2² = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aᵐ · aⁿ szorzat, ha a ≠ 0?",
+   "correct": "a^(m + n)",
+   "wrong": [
+    "a^(m · n)",
+    "(2a)^(m + n)",
+    "a^(m − n)"
+   ],
+   "why": "Azonos alapú hatványokat úgy szorzunk, hogy a kitevőket összeadjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aᵐ / aⁿ hányados, ha a ≠ 0?",
+   "correct": "a^(m − n)",
+   "wrong": [
+    "a^(m / n)",
+    "a^(n − m)",
+    "a^(m + n)"
+   ],
+   "why": "Azonos alapú hatványokat úgy osztunk, hogy a kitevőket kivonjuk. A kivonás sorrendje a számláló és a nevező szerint adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (aᵐ)ⁿ hatvány?",
+   "correct": "a^(m · n)",
+   "wrong": [
+    "a^(m + n)",
+    "a^(mⁿ)",
+    "aᵐ · n"
+   ],
+   "why": "Hatvány hatványozásakor a kitevők szorzódnak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik igaz az (a · b)ⁿ hatványra?",
+   "correct": "aⁿ · bⁿ",
+   "wrong": [
+    "aⁿ + bⁿ",
+    "a · bⁿ",
+    "(a + b)ⁿ"
+   ],
+   "why": "A szorzat hatványa a tényezők hatványának szorzata."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 2¹⁰ / 2⁷ értéke?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "16",
+    "4"
+   ],
+   "why": "2¹⁰ / 2⁷ = 2³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 8^(2/3) értéke?",
+   "correct": "4",
+   "wrong": [
+    "16",
+    "2",
+    "6"
+   ],
+   "why": "8^(2/3) = (∛8)² = 2² = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 27^(−1/3) értéke?",
+   "correct": "1/3",
+   "wrong": [
+    "−3",
+    "3",
+    "−1/3"
+   ],
+   "why": "27^(−1/3) = 1 / ∛27 = 1/3."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy ⁿ√a, ha a ≥ 0 és n pozitív egész?",
+   "correct": "Az a nemnegatív szám, amelynek n-edik hatványa a",
+   "wrong": [
+    "Az a szám, amelynek n-szerese a",
+    "Az a szám, amelynek négyzete a",
+    "Az a szám, amelyből n-et kivonva a-t kapunk"
+   ],
+   "why": "Az n-edik gyök a nemnegatív szám, amelyet n-edik hatványra emelve a-t kapjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő √(a²) minden valós a-ra?",
+   "correct": "|a|",
+   "wrong": [
+    "a",
+    "−a",
+    "a²"
+   ],
+   "why": "A négyzetgyök nemnegatív, ezért például √((−3)²) = 3 = |−3|."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik igaz, ha a, b ≥ 0?",
+   "correct": "√(a · b) = √a · √b",
+   "wrong": [
+    "√(a + b) = √a + √b",
+    "√(a · b) = a · √b",
+    "√(a − b) = √a − √b"
+   ],
+   "why": "A szorzat gyöke egyenlő a gyökök szorzatával. Összegre és különbségre ez nem igaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi √50 − √18?",
+   "correct": "2√2",
+   "wrong": [
+    "√32",
+    "4√2",
+    "8"
+   ],
+   "why": "√50 = 5√2 és √18 = 3√2, ezért a különbség 2√2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Gyöktelenítsd az 1 / √a törtet (a > 0).",
+   "correct": "√a / a",
+   "wrong": [
+    "1 / a",
+    "a / √a",
+    "√a"
+   ],
+   "why": "Ha a számlálót és a nevezőt is megszorozzuk √a-val, a nevező √a · √a = a lesz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Gyöktelenítsd az 1 / (√5 − √3) törtet.",
+   "correct": "(√5 + √3) / 2",
+   "wrong": [
+    "(√5 − √3) / 2",
+    "√5 + √3",
+    "(√5 + √3) / 8"
+   ],
+   "why": "A nevezőt a konjugáltjával szorozva (√5 − √3)(√5 + √3) = 5 − 3 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi √(7 − 4√3)?",
+   "correct": "2 − √3",
+   "wrong": [
+    "2 + √3",
+    "√3 − 2",
+    "7 − 2√3"
+   ],
+   "why": "(2 − √3)² = 4 − 4√3 + 3 = 7 − 4√3, és 2 − √3 > 0."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az a számok abszolút értéke (|a|) definíciója?",
+   "correct": "|a| = a, ha a ≥ 0, és |a| = −a, ha a < 0",
+   "wrong": [
+    "|a| = a, ha a > 0, és |a| = −a, ha a ≤ 0",
+    "|a| = a²",
+    "|a| = √a"
+   ],
+   "why": "Az abszolút érték a szám 0-tól való távolsága a számegyenesen."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a háromszög-egyenlőtlenség az abszolút értékre?",
+   "correct": "|a + b| ≤ |a| + |b|",
+   "wrong": [
+    "|a + b| ≥ |a| + |b|",
+    "|a + b| = |a| + |b|",
+    "|a − b| ≤ |a| − |b|"
+   ],
+   "why": "Egyenlőség pontosan akkor áll fenn, ha a és b azonos előjelű (vagy valamelyik 0)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő |a · b|?",
+   "correct": "|a| · |b|",
+   "wrong": [
+    "|a| + |b|",
+    "a · |b|",
+    "|a| − |b|"
+   ],
+   "why": "A szorzat abszolút értéke az abszolút értékek szorzata."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a loga b (a > 0, a ≠ 1, b > 0) definíciója?",
+   "correct": "Az az x szám, amelyre aˣ = b",
+   "wrong": [
+    "Az az x szám, amelyre xᵃ = b",
+    "Az az x szám, amelyre a · x = b",
+    "Az az x szám, amelyre a + x = b"
+   ],
+   "why": "A logaritmus azt a kitevőt adja meg, amelyre az alapot emelve a számot kapjuk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Miért kell, hogy a logaritmus alapja pozitív és 1-től különböző legyen?",
+   "correct": "Mert az 1 összes hatványa 1, és a nem pozitív alap hatványa nem értelmezhető minden valós kitevőre",
+   "wrong": [
+    "Mert az 1 hatványa nem pozitív",
+    "Mert a logaritmus alapja csak páros lehet",
+    "Mert a pozitív alapnak nincs hatványa"
+   ],
+   "why": "Az 1ˣ = 1 miatt a logaritmus nem lenne egyértelmű, a nem pozitív alap hatványai pedig nem értelmezhetők minden valós kitevőre."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log₂ 32?",
+   "correct": "5",
+   "wrong": [
+    "16",
+    "6",
+    "4"
+   ],
+   "why": "2⁵ = 32."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log₃ (1/9)?",
+   "correct": "−2",
+   "wrong": [
+    "2",
+    "−3",
+    "1/2"
+   ],
+   "why": "3⁻² = 1/9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lg 0,001?",
+   "correct": "−3",
+   "wrong": [
+    "3",
+    "−2",
+    "−4"
+   ],
+   "why": "10⁻³ = 0,001."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log₄ 8?",
+   "correct": "3/2",
+   "wrong": [
+    "2",
+    "2/3",
+    "1/2"
+   ],
+   "why": "4^(3/2) = (√4)³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log_(1/2) 8?",
+   "correct": "−3",
+   "wrong": [
+    "3",
+    "−2",
+    "1/3"
+   ],
+   "why": "(1/2)⁻³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő log_a 1 és log_a a?",
+   "correct": "0 és 1",
+   "wrong": [
+    "1 és 0",
+    "0 és a",
+    "1 és 1"
+   ],
+   "why": "a⁰ = 1 és a¹ = a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő a^(log_a b), ha b > 0?",
+   "correct": "b",
+   "wrong": [
+    "a",
+    "log_a b",
+    "a · b"
+   ],
+   "why": "Definíció szerint log_a b az a kitevő, amelyre a-t emelve b-t kapunk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szorzat logaritmusáról szóló azonosság (x, y > 0)?",
+   "correct": "log_a (x · y) = log_a x + log_a y",
+   "wrong": [
+    "log_a (x · y) = log_a x · log_a y",
+    "log_a (x + y) = log_a x + log_a y",
+    "log_a (x · y) = log_a x − log_a y"
+   ],
+   "why": "A szorzat logaritmusa a tényezők logaritmusának összege."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a hányados logaritmusáról szóló azonosság (x, y > 0)?",
+   "correct": "log_a (x / y) = log_a x − log_a y",
+   "wrong": [
+    "log_a (x / y) = log_a x / log_a y",
+    "log_a (x / y) = log_a y − log_a x",
+    "log_a (x / y) = log_a x + log_a y"
+   ],
+   "why": "A hányados logaritmusa a számláló és a nevező logaritmusának különbsége."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a hatvány logaritmusáról szóló azonosság (x > 0, k valós)?",
+   "correct": "log_a (xᵏ) = k · log_a x",
+   "wrong": [
+    "log_a (xᵏ) = (log_a x)ᵏ",
+    "log_a (xᵏ) = k + log_a x",
+    "log_a (xᵏ) = log_a x / k"
+   ],
+   "why": "A kitevő szorzóként kijön a logaritmus elé."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az áttérési képlet (b, c > 0, a, c ≠ 1)?",
+   "correct": "log_a b = log_c b / log_c a",
+   "wrong": [
+    "log_a b = log_c a / log_c b",
+    "log_a b = log_c b · log_c a",
+    "log_a b = log_c b − log_c a"
+   ],
+   "why": "Bármely alapra áttérhetünk, a hányados nem függ az új alap választásától."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő log_a b · log_b a?",
+   "correct": "1",
+   "wrong": [
+    "a · b",
+    "0",
+    "log_a b"
+   ],
+   "why": "Az áttérési képlet szerint log_b a = 1 / log_a b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk, hogy log_a (x · y) = log_a x + log_a y?",
+   "correct": "Legyen u = log_a x és v = log_a y, vagyis aᵘ = x és aᵛ = y. Ekkor x · y = aᵘ · aᵛ = a^(u + v), ezért log_a (x · y) = u + v",
+   "wrong": [
+    "Legyen u = log_a x és v = log_a y, vagyis aᵘ = x és aᵛ = y. Ekkor x · y = aᵘ · aᵛ = a^(u · v), ezért log_a (x · y) = u · v",
+    "Legyen u = log_a x és v = log_a y, vagyis aᵘ = x és aᵛ = y. Ekkor x + y = aᵘ + aᵛ = a^(u + v), ezért log_a (x + y) = u + v",
+    "Legyen u = log_a x és v = log_a y, vagyis xᵘ = a és yᵛ = a. Ekkor x · y = a^(u + v), ezért log_a (x · y) = u + v"
+   ],
+   "why": "A bizonyítás a hatványok azonos alapú szorzási szabályára épül."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a log_a (xᵏ) = k · log_a x azonosságot?",
+   "correct": "Legyen u = log_a x, vagyis aᵘ = x. Ekkor xᵏ = (aᵘ)ᵏ = a^(u · k), ezért log_a (xᵏ) = k · u",
+   "wrong": [
+    "Legyen u = log_a x, vagyis aᵘ = x. Ekkor xᵏ = (aᵘ)ᵏ = a^(u + k), ezért log_a (xᵏ) = k + u",
+    "Legyen u = log_a x, vagyis aᵘ = x. Ekkor xᵏ = aᵘ · aᵏ = a^(u + k), ezért log_a (xᵏ) = k + u",
+    "Legyen u = log_a x, vagyis aᵘ = x. Ekkor xᵏ = (aᵘ)ᵏ = a^(uᵏ), ezért log_a (xᵏ) = uᵏ"
+   ],
+   "why": "A hatvány hatványozása a kitevők szorzása, ebből adódik a logaritmus azonossága."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelöl az lg és az ln?",
+   "correct": "lg a 10-es alapú, ln az e alapú logaritmus",
+   "wrong": [
+    "lg az e alapú, ln a 10-es alapú logaritmus",
+    "lg a 2-es alapú, ln a 10-es alapú logaritmus",
+    "Mindkettő a 10-es alapú logaritmus"
+   ],
+   "why": "Az e = 2,71828… az Euler-féle szám, az e alapú logaritmus a természetes logaritmus."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lg 2 + lg 5?",
+   "correct": "1",
+   "wrong": [
+    "7",
+    "lg 7",
+    "10"
+   ],
+   "why": "lg 2 + lg 5 = lg 10 = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az egyenlet megoldása: 2ˣ = 5?",
+   "correct": "x = log₂ 5",
+   "wrong": [
+    "x = log₅ 2",
+    "x = 5 / 2",
+    "x = 2 − 5"
+   ],
+   "why": "A logaritmus definíciója szerint aˣ = b esetén x = log_a b."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő (a + b)²?",
+   "correct": "a² + 2ab + b²",
+   "wrong": [
+    "a² + b²",
+    "a² + ab + b²",
+    "a² − 2ab + b²"
+   ],
+   "why": "A kéttagú összeg négyzete a tagok négyzeteinek és a kétszeres szorzatuknak az összege."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő (a − b)²?",
+   "correct": "a² − 2ab + b²",
+   "wrong": [
+    "a² − b²",
+    "a² − 2ab − b²",
+    "a² + 2ab + b²"
+   ],
+   "why": "A különbség négyzetében a kétszeres szorzat negatív, a négyzetek pozitívak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő a² − b²?",
+   "correct": "(a + b)(a − b)",
+   "wrong": [
+    "(a − b)²",
+    "(a + b)²",
+    "(a − b)(a² + ab + b²)"
+   ],
+   "why": "A négyzetek különbsége a tagok összegének és különbségének szorzata."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő (a + b)³?",
+   "correct": "a³ + 3a²b + 3ab² + b³",
+   "wrong": [
+    "a³ + b³",
+    "a³ + 3ab + b³",
+    "a³ + 3a²b − 3ab² + b³"
+   ],
+   "why": "A binomiális tétel szerint az együtthatók 1, 3, 3, 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő a³ + b³?",
+   "correct": "(a + b)(a² − ab + b²)",
+   "wrong": [
+    "(a + b)(a² + ab + b²)",
+    "(a − b)(a² + ab + b²)",
+    "(a + b)³"
+   ],
+   "why": "Az összeg szorzattá alakításánál a középső tag előjele negatív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő a³ − b³?",
+   "correct": "(a − b)(a² + ab + b²)",
+   "wrong": [
+    "(a − b)(a² − ab + b²)",
+    "(a + b)(a² − ab + b²)",
+    "(a − b)³"
+   ],
+   "why": "A köbök különbségénél a második tényezőben minden tag pozitív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő (a + b + c)²?",
+   "correct": "a² + b² + c² + 2ab + 2bc + 2ac",
+   "wrong": [
+    "a² + b² + c² + ab + bc + ac",
+    "a² + b² + c²",
+    "a² + b² + c² + 2abc"
+   ],
+   "why": "Három tag összegének négyzete a tagok négyzetének és a páronkénti kétszeres szorzatoknak az összege."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számtani és mértani közép közötti egyenlőtlenség két nemnegatív számra?",
+   "correct": "(a + b)/2 ≥ √(a · b), egyenlőség pontosan akkor, ha a = b",
+   "wrong": [
+    "(a + b)/2 ≤ √(a · b), egyenlőség pontosan akkor, ha a = b",
+    "(a + b)/2 ≥ √(a · b), egyenlőség pontosan akkor, ha a = 0",
+    "(a + b)/2 = √(a · b) minden nemnegatív a, b esetén"
+   ],
+   "why": "A számtani közép mindig legalább akkora, mint a mértani közép."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk, hogy (a + b)/2 ≥ √(a · b), ha a, b ≥ 0?",
+   "correct": "(√a − √b)² ≥ 0 egyenlőtlenségből: a − 2√(ab) + b ≥ 0, ezért (a + b)/2 ≥ √(ab)",
+   "wrong": [
+    "(√a + √b)² ≥ 0 egyenlőtlenségből: a + 2√(ab) + b ≥ 0, ezért (a + b)/2 ≥ −√(ab)",
+    "(a − b)² ≥ 0 egyenlőtlenségből: a² − 2ab + b² ≥ 0, ezért a + b ≥ 2√(ab)",
+    "(√a − √b)² ≥ 0 egyenlőtlenségből: a − 2√(ab) + b ≥ 0, ezért (a + b)/2 ≤ √(ab)"
+   ],
+   "why": "Egy valós szám négyzete nem negatív. Átrendezve a − 2√(ab) + b ≥ 0, ebből 2-vel osztva adódik az állítás."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik a helyes sorrend a négy közép között két pozitív szám esetén?",
+   "correct": "Harmonikus ≤ mértani ≤ számtani ≤ négyzetes",
+   "wrong": [
+    "Harmonikus ≥ mértani ≥ számtani ≥ négyzetes",
+    "Mértani ≤ harmonikus ≤ számtani ≤ négyzetes",
+    "Harmonikus ≤ számtani ≤ mértani ≤ négyzetes"
+   ],
+   "why": "Egyenlőség pontosan akkor áll, ha a két szám egyenlő."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a két pozitív szám harmonikus közepe?",
+   "correct": "2ab / (a + b)",
+   "wrong": [
+    "(a + b) / 2ab",
+    "√(ab)",
+    "(a + b) / 2"
+   ],
+   "why": "A harmonikus közép a reciprokok számtani közepének reciproka."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a maradéktétel a P(x) polinomra?",
+   "correct": "A P(x) polinom (x − a)-val való osztási maradéka P(a)",
+   "wrong": [
+    "A P(x) polinom (x − a)-val való osztási maradéka P(−a)",
+    "A P(x) polinom (x − a)-val való osztási maradéka mindig 0",
+    "A P(x) polinom (x − a)-val való osztási maradéka a P(x) együtthatóinak összege"
+   ],
+   "why": "Ha P(x) = (x − a) · Q(x) + r, akkor x = a helyettesítéssel P(a) = r."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a gyöktényező-tétel?",
+   "correct": "P(a) = 0 pontosan akkor, ha P(x) osztható (x − a)-val",
+   "wrong": [
+    "P(a) = 0 pontosan akkor, ha P(x) osztható (x + a)-val",
+    "P(a) = 1 pontosan akkor, ha P(x) osztható (x − a)-val",
+    "P(a) = 0 pontosan akkor, ha P(x) osztható a-val"
+   ],
+   "why": "Ez a maradéktétel következménye, ha a maradék 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Legfeljebb hány valós gyöke lehet egy n-edfokú, nem nulla polinomnak?",
+   "correct": "n",
+   "wrong": [
+    "n + 1",
+    "n − 1",
+    "2n"
+   ],
+   "why": "Minden gyök egy elsőfokú gyöktényezőt ad, a fokszám pedig n."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a maradék, ha x³ − 2x + 5-öt (x − 2)-vel osztjuk?",
+   "correct": "9",
+   "wrong": [
+    "5",
+    "1",
+    "7"
+   ],
+   "why": "A maradéktétel szerint P(2) = 8 − 4 + 5 = 9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Bontsd szorzattá: x² − 5x + 6",
+   "correct": "(x − 2)(x − 3)",
+   "wrong": [
+    "(x + 2)(x + 3)",
+    "(x − 1)(x − 6)",
+    "(x − 2)(x + 3)"
+   ],
+   "why": "A gyökök 2 és 3, ezért x² − 5x + 6 = (x − 2)(x − 3)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan nevezzük az ax² + bx + c kifejezés b² − 4ac értékét?",
+   "correct": "Diszkrimináns",
+   "wrong": [
+    "Gyökjel",
+    "Vieta-szám",
+    "Abszolút érték"
+   ],
+   "why": "A diszkrimináns előjele dönt a valós gyökök számáról."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány valós gyöke van az ax² + bx + c = 0 egyenletnek (a ≠ 0), ha a diszkrimináns negatív?",
+   "correct": "Nincs",
+   "wrong": [
+    "Egy",
+    "Kettő",
+    "Végtelen sok"
+   ],
+   "why": "Negatív diszkrimináns esetén a gyökjel alatt negatív szám áll, ezért nincs valós gyök."
+  },
+  {
+   "kind": "keplet",
+   "q": "Írd fel a 3x² + 12x + 7 teljes négyzetes alakját.",
+   "correct": "3(x + 2)² − 5",
+   "wrong": [
+    "3(x + 4)² − 41",
+    "3(x + 2)² + 5",
+    "(x + 2)² − 5"
+   ],
+   "why": "3x² + 12x + 7 = 3(x² + 4x) + 7 = 3((x + 2)² − 4) + 7 = 3(x + 2)² − 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 4⁻¹ + 2⁻²?",
+   "correct": "1/2",
+   "wrong": [
+    "1/8",
+    "1",
+    "2"
+   ],
+   "why": "4⁻¹ = 1/4 és 2⁻² = 1/4, összegük 1/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egyszerűsítsd: (x² · x⁻⁵) / x⁻¹, ha x ≠ 0.",
+   "correct": "x⁻²",
+   "wrong": [
+    "x⁻⁴",
+    "x²",
+    "x⁻⁷"
+   ],
+   "why": "x² · x⁻⁵ = x⁻³, és x⁻³ / x⁻¹ = x⁻³⁺¹ = x⁻²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 2⁰ + 2¹ + 2² + 2³ + 2⁴?",
+   "correct": "31",
+   "wrong": [
+    "32",
+    "30",
+    "15"
+   ],
+   "why": "1 + 2 + 4 + 8 + 16 = 31, ami 2⁵ − 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik a páratlan kitevőjű gyökre vonatkozó állítás negatív alapra?",
+   "correct": "Értelmezhető, például ∛(−8) = −2",
+   "wrong": [
+    "Nem értelmezhető, mert a gyök alatt nem állhat negatív szám",
+    "Értelmezhető, de az eredmény mindig pozitív",
+    "Csak négyzetgyökre értelmezhető"
+   ],
+   "why": "Páratlan n-re az xⁿ függvény szigorúan monoton és minden valós értéket felvesz, ezért minden valós számnak van egyértelmű n-edik gyöke."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi (−2)⁴ és −2⁴?",
+   "correct": "16 és −16",
+   "wrong": [
+    "16 és 16",
+    "−16 és −16",
+    "−16 és 16"
+   ],
+   "why": "A (−2)⁴ a −2 negyedik hatványa, a −2⁴ a 2⁴ ellentettje."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi √(2⁶)?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "64",
+    "3"
+   ],
+   "why": "√(2⁶) = 2³ = 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik nagyobb: 2⁵⁰ vagy 3³⁰?",
+   "correct": "2⁵⁰",
+   "wrong": [
+    "3³⁰",
+    "Egyenlők",
+    "Nem összehasonlítható"
+   ],
+   "why": "2⁵⁰ = (2⁵)¹⁰ = 32¹⁰ és 3³⁰ = (3³)¹⁰ = 27¹⁰. Mivel 32 > 27, azért 2⁵⁰ > 3³⁰."
+  }
+ ]
+}

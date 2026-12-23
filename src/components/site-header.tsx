@@ -23,6 +23,7 @@ export function SiteHeader() {
   });
   const [logoutError, setLogoutError] = useState("");
   const [hasPackage, setHasPackage] = useState(false);
+  const [hasOral, setHasOral] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -45,6 +46,11 @@ export function SiteHeader() {
         .maybeSingle();
 
       if (!mounted) return;
+      if (profile?.is_active) {
+        void supabase.rpc("get_oral_topics").then(({ data }) => {
+          if (mounted && Array.isArray(data) && data.length > 0) setHasOral(true);
+        });
+      }
       if (profile?.is_active && profile.role === "user") {
         void fetch("/api/billing/status")
           .then(res => (res.ok ? res.json() : null))
@@ -103,6 +109,7 @@ export function SiteHeader() {
         <Link href="/temakorok">Témakörök</Link>
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgák</Link>
+        {hasOral && <Link href="/szobeli">Szóbeli tételek</Link>}
         <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>
         {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
         <Link href="/elofizetes" className={hasPackage ? "btn btn-outline" : "btn btn-primary"}>{hasPackage ? "Előfizetésem" : "Csomagok"}</Link>

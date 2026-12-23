@@ -1,0 +1,624 @@
+{
+ "slug": "halmazok-es-logika",
+ "name": "Halmazok és logika",
+ "description": "Halmazműveletek, logikai kapcsolatok, kvantorok, bizonyítási módszerek.",
+ "sort": 1,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk az A halmaz komplementerének az U alaphalmazban (A ⊆ U)?",
+   "correct": "Az U azon elemeinek halmazát, amelyek nem elemei A-nak",
+   "wrong": [
+    "Az U azon elemeinek halmazát, amelyek elemei A-nak",
+    "Az A azon elemeinek halmazát, amelyek nem elemei U-nak",
+    "Az A és az U közös elemeinek halmazát"
+   ],
+   "why": "A komplementer A′ = {x ∈ U | x ∉ A}. Az alaphalmaz nélkül a komplementer nem értelmezhető."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk az A és B halmaz metszetét?",
+   "correct": "A ∩ B = {x | x ∈ A és x ∈ B}",
+   "wrong": [
+    "A ∩ B = {x | x ∈ A vagy x ∈ B}",
+    "A ∩ B = {x | x ∈ A és x ∉ B}",
+    "A ∩ B = {x | x ∉ A és x ∈ B}"
+   ],
+   "why": "A metszet azokat az elemeket tartalmazza, amelyek mindkét halmazban benne vannak."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk az A és B halmaz unióját?",
+   "correct": "A ∪ B = {x | x ∈ A vagy x ∈ B}",
+   "wrong": [
+    "A ∪ B = {x | x ∈ A és x ∈ B}",
+    "A ∪ B = {x | x ∈ A és x ∉ B}",
+    "A ∪ B = {x | x ∉ A vagy x ∉ B}"
+   ],
+   "why": "Az unió azokat az elemeket tartalmazza, amelyek legalább az egyik halmazban benne vannak. A logikai „vagy” itt megengedő."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Hogyan definiáljuk az A és B halmaz különbségét?",
+   "correct": "A \\ B = {x | x ∈ A és x ∉ B}",
+   "wrong": [
+    "A \\ B = {x | x ∉ A és x ∈ B}",
+    "A \\ B = {x | x ∈ A vagy x ∉ B}",
+    "A \\ B = {x | x ∈ A és x ∈ B}"
+   ],
+   "why": "Az A \\ B azokat az A-beli elemeket tartalmazza, amelyek nincsenek B-ben. Általában A \\ B ≠ B \\ A."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor mondjuk, hogy az A halmaz részhalmaza a B halmaznak (A ⊆ B)?",
+   "correct": "Ha A minden eleme B-nek is eleme",
+   "wrong": [
+    "Ha B minden eleme A-nak is eleme",
+    "Ha A-nak és B-nek van közös eleme",
+    "Ha A-nak legalább egy eleme B-nek is eleme"
+   ],
+   "why": "A ⊆ B azt jelenti, hogy x ∈ A esetén mindig x ∈ B. Ez megengedi az A = B esetet is."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor valódi részhalmaza az A halmaz a B halmaznak (A ⊂ B)?",
+   "correct": "Ha A ⊆ B és A ≠ B",
+   "wrong": [
+    "Ha A ⊆ B és A = B",
+    "Ha B ⊆ A és A ≠ B",
+    "Ha A ∩ B = ∅"
+   ],
+   "why": "Valódi részhalmaz esetén B-nek van olyan eleme, amely nincs A-ban."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az üres halmazra?",
+   "correct": "Minden halmaznak részhalmaza",
+   "wrong": [
+    "Csak a nem üres halmazoknak részhalmaza",
+    "Egyetlen halmaznak sem valódi részhalmaza",
+    "Csak önmagának részhalmaza"
+   ],
+   "why": "Az üres halmaz minden halmaz részhalmaza, mert nincs olyan eleme, amely ne lenne benne a másik halmazban."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor egyenlő az A és a B halmaz?",
+   "correct": "Ha A ⊆ B és B ⊆ A",
+   "wrong": [
+    "Ha A ⊆ B vagy B ⊆ A",
+    "Ha A ∩ B ≠ ∅",
+    "Ha |A| = |B|"
+   ],
+   "why": "Két halmaz akkor egyenlő, ha ugyanazok az elemeik. Ezt kétirányú részhalmaz-bizonyítással szokás igazolni."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány részhalmaza van egy n elemű halmaznak (az üres halmazt és a halmazt magát is beleértve)?",
+   "correct": "2ⁿ",
+   "wrong": [
+    "2n",
+    "n²",
+    "2ⁿ − 1"
+   ],
+   "why": "Minden elemről kétféleképpen dönthetünk: bekerül vagy nem kerül be a részhalmazba. Ez 2·2·…·2 = 2ⁿ lehetőség."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány valódi részhalmaza van egy n elemű halmaznak (a halmaz maga nem számít valódi részhalmaznak, az üres halmaz igen)?",
+   "correct": "2ⁿ − 1",
+   "wrong": [
+    "2ⁿ",
+    "2ⁿ − 2",
+    "2ⁿ⁻¹"
+   ],
+   "why": "Az összes részhalmaz száma 2ⁿ, ebből csak a halmaz maga nem valódi részhalmaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő két véges halmaz unió elemszáma?",
+   "correct": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+   "wrong": [
+    "|A ∪ B| = |A| + |B| + |A ∩ B|",
+    "|A ∪ B| = |A| · |B| − |A ∩ B|",
+    "|A ∪ B| = |A| + |B|"
+   ],
+   "why": "A közös elemeket az |A| + |B| összegben kétszer számoltuk, ezért egyszer le kell vonni."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a három halmazra vonatkozó szitaformula?",
+   "correct": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|",
+   "wrong": [
+    "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| − |A ∩ B ∩ C|",
+    "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B ∩ C|",
+    "|A ∪ B ∪ C| = |A| + |B| + |C| + |A ∩ B| + |A ∩ C| + |B ∩ C| − |A ∩ B ∩ C|"
+   ],
+   "why": "A páronkénti metszeteket levonva a hármas metszetet háromszor vontuk le, miközben háromszor számoltuk, ezért egyszer vissza kell adni."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az első De Morgan-azonosság halmazokra?",
+   "correct": "(A ∪ B)′ = A′ ∩ B′",
+   "wrong": [
+    "(A ∪ B)′ = A′ ∪ B′",
+    "(A ∪ B)′ = A ∩ B′",
+    "(A ∪ B)′ = A′ ∩ B"
+   ],
+   "why": "Az unió komplementere a komplementerek metszete."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a második De Morgan-azonosság halmazokra?",
+   "correct": "(A ∩ B)′ = A′ ∪ B′",
+   "wrong": [
+    "(A ∩ B)′ = A′ ∩ B′",
+    "(A ∩ B)′ = A ∪ B′",
+    "(A ∩ B)′ = A′ ∪ B"
+   ],
+   "why": "A metszet komplementere a komplementerek uniója."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a (A ∪ B)′ = A′ ∩ B′ azonosságot?",
+   "correct": "x ∈ (A ∪ B)′ ⇔ x ∉ A ∪ B ⇔ x ∉ A és x ∉ B ⇔ x ∈ A′ és x ∈ B′ ⇔ x ∈ A′ ∩ B′",
+   "wrong": [
+    "x ∈ (A ∪ B)′ ⇔ x ∉ A ∪ B ⇔ x ∉ A vagy x ∉ B ⇔ x ∈ A′ vagy x ∈ B′ ⇔ x ∈ A′ ∪ B′",
+    "x ∈ (A ∪ B)′ ⇔ x ∈ A ∪ B ⇔ x ∉ A és x ∉ B ⇔ x ∈ A′ és x ∈ B′ ⇔ x ∈ A′ ∩ B′",
+    "x ∈ (A ∪ B)′ ⇔ x ∉ A ∪ B ⇔ x ∈ A és x ∈ B ⇔ x ∈ A ∩ B ⇔ x ∈ A′ ∩ B′"
+   ],
+   "why": "Az x pontosan akkor nincs az unióban, ha egyik halmazban sincs benne. Ez éppen azt jelenti, hogy x mindkét komplementerben benne van, vagyis a komplementerek metszetében."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan fejezhető ki az A \\ B különbség metszettel és komplementerrel?",
+   "correct": "A \\ B = A ∩ B′",
+   "wrong": [
+    "A \\ B = A ∪ B′",
+    "A \\ B = A′ ∩ B",
+    "A \\ B = (A ∩ B)′"
+   ],
+   "why": "Az A \\ B azok az elemek, amelyek A-ban vannak és B-ben nincsenek, vagyis A-ban és B′-ben is benne vannak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő A ∪ A′ és A ∩ A′, ha A ⊆ U?",
+   "correct": "A ∪ A′ = U és A ∩ A′ = ∅",
+   "wrong": [
+    "A ∪ A′ = ∅ és A ∩ A′ = U",
+    "A ∪ A′ = A és A ∩ A′ = ∅",
+    "A ∪ A′ = U és A ∩ A′ = A"
+   ],
+   "why": "Minden U-beli elem vagy A-ban, vagy A′-ben van, és egyszerre mindkettőben nincs."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik a metszet uniójára vonatkozó disztributív azonosság?",
+   "correct": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+   "wrong": [
+    "A ∩ (B ∪ C) = (A ∩ B) ∩ (A ∩ C)",
+    "A ∩ (B ∪ C) = (A ∪ B) ∩ (A ∪ C)",
+    "A ∩ (B ∪ C) = (A ∪ B) ∪ (A ∩ C)"
+   ],
+   "why": "A metszet az unióra nézve disztributív, ahogy a szorzás az összeadásra."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik az unió metszetre vonatkozó disztributív azonosság?",
+   "correct": "A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)",
+   "wrong": [
+    "A ∪ (B ∩ C) = (A ∪ B) ∪ (A ∪ C)",
+    "A ∪ (B ∩ C) = (A ∩ B) ∪ (A ∩ C)",
+    "A ∪ (B ∩ C) = (A ∩ B) ∩ (A ∪ C)"
+   ],
+   "why": "Az unió is disztributív a metszetre nézve, ez a számok szorzásánál nincs így."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik a számhalmazok helyes tartalmazási láncolata?",
+   "correct": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ",
+   "wrong": [
+    "ℕ ⊂ ℚ ⊂ ℤ ⊂ ℝ",
+    "ℤ ⊂ ℕ ⊂ ℚ ⊂ ℝ",
+    "ℕ ⊂ ℤ ⊂ ℝ ⊂ ℚ"
+   ],
+   "why": "A természetes számok az egész számok, azok a racionális számok, azok pedig a valós számok részhalmazai."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi egy halmaz hatványhalmaza?",
+   "correct": "A halmaz összes részhalmazának halmaza",
+   "wrong": [
+    "A halmaz elemeinek négyzeteiből álló halmaz",
+    "A halmaz összes valódi részhalmazának uniója",
+    "A halmaz elemeinek összes rendezett párja"
+   ],
+   "why": "Az n elemű halmaz hatványhalmazának 2ⁿ eleme van."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az [a; b[ intervallumjelölés?",
+   "correct": "{x ∈ ℝ | a ≤ x < b}",
+   "wrong": [
+    "{x ∈ ℝ | a < x ≤ b}",
+    "{x ∈ ℝ | a < x < b}",
+    "{x ∈ ℝ | a ≤ x ≤ b}"
+   ],
+   "why": "A szögletes zárójel a végpont hozzátartozását, a fordított zárójel annak hiányát jelzi."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk két halmazt diszjunktnak?",
+   "correct": "Ha a metszetük üres",
+   "wrong": [
+    "Ha az uniójuk üres",
+    "Ha az egyik részhalmaza a másiknak",
+    "Ha elemszámuk különbözik"
+   ],
+   "why": "Diszjunkt halmazoknak nincs közös elemük, A ∩ B = ∅."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az A × B Descartes-szorzat?",
+   "correct": "Az (a; b) rendezett párok halmaza, ahol a ∈ A és b ∈ B",
+   "wrong": [
+    "Az a · b szorzatok halmaza, ahol a ∈ A és b ∈ B",
+    "Az A és B közös elemeinek halmaza",
+    "Az (a; b) rendezett párok halmaza, ahol a ∈ A vagy b ∈ B"
+   ],
+   "why": "A rendezett pároknál a sorrend számít, ezért általában A × B ≠ B × A."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány eleme van az A × B Descartes-szorzatnak, ha |A| = m és |B| = n?",
+   "correct": "m · n",
+   "wrong": [
+    "m + n",
+    "mⁿ",
+    "m · n − 1"
+   ],
+   "why": "Az első elemet m, a másodikat n féleképpen választhatjuk, ez m·n rendezett pár."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik kijelentés állítás a matematikai logika értelmében?",
+   "correct": "A 17 prímszám.",
+   "wrong": [
+    "Mennyi 3 + 5?",
+    "Oldd meg az egyenletet!",
+    "Gyönyörű ez a kép."
+   ],
+   "why": "Állítás az a kijelentés, amelyről egyértelműen eldönthető, hogy igaz vagy hamis. A kérdések, felszólítások és a véleménykijelentések nem azok."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor igaz az A ∧ B (konjunkció) állítás?",
+   "correct": "Csak akkor, ha A és B is igaz",
+   "wrong": [
+    "Ha A és B közül legalább az egyik igaz",
+    "Csak akkor, ha A és B közül pontosan az egyik igaz",
+    "Ha A és B közül legalább az egyik hamis"
+   ],
+   "why": "A „és” kapcsolat akkor igaz, ha mindkét tagja igaz."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor hamis az A ∨ B (diszjunkció) állítás?",
+   "correct": "Csak akkor, ha A és B is hamis",
+   "wrong": [
+    "Ha A és B közül legalább az egyik hamis",
+    "Csak akkor, ha A és B közül pontosan az egyik hamis",
+    "Ha A és B közül legalább az egyik igaz"
+   ],
+   "why": "A megengedő „vagy” csak akkor hamis, ha mindkét tag hamis."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor hamis az A → B (implikáció) állítás?",
+   "correct": "Csak akkor, ha A igaz és B hamis",
+   "wrong": [
+    "Csak akkor, ha A hamis és B igaz",
+    "Csak akkor, ha A és B is hamis",
+    "Ha A és B közül legalább az egyik hamis"
+   ],
+   "why": "Az „ha A, akkor B” állítást egyedül az cáfolja, ha az előtag igaz és az utótag hamis."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor igaz az A ↔ B (ekvivalencia) állítás?",
+   "correct": "Ha A és B logikai értéke megegyezik",
+   "wrong": [
+    "Ha A és B közül legalább az egyik igaz",
+    "Csak akkor, ha A és B is igaz",
+    "Ha A és B logikai értéke különbözik"
+   ],
+   "why": "Az ekvivalencia igaz, ha A és B egyszerre igaz vagy egyszerre hamis."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik a ¬(A ∧ B) állítás De Morgan szerinti átírása?",
+   "correct": "¬A ∨ ¬B",
+   "wrong": [
+    "¬A ∧ ¬B",
+    "A ∨ B",
+    "¬A → ¬B"
+   ],
+   "why": "Egy „és” kapcsolat tagadása akkor igaz, ha legalább az egyik tag hamis."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik a ¬(A ∨ B) állítás De Morgan szerinti átírása?",
+   "correct": "¬A ∧ ¬B",
+   "wrong": [
+    "¬A ∨ ¬B",
+    "A ∧ B",
+    "¬A → ¬B"
+   ],
+   "why": "Egy „vagy” kapcsolat tagadása akkor igaz, ha mindkét tag hamis."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítással ekvivalens az A → B implikáció (kontrapozíció)?",
+   "correct": "¬B → ¬A",
+   "wrong": [
+    "B → A",
+    "¬A → ¬B",
+    "A → ¬B"
+   ],
+   "why": "Egy implikáció és a kontrapozíciója mindig azonos logikai értékű. A megfordítása és az inverze nem ekvivalens vele."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik formulával ekvivalens az A → B?",
+   "correct": "¬A ∨ B",
+   "wrong": [
+    "A ∨ ¬B",
+    "¬A ∧ B",
+    "A ∧ ¬B"
+   ],
+   "why": "Az igazságtáblázat szerint a két formula pontosan akkor hamis, ha A igaz és B hamis."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik az „Ha A, akkor B” állítás megfordítása?",
+   "correct": "Ha B, akkor A",
+   "wrong": [
+    "Ha nem A, akkor nem B",
+    "Ha nem B, akkor nem A",
+    "Ha A, akkor nem B"
+   ],
+   "why": "Az „ha nem A, akkor nem B” az inverz, az „ha nem B, akkor nem A” a kontrapozíció. A megfordítás nem ekvivalens az eredetivel."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy A elégséges feltétele B-nek?",
+   "correct": "A → B",
+   "wrong": [
+    "B → A",
+    "A ↔ B",
+    "¬A → ¬B"
+   ],
+   "why": "Ha A fennáll, akkor B is, ezért A-ból B már következik, vagyis A elég B-hez."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy A szükséges feltétele B-nek?",
+   "correct": "B → A",
+   "wrong": [
+    "A → B",
+    "A ↔ B",
+    "¬B → A"
+   ],
+   "why": "B nem állhat fenn A nélkül, vagyis B-ből következik A."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik állítás igaz: a 6-tal való oszthatóság és a 3-mal való oszthatóság viszonya?",
+   "correct": "A 3-mal való oszthatóság szükséges, de nem elégséges a 6-tal való oszthatósághoz",
+   "wrong": [
+    "A 3-mal való oszthatóság elégséges, de nem szükséges a 6-tal való oszthatósághoz",
+    "A 3-mal való oszthatóság szükséges és elégséges a 6-tal való oszthatósághoz",
+    "A 3-mal való oszthatóság sem nem szükséges, sem nem elégséges a 6-tal való oszthatósághoz"
+   ],
+   "why": "Ha egy szám osztható 6-tal, akkor 3-mal is, de a 9 osztható 3-mal és nem osztható 6-tal."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a ¬(∀x P(x)) állítással ekvivalens állítás?",
+   "correct": "∃x ¬P(x)",
+   "wrong": [
+    "∀x ¬P(x)",
+    "¬∃x P(x)",
+    "∃x P(x)"
+   ],
+   "why": "Ha nem minden x-re igaz P, akkor van olyan x, amelyre nem igaz."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a ¬(∃x P(x)) állítással ekvivalens állítás?",
+   "correct": "∀x ¬P(x)",
+   "wrong": [
+    "∃x ¬P(x)",
+    "¬∀x P(x)",
+    "∀x P(x)"
+   ],
+   "why": "Ha nincs olyan x, amelyre P igaz, akkor minden x-re hamis."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az „Minden diák ért matematikát” állítás tagadása?",
+   "correct": "Van olyan diák, aki nem ért matematikát",
+   "wrong": [
+    "Egyetlen diák sem ért matematikát",
+    "Van olyan diák, aki ért matematikát",
+    "Nem minden diák ért matematikát, de legalább kettő igen"
+   ],
+   "why": "Az „minden” tagadása „van olyan, amelyre nem”. A „senki sem” túl erős tagadás lenne."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az „Legalább három szám páros” állítás tagadása?",
+   "correct": "Legfeljebb két szám páros",
+   "wrong": [
+    "Legfeljebb három szám páros",
+    "Legalább három szám páratlan",
+    "Pontosan két szám páros"
+   ],
+   "why": "A „legalább 3” tagadása „kevesebb mint 3”, azaz „legfeljebb 2”."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az indirekt bizonyítás lényege?",
+   "correct": "Feltesszük az állítás tagadását, és ellentmondásra jutunk",
+   "wrong": [
+    "Feltesszük az állítás megfordítását, és igazoljuk",
+    "Az állítást minden lehetséges esetre ellenőrizzük",
+    "Az állítást egy példán igazoljuk"
+   ],
+   "why": "Ha a tagadásból ellentmondás következik, akkor a tagadás hamis, tehát az eredeti állítás igaz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Mi az ellentmondás lényege a √2 irracionalitását bizonyító indirekt gondolatmenetben?",
+   "correct": "Ha √2 = p/q (p és q relatív prímek), akkor p² = 2q², így p páros, p = 2r, ebből q² = 2r², tehát q is páros. Ez ellentmond annak, hogy p és q relatív prímek",
+   "wrong": [
+    "Ha √2 = p/q (p és q relatív prímek), akkor p² = 2q², így p páros, p = 2r, ebből q² = 2r², tehát q páratlan. Ez ellentmond annak, hogy p páros",
+    "Ha √2 = p/q (p és q relatív prímek), akkor p² = 2q, így p páros, p = 2r, ebből q = 2r², tehát q páros. Ez ellentmond annak, hogy p és q relatív prímek",
+    "Ha √2 = p/q (p és q relatív prímek), akkor p = 2q², így p páros, p = 2r, ebből q² = r, tehát q páros. Ez ellentmond annak, hogy p és q relatív prímek"
+   ],
+   "why": "Az egyenlőséget négyzetre emelve p² = 2q². Ebből p páros, majd q² = 2r², így q is páros, de akkor p és q nem lehetnek relatív prímek, ami ellentmondás."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit mond ki a skatulyaelv (Dirichlet-elv) a legegyszerűbb alakjában?",
+   "correct": "Ha n + 1 tárgyat n dobozba helyezünk, van olyan doboz, amelyben legalább két tárgy van",
+   "wrong": [
+    "Ha n tárgyat n dobozba helyezünk, minden dobozban pontosan egy tárgy van",
+    "Ha n + 1 tárgyat n dobozba helyezünk, van olyan doboz, amelyben pontosan két tárgy van",
+    "Ha n tárgyat n + 1 dobozba helyezünk, van olyan doboz, amely üres"
+   ],
+   "why": "A skatulyaelv a „legalább” állítást adja, pontos eloszlást nem garantál."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a teljes indukció elve?",
+   "correct": "Ha az állítás igaz n = 1-re (alapeset), és n = k-ra való igazságából következik n = k + 1-re is, akkor minden n természetes számra igaz",
+   "wrong": [
+    "Ha az állítás igaz n = 1-re és n = 2-re, akkor minden n természetes számra igaz",
+    "Ha az állítás igaz n = k-ra, akkor igaz n = k + 1-re is, alapeset nélkül",
+    "Ha az állítás igaz minden páros n-re, akkor minden n természetes számra igaz"
+   ],
+   "why": "Az indukció két lépésből áll: az alapeset igazolása és az öröklődés (indukciós lépés). Mindkettő szükséges."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Mi az indukciós lépés az 1 + 2 + … + n = n(n + 1)/2 állítás bizonyításában?",
+   "correct": "Ha 1 + 2 + … + k = k(k + 1)/2, akkor 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2",
+   "wrong": [
+    "Ha 1 + 2 + … + k = k(k + 1)/2, akkor 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + k = k(k + 2)/2",
+    "Ha 1 + 2 + … + k = k(k + 1)/2, akkor 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 1)/2",
+    "Ha 1 + 2 + … + k = k(k + 1)/2, akkor 1 + 2 + … + k + (k + 1) = k(k + 1)/2 · (k + 1)"
+   ],
+   "why": "A (k + 1)-edik tag hozzáadása után k(k + 1)/2 + (k + 1) = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2, ami az állítás n = k + 1-re."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a tautológia?",
+   "correct": "Olyan logikai formula, amely változóinak minden értékére igaz",
+   "wrong": [
+    "Olyan logikai formula, amely változóinak legalább egy értékére igaz",
+    "Olyan logikai formula, amely változóinak minden értékére hamis",
+    "Olyan logikai formula, amelynek értéke megegyezik a tagadásáéval"
+   ],
+   "why": "Tautológia például az A ∨ ¬A (kizárt harmadik elve)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik nem tautológia?",
+   "correct": "A → ¬A",
+   "wrong": [
+    "A ∨ ¬A",
+    "A → A",
+    "¬(A ∧ ¬A)"
+   ],
+   "why": "Az A → ¬A formula A igaz értékénél hamis. A többi minden értékre igaz."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a különbség a definíció és a tétel között?",
+   "correct": "A definíció elnevezést vezet be, a tételt bizonyítani kell",
+   "wrong": [
+    "A definíciót bizonyítani kell, a tétel elnevezést vezet be",
+    "A definíció és a tétel ugyanaz, csak a nevük más",
+    "A tételt nem kell bizonyítani, a definíciót igen"
+   ],
+   "why": "A definíció megállapodás egy fogalomról, a tétel olyan állítás, amelynek igazságát bizonyítással igazoljuk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk axiómának?",
+   "correct": "Bizonyítás nélkül elfogadott alapállítást",
+   "wrong": [
+    "Olyan tételt, amelyet bizonyítani kell",
+    "Olyan állítást, amely hamis",
+    "Egy fogalom elnevezését"
+   ],
+   "why": "Az axiómák a matematikai elmélet kiindulópontjai, belőlük levezetett állítások a tételek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Pitagorasz-tétel megfordításának állítása?",
+   "correct": "Ha egy háromszögben a² + b² = c², akkor a háromszög c-vel szemközti szöge derékszög",
+   "wrong": [
+    "Ha egy háromszög derékszögű, akkor a befogók négyzetösszege az átfogó négyzete",
+    "Ha egy háromszögben a² + b² < c², akkor a háromszög derékszögű",
+    "Ha egy háromszögben a² + b² = c², akkor a háromszög egyenlő szárú"
+   ],
+   "why": "A megfordítás igaz: az oldalakra felírt egyenlőség derékszögű háromszöget jelent. Ezért az egyenlőséggel ellenőrizhetjük, hogy egy háromszög derékszögű-e."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik logikai jelet használjuk a „van olyan x” kifejezésére?",
+   "correct": "∃",
+   "wrong": [
+    "∀",
+    "∈",
+    "∧"
+   ],
+   "why": "Az ∃ az egzisztenciális kvantor, a ∀ az univerzális kvantor jele."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az ∀x ∈ ℝ: x² ≥ 0 állítás?",
+   "correct": "Minden valós számra igaz, hogy a négyzete nemnegatív",
+   "wrong": [
+    "Van olyan valós szám, amelynek négyzete nemnegatív",
+    "Minden valós szám négyzete pozitív",
+    "Van olyan valós szám, amelynek négyzete negatív"
+   ],
+   "why": "Valós számok négyzete soha nem negatív, de a 0 négyzete 0, ezért „pozitív” állítás nem igaz."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik állítás igaz minden A, B halmazra?",
+   "correct": "A ∩ B ⊆ A ∪ B",
+   "wrong": [
+    "A ∪ B ⊆ A ∩ B",
+    "A ⊆ A ∩ B",
+    "A ∩ B ⊆ A \\ B"
+   ],
+   "why": "Ami mindkét halmazban benne van, az legalább az egyikben is benne van. A többi állítás csak speciális esetekben igaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 30 fős osztályban 18-an tanulnak angolt, 15-en németet, és 5-en egyiket sem. Hányan tanulnak mindkét nyelvet?",
+   "correct": "8",
+   "wrong": [
+    "3",
+    "13",
+    "10"
+   ],
+   "why": "Legalább az egyik nyelvet 30 − 5 = 25 fő tanulja, ezért 18 + 15 − x = 25, amiből x = 8."
+  }
+ ]
+}

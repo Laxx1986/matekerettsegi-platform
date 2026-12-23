@@ -1,0 +1,602 @@
+{
+ "slug": "integralszamitas",
+ "name": "Integrálszámítás",
+ "description": "Primitív függvény, határozatlan és határozott integrál, területszámítás, forgástest térfogata.",
+ "sort": 15,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mi a primitív függvény (határozatlan integrál) fogalma?",
+   "correct": "F primitív függvénye f-nek, ha F′(x) = f(x)",
+   "wrong": [
+    "F primitív függvénye f-nek, ha F(x) = f′(x)",
+    "F primitív függvénye f-nek, ha F(x) = f(x) + c",
+    "F primitív függvénye f-nek, ha F(x) = f(x)²"
+   ],
+   "why": "Egy függvény primitív függvényei csak konstansban különböznek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelöl az ∫ f(x) dx?",
+   "correct": "Az f függvény összes primitív függvényét (F(x) + C)",
+   "wrong": [
+    "Az f függvény deriváltját",
+    "Az f függvény grafikonja alatti területet [a; b]-n",
+    "Az f függvény legnagyobb értékét"
+   ],
+   "why": "A C tetszőleges konstans."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az xⁿ (n ≠ −1) primitív függvénye?",
+   "correct": "xⁿ⁺¹ / (n + 1) + C",
+   "wrong": [
+    "xⁿ⁻¹ / (n − 1) + C",
+    "n · xⁿ⁻¹ + C",
+    "xⁿ⁺¹ + C"
+   ],
+   "why": "A deriválás megfordításával."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1/x primitív függvénye (x > 0)?",
+   "correct": "ln x + C",
+   "wrong": [
+    "−1/x² + C",
+    "1/x² + C",
+    "x · ln x + C"
+   ],
+   "why": "Az ln x deriváltja 1/x. Általánosan ln|x| + C (x ≠ 0)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az eˣ primitív függvénye?",
+   "correct": "eˣ + C",
+   "wrong": [
+    "eˣ⁺¹ / (x + 1) + C",
+    "x · eˣ + C",
+    "eˣ / x + C"
+   ],
+   "why": "Az eˣ deriváltja önmaga."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aˣ (a > 0, a ≠ 1) primitív függvénye?",
+   "correct": "aˣ / ln a + C",
+   "wrong": [
+    "aˣ · ln a + C",
+    "aˣ⁺¹ / (x + 1) + C",
+    "a · x + C"
+   ],
+   "why": "Az (aˣ / ln a)′ = aˣ."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a sin x primitív függvénye?",
+   "correct": "−cos x + C",
+   "wrong": [
+    "cos x + C",
+    "sin x + C",
+    "tg x + C"
+   ],
+   "why": "A (−cos x)′ = sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a cos x primitív függvénye?",
+   "correct": "sin x + C",
+   "wrong": [
+    "−sin x + C",
+    "cos x + C",
+    "tg x + C"
+   ],
+   "why": "A sin x deriváltja cos x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1 / cos² x primitív függvénye?",
+   "correct": "tg x + C",
+   "wrong": [
+    "−tg x + C",
+    "ctg x + C",
+    "1 / sin x + C"
+   ],
+   "why": "A tg x deriváltja 1 / cos² x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1 / (1 + x²) primitív függvénye?",
+   "correct": "arctg x + C",
+   "wrong": [
+    "arcsin x + C",
+    "1 / (2x) + C",
+    "ln(1 + x²) + C"
+   ],
+   "why": "Az arkusz tangens deriváltja 1 / (1 + x²)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Newton–Leibniz-tétel?",
+   "correct": "Ha F primitív függvénye f-nek [a; b]-n, akkor ∫ₐᵇ f(x) dx = F(b) − F(a)",
+   "wrong": [
+    "∫ₐᵇ f(x) dx = F(a) − F(b)",
+    "∫ₐᵇ f(x) dx = F(b) + F(a)",
+    "∫ₐᵇ f(x) dx = f(b) − f(a)"
+   ],
+   "why": "Az integrál a primitív függvény két pontbeli értékének különbsége."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀³ x² dx?",
+   "correct": "9",
+   "wrong": [
+    "27",
+    "3",
+    "9/2"
+   ],
+   "why": "A primitív függvény x³/3, így 27/3 − 0 = 9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^π sin x dx?",
+   "correct": "2",
+   "wrong": [
+    "0",
+    "1",
+    "−2"
+   ],
+   "why": "[−cos x]₀^π = −cos π + cos 0 = 1 + 1 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁^e (1/x) dx?",
+   "correct": "1",
+   "wrong": [
+    "e",
+    "0",
+    "e − 1"
+   ],
+   "why": "[ln x]₁^e = ln e − ln 1 = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁² 3x² dx?",
+   "correct": "7",
+   "wrong": [
+    "3",
+    "9",
+    "8"
+   ],
+   "why": "[x³]₁² = 8 − 1 = 7."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a határozott integrál geometriai jelentése f(x) ≥ 0 esetén?",
+   "correct": "Az f grafikonja, az x tengely és az x = a, x = b egyenesek által határolt síkidom területe",
+   "wrong": [
+    "Az f grafikonjának hossza",
+    "Az f legnagyobb értéke [a; b]-n",
+    "Az f derivált értéke b-ben"
+   ],
+   "why": "Ha f negatív, az integrál a terület ellentettjét (előjeles terület) adja."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f és g függvények közötti terület, ha f(x) ≥ g(x) az [a; b] intervallumon?",
+   "correct": "∫ₐᵇ (f(x) − g(x)) dx",
+   "wrong": [
+    "∫ₐᵇ (f(x) + g(x)) dx",
+    "∫ₐᵇ f(x) · g(x) dx",
+    "∫ₐᵇ (g(x) − f(x)) dx"
+   ],
+   "why": "A felső függvényből vonjuk le az alsót."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x és y = x² görbék által közrefogott terület?",
+   "correct": "1/6",
+   "wrong": [
+    "1/3",
+    "1/2",
+    "1/4"
+   ],
+   "why": "A metszéspontok x = 0 és x = 1, a terület ∫₀¹ (x − x²) dx = 1/2 − 1/3 = 1/6."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a forgástest térfogatának képlete, ha az y = f(x) görbét az x tengely körül forgatjuk [a; b]-n?",
+   "correct": "V = π · ∫ₐᵇ f(x)² dx",
+   "wrong": [
+    "V = ∫ₐᵇ f(x)² dx",
+    "V = π · ∫ₐᵇ f(x) dx",
+    "V = 2π · ∫ₐᵇ f(x) dx"
+   ],
+   "why": "A forgástest vékony korongokból áll, amelyek térfogata π · f(x)² dx."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x egyenes x ∈ [0; 3] szakaszának x tengely körüli forgatásával kapott test térfogata?",
+   "correct": "9π",
+   "wrong": [
+    "27π",
+    "3π",
+    "π"
+   ],
+   "why": "V = π ∫₀³ x² dx = π · 9 = 9π."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a gömb térfogata integrálással?",
+   "correct": "A gömb az y = √(r² − x²) félkör x tengely körüli forgatásával keletkezik: V = π ∫₋ᵣʳ (r² − x²) dx = π (2r³ − 2r³/3) = 4πr³/3",
+   "wrong": [
+    "A gömb az y = r félkör x tengely körüli forgatásával keletkezik: V = π ∫₋ᵣʳ r² dx = 2πr³",
+    "A gömb az y = √(r² − x²) félkör x tengely körüli forgatásával keletkezik: V = ∫₋ᵣʳ (r² − x²) dx = 4r³/3",
+    "A gömb az y = r² − x² görbe forgatásával keletkezik: V = π ∫₋ᵣʳ (r² − x²)² dx"
+   ],
+   "why": "A [−r; r] intervallum szimmetriája miatt az integrál kétszerese a [0; r]-en vett integrálnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a kúp térfogata integrálással?",
+   "correct": "Az y = (r/m)x egyenes x tengely körüli forgatásával: V = π ∫₀ᵐ (r x / m)² dx = π r² m / 3",
+   "wrong": [
+    "Az y = r egyenes forgatásával: V = π ∫₀ᵐ r² dx = π r² m",
+    "Az y = (r/m)x egyenes forgatásával: V = ∫₀ᵐ (r x / m)² dx = r² m / 3",
+    "Az y = (r/m)x egyenes forgatásával: V = π ∫₀ᵐ (r x / m) dx = π r m / 2"
+   ],
+   "why": "Az integrál (r/m)² · m³ / 3 = r² m / 3, π-vel szorozva adódik a kúp térfogata."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az integrálszámítás első alaptétele?",
+   "correct": "Ha f folytonos, akkor F(x) = ∫ₐˣ f(t) dt differenciálható és F′(x) = f(x)",
+   "wrong": [
+    "Ha f folytonos, akkor ∫ₐˣ f(t) dt = f(x)",
+    "Ha f differenciálható, akkor f′ integrálható és ∫ f′ = 0",
+    "Ha f folytonos, akkor F(x) = ∫ₐˣ f(t) dt = f′(x)"
+   ],
+   "why": "Ez az integrálás és deriválás kapcsolatát fejezi ki."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a helyettesítéses integrálás szabálya?",
+   "correct": "∫ f(g(x)) · g′(x) dx = F(g(x)) + C, ahol F′ = f",
+   "wrong": [
+    "∫ f(g(x)) dx = F(g(x)) + C",
+    "∫ f(g(x)) · g′(x) dx = f(g(x)) + C",
+    "∫ f(g(x)) · g(x) dx = F(g(x)) + C"
+   ],
+   "why": "A láncszabály megfordítása."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ 2x · cos(x²) dx?",
+   "correct": "sin 1",
+   "wrong": [
+    "cos 1",
+    "1",
+    "2 sin 1"
+   ],
+   "why": "Helyettesítés: u = x², du = 2x dx, az integrál ∫₀¹ cos u du = sin 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a parciális integrálás szabálya?",
+   "correct": "∫ f · g′ dx = f · g − ∫ f′ · g dx",
+   "wrong": [
+    "∫ f · g′ dx = f′ · g′ − ∫ f · g dx",
+    "∫ f · g′ dx = f · g + ∫ f′ · g dx",
+    "∫ f · g′ dx = f′ · g − ∫ f · g′ dx"
+   ],
+   "why": "A szorzat deriválási szabályának megfordítása."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ x · eˣ dx?",
+   "correct": "1",
+   "wrong": [
+    "e",
+    "e − 1",
+    "0"
+   ],
+   "why": "Parciális integrálás: [x eˣ − eˣ]₀¹ = (e − e) − (0 − 1) = 1."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az integrálszámítás középértéktétele szerinti átlagérték egy f függvényre [a; b]-n?",
+   "correct": "(1 / (b − a)) · ∫ₐᵇ f(x) dx",
+   "wrong": [
+    "∫ₐᵇ f(x) dx",
+    "(f(a) + f(b)) / 2",
+    "(b − a) · ∫ₐᵇ f(x) dx"
+   ],
+   "why": "A határozott integrál és az intervallum hosszának hányadosa."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x² függvény átlagértéke [0; 3]-on?",
+   "correct": "3",
+   "wrong": [
+    "9",
+    "9/2",
+    "1"
+   ],
+   "why": "(1/3) · ∫₀³ x² dx = 9/3 = 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az integrál additivitása?",
+   "correct": "∫ₐᵇ f dx = ∫_a^c f dx + ∫_c^b f dx, ha a < c < b",
+   "wrong": [
+    "∫ₐᵇ f dx = ∫_a^c f dx · ∫_c^b f dx",
+    "∫ₐᵇ f dx = ∫_a^c f dx − ∫_c^b f dx",
+    "∫ₐᵇ f dx = ∫_a^c f dx + ∫ₐᵇ f dx"
+   ],
+   "why": "Az intervallum szétvágható, az integrál ennek megfelelően összeadódik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az integrál linearitása?",
+   "correct": "∫ (c · f + d · g) = c ∫ f + d ∫ g",
+   "wrong": [
+    "∫ (f · g) = ∫ f · ∫ g",
+    "∫ (f + g) = ∫ f · ∫ g",
+    "∫ (c · f) = c + ∫ f"
+   ],
+   "why": "Az integrál konstans szorzót kiemelhetjük, összegeket tagonként integrálhatunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ 1/(1 + x²) dx?",
+   "correct": "π/4",
+   "wrong": [
+    "π/2",
+    "1",
+    "ln 2"
+   ],
+   "why": "[arctg x]₀¹ = π/4 − 0."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az improprius integrál?",
+   "correct": "Végtelen intervallumon vagy nem korlátos függvényre vett integrál, határértékként értelmezve",
+   "wrong": [
+    "Olyan integrál, amelynek értéke 0",
+    "Olyan integrál, amelynek nincs primitív függvénye",
+    "Olyan integrál, amelynek az integrálandó függvénye páros"
+   ],
+   "why": "Például ∫₁^∞ 1/x² dx = lim ∫₁ᵇ 1/x² dx = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁^∞ 1/x² dx?",
+   "correct": "1",
+   "wrong": [
+    "∞",
+    "0",
+    "1/2"
+   ],
+   "why": "[−1/x]₁^b → 1 − 1/b → 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = f(x) görbe [a; b] fölötti ívhosszának képlete?",
+   "correct": "∫ₐᵇ √(1 + (f′(x))²) dx",
+   "wrong": [
+    "∫ₐᵇ (1 + f′(x)) dx",
+    "∫ₐᵇ f′(x)² dx",
+    "∫ₐᵇ √(1 + f(x)²) dx"
+   ],
+   "why": "Az ívhossz a differenciális hosszúságelem √(dx² + dy²)-ból adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Newton–Leibniz-tétel az első alaptételből?",
+   "correct": "F és G = ∫ₐˣ f közös deriváltja f, ezért F − G konstans, így F(b) − F(a) = G(b) − G(a) = ∫ₐᵇ f",
+   "wrong": [
+    "F és G = ∫ₐˣ f közös deriváltja f, ezért F = G, így F(b) − F(a) = ∫ₐᵇ f",
+    "F és G = ∫ₐˣ f közös deriváltja f, ezért F + G konstans, így F(b) + F(a) = ∫ₐᵇ f",
+    "F′ = G′ miatt F(b) · F(a) = ∫ₐᵇ f"
+   ],
+   "why": "Két függvény, amelynek deriváltja megegyezik, konstansban különbözik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a ∫ (3x² + 2x) dx?",
+   "correct": "x³ + x² + C",
+   "wrong": [
+    "6x + 2 + C",
+    "x³ + 2x² + C",
+    "3x³ + x² + C"
+   ],
+   "why": "Tagonkénti integrálás: 3 · x³/3 + 2 · x²/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x · sin x egyik primitív függvénye?",
+   "correct": "sin x − x · cos x",
+   "wrong": [
+    "x · cos x − sin x",
+    "−x · cos x",
+    "x² · cos x / 2"
+   ],
+   "why": "Parciális integrálással: −x cos x + ∫ cos x dx = −x cos x + sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀² (x + 1) dx?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "6",
+    "3"
+   ],
+   "why": "[x²/2 + x]₀² = 2 + 2 = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ eˣ dx?",
+   "correct": "e − 1",
+   "wrong": [
+    "e",
+    "1",
+    "e + 1"
+   ],
+   "why": "[eˣ]₀¹ = e − 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁⁴ √x dx?",
+   "correct": "14/3",
+   "wrong": [
+    "7/3",
+    "2",
+    "3"
+   ],
+   "why": "[(2/3) x^(3/2)]₁⁴ = (2/3)(8 − 1) = 14/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/2) cos x dx?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "−1",
+    "π/2"
+   ],
+   "why": "[sin x]₀^(π/2) = 1 − 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫ 1/x² dx (x ≠ 0)?",
+   "correct": "−1/x + C",
+   "wrong": [
+    "1/x + C",
+    "ln x² + C",
+    "−2/x³ + C"
+   ],
+   "why": "1/x² = x⁻², primitívja x⁻¹ / (−1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ (3x² − 2x) dx?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "2",
+    "−1"
+   ],
+   "why": "[x³ − x²]₀¹ = 1 − 1 = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x² és y = 2x által közrefogott terület?",
+   "correct": "4/3",
+   "wrong": [
+    "8/3",
+    "2",
+    "4"
+   ],
+   "why": "A metszéspontok 0 és 2, ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = sin x grafikonja és az x tengely közötti terület [0; π]-n?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "0",
+    "π"
+   ],
+   "why": "∫₀^π sin x dx = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az ∫₋₁¹ x³ dx értéke?",
+   "correct": "0",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "2"
+   ],
+   "why": "Páratlan függvény szimmetrikus intervallumon vett integrálja 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a páros függvény integráljáról a szimmetrikus intervallumon?",
+   "correct": "∫₋ₐᵃ f = 2 · ∫₀ᵃ f",
+   "wrong": [
+    "∫₋ₐᵃ f = 0",
+    "∫₋ₐᵃ f = ∫₀ᵃ f",
+    "∫₋ₐᵃ f = −∫₀ᵃ f"
+   ],
+   "why": "A grafikon az y tengelyre szimmetrikus, a két fél terület egyenlő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = √x görbe x tengely körüli forgatásával kapott test térfogata [0; 4]-en?",
+   "correct": "8π",
+   "wrong": [
+    "16π",
+    "4π",
+    "2π"
+   ],
+   "why": "V = π ∫₀⁴ x dx = π · 8 = 8π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/x primitív függvénye x < 0-ra?",
+   "correct": "ln|x| + C",
+   "wrong": [
+    "ln x + C",
+    "−ln x + C",
+    "1/x² + C"
+   ],
+   "why": "A ln|x| deriváltja minden x ≠ 0-ra 1/x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy test sebessége v(t) = 3t m/s. Mekkora utat tesz meg 0-tól 4 s-ig?",
+   "correct": "24 m",
+   "wrong": [
+    "12 m",
+    "48 m",
+    "6 m"
+   ],
+   "why": "s = ∫₀⁴ 3t dt = [1,5t²]₀⁴ = 24."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Riemann-integrál alsó és felső közelítő összege?",
+   "correct": "A függvény minimumával, illetve maximumával számolt téglalapok területének összege az osztás részintervallumain",
+   "wrong": [
+    "A függvény átlagával számolt téglalapok összege",
+    "A függvény deriváltjának összege",
+    "A függvény zérushelyeinek összege"
+   ],
+   "why": "Ha a két összeg közös határértéke létezik, ez a határozott integrál."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ 2x · (x² + 1)³ dx?",
+   "correct": "15/4",
+   "wrong": [
+    "1/4",
+    "4",
+    "7/4"
+   ],
+   "why": "u = x² + 1, ∫₁² u³ du = (16 − 1) / 4 = 15/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az xⁿ primitív függvénye xⁿ⁺¹/(n + 1) (n ≠ −1)?",
+   "correct": "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = (n + 1) · xⁿ / (n + 1) = xⁿ",
+   "wrong": [
+    "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = xⁿ / (n + 1)",
+    "Integráljuk: ∫ xⁿ dx = xⁿ · x",
+    "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = xⁿ⁺¹"
+   ],
+   "why": "A primitív függvény definíciója szerint a deriváltnak kell visszaadnia az eredeti függvényt."
+  }
+ ]
+}

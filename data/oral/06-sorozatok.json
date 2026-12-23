@@ -1,0 +1,602 @@
+{
+ "slug": "sorozatok",
+ "name": "Sorozatok, kamatos kamat",
+ "description": "Számtani és mértani sorozat, határérték, sor, teljes indukció, kamatos kamat.",
+ "sort": 6,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mi a számtani sorozat definíciója?",
+   "correct": "Olyan sorozat, amelyben a szomszédos tagok különbsége állandó",
+   "wrong": [
+    "Olyan sorozat, amelyben a szomszédos tagok hányadosa állandó",
+    "Olyan sorozat, amelyben minden tag az előző négyzete",
+    "Olyan sorozat, amelyben a tagok összege állandó"
+   ],
+   "why": "A számtani sorozatban aₙ₊₁ − aₙ = d minden n-re, d a differencia."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a mértani sorozat definíciója?",
+   "correct": "Olyan sorozat, amelyben a szomszédos tagok hányadosa állandó (és a tagok nem nullák)",
+   "wrong": [
+    "Olyan sorozat, amelyben a szomszédos tagok különbsége állandó",
+    "Olyan sorozat, amelyben minden tag az előző kétszerese mínusz egy",
+    "Olyan sorozat, amelyben a tagok összege állandó"
+   ],
+   "why": "A mértani sorozatban aₙ₊₁ / aₙ = q minden n-re, q a hányados."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a számtani sorozat n-edik tagjának képlete?",
+   "correct": "aₙ = a₁ + (n − 1) · d",
+   "wrong": [
+    "aₙ = a₁ + n · d",
+    "aₙ = a₁ · dⁿ⁻¹",
+    "aₙ = a₁ + (n + 1) · d"
+   ],
+   "why": "Az első taghoz (n − 1)-szer adunk d-t."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a számtani sorozat első n tagjának összege?",
+   "correct": "Sₙ = (a₁ + aₙ) · n / 2",
+   "wrong": [
+    "Sₙ = (a₁ + aₙ) · n",
+    "Sₙ = (a₁ · aₙ) · n / 2",
+    "Sₙ = (a₁ + aₙ) / (2n)"
+   ],
+   "why": "Az első és utolsó tag összegét szorozzuk a tagok számának felével."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a számtani sorozat első n tagjának összege a₁ és d segítségével?",
+   "correct": "Sₙ = (2a₁ + (n − 1) · d) · n / 2",
+   "wrong": [
+    "Sₙ = (2a₁ + n · d) · n / 2",
+    "Sₙ = (a₁ + (n − 1) · d) · n / 2",
+    "Sₙ = (2a₁ + (n − 1) · d) · n"
+   ],
+   "why": "Az aₙ = a₁ + (n − 1)d helyettesítésével az (a₁ + aₙ) · n / 2 képletből adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat első tagja 3, differenciája 4. Mi a 10. tagja?",
+   "correct": "39",
+   "wrong": [
+    "43",
+    "37",
+    "40"
+   ],
+   "why": "a₁₀ = 3 + 9 · 4 = 39."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat első tagja 3, differenciája 4. Mennyi az első 10 tagjának összege?",
+   "correct": "210",
+   "wrong": [
+    "195",
+    "420",
+    "390"
+   ],
+   "why": "a₁₀ = 39, S₁₀ = (3 + 39) · 10 / 2 = 210."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik igaz a számtani sorozat szomszédos tagjaira (n ≥ 2)?",
+   "correct": "aₙ = (aₙ₋₁ + aₙ₊₁) / 2",
+   "wrong": [
+    "aₙ = √(aₙ₋₁ · aₙ₊₁)",
+    "aₙ = aₙ₋₁ + aₙ₊₁",
+    "aₙ = (aₙ₋₁ − aₙ₊₁) / 2"
+   ],
+   "why": "Minden tag a két szomszédja számtani közepe, innen a sorozat neve."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a mértani sorozat n-edik tagjának képlete?",
+   "correct": "aₙ = a₁ · qⁿ⁻¹",
+   "wrong": [
+    "aₙ = a₁ · qⁿ",
+    "aₙ = a₁ + (n − 1) · q",
+    "aₙ = a₁ · q · (n − 1)"
+   ],
+   "why": "Az első tagot (n − 1)-szer szorozzuk q-val."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a mértani sorozat első n tagjának összege, ha q ≠ 1?",
+   "correct": "Sₙ = a₁ · (qⁿ − 1) / (q − 1)",
+   "wrong": [
+    "Sₙ = a₁ · (qⁿ + 1) / (q − 1)",
+    "Sₙ = a₁ · (qⁿ − 1) / q",
+    "Sₙ = a₁ · qⁿ / (q − 1)"
+   ],
+   "why": "Az összeg a₁ · (1 + q + … + qⁿ⁻¹) = a₁ · (qⁿ − 1) / (q − 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a mértani sorozat első n tagjának összege, ha q = 1?",
+   "correct": "Sₙ = n · a₁",
+   "wrong": [
+    "Sₙ = a₁",
+    "Sₙ = a₁ / n",
+    "Sₙ = a₁ · qⁿ"
+   ],
+   "why": "Minden tag a₁, ezért az összeg n · a₁."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy mértani sorozat első tagja 2, hányadosa 3. Mi az 5. tagja?",
+   "correct": "162",
+   "wrong": [
+    "486",
+    "54",
+    "32"
+   ],
+   "why": "a₅ = 2 · 3⁴ = 162."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy mértani sorozat első tagja 2, hányadosa 3. Mennyi az első 5 tagjának összege?",
+   "correct": "242",
+   "wrong": [
+    "160",
+    "243",
+    "726"
+   ],
+   "why": "S₅ = 2 · (3⁵ − 1) / (3 − 1) = 242."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik igaz a mértani sorozat szomszédos tagjaira (pozitív tagok)?",
+   "correct": "aₙ = √(aₙ₋₁ · aₙ₊₁)",
+   "wrong": [
+    "aₙ = (aₙ₋₁ + aₙ₊₁) / 2",
+    "aₙ = aₙ₋₁ · aₙ₊₁",
+    "aₙ = (aₙ₋₁ · aₙ₊₁) / 2"
+   ],
+   "why": "Minden tag a két szomszédja mértani közepe, innen a sorozat neve."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor konvergens egy sorozat?",
+   "correct": "Ha van olyan A valós szám, amelynek bármely környezetén kívül a sorozatnak csak véges sok tagja van",
+   "wrong": [
+    "Ha a sorozat monoton növekvő",
+    "Ha a sorozat minden tagja pozitív",
+    "Ha a sorozat tagjainak száma véges"
+   ],
+   "why": "A konvergens sorozat tagjai egy valós szám (a határérték) körül sűrűsödnek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy aₙ → ∞?",
+   "correct": "Bármely K számhoz van olyan küszöbindex, amelytől kezdve aₙ > K",
+   "wrong": [
+    "Van olyan K szám, amelynél aₙ mindig kisebb",
+    "aₙ minden tagja pozitív",
+    "aₙ = ∞ valamely n-re"
+   ],
+   "why": "A sorozat minden korlátot meghalad, véglegesen."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a monoton és korlátos sorozatokra?",
+   "correct": "Konvergensek",
+   "wrong": [
+    "Divergensek",
+    "Mértani sorozatok",
+    "Számtani sorozatok"
+   ],
+   "why": "A monoton, korlátos sorozatok konvergens volta fontos létezési tétel."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a konvergens sorozatokra a korlátosságot illetően?",
+   "correct": "Minden konvergens sorozat korlátos",
+   "wrong": [
+    "Minden konvergens sorozat monoton",
+    "Minden korlátos sorozat konvergens",
+    "Minden konvergens sorozat mértani"
+   ],
+   "why": "A megfordítása nem igaz: az (−1)ⁿ korlátos, de nem konvergens."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az aₙ = (2n + 1) / (n + 3) sorozatnak?",
+   "correct": "2",
+   "wrong": [
+    "1/3",
+    "1",
+    "∞"
+   ],
+   "why": "A számlálót és nevezőt n-nel osztva (2 + 1/n) / (1 + 3/n) → 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a qⁿ sorozatnak, ha |q| < 1?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "q",
+    "∞"
+   ],
+   "why": "Ha |q| < 1, a hatvány tetszőlegesen kicsivé válik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a qⁿ sorozatnak, ha q > 1?",
+   "correct": "∞",
+   "wrong": [
+    "0",
+    "1",
+    "q"
+   ],
+   "why": "Ha q > 1, a hatványok minden korlátot meghaladnak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi igaz a qⁿ sorozatra, ha q ≤ −1?",
+   "correct": "Divergens",
+   "wrong": [
+    "Konvergens, határértéke 0",
+    "Konvergens, határértéke −1",
+    "Konvergens, határértéke 1"
+   ],
+   "why": "q = −1 esetén a tagok −1 és 1 között váltakoznak, q < −1 esetén az abszolút értékük nő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (1 + 1/n)ⁿ sorozat határértéke?",
+   "correct": "e",
+   "wrong": [
+    "1",
+    "∞",
+    "2"
+   ],
+   "why": "Az e = 2,71828… az Euler-féle szám."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a mértani sor összege, ha |q| < 1?",
+   "correct": "a₁ / (1 − q)",
+   "wrong": [
+    "a₁ / (1 + q)",
+    "a₁ · (1 − q)",
+    "a₁ · q / (1 − q)"
+   ],
+   "why": "A részletösszegek a₁ · (1 − qⁿ) / (1 − q), és qⁿ → 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1 + 1/2 + 1/4 + 1/8 + … végtelen sor összege?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "3/2",
+    "∞"
+   ],
+   "why": "a₁ = 1, q = 1/2: S = 1 / (1 − 1/2) = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 0,3333… periodikus tizedes tört alakja közönséges törtként?",
+   "correct": "1/3",
+   "wrong": [
+    "3/10",
+    "33/100",
+    "3/9 + 1/10"
+   ],
+   "why": "0,3 + 0,03 + … mértani sor, a₁ = 0,3, q = 0,1, összege 0,3 / 0,9 = 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mikor konvergens a mértani sor?",
+   "correct": "Ha |q| < 1",
+   "wrong": [
+    "Ha q > 1",
+    "Ha q ≥ 1",
+    "Ha |q| ≤ 1"
+   ],
+   "why": "|q| = 1 esetén a sor tagjai nem tartanak 0-hoz, így nem konvergens."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy tőkét évi 5%-os kamatos kamatra helyezünk el. Mennyi lesz 1000 Ft 3 év múlva?",
+   "correct": "1000 · 1,05³ Ft",
+   "wrong": [
+    "1000 · 1,5³ Ft",
+    "1000 · (1 + 0,05 · 3) Ft",
+    "1000 · 1,05 · 3 Ft"
+   ],
+   "why": "Kamatos kamattal évente 1,05-szeres szorzó, 3 évre 1,05³."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a kamatos kamat képlete (K₀ induló tőke, p% éves kamat, n év)?",
+   "correct": "Kₙ = K₀ · (1 + p/100)ⁿ",
+   "wrong": [
+    "Kₙ = K₀ · (1 + p/100 · n)",
+    "Kₙ = K₀ · (1 + p)ⁿ",
+    "Kₙ = K₀ + n · p/100"
+   ],
+   "why": "A kamatos kamatnál a kamat is kamatozik, a tőke minden évben (1 + p/100)-szorosára nő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a törlesztőrészlet-számítás (annuitás) alapja?",
+   "correct": "Mértani sorozat összegképlete",
+   "wrong": [
+    "Számtani sorozat összegképlete",
+    "Binomiális tétel",
+    "Pitagorasz-tétel"
+   ],
+   "why": "A havi törlesztések jelenértékeinek összege mértani sor."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az a₁ = 1, aₙ₊₁ = aₙ + 2 rekurzív sorozat n-edik tagja?",
+   "correct": "aₙ = 2n − 1",
+   "wrong": [
+    "aₙ = 2n + 1",
+    "aₙ = 2n",
+    "aₙ = n²"
+   ],
+   "why": "Számtani sorozat a₁ = 1 és d = 2 értékkel: aₙ = 1 + (n − 1) · 2 = 2n − 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az a₁ = 1, aₙ₊₁ = 2 · aₙ rekurzív sorozat n-edik tagja?",
+   "correct": "aₙ = 2ⁿ⁻¹",
+   "wrong": [
+    "aₙ = 2ⁿ",
+    "aₙ = 2n − 1",
+    "aₙ = n²"
+   ],
+   "why": "Mértani sorozat a₁ = 1 és q = 2 értékkel: aₙ = 2ⁿ⁻¹."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 1 + 2 + 3 + … + n?",
+   "correct": "n(n + 1) / 2",
+   "wrong": [
+    "n(n − 1) / 2",
+    "n²",
+    "n(n + 1)"
+   ],
+   "why": "Számtani sorozat összege, a₁ = 1, aₙ = n."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 1² + 2² + 3² + … + n²?",
+   "correct": "n(n + 1)(2n + 1) / 6",
+   "wrong": [
+    "n(n + 1) / 2",
+    "n²(n + 1)² / 4",
+    "n(n + 1)(2n + 1) / 3"
+   ],
+   "why": "Például n = 3-ra 1 + 4 + 9 = 14 = 3 · 4 · 7 / 6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 1³ + 2³ + 3³ + … + n³?",
+   "correct": "(n(n + 1) / 2)²",
+   "wrong": [
+    "n(n + 1)(2n + 1) / 6",
+    "n²(n + 1)",
+    "n(n + 1) / 2"
+   ],
+   "why": "Az első n köbszám összege az első n természetes szám összegének négyzete."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 1 + 3 + 5 + … + (2n − 1)?",
+   "correct": "n²",
+   "wrong": [
+    "n(n + 1)",
+    "2n²",
+    "n(2n − 1)"
+   ],
+   "why": "Az első n páratlan szám összege n²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 2 + 4 + 6 + … + 2n összeg?",
+   "correct": "n(n + 1)",
+   "wrong": [
+    "n²",
+    "n(n − 1)",
+    "2n²"
+   ],
+   "why": "2 · (1 + 2 + … + n) = 2 · n(n + 1) / 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a teljes indukció elve?",
+   "correct": "Ha az állítás igaz n = 1-re, és igazságából n-re következik n + 1-re, akkor igaz minden n pozitív egészre",
+   "wrong": [
+    "Ha az állítás igaz néhány n-re, akkor mindenre igaz",
+    "Ha az állítás igaz n = 1-re és n = 2-re, akkor mindenre igaz",
+    "Ha az állítás hamis n-re, akkor igaz n + 1-re"
+   ],
+   "why": "Az indukció két lépése: alapeset és indukciós lépés."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk teljes indukcióval, hogy 1 + 2 + … + n = n(n + 1)/2?",
+   "correct": "n = 1-re igaz. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2",
+   "wrong": [
+    "n = 1-re igaz. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)/2 + k = (k + 1)(k + 2)/2",
+    "n = 2-re igaz. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)/2 + (k + 1) = k(k + 1)/2",
+    "n = 1-re igaz. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)/2 · (k + 1) = (k + 1)(k + 2)/2"
+   ],
+   "why": "Az indukciós lépésben a k + 1 tagot adjuk hozzá, és (k + 1) kiemelésével kapjuk a kívánt alakot."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a számtani sorozat első n tagjának összegképletét, Sₙ = (a₁ + aₙ) · n / 2?",
+   "correct": "Az összeget fordított sorrendben is felírjuk, a két sort tagonként összeadva n darab (a₁ + aₙ) adódik, így 2Sₙ = n · (a₁ + aₙ)",
+   "wrong": [
+    "Az összeget fordított sorrendben is felírjuk, a két sort tagonként összeadva n darab a₁ adódik, így 2Sₙ = n · a₁",
+    "Az összeget fordított sorrendben is felírjuk, a két sort tagonként kivonva n darab (a₁ − aₙ) adódik, így Sₙ = n · (a₁ − aₙ)",
+    "Az összeget q-val szorozzuk, kivonjuk az eredetiből, és (1 − q)-val osztunk"
+   ],
+   "why": "Gauss ötlete: az 1. és az n. tag összege megegyezik a 2. és az (n − 1). tag összegével stb."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk a mértani sorozat összegképletét (q ≠ 1)?",
+   "correct": "Sₙ − q · Sₙ = a₁ − a₁ · qⁿ, ebből Sₙ = a₁ · (qⁿ − 1) / (q − 1)",
+   "wrong": [
+    "Sₙ + q · Sₙ = a₁ + a₁ · qⁿ, ebből Sₙ = a₁ · (qⁿ + 1) / (q + 1)",
+    "Az összeget fordított sorrendben is felírjuk, a két sort összeadjuk, és n-nel osztunk",
+    "Sₙ − q · Sₙ = a₁ · qⁿ, ebből Sₙ = a₁ · qⁿ / (1 − q)"
+   ],
+   "why": "A q-val szorzott összeget kivonva az eredeti összegből majdnem minden tag kiesik: csak az első és az utolsó marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk, hogy a számtani sorozat n-edik tagja aₙ = a₁ + (n − 1) · d?",
+   "correct": "Az aₙ₊₁ = aₙ + d definícióból indukcióval, vagy n − 1 lépésen át d-t adva a₁-hez",
+   "wrong": [
+    "Az aₙ₊₁ = aₙ · d definícióból indukcióval, vagy n − 1 lépésen át d-vel szorozva a₁-et",
+    "Az aₙ₊₁ = aₙ + d definícióból indukcióval, vagy n lépésen át d-t adva a₁-hez",
+    "Az Sₙ összegképletből differenciálással"
+   ],
+   "why": "A definíció szerint minden lépésben d-vel nő a tag, az első taghoz n − 1 lépés után jutunk el aₙ-hez."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan látjuk be, hogy |q| < 1 esetén a mértani sor összege a₁ / (1 − q)?",
+   "correct": "A részletösszegek Sₙ = a₁ · (1 − qⁿ) / (1 − q), és qⁿ → 0",
+   "wrong": [
+    "A részletösszegek Sₙ = a₁ · (1 + qⁿ) / (1 − q), és qⁿ → 1",
+    "A részletösszegek Sₙ = n · a₁, és n → ∞",
+    "A részletösszegek Sₙ = a₁ / n, és n → ∞"
+   ],
+   "why": "Ha qⁿ tart 0-hoz, a részletösszegek határértéke a₁ / (1 − q)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk, hogy az 1 + 3 + 5 + … + (2n − 1) összeg n²?",
+   "correct": "Számtani sorozat: a₁ = 1, aₙ = 2n − 1, Sₙ = (1 + 2n − 1) · n / 2 = n²",
+   "wrong": [
+    "Számtani sorozat: a₁ = 1, aₙ = 2n + 1, Sₙ = (1 + 2n + 1) · n / 2 = n² + n",
+    "Mértani sorozat: a₁ = 1, q = 3, Sₙ = (3ⁿ − 1) / 2",
+    "Mértani sorozat: a₁ = 1, q = 2, Sₙ = 2ⁿ − 1"
+   ],
+   "why": "A páratlan számok számtani sorozatot alkotnak, differenciájuk 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/(1·2) + 1/(2·3) + … + 1/(n(n + 1)) összeg?",
+   "correct": "n / (n + 1)",
+   "wrong": [
+    "1 / (n + 1)",
+    "(n + 1) / n",
+    "n / (n − 1)"
+   ],
+   "why": "Teleszkopikus összeg: 1/(k(k + 1)) = 1/k − 1/(k + 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az aₙ = (3n² + 1) / (n² − n + 2) sorozat határértéke?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "∞",
+    "0"
+   ],
+   "why": "A számlálót és a nevezőt n²-tel osztva (3 + 1/n²) / (1 − 1/n + 2/n²) → 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a √(n² + n) − n sorozatnak?",
+   "correct": "1/2",
+   "wrong": [
+    "0",
+    "1",
+    "∞"
+   ],
+   "why": "Bővítés a konjugálttal: n / (√(n² + n) + n) = 1 / (√(1 + 1/n) + 1) → 1/2."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a Fibonacci-sorozat rekurzív szabálya?",
+   "correct": "F₁ = F₂ = 1, Fₙ₊₂ = Fₙ₊₁ + Fₙ",
+   "wrong": [
+    "F₁ = F₂ = 1, Fₙ₊₂ = Fₙ₊₁ · Fₙ",
+    "F₁ = 0, F₂ = 1, Fₙ₊₂ = 2 · Fₙ₊₁",
+    "F₁ = 1, Fₙ₊₁ = Fₙ + 1"
+   ],
+   "why": "Az első tagok: 1, 1, 2, 3, 5, 8, 13, …"
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk egy sorozatot korlátosnak?",
+   "correct": "Ha van olyan K szám, amelyre |aₙ| ≤ K minden n-re",
+   "wrong": [
+    "Ha véges sok tagja van",
+    "Ha minden tagja pozitív",
+    "Ha monoton"
+   ],
+   "why": "A korlátosság felülről és alulról is azt jelenti, hogy a tagok egy intervallumba esnek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a sorozat határértéke: n-edik gyök 2, ha n → ∞?",
+   "correct": "1",
+   "wrong": [
+    "2",
+    "0",
+    "∞"
+   ],
+   "why": "A 2^(1/n) kitevője 0-hoz tart, ezért az érték 1-hez tart."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az (1 + 1/n)ⁿ sorozat monoton növekvő?",
+   "correct": "A számtani–mértani közép egyenlőtlenséget alkalmazzuk az 1, 1 + 1/n, …, 1 + 1/n (n darab) számokra",
+   "wrong": [
+    "A (a + b)² = a² + 2ab + b² azonosságot alkalmazzuk",
+    "A Cauchy-féle konvergenciakritériumot alkalmazzuk",
+    "A sorozat tagjainak különbségét számítjuk, ami mindig 0"
+   ],
+   "why": "Az n + 1 szám számtani és mértani közepét összehasonlítva kapjuk a növekedést."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 2ⁿ > n minden n ≥ 1 egészre?",
+   "correct": "n = 1-re 2 > 1. Ha 2ᵏ > k, akkor 2ᵏ⁺¹ = 2 · 2ᵏ > 2k ≥ k + 1",
+   "wrong": [
+    "n = 1-re 2 > 1. Ha 2ᵏ > k, akkor 2ᵏ⁺¹ = 2ᵏ + 1 > k + 1",
+    "n = 0-ra 1 > 0, és ennyi elég",
+    "Minden n-re behelyettesítéssel"
+   ],
+   "why": "Az indukciós lépésben 2k ≥ k + 1 minden k ≥ 1-re."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 1² + 2² + … + n² = n(n + 1)(2n + 1)/6?",
+   "correct": "n = 1-re 1 = 1. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(2k + 1)/6 + (k + 1)² = (k + 1)(k + 2)(2k + 3)/6",
+   "wrong": [
+    "n = 1-re 1 = 6. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(2k + 1)/6 + (k + 1) = (k + 1)(k + 2)(2k + 3)/6",
+    "n = 2-re 5 = 5, és ez elég",
+    "Számtani sorozat összegképletéből"
+   ],
+   "why": "Az indukciós lépésben a (k + 1)-edik négyzetet adjuk hozzá, és (k + 1)-et kiemelünk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Cauchy-féle konvergenciakritérium?",
+   "correct": "Egy sorozat pontosan akkor konvergens, ha bármely ε > 0-hoz van olyan N, hogy m, n > N esetén |aₘ − aₙ| < ε",
+   "wrong": [
+    "Egy sorozat pontosan akkor konvergens, ha monoton",
+    "Egy sorozat pontosan akkor konvergens, ha minden tagja pozitív",
+    "Egy sorozat pontosan akkor konvergens, ha |aₙ₊₁ − aₙ| = 1"
+   ],
+   "why": "A tagok egymáshoz közeliek lesznek, határérték ismerete nélkül."
+  }
+ ]
+}

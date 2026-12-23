@@ -1,0 +1,734 @@
+{
+ "slug": "differencialszamitas",
+ "name": "Differenciálszámítás",
+ "description": "Határérték, folytonosság, derivált, deriválási szabályok, függvényvizsgálat, szélsőérték-feladatok.",
+ "sort": 14,
+ "questions": [
+  {
+   "kind": "fogalom",
+   "q": "Mi a függvény határértéke az a pontban (A = lim f(x), ha x → a)?",
+   "correct": "Bármely ε > 0-hoz van olyan δ > 0, hogy 0 < |x − a| < δ esetén |f(x) − A| < ε",
+   "wrong": [
+    "Bármely δ > 0-hoz van olyan ε > 0, hogy |x − a| < δ esetén |f(x) − A| > ε",
+    "f(a) értéke",
+    "Az f legnagyobb értéke az a körül"
+   ],
+   "why": "A határérték nem függ attól, hogy f értelmezett-e a-ban."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor folytonos az f függvény az a pontban?",
+   "correct": "Ha f értelmezett a-ban, létezik a határértéke, és lim f(x) = f(a)",
+   "wrong": [
+    "Ha f értelmezett a-ban",
+    "Ha f(a) = 0",
+    "Ha f deriválható a-ban, és a derivált nulla"
+   ],
+   "why": "A folytonos függvény grafikonja szaggatás nélkül rajzolható."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az (x² − 1) / (x − 1) törtnek, ha x → 1?",
+   "correct": "2",
+   "wrong": [
+    "0",
+    "1",
+    "Nem létezik"
+   ],
+   "why": "(x − 1)(x + 1) / (x − 1) = x + 1 → 2, ha x ≠ 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a sin x / x törtnek, ha x → 0?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "∞",
+    "Nem létezik"
+   ],
+   "why": "Ez a nevezetes határérték, a szögfüggvények deriváltjának levezetésénél használjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az (eˣ − 1) / x törtnek, ha x → 0?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "e",
+    "∞"
+   ],
+   "why": "Az eˣ deriváltja x = 0-ban 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az (1 − cos x) / x² törtnek, ha x → 0?",
+   "correct": "1/2",
+   "wrong": [
+    "0",
+    "1",
+    "2"
+   ],
+   "why": "Az 1 − cos x = 2 sin²(x/2) átalakítással és sin(x/2) / (x/2) → 1 felhasználásával."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a (3x² + 2x) / (x² − 5), ha x → ∞?",
+   "correct": "3",
+   "wrong": [
+    "0",
+    "∞",
+    "2"
+   ],
+   "why": "A számlálót és a nevezőt x²-tel osztva (3 + 2/x) / (1 − 5/x²) → 3."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a differenciálhányados (derivált) definíciója az a pontban?",
+   "correct": "f′(a) = lim (f(x) − f(a)) / (x − a), ha x → a",
+   "wrong": [
+    "f′(a) = f(a) / a",
+    "f′(a) = lim (f(x) + f(a)) / (x − a), ha x → a",
+    "f′(a) = lim (f(x) − f(a)) · (x − a), ha x → a"
+   ],
+   "why": "A különbségi hányados határértéke, ha létezik és véges."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi a derivált geometriai jelentése?",
+   "correct": "A függvény grafikonjához az adott pontban húzott érintő meredeksége",
+   "wrong": [
+    "A függvény grafikonja alatti terület",
+    "A függvény legnagyobb értéke",
+    "A függvény zérushelye"
+   ],
+   "why": "Az érintő egyenlete y − f(a) = f′(a)(x − a)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a viszony a folytonosság és a deriválhatóság között?",
+   "correct": "Ha f deriválható a-ban, akkor folytonos a-ban, de fordítva nem mindig igaz",
+   "wrong": [
+    "Ha f folytonos a-ban, akkor deriválható is",
+    "A két fogalom ekvivalens",
+    "Ha f deriválható a-ban, akkor f(a) = 0"
+   ],
+   "why": "Például az |x| az origóban folytonos, de nem deriválható."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az xⁿ függvény deriváltja?",
+   "correct": "n · xⁿ⁻¹",
+   "wrong": [
+    "xⁿ⁻¹",
+    "n · xⁿ",
+    "(n − 1) · xⁿ"
+   ],
+   "why": "A hatványfüggvény deriválási szabálya."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a √x függvény deriváltja (x > 0)?",
+   "correct": "1 / (2√x)",
+   "wrong": [
+    "1 / √x",
+    "2√x",
+    "√x / 2"
+   ],
+   "why": "√x = x^(1/2), deriváltja (1/2) · x^(−1/2)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1/x függvény deriváltja (x ≠ 0)?",
+   "correct": "−1 / x²",
+   "wrong": [
+    "1 / x²",
+    "−1 / x",
+    "1 / x"
+   ],
+   "why": "1/x = x⁻¹, deriváltja −x⁻² = −1/x²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a sin x deriváltja?",
+   "correct": "cos x",
+   "wrong": [
+    "−cos x",
+    "−sin x",
+    "tg x"
+   ],
+   "why": "A szinusz deriváltja a koszinusz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a cos x deriváltja?",
+   "correct": "−sin x",
+   "wrong": [
+    "sin x",
+    "−cos x",
+    "1 / sin x"
+   ],
+   "why": "A koszinusz deriváltja a szinusz ellentettje."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a tg x deriváltja?",
+   "correct": "1 / cos² x",
+   "wrong": [
+    "−1 / cos² x",
+    "1 / sin² x",
+    "1 + cos² x"
+   ],
+   "why": "A hányados-szabállyal: (cos² x + sin² x) / cos² x = 1 / cos² x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az eˣ deriváltja?",
+   "correct": "eˣ",
+   "wrong": [
+    "x · eˣ⁻¹",
+    "eˣ⁻¹",
+    "1 / eˣ"
+   ],
+   "why": "Az eˣ saját maga deriváltja."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aˣ (a > 0) deriváltja?",
+   "correct": "aˣ · ln a",
+   "wrong": [
+    "aˣ / ln a",
+    "x · aˣ⁻¹",
+    "aˣ"
+   ],
+   "why": "Az aˣ = eˣ ln a összetett függvény deriváltja."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az ln x deriváltja (x > 0)?",
+   "correct": "1 / x",
+   "wrong": [
+    "x",
+    "ln x / x",
+    "−1 / x"
+   ],
+   "why": "Az ln x az eˣ inverze."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a log_a x deriváltja?",
+   "correct": "1 / (x · ln a)",
+   "wrong": [
+    "ln a / x",
+    "1 / x",
+    "a / x"
+   ],
+   "why": "A log_a x = ln x / ln a átalakításból."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a konstans függvény deriváltja?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "a konstans",
+    "nem létezik"
+   ],
+   "why": "A konstans függvény grafikonja vízszintes egyenes, meredeksége 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az összeg és a konstansszoros deriválási szabálya?",
+   "correct": "(f + g)′ = f′ + g′ és (c · f)′ = c · f′",
+   "wrong": [
+    "(f + g)′ = f′ · g′ és (c · f)′ = c · f",
+    "(f + g)′ = f′ + g és (c · f)′ = f′",
+    "(f + g)′ = f · g′ + f′ · g"
+   ],
+   "why": "A deriválás lineáris művelet."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a szorzat deriválási szabálya?",
+   "correct": "(f · g)′ = f′ · g + f · g′",
+   "wrong": [
+    "(f · g)′ = f′ · g′",
+    "(f · g)′ = f′ · g − f · g′",
+    "(f · g)′ = f · g′"
+   ],
+   "why": "Például (x² · sin x)′ = 2x sin x + x² cos x."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a hányados deriválási szabálya (g ≠ 0)?",
+   "correct": "(f / g)′ = (f′ · g − f · g′) / g²",
+   "wrong": [
+    "(f / g)′ = (f′ · g + f · g′) / g²",
+    "(f / g)′ = f′ / g′",
+    "(f / g)′ = (f · g′ − f′ · g) / g²"
+   ],
+   "why": "A számlálóban a sorrend számít: a számláló deriváltja szorozva a nevezővel, mínusz a számláló szorozva a nevező deriváltjával."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az összetett függvény deriválási szabálya?",
+   "correct": "(f(g(x)))′ = f′(g(x)) · g′(x)",
+   "wrong": [
+    "(f(g(x)))′ = f′(x) · g′(x)",
+    "(f(g(x)))′ = f′(g(x)) + g′(x)",
+    "(f(g(x)))′ = f(g′(x))"
+   ],
+   "why": "A külső függvény deriváltját a belső helyen vesszük, és szorozzuk a belső deriváltjával."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = sin(x²) deriváltja?",
+   "correct": "2x · cos(x²)",
+   "wrong": [
+    "cos(x²)",
+    "2x · sin(x²)",
+    "−2x · cos(x²)"
+   ],
+   "why": "A láncszabály szerint a külső függvény deriváltja cos(x²), a belsőé 2x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x² · sin x deriváltja?",
+   "correct": "2x · sin x + x² · cos x",
+   "wrong": [
+    "2x · cos x",
+    "x² · cos x",
+    "2x · sin x − x² · cos x"
+   ],
+   "why": "Szorzat deriválási szabálya."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = sin x / x deriváltja?",
+   "correct": "(x · cos x − sin x) / x²",
+   "wrong": [
+    "(x · cos x + sin x) / x²",
+    "(cos x − sin x) / x",
+    "cos x / x²"
+   ],
+   "why": "Hányados deriválási szabálya."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = x² görbe érintőjének egyenlete az x = 3 pontban?",
+   "correct": "y = 6x − 9",
+   "wrong": [
+    "y = 6x + 9",
+    "y = 3x − 9",
+    "y = 2x − 3"
+   ],
+   "why": "f′(3) = 6, f(3) = 9, y − 9 = 6(x − 3)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz, ha f′(x) > 0 egy intervallumon?",
+   "correct": "f szigorúan monoton növekvő az intervallumon",
+   "wrong": [
+    "f szigorúan monoton csökkenő az intervallumon",
+    "f konstans az intervallumon",
+    "f-nek ott lokális maximuma van"
+   ],
+   "why": "A derivált előjele adja a monotonitást."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a lokális szélsőérték létezésének szükséges feltétele (differenciálható függvényre)?",
+   "correct": "f′(a) = 0",
+   "wrong": [
+    "f′(a) > 0",
+    "f′(a) < 0",
+    "f″(a) = 0"
+   ],
+   "why": "Ha f differenciálható a-ban, és ott lokális szélsőértéke van, akkor f′(a) = 0 (Fermat-tétel)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van lokális minimum f′(a) = 0 esetén?",
+   "correct": "Ha f′ előjelet vált negatívról pozitívra a-nál, vagy f″(a) > 0",
+   "wrong": [
+    "Ha f′ előjelet vált pozitívról negatívra a-nál, vagy f″(a) > 0",
+    "Ha f″(a) < 0",
+    "Ha f′ nem vált előjelet"
+   ],
+   "why": "A második derivált pozitív előjele konvex függvényre utal, ahol a minimum létezik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van lokális maximum f′(a) = 0 esetén?",
+   "correct": "Ha f′ előjelet vált pozitívról negatívra a-nál, vagy f″(a) < 0",
+   "wrong": [
+    "Ha f′ előjelet vált negatívról pozitívra a-nál, vagy f″(a) < 0",
+    "Ha f″(a) > 0",
+    "Ha f′ nem vált előjelet"
+   ],
+   "why": "A második derivált negatív előjele konkáv függvényre utal."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor konvex egy kétszer differenciálható függvény egy intervallumon?",
+   "correct": "Ha f″(x) ≥ 0 az intervallumon",
+   "wrong": [
+    "Ha f′(x) ≥ 0 az intervallumon",
+    "Ha f″(x) ≤ 0 az intervallumon",
+    "Ha f(x) ≥ 0 az intervallumon"
+   ],
+   "why": "A konvex függvény grafikonja az érintői felett van."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az inflexiós pont?",
+   "correct": "Olyan pont, ahol a függvény konvexből konkávba vagy konkávból konvexbe vált",
+   "wrong": [
+    "Olyan pont, ahol f′(x) = 0",
+    "Olyan pont, ahol f(x) = 0",
+    "Olyan pont, ahol f nem folytonos"
+   ],
+   "why": "Az inflexiós pontnál f″ előjelet vált."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van az f(x) = x³ − 3x függvény lokális minimuma és mekkora az értéke?",
+   "correct": "x = 1, értéke −2",
+   "wrong": [
+    "x = −1, értéke 2",
+    "x = 1, értéke 2",
+    "x = 0, értéke 0"
+   ],
+   "why": "f′(x) = 3x² − 3 = 0, x = ±1. f″(1) = 6 > 0, tehát x = 1 minimum, f(1) = −2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 20 méter hosszú kerítéssel egy téglalap alakú területet kerítünk be, az egyik oldalát fal határolja (nincs kerítés). Mekkora a maximális terület?",
+   "correct": "50 m²",
+   "wrong": [
+    "25 m²",
+    "100 m²",
+    "75 m²"
+   ],
+   "why": "Az oldalak x és 20 − 2x. T = x(20 − 2x) maximuma x = 5-nél 50."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy téglalap kerülete 20 cm. Mekkora lehet a maximális területe?",
+   "correct": "25 cm²",
+   "wrong": [
+    "20 cm²",
+    "50 cm²",
+    "100 cm²"
+   ],
+   "why": "Az oldalak x és 10 − x, T = x(10 − x), maximuma x = 5-nél 25, ez a négyzet."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Rolle-tétel?",
+   "correct": "Ha f folytonos [a; b]-n, deriválható (a; b)-n, és f(a) = f(b), akkor van olyan c ∈ (a; b), amelyre f′(c) = 0",
+   "wrong": [
+    "Ha f folytonos [a; b]-n, akkor f′(c) = 0 valamely c-re",
+    "Ha f(a) = f(b), akkor f konstans",
+    "Ha f deriválható, akkor f′(x) = 0 minden x-re"
+   ],
+   "why": "A grafikon valahol vízszintes érintőjű."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Lagrange-féle középértéktétel?",
+   "correct": "Van olyan c ∈ (a; b), amelyre f′(c) = (f(b) − f(a)) / (b − a)",
+   "wrong": [
+    "Van olyan c, amelyre f′(c) = f(a) + f(b)",
+    "Minden c-re f′(c) = (f(b) − f(a)) / (b − a)",
+    "f′(c) = 0 valamely c-re bármely függvényre"
+   ],
+   "why": "A húr meredeksége megegyezik valahol az érintő meredekségével."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az xⁿ deriváltja pozitív egész n-re a definícióból?",
+   "correct": "(xⁿ − aⁿ) / (x − a) = xⁿ⁻¹ + xⁿ⁻²a + … + aⁿ⁻¹, ami x → a esetén n · aⁿ⁻¹-hez tart",
+   "wrong": [
+    "(xⁿ − aⁿ) / (x − a) = xⁿ⁻¹ − aⁿ⁻¹, ami x → a esetén 0-hoz tart",
+    "(xⁿ − aⁿ) / (x − a) = n · xⁿ, ami x → a esetén n · aⁿ-hez tart",
+    "(xⁿ − aⁿ) / (x − a) = xⁿ / x, ami x → a esetén aⁿ⁻¹-hez tart"
+   ],
+   "why": "Az xⁿ − aⁿ = (x − a)(xⁿ⁻¹ + xⁿ⁻²a + … + aⁿ⁻¹) szorzattá alakításból."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a szorzat deriválási szabálya?",
+   "correct": "(f(x)g(x) − f(a)g(a)) / (x − a) = f(x) · (g(x) − g(a))/(x − a) + g(a) · (f(x) − f(a))/(x − a), ami f(a)g′(a) + g(a)f′(a)-hoz tart",
+   "wrong": [
+    "(f(x)g(x) − f(a)g(a)) / (x − a) = (f(x) − f(a))/(x − a) · (g(x) − g(a))/(x − a), ami f′(a) · g′(a)-hoz tart",
+    "(f(x)g(x) − f(a)g(a)) / (x − a) = f(x) + g(x), ami f(a) + g(a)-hoz tart",
+    "(f(x)g(x) − f(a)g(a)) / (x − a) = f′(x) · g(x), ami f′(a) · g(a)-hoz tart"
+   ],
+   "why": "A közbeeső f(x)g(a) tag hozzáadásával és kivonásával jutunk a két különbségi hányadoshoz, és f folytonossága miatt f(x) → f(a)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a sin x deriváltja?",
+   "correct": "(sin(x + h) − sin x) / h = sin x · (cos h − 1)/h + cos x · sin h/h, ami cos x-hez tart",
+   "wrong": [
+    "(sin(x + h) − sin x) / h = sin x · (cos h − 1)/h − cos x · sin h/h, ami −cos x-hez tart",
+    "(sin(x + h) − sin x) / h = sin h/h, ami 1-hez tart",
+    "(sin(x + h) − sin x) / h = cos h, ami 1-hez tart"
+   ],
+   "why": "A szinusz összegzési képletét, valamint (cos h − 1)/h → 0 és sin h / h → 1 határértékeket használjuk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = eˣ · x deriváltja?",
+   "correct": "eˣ(x + 1)",
+   "wrong": [
+    "eˣ · x",
+    "eˣ",
+    "eˣ(x − 1)"
+   ],
+   "why": "Szorzat deriválási szabálya: eˣ · x + eˣ · 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = ln(x²) deriváltja (x ≠ 0)?",
+   "correct": "2 / x",
+   "wrong": [
+    "1 / x²",
+    "2x",
+    "1 / x"
+   ],
+   "why": "A láncszabály: (1 / x²) · 2x = 2 / x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = (x² + 1)³ deriváltja?",
+   "correct": "6x(x² + 1)²",
+   "wrong": [
+    "3(x² + 1)²",
+    "3x²(x² + 1)²",
+    "6x(x² + 1)³"
+   ],
+   "why": "Láncszabály: 3(x² + 1)² · 2x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x⁴ − 2x² deriváltja?",
+   "correct": "4x³ − 4x",
+   "wrong": [
+    "4x³ − 2x",
+    "x³ − 4x",
+    "4x − 4"
+   ],
+   "why": "Tagonkénti deriválás."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 3x² − 5x + 1 derivált értéke x = 2-ben?",
+   "correct": "7",
+   "wrong": [
+    "12",
+    "2",
+    "5"
+   ],
+   "why": "f′(x) = 6x − 5, f′(2) = 7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 1/x² deriváltja?",
+   "correct": "−2 / x³",
+   "wrong": [
+    "2 / x³",
+    "−1 / x",
+    "1 / x³"
+   ],
+   "why": "f(x) = x⁻², f′ = −2x⁻³."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = eˣ · sin x deriváltja?",
+   "correct": "eˣ(sin x + cos x)",
+   "wrong": [
+    "eˣ · cos x",
+    "eˣ(sin x − cos x)",
+    "eˣ · sin x"
+   ],
+   "why": "Szorzat deriválási szabálya."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = ln(sin x) deriváltja?",
+   "correct": "ctg x",
+   "wrong": [
+    "tg x",
+    "1 / sin x",
+    "cos x"
+   ],
+   "why": "Láncszabály: (1 / sin x) · cos x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x / (x + 1) deriváltja?",
+   "correct": "1 / (x + 1)²",
+   "wrong": [
+    "1 / (x + 1)",
+    "x / (x + 1)²",
+    "−1 / (x + 1)²"
+   ],
+   "why": "Hányados: ((x + 1) − x) / (x + 1)²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x³ − 6x² + 9x függvény lokális maximumhelye?",
+   "correct": "x = 1",
+   "wrong": [
+    "x = 3",
+    "x = 0",
+    "x = 2"
+   ],
+   "why": "f′ = 3(x − 1)(x − 3), előjelváltás pozitívról negatívra x = 1-nél."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x² · eˣ függvény monoton csökkenő szakasza?",
+   "correct": "(−2; 0)",
+   "wrong": [
+    "(0; ∞)",
+    "(−∞; −2)",
+    "(−∞; 0)"
+   ],
+   "why": "f′ = eˣ(x² + 2x) = eˣ · x(x + 2), negatív, ha −2 < x < 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van az f(x) = x³ függvény inflexiós pontja?",
+   "correct": "x = 0",
+   "wrong": [
+    "x = 1",
+    "Nincs",
+    "x = −1"
+   ],
+   "why": "f″ = 6x előjelet vált 0-nál."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = x³ görbe érintőjének meredeksége az x = 2 pontban?",
+   "correct": "12",
+   "wrong": [
+    "6",
+    "8",
+    "3"
+   ],
+   "why": "f′(x) = 3x², f′(2) = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az y = ln x görbe érintője az (1; 0) pontban?",
+   "correct": "y = x − 1",
+   "wrong": [
+    "y = x",
+    "y = ln x",
+    "y = 1 − x"
+   ],
+   "why": "f′(1) = 1, y − 0 = 1 · (x − 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy téglalap területe 36 cm². Mekkora lehet a legkisebb kerülete?",
+   "correct": "24 cm",
+   "wrong": [
+    "18 cm",
+    "36 cm",
+    "12 cm"
+   ],
+   "why": "K = 2(x + 36/x), minimuma x = 6-nál, K = 24 (négyzet)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az (x² − 4) / (x − 2) törtnek, ha x → 2?",
+   "correct": "4",
+   "wrong": [
+    "0",
+    "2",
+    "Nem létezik"
+   ],
+   "why": "(x − 2)(x + 2) / (x − 2) = x + 2 → 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke az x · sin(1/x) kifejezésnek, ha x → 0?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "∞",
+    "Nem létezik"
+   ],
+   "why": "|x sin(1/x)| ≤ |x| → 0 (közrefogási elv)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a határértéke a tg x / x kifejezésnek, ha x → 0?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "∞",
+    "Nem létezik"
+   ],
+   "why": "tg x / x = (sin x / x) · (1 / cos x) → 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a közrefogási elv?",
+   "correct": "Ha f ≤ g ≤ h, és lim f = lim h = A, akkor lim g = A",
+   "wrong": [
+    "Ha f ≤ g ≤ h, akkor lim g = lim f + lim h",
+    "Ha f ≤ g, akkor lim f = lim g",
+    "Ha lim f = lim h, akkor f = h"
+   ],
+   "why": "Segítségével olyan határértékeket számolunk, amelyek közvetlenül nem adódnak."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a L'Hospital-szabály (0/0 típusnál)?",
+   "correct": "Ha lim f = lim g = 0, és f′/g′ határértéke létezik, akkor lim f/g = lim f′/g′",
+   "wrong": [
+    "lim f/g = lim f · g",
+    "lim f/g = lim f′ · g′",
+    "lim f/g = f(a) / g(a) mindig"
+   ],
+   "why": "Csak megfelelő feltételek mellett, 0/0 vagy ∞/∞ típusnál alkalmazható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha f deriválható a-ban, akkor folytonos is a-ban?",
+   "correct": "f(x) − f(a) = ((f(x) − f(a)) / (x − a)) · (x − a) → f′(a) · 0 = 0",
+   "wrong": [
+    "f(x) − f(a) = ((f(x) − f(a)) / (x − a)) + (x − a) → f′(a)",
+    "f(x) − f(a) = f′(x) · (x − a) → ∞",
+    "f(x) − f(a) = f′(a) / (x − a) → 0"
+   ],
+   "why": "A különbségi hányados véges határértékű, a másik tényező 0-hoz tart."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a hányados deriválási szabálya a szorzat szabályából?",
+   "correct": "f/g = f · (1/g), és (1/g)′ = −g′/g², így (f/g)′ = f′/g − f g′/g² = (f′g − fg′)/g²",
+   "wrong": [
+    "f/g = f + (1/g), és (1/g)′ = −g′/g, így (f/g)′ = f′ − g′/g",
+    "f/g = f · g, ezért (f/g)′ = f′ · g′",
+    "f/g = f − g, ezért (f/g)′ = f′ − g′"
+   ],
+   "why": "A reciprok deriváltja a láncszabályból vagy a definícióból adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a (c · f)′ = c · f′?",
+   "correct": "(c f(x) − c f(a)) / (x − a) = c · (f(x) − f(a)) / (x − a), és a határérték a konstanst kiemeli",
+   "wrong": [
+    "(c f(x) − c f(a)) / (x − a) = c + (f(x) − f(a)) / (x − a)",
+    "(c f(x) − c f(a)) / (x − a) = f(x) − f(a)",
+    "(c f(x) − c f(a)) / (x − a) = c · f′(x)"
+   ],
+   "why": "A határérték a konstansszorzóval felcserélhető."
+  }
+ ]
+}
