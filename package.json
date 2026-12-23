@@ -18,7 +18,8 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --project-id dnpucuyaxivkorhjzhrq > src/lib/supabase/database.types.ts",
     "oral:check": "node scripts/build-oral-seed.mjs --check",
-    "oral:build": "node scripts/build-oral-seed.mjs"
+    "oral:build": "node scripts/build-oral-seed.mjs",
+    "oral:seed": "node scripts/seed-oral.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
