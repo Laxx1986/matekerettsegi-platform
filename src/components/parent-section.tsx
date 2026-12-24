@@ -30,7 +30,7 @@ const questions = [
   },
   {
     question: "Elmagyarázza a megoldást?",
-    answer: "Egyelőre nem. Feladatokat ad és ellenőrzi a választ, a levezetést és az elméletet nem pótolja."
+    answer: "A feladatok nagy részénél igen, lépésről lépésre. A válasz beadása után látszik, a vizsgaszimulációban pedig elakadáskor is meg lehet nyitni. Ahol még hiányzik, ott folyamatosan pótoljuk."
   },
   {
     question: "Van külön szülői felület?",
