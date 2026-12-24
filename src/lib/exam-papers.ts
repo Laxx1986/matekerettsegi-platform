@@ -8,6 +8,7 @@ export type ExamPaperRow = {
   level: "kozep" | "emelt" | null;
   title: string;
   created_at: string;
+  is_free_sample?: boolean;
 };
 
 export type PaperCategory = "kozep" | "emelt" | "felveteli";
@@ -23,14 +24,16 @@ export function paperCategory(paper: Pick<ExamPaperRow, "exam_type" | "level">):
   return paper.level === "emelt" ? "emelt" : "kozep";
 }
 
-export function examDuration(paper: Pick<ExamPaperRow, "exam_type" | "level">) {
+export function examDuration(paper: Pick<ExamPaperRow, "exam_type" | "level"> & { is_free_sample?: boolean }) {
+  if (paper.is_free_sample) return "időkorlát nélkül";
   const category = paperCategory(paper);
   return category === "felveteli" ? "45 perc" : category === "kozep" ? "180 perc" : "240 perc";
 }
 
 /** Sorszám szerinti rendezés: a számozott feladatsorok előre, növekvő sorszámmal, utánuk a számozatlanok évvel csökkenőleg. */
-export function sortPapers<T extends Pick<ExamPaperRow, "title" | "year">>(papers: T[]): T[] {
+export function sortPapers<T extends Pick<ExamPaperRow, "title" | "year"> & { is_free_sample?: boolean }>(papers: T[]): T[] {
   return [...papers].sort((a, b) => {
+    if (Boolean(a.is_free_sample) !== Boolean(b.is_free_sample)) return a.is_free_sample ? -1 : 1;
     const na = paperSequence(a.title);
     const nb = paperSequence(b.title);
     if (na !== null && nb !== null) return na - nb || b.year - a.year;

@@ -16,6 +16,7 @@ function PaperRow({ paper, isNew = false }: { paper: ExamPaperRow; isNew?: boole
       <div>
         <div className="task-title">
           {paper.title}
+          {paper.is_free_sample && <span className="pill pill-green" style={{ marginLeft: 8 }}>Ingyenes minta</span>}
           {isNew && <span className="pill pill-green" style={{ marginLeft: 8 }}>Új</span>}
         </div>
         <div className="task-meta">
@@ -42,7 +43,7 @@ export default function ExamListPage() {
     async function load() {
       const sb = createClient();
       const [papersRes, attemptsRes, previous] = await Promise.all([
-        sb.from("exam_papers").select("id,year,session,exam_type,level,title,created_at").eq("status", "published"),
+        sb.from("exam_papers").select("id,year,session,exam_type,level,title,created_at,is_free_sample").eq("status", "published"),
         sb.from("exam_attempts").select("paper_id"),
         getPreviousVisit()
       ]);
