@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { authErrorMessage } from "@/lib/auth-errors";
+import { isPwnedPassword, PWNED_PASSWORD_MESSAGE } from "@/lib/pwned-password";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -61,8 +62,16 @@ export default function LoginPage() {
       setMessage("A regisztrációhoz fogadd el az ÁSZF-et és az adatkezelési tájékoztatót.");
       return;
     }
+    if (password.length < 8) {
+      setMessage("A jelszónak legalább 8 karakter hosszúnak kell lennie.");
+      return;
+    }
     setBusy(true);
     try {
+      if (await isPwnedPassword(password)) {
+        setMessage(PWNED_PASSWORD_MESSAGE);
+        return;
+      }
       const supabase = createClient();
       const { error } = await supabase.auth.signUp({
         email,

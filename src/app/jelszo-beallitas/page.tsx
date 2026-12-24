@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { authErrorMessage } from "@/lib/auth-errors";
+import { isPwnedPassword, PWNED_PASSWORD_MESSAGE } from "@/lib/pwned-password";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -28,6 +29,7 @@ export default function SetPasswordPage() {
 
     setBusy(true);
     try {
+      if (await isPwnedPassword(password)) throw new Error(PWNED_PASSWORD_MESSAGE);
       const supabase = createClient();
       const { data: { user }, error: userError } = await supabase.auth.getUser();
       if (userError || !user) {
