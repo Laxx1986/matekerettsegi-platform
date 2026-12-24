@@ -575,6 +575,94 @@
     "aˣ deriváltja 0"
    ],
    "why": "A hányados 1-nél nagyobb, tehát aˣ² > aˣ¹."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mikor nevezünk egy függvényt kölcsönösen egyértelműnek (injektívnek)?",
+   "correct": "Ha különböző elemekhez különböző függvényértéket rendel: x₁ ≠ x₂ esetén f(x₁) ≠ f(x₂)",
+   "wrong": [
+    "Ha x₁ ≠ x₂ esetén f(x₁) = f(x₂)",
+    "Ha f(x₁) = f(x₂) esetén x₁ ≠ x₂",
+    "Ha bármely x₁ < x₂ esetén f(x₁) < f(x₂)"
+   ],
+   "why": "Az utolsó válasz a szigorú monoton növekedés, ami elégséges, de nem szükséges feltétele a kölcsönös egyértelműségnek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szigorúan monoton függvény inverzéről szóló tétel?",
+   "correct": "Ha f szigorúan monoton növekvő, akkor invertálható, és az inverze is szigorúan monoton növekvő",
+   "wrong": [
+    "Ha f szigorúan monoton növekvő, akkor invertálható, és az inverze szigorúan monoton csökkenő",
+    "Ha f szigorúan monoton növekvő, akkor invertálható, de az inverze nem feltétlenül monoton",
+    "Ha f csak monoton növekvő (nem feltétlenül szigorúan), akkor is invertálható"
+   ],
+   "why": "A szigorú monotonitásból következik a kölcsönös egyértelműség, az inverz pedig a grafikont az y = x egyenesre tükrözi, ezért megtartja a monotonitás irányát."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = (x + 1) / (x − 2) függvény inverze?",
+   "correct": "f⁻¹(x) = (2x + 1) / (x − 1)",
+   "wrong": [
+    "f⁻¹(x) = (2x − 1) / (x − 1)",
+    "f⁻¹(x) = (2x + 1) / (x + 1)",
+    "f⁻¹(x) = (x − 2) / (x + 1)"
+   ],
+   "why": "Az y = (x + 1)/(x − 2) egyenletből x(y − 1) = 2y + 1, így x = (2y + 1)/(y − 1), majd a változók cseréje."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = 1/x szigorúan monoton csökkenő a ]0; ∞[ intervallumon?",
+   "correct": "0 < x₁ < x₂ esetén f(x₁) − f(x₂) = (x₂ − x₁) / (x₁x₂) > 0",
+   "wrong": [
+    "0 < x₁ < x₂ esetén f(x₁) − f(x₂) = (x₁ − x₂) / (x₁x₂) > 0",
+    "0 < x₁ < x₂ esetén f(x₁) − f(x₂) = (x₂ − x₁) / (x₁ + x₂) > 0",
+    "0 < x₁ < x₂ esetén f(x₁) − f(x₂) = (x₂ − x₁) / (x₁x₂) < 0"
+   ],
+   "why": "1/x₁ − 1/x₂ = (x₂ − x₁)/(x₁x₂), a számláló és a nevező is pozitív, tehát f(x₁) > f(x₂)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = −2(x + 1)² + 5 függvény csúcsa és értékkészlete?",
+   "correct": "Csúcs: (−1; 5), értékkészlet: ]−∞; 5]",
+   "wrong": [
+    "Csúcs: (1; 5), értékkészlet: ]−∞; 5]",
+    "Csúcs: (−1; 5), értékkészlet: [5; ∞[",
+    "Csúcs: (−1; −5), értékkészlet: ]−∞; −5]"
+   ],
+   "why": "A főegyüttható negatív, ezért a parabola lefelé nyílik, a csúcs a maximumhely, a maximum 5."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = x³ szigorúan monoton növekvő?",
+   "correct": "x₁ < x₂ esetén x₂³ − x₁³ = (x₂ − x₁)(x₂² + x₁x₂ + x₁²), és mindkét tényező pozitív, mert x₂² + x₁x₂ + x₁² = (x₁ + x₂/2)² + 3x₂²/4 > 0",
+   "wrong": [
+    "x₁ < x₂ esetén x₂³ − x₁³ = (x₂ − x₁)(x₂² − x₁x₂ + x₁²), és mindkét tényező pozitív",
+    "x₁ < x₂ esetén x₂³ − x₁³ = (x₂ − x₁)³, és ez pozitív",
+    "x₁ < x₂ esetén x₂³ − x₁³ = (x₂ − x₁)(x₂² + x₁x₂ + x₁²), de a második tényező mindig negatív"
+   ],
+   "why": "A második tényező teljes négyzetté alakítással (x₁ + x₂/2)² + 3x₂²/4, ami x₁ < x₂ miatt pozitív. A helyes szorzattá alakítás a³ − b³ = (a − b)(a² + ab + b²)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő f(x + y), ha f(x) = aˣ (a > 0, a ≠ 1)?",
+   "correct": "f(x) · f(y)",
+   "wrong": [
+    "f(x) + f(y)",
+    "f(x) / f(y)",
+    "f(x · y)"
+   ],
+   "why": "Az aˣ⁺ʸ = aˣ · aʸ hatványazonosság miatt az exponenciális függvény az összeadást szorzásba viszi."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a log₂ x = 3 − x egyenlet egyetlen megoldása?",
+   "correct": "x = 2",
+   "wrong": [
+    "x = 1",
+    "x = 3",
+    "x = 4"
+   ],
+   "why": "x = 2-re mindkét oldal 1. A log₂ x szigorúan növekvő, a 3 − x szigorúan csökkenő, ezért legfeljebb egy közös pontjuk van."
   }
  ]
 }

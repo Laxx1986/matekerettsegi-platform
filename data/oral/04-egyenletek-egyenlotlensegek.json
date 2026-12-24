@@ -663,6 +663,72 @@
     "a > b feltételezésével, mindkét oldal a-val osztva"
    ],
    "why": "Az egyenlőség akkor áll, ha a = b."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: |x − 1| + |x + 2| = 5.",
+   "correct": "x = −3 vagy x = 2",
+   "wrong": [
+    "x = −2 vagy x = 3",
+    "x = −3 vagy x = 3",
+    "x = −2 vagy x = 2"
+   ],
+   "why": "Esetszétválasztással: x ≥ 1-re 2x + 1 = 5, x = 2. x ≤ −2-re −2x − 1 = 5, x = −3. A közbülső szakaszon az összeg 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (x − 1)(x + 2)(x − 4) < 0 egyenlőtlenség megoldáshalmaza?",
+   "correct": "x < −2 vagy 1 < x < 4",
+   "wrong": [
+    "−2 < x < 1 vagy x > 4",
+    "−2 < x < 4",
+    "x < −2 vagy x > 4"
+   ],
+   "why": "A gyökök −2, 1, 4. A bal oldal a legnagyobb gyök fölött pozitív, és minden gyöknél előjelet vált."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: 2ˣ + 2ˣ⁺¹ = 24.",
+   "correct": "x = 3",
+   "wrong": [
+    "x = 4",
+    "x = 2",
+    "x = 8"
+   ],
+   "why": "2ˣ + 2 · 2ˣ = 3 · 2ˣ = 24, ezért 2ˣ = 8, x = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: √(2x + 1) = x − 1.",
+   "correct": "x = 4",
+   "wrong": [
+    "x = 0",
+    "x = 0 vagy x = 4",
+    "Nincs megoldás"
+   ],
+   "why": "Négyzetre emelés után x² − 4x = 0, x = 0 vagy x = 4. Az x = 0 hamis gyök, mert x − 1 = −1 < 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a valós megoldása a lg(x + 1) + lg(x − 2) = 1 egyenletnek?",
+   "correct": "x = 4",
+   "wrong": [
+    "x = −3",
+    "x = 4 vagy x = −3",
+    "x = 3"
+   ],
+   "why": "(x + 1)(x − 2) = 10, azaz x² − x − 12 = 0, x = 4 vagy x = −3. Az értelmezési tartomány x > 2, ezért csak x = 4 jó."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a Viète-formulákból, hogy az ax² + bx + c = 0 egyenlet gyökeire x₁² + x₂² = (b² − 2ac) / a²?",
+   "correct": "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = (−b/a)² − 2 · c/a = (b² − 2ac) / a²",
+   "wrong": [
+    "x₁² + x₂² = (x₁ + x₂)² + 2x₁x₂ = (−b/a)² + 2 · c/a = (b² + 2ac) / a²",
+    "x₁² + x₂² = (x₁ + x₂)² − x₁x₂ = (−b/a)² − c/a = (b² − ac) / a²",
+    "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = (−b/a)² − 2 · c/a = (b² − 2ac) / a"
+   ],
+   "why": "Az (x₁ + x₂)² kifejtésében 2x₁x₂ szerepel, a Viète-formulák szerint x₁ + x₂ = −b/a és x₁x₂ = c/a."
   }
  ]
 }

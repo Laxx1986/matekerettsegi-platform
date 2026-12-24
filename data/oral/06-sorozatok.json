@@ -597,6 +597,94 @@
     "Egy sorozat pontosan akkor konvergens, ha |aₙ₊₁ − aₙ| = 1"
    ],
    "why": "A tagok egymáshoz közeliek lesznek, határérték ismerete nélkül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aₙ = (2ⁿ + 3ⁿ) / 3ⁿ⁺¹ sorozat határértéke?",
+   "correct": "1/3",
+   "wrong": [
+    "1",
+    "2/3",
+    "0"
+   ],
+   "why": "aₙ = (1/3) · ((2/3)ⁿ + 1), és (2/3)ⁿ → 0, így aₙ → 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aₙ = (1 − 1/n)ⁿ sorozat határértéke?",
+   "correct": "1/e",
+   "wrong": [
+    "e",
+    "1",
+    "e⁻²"
+   ],
+   "why": "Az (1 + x/n)ⁿ → eˣ általános határérték alapján x = −1 esetén e⁻¹ = 1/e."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy mértani sorozat második tagja 6, ötödik tagja 162. Mennyi a hányadosa?",
+   "correct": "3",
+   "wrong": [
+    "4",
+    "9",
+    "27"
+   ],
+   "why": "a₅ / a₂ = q³ = 162 / 6 = 27, tehát q = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat harmadik tagja 11, nyolcadik tagja 31. Mennyi az első tagja és a differenciája?",
+   "correct": "a₁ = 3, d = 4",
+   "wrong": [
+    "a₁ = 4, d = 3",
+    "a₁ = 2, d = 4",
+    "a₁ = 3, d = 5"
+   ],
+   "why": "5d = 31 − 11 = 20, d = 4, és a₁ = 11 − 2 · 4 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1 − 1/2 + 1/4 − 1/8 + … végtelen sor összege?",
+   "correct": "2/3",
+   "wrong": [
+    "2",
+    "1/2",
+    "3/2"
+   ],
+   "why": "Mértani sor a₁ = 1, q = −1/2, összege 1 / (1 − (−1/2)) = 2/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a rendőrelv (közrefogási elv) sorozatokra?",
+   "correct": "Ha aₙ ≤ bₙ ≤ cₙ (elég nagy n-re) és lim aₙ = lim cₙ = A, akkor bₙ is konvergens, és lim bₙ = A",
+   "wrong": [
+    "Ha aₙ ≤ bₙ ≤ cₙ (elég nagy n-re) és aₙ, cₙ konvergensek, akkor bₙ is konvergens",
+    "Ha aₙ ≤ bₙ ≤ cₙ (elég nagy n-re) és lim aₙ = A, akkor lim bₙ = A",
+    "Ha aₙ ≤ bₙ ≤ cₙ (elég nagy n-re) és lim aₙ = lim cₙ = A, akkor bₙ konvergens, de a határértéke nem feltétlenül A"
+   ],
+   "why": "A két szélső sorozat határértékének meg kell egyeznie, különben nem mondható ki semmi bₙ-ről."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk teljes indukcióval, hogy 1 · 2 + 2 · 3 + … + n(n + 1) = n(n + 1)(n + 2) / 3?",
+   "correct": "n = 1-re 2 = 1 · 2 · 3 / 3. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(k + 2)/3 + (k + 1)(k + 2) = (k + 1)(k + 2)(k + 3)/3",
+   "wrong": [
+    "n = 1-re 2 = 1 · 2 · 3 / 3. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(k + 2)/3 + (k + 1)(k + 2) = (k + 1)(k + 2)(k + 4)/3",
+    "n = 1-re 1 = 1 · 2 · 3 / 3. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(k + 2)/3 + (k + 1)(k + 2) = (k + 1)(k + 2)(k + 3)/3",
+    "n = 1-re 2 = 1 · 2 · 3 / 3. Ha n = k-ra igaz, akkor k + 1-re: k(k + 1)(k + 2)/3 + k(k + 1) = (k + 1)(k + 2)(k + 3)/3"
+   ],
+   "why": "Az indukciós lépésben az új tag (k + 1)(k + 2), kiemelve (k + 1)(k + 2) · (k/3 + 1) = (k + 1)(k + 2)(k + 3)/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a konvergens sorozat határértéke egyértelmű?",
+   "correct": "Ha A ≠ B két határérték, akkor ε = |A − B|/2 mellett az A és a B körüli ε sugarú környezetek diszjunktak, de véges sok tag kivételével aₙ mindkettőben benne van, ami ellentmondás",
+   "wrong": [
+    "Ha A ≠ B két határérték, akkor ε = |A − B| mellett az A és a B körüli ε sugarú környezetek diszjunktak, de véges sok tag kivételével aₙ mindkettőben benne van, ami ellentmondás",
+    "Ha A ≠ B két határérték, akkor ε = |A − B|/2 mellett az A és a B körüli ε sugarú környezetek diszjunktak, de véges sok tag kivételével aₙ csak az egyikben van benne, ami ellentmondás",
+    "Ha A ≠ B két határérték, akkor ε = |A − B|/2 mellett az A és a B körüli ε sugarú környezetek diszjunktak, de végtelen sok tag aₙ mindkettőben benne van, ami ellentmondás"
+   ],
+   "why": "A határérték definíciója szerint a környezeten kívül csak véges sok tag lehet. Két diszjunkt környezetnek nem lehet majdnem minden tag a közös eleme."
   }
  ]
 }

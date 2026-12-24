@@ -641,6 +641,83 @@
     "[π; 2π]"
    ],
    "why": "A koszinusz értéke 0-tól π-ig 1-ről −1-re csökken."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 75°?",
+   "correct": "(√6 + √2) / 4",
+   "wrong": [
+    "(√6 − √2) / 4",
+    "(√6 + √2) / 2",
+    "(√3 + 1) / 4"
+   ],
+   "why": "sin 75° = sin(45° + 30°) = (√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4. A (√6 − √2)/4 a sin 15°."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő cos 3α, ha cos α = c?",
+   "correct": "4c³ − 3c",
+   "wrong": [
+    "3c − 4c³",
+    "4c³ + 3c",
+    "3c³ − 4c"
+   ],
+   "why": "cos 3α = cos(2α + α) = (2c² − 1)c − 2 sin² α · c = 4c³ − 3c."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin α, ha cos α = 3/5 és 270° < α < 360°?",
+   "correct": "−4/5",
+   "wrong": [
+    "4/5",
+    "−4/3",
+    "−3/5"
+   ],
+   "why": "sin² α = 1 − 9/25 = 16/25, és a negyedik síknegyedben a szinusz negatív, ezért sin α = −4/5."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a koszinusztétel következménye a háromszög γ szögéről, ha c a γ-val szemközti oldal?",
+   "correct": "Ha c² > a² + b², akkor γ tompaszög",
+   "wrong": [
+    "Ha c² < a² + b², akkor γ tompaszög",
+    "Ha c² > a² + b², akkor γ hegyesszög",
+    "Ha c² > a² + b², akkor az α szög tompaszög"
+   ],
+   "why": "A c² = a² + b² − 2ab cos γ miatt c² > a² + b² pontosan akkor igaz, ha cos γ < 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a cos 2α = 2cos² α − 1 azonosság?",
+   "correct": "cos 2α = cos² α − sin² α, és sin² α = 1 − cos² α behelyettesítésével cos 2α = cos² α − (1 − cos² α) = 2cos² α − 1",
+   "wrong": [
+    "cos 2α = cos² α − sin² α, és sin² α = 1 − cos² α behelyettesítésével cos 2α = cos² α − 1 − cos² α = −1",
+    "cos 2α = cos² α + sin² α, és sin² α = 1 − cos² α behelyettesítésével cos 2α = cos² α + (1 − cos² α) = 1",
+    "cos 2α = cos² α − sin² α, és sin² α = 1 + cos² α behelyettesítésével cos 2α = cos² α − (1 + cos² α) = −1"
+   ],
+   "why": "A cos(α + α) addíciós képletből indulunk ki, majd a trigonometrikus Pitagorasz-tétellel kiküszöböljük a szinuszt."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a szinusztétel a területképletekből?",
+   "correct": "T = ½ · b · c · sin α = ½ · a · c · sin β, ezekből b · sin α = a · sin β, így a / sin α = b / sin β",
+   "wrong": [
+    "T = ½ · b · c · sin α = ½ · a · c · sin β, ezekből b · sin α = a · sin β, így a · sin α = b · sin β",
+    "T = ½ · b · c · sin α = ½ · a · c · sin β, ezekből b · sin α = a · sin β, így a / sin β = b / sin α",
+    "T = ½ · b · c · sin α = ½ · a · b · sin β, ezekből c · sin α = a · sin β, így a / sin α = b / sin β"
+   ],
+   "why": "A c-vel való osztás után b · sin α = a · sin β, amit sin α · sin β-val osztva az a / sin α = b / sin β arányhoz jutunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a tg x = −1 egyenlet megoldása a [0; 2π) intervallumon?",
+   "correct": "x = 3π/4 vagy x = 7π/4",
+   "wrong": [
+    "x = π/4 vagy x = 5π/4",
+    "x = 3π/4 vagy x = 5π/4",
+    "x = π/4 vagy x = 7π/4"
+   ],
+   "why": "A tangens periódusa π, és tg(3π/4) = −1, ezért a megoldások 3π/4 + kπ, vagyis 3π/4 és 7π/4."
   }
  ]
 }

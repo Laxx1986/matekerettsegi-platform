@@ -597,6 +597,94 @@
     "Deriváljuk: (xⁿ⁺¹/(n + 1))′ = xⁿ⁺¹"
    ],
    "why": "A primitív függvény definíciója szerint a deriváltnak kell visszaadnia az eredeti függvényt."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/4) 1 / cos² x dx?",
+   "correct": "1",
+   "wrong": [
+    "π/4",
+    "0",
+    "√2"
+   ],
+   "why": "Az 1/cos² x primitív függvénye tg x, tg(π/4) − tg 0 = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁^e ln x dx?",
+   "correct": "1",
+   "wrong": [
+    "e − 1",
+    "e",
+    "0"
+   ],
+   "why": "Parciális integrálással ∫ ln x dx = x ln x − x, így (e − e) − (0 − 1) = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ x · e^(x²) dx?",
+   "correct": "(e − 1)/2",
+   "wrong": [
+    "e − 1",
+    "(e + 1)/2",
+    "e/2"
+   ],
+   "why": "Helyettesítéssel u = x², du = 2x dx, így ½ ∫₀¹ eᵘ du = (e − 1)/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x³ és az y = x görbék által közrefogott zárt síkidom területe?",
+   "correct": "1/2",
+   "wrong": [
+    "1/4",
+    "0",
+    "1"
+   ],
+   "why": "A metszéspontok x = −1, 0, 1. Szimmetria miatt T = 2 · ∫₀¹ (x − x³) dx = 2 · (1/2 − 1/4) = 1/2. A ∫₋₁¹ (x − x³) dx = 0 hibás volna, mert előjeles."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = 4 − x² parabola és az x tengely által közrefogott terület?",
+   "correct": "32/3",
+   "wrong": [
+    "16/3",
+    "8",
+    "16"
+   ],
+   "why": "T = ∫₋₂² (4 − x²) dx = [4x − x³/3]₋₂² = 16 − 16/3 = 32/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az integrálszámítás középértéktétele?",
+   "correct": "Ha f folytonos [a; b]-n, akkor van olyan c ∈ [a; b], hogy ∫ₐᵇ f(x) dx = f(c) · (b − a)",
+   "wrong": [
+    "Ha f folytonos [a; b]-n, akkor van olyan c ∈ [a; b], hogy ∫ₐᵇ f(x) dx = f(c) / (b − a)",
+    "Ha f folytonos [a; b]-n, akkor van olyan c ∈ [a; b], hogy ∫ₐᵇ f(x) dx = f′(c) · (b − a)",
+    "Ha f folytonos [a; b]-n, akkor ∫ₐᵇ f(x) dx = (f(a) + f(b))/2 · (b − a)"
+   ],
+   "why": "A tétel szerint a görbe alatti terület egyenlő egy b − a szélességű téglalap területével, amelynek magassága a függvény valamely helyen felvett értéke."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a parciális integrálás szabálya?",
+   "correct": "Az (f · g)′ = f′g + fg′ szorzatszabályt integrálva f · g = ∫ f′g + ∫ fg′, ebből ∫ f′g = fg − ∫ fg′",
+   "wrong": [
+    "Az (f · g)′ = f′g + fg′ szorzatszabályt integrálva f · g = ∫ f′g + ∫ fg′, ebből ∫ f′g = fg + ∫ fg′",
+    "Az (f · g)′ = f′g + fg′ szorzatszabályt integrálva f · g = ∫ f′g + ∫ fg′, ebből ∫ f′g = f′g′ − ∫ fg′",
+    "Az (f · g)′ = f′g + fg′ szorzatszabályt integrálva f · g = ∫ f′g + ∫ fg′, ebből ∫ f′g = fg − ∫ f′g′"
+   ],
+   "why": "A szorzatszabály mindkét oldalát integráljuk, majd átrendezzük, hogy ∫ f′g egyedül maradjon."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a kör területe integrálással?",
+   "correct": "A = 4 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 4r² ∫₀^(π/2) cos² t dt = 4r² · π/4 = πr²",
+   "wrong": [
+    "A = 4 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 4r² ∫₀^(π/2) cos² t dt = 4r² · π/2 = 2πr²",
+    "A = 4 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 4r² ∫₀^(π/2) cos t dt = 4r² · 1 = 4r²",
+    "A = 2 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 2r² ∫₀^(π/2) cos² t dt = 2r² · π/4 = πr²/2"
+   ],
+   "why": "A negyedkör területét integráljuk és megnégyszerezzük, a ∫₀^(π/2) cos² t dt = π/4."
   }
  ]
 }

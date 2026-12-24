@@ -663,6 +663,72 @@
     "P(B | A) = P(A | B) + P(B) − P(A)"
    ],
    "why": "A feltételes valószínűség definíciójából és a szorzási szabályból adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy urnában 4 fehér és 6 fekete golyó van. Visszatevéssel háromszor húzunk. Mi a valószínűsége, hogy pontosan két fehéret húzunk?",
+   "correct": "0,288",
+   "wrong": [
+    "0,096",
+    "0,432",
+    "0,24"
+   ],
+   "why": "A binomiális eloszlás szerint C(3; 2) · 0,4² · 0,6 = 3 · 0,16 · 0,6 = 0,288."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobókockát kétszer dobunk fel. Mi a valószínűsége, hogy a két dobás maximuma 4?",
+   "correct": "7/36",
+   "wrong": [
+    "1/9",
+    "1/4",
+    "1/6"
+   ],
+   "why": "A maximum legfeljebb 4 esete 4² = 16, legfeljebb 3 esete 3² = 9, így pontosan 4 esete 16 − 9 = 7, a valószínűség 7/36."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az X valószínűségi változó értékei 1, 2, 3, rendre 0,2; 0,5; 0,3 valószínűséggel. Mennyi a várható értéke?",
+   "correct": "2,1",
+   "wrong": [
+    "2",
+    "2,2",
+    "2,3"
+   ],
+   "why": "E(X) = 1 · 0,2 + 2 · 0,5 + 3 · 0,3 = 0,2 + 1 + 0,9 = 2,1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a hipergeometrikus eloszlás valószínűségi függvénye (N elem, ebből K jó, n elemet húzunk visszatevés nélkül, k jó húzásának valószínűsége)?",
+   "correct": "C(K; k) · C(N − K; n − k) / C(N; n)",
+   "wrong": [
+    "C(K; k) · C(N; n − k) / C(N; n)",
+    "C(K; k) · C(N − K; k) / C(N; n)",
+    "C(K; k) · C(N − K; n − k) / C(N; k)"
+   ],
+   "why": "A kedvező esetek: k jó elemet K közül és n − k rosszat N − K közül választunk, az összes eset C(N; n)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a binomiális eloszlás várható értéke n · p?",
+   "correct": "X felírható n darab, p valószínűségű 0-1 értékű változó összegeként, mindegyik várható értéke p, és a várható érték additív, így E(X) = n · p",
+   "wrong": [
+    "X felírható n darab, p valószínűségű 0-1 értékű változó összegeként, mindegyik várható értéke p, de a várható érték szorzatra bontható, így E(X) = pⁿ",
+    "X felírható n darab, p valószínűségű 0-1 értékű változó összegeként, mindegyik várható értéke p(1 − p), így E(X) = n · p(1 − p)",
+    "X felírható n darab, p valószínűségű 0-1 értékű változó összegeként, mindegyik várható értéke 1 − p, így E(X) = n(1 − p)"
+   ],
+   "why": "Egy 0-1 értékű változó várható értéke 0 · (1 − p) + 1 · p = p, az összegé a várható értékek összege."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy független A és B eseményekre P(A ∪ B) = 1 − (1 − P(A))(1 − P(B))?",
+   "correct": "Az A ∪ B komplementere A̅ ∩ B̅, és az A̅, B̅ is független, ezért P(A ∪ B) = 1 − P(A̅) · P(B̅)",
+   "wrong": [
+    "Az A ∪ B komplementere A̅ ∩ B̅, és az A̅, B̅ is független, ezért P(A ∪ B) = 1 − P(A̅) − P(B̅)",
+    "Az A ∪ B komplementere A̅ ∪ B̅, és az A̅, B̅ is független, ezért P(A ∪ B) = 1 − P(A̅) · P(B̅)",
+    "Az A ∪ B komplementere A̅ ∩ B̅, de az A̅, B̅ már nem független, ezért P(A ∪ B) = 1 − P(A̅) · P(B̅)"
+   ],
+   "why": "A De Morgan-azonosság szerint (A ∪ B)′ = A̅ ∩ B̅. Független események komplementerei is függetlenek."
   }
  ]
 }

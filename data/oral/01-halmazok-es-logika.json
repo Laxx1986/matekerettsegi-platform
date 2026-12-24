@@ -619,6 +619,83 @@
     "10"
    ],
    "why": "Legalább az egyik nyelvet 30 − 5 = 25 fő tanulja, ezért 18 + 15 − x = 25, amiből x = 8."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az elnyelési (abszorpciós) azonosság halmazokra?",
+   "correct": "A ∪ (A ∩ B) = A és A ∩ (A ∪ B) = A",
+   "wrong": [
+    "A ∪ (A ∩ B) = B és A ∩ (A ∪ B) = A",
+    "A ∪ (A ∩ B) = A ∩ B és A ∩ (A ∪ B) = A ∪ B",
+    "A ∪ (A ∩ B) = A és A ∩ (A ∪ B) = B"
+   ],
+   "why": "Mivel A ∩ B ⊆ A, ezért A ∪ (A ∩ B) = A. Mivel A ⊆ A ∪ B, ezért A ∩ (A ∪ B) = A."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítjuk az A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) azonosságot?",
+   "correct": "Egy x elem akkor van a bal oldalon, ha x ∈ A és (x ∈ B vagy x ∈ C), ez ekvivalens azzal, hogy (x ∈ A és x ∈ B) vagy (x ∈ A és x ∈ C), vagyis x a jobb oldalon van",
+   "wrong": [
+    "Egy x elem akkor van a bal oldalon, ha x ∈ A vagy (x ∈ B és x ∈ C), ez ekvivalens azzal, hogy (x ∈ A vagy x ∈ B) és (x ∈ A vagy x ∈ C), vagyis x a jobb oldalon van",
+    "Egy x elem akkor van a bal oldalon, ha x ∈ A és (x ∈ B vagy x ∈ C), ez ekvivalens azzal, hogy (x ∈ A vagy x ∈ B) és (x ∈ A vagy x ∈ C), vagyis x a jobb oldalon van",
+    "Egy x elem akkor van a bal oldalon, ha x ∈ A és (x ∈ B vagy x ∈ C), ez ekvivalens azzal, hogy (x ∈ A és x ∈ B) és (x ∈ A és x ∈ C), vagyis x a jobb oldalon van"
+   ],
+   "why": "Az elemenkénti vizsgálatban a logikai ÉS disztributív a VAGY-ra, ezért a két oldal elemei megegyeznek."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az A és B halmaz szimmetrikus differenciája?",
+   "correct": "(A \\ B) ∪ (B \\ A), azaz azok az elemek, amelyek pontosan az egyik halmazban vannak benne",
+   "wrong": [
+    "(A \\ B) ∩ (B \\ A), azaz azok az elemek, amelyek pontosan az egyik halmazban vannak benne",
+    "(A ∪ B) ∩ (A ∩ B), azaz azok az elemek, amelyek pontosan az egyik halmazban vannak benne",
+    "(A ∩ B) \\ (A ∪ B), azaz azok az elemek, amelyek pontosan az egyik halmazban vannak benne"
+   ],
+   "why": "A szimmetrikus differencia (A ∪ B) \\ (A ∩ B) alakban is felírható."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi |A △ B| (a szimmetrikus differencia elemszáma), ha |A| = 7, |B| = 5 és |A ∩ B| = 3?",
+   "correct": "6",
+   "wrong": [
+    "9",
+    "8",
+    "4"
+   ],
+   "why": "|A △ B| = |A| + |B| − 2 · |A ∩ B| = 7 + 5 − 6 = 6. A 9 az unió elemszáma."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Melyik állítás igaz a valós számokon: ∀x ∃y: x + y = 0, illetve ∃y ∀x: x + y = 0?",
+   "correct": "Az első igaz (y = −x), a második hamis",
+   "wrong": [
+    "Mindkettő igaz",
+    "Az első hamis, a második igaz",
+    "Mindkettő hamis"
+   ],
+   "why": "A kvantorok sorrendje számít: minden x-hez van ellentettje, de nincs olyan y, amely minden x-szel nullát adna."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható kontrapozícióval, hogy ha n² páros, akkor n páros?",
+   "correct": "Azt igazoljuk, hogy ha n páratlan, akkor n² páratlan: n = 2k + 1 esetén n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1 páratlan",
+   "wrong": [
+    "Azt igazoljuk, hogy ha n páros, akkor n² páros: n = 2k esetén n² = 4k² = 2 · 2k² páros",
+    "Azt igazoljuk, hogy ha n páratlan, akkor n² páratlan: n = 2k + 1 esetén n² = 4k² + 2k + 1 = 2(2k² + k) + 1 páratlan",
+    "Azt igazoljuk, hogy ha n páratlan, akkor n² páros: n = 2k + 1 esetén n² = 4k² + 4k + 1 = 2(2k² + 2k + 1) páros"
+   ],
+   "why": "Az „A → B” állítással a „¬B → ¬A” ekvivalens. Az első rossz válasz az eredeti állítás megfordítását bizonyítja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az A → B implikáció tagadása?",
+   "correct": "A ∧ ¬B",
+   "wrong": [
+    "¬A ∧ B",
+    "¬A → ¬B",
+    "A ∨ ¬B"
+   ],
+   "why": "Az A → B pontosan akkor hamis, ha A igaz és B hamis, vagyis a tagadása A ∧ ¬B."
   }
  ]
 }

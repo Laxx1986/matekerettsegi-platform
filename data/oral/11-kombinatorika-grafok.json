@@ -564,6 +564,105 @@
     "A fa éleinek száma a magasságától függ"
    ],
    "why": "Minden véges fában van legalább két 1 fokú csúcs."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen tehetünk 6 különböző golyót 2 különböző dobozba (üres doboz is lehet)?",
+   "correct": "64",
+   "wrong": [
+    "12",
+    "36",
+    "32"
+   ],
+   "why": "Minden golyóhoz 2 doboz közül választunk, így 2⁶ = 64."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány különböző szót kaphatunk az ABRAKADABRA betűinek átrendezésével?",
+   "correct": "83160",
+   "wrong": [
+    "166320",
+    "41580",
+    "332640"
+   ],
+   "why": "11 betű van: A ötször, B kétszer, R kétszer, K és D egyszer. A szám 11! / (5! · 2! · 2!) = 83160."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van az x₁ + x₂ + x₃ = 10 egyenletnek a nemnegatív egész számok körében?",
+   "correct": "66",
+   "wrong": [
+    "45",
+    "120",
+    "55"
+   ],
+   "why": "Ismétléses kombináció: C(10 + 3 − 1; 3 − 1) = C(12; 2) = 66."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 8 fős társaságból hányféleképpen választhatunk 3 fős bizottságot úgy, hogy két adott személy ne legyen együtt benne?",
+   "correct": "50",
+   "wrong": [
+    "56",
+    "44",
+    "20"
+   ],
+   "why": "Az összes C(8; 3) = 56 bizottságból kivonjuk azt a 6-ot, amelyben mindkét adott személy benne van (a harmadik tag a maradék 6 közül kerül ki)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a hat emberről szóló Ramsey-féle tétel?",
+   "correct": "Bármely 6 ember között van 3, akik páronként ismerik egymást, vagy 3, akik páronként nem ismerik egymást",
+   "wrong": [
+    "Bármely 5 ember között van 3, akik páronként ismerik egymást, vagy 3, akik páronként nem ismerik egymást",
+    "Bármely 6 ember között van 4, akik páronként ismerik egymást, vagy 4, akik páronként nem ismerik egymást",
+    "Bármely 6 ember között van 3, akik páronként ismerik egymást, és 3, akik páronként nem ismerik egymást"
+   ],
+   "why": "Gráfokkal: a K₆ élei kétszínezésekor mindig keletkezik egyszínű háromszög. Öt ember esetén ez nem igaz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 6 ember között van három páronként ismerős vagy három páronként idegen?",
+   "correct": "Egy A személynek a másik 5 közül vagy legalább 3 ismerőse, vagy legalább 3 idegene van; legyen mondjuk 3 ismerőse. Ha ezek közt van két ismerős, velük A hármast alkot; ha nincs, a három ismerős páronként idegen",
+   "wrong": [
+    "Egy A személynek a másik 5 közül vagy legalább 2 ismerőse, vagy legalább 2 idegene van; legyen mondjuk 2 ismerőse. Ha ezek közt van két ismerős, velük A hármast alkot; ha nincs, a két ismerős idegen",
+    "Egy A személynek a másik 5 közül vagy legalább 4 ismerőse, vagy legalább 4 idegene van; legyen mondjuk 4 ismerőse. Ha ezek közt van két ismerős, velük A hármast alkot; ha nincs, a négy ismerős páronként idegen",
+    "Egy A személynek a másik 5 közül vagy legalább 3 ismerőse, vagy legalább 3 idegene van; legyen mondjuk 3 ismerőse. Ha ezek közt van két ismerős, velük A hármast alkot; ha nincs, nincs megfelelő hármas"
+   ],
+   "why": "A skatulyaelv miatt 5 emberből 3 azonos kapcsolatú A-val. A három ismerősnek vagy van egy ismerős párja, vagy páronként idegenek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az egyszerű síkgráfok élszámáról szóló tétel (V ≥ 3 csúcs, E él)?",
+   "correct": "E ≤ 3V − 6",
+   "wrong": [
+    "E ≤ 3V − 9",
+    "E ≤ 2V − 4",
+    "E ≤ 2V − 3"
+   ],
+   "why": "Az Euler-formulából következik. Például a K₅-nek 10 éle van, de 3 · 5 − 6 = 9, ezért nem síkgráf."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n csúcsú teljes gráfnak n(n − 1)/2 éle van?",
+   "correct": "Minden csúcsból n − 1 él indul ki, a fokszámok összege n(n − 1), és ez az élek számának kétszerese, így az élek száma n(n − 1)/2",
+   "wrong": [
+    "Minden csúcsból n − 1 él indul ki, a fokszámok összege n(n − 1), és ez az élek számával egyenlő, így az élek száma n(n − 1)",
+    "Minden csúcsból n él indul ki, a fokszámok összege n², és ez az élek számának kétszerese, így az élek száma n²/2",
+    "Minden csúcsból n − 1 él indul ki, a fokszámok összege n(n − 1), és ez az élek számának kétszerese, így az élek száma n(n − 1)/4"
+   ],
+   "why": "A kézfogási lemma szerint a fokszámok összege az élek számának kétszerese, mert minden élt két végpontja miatt kétszer számolunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha egy gráfban minden csúcs foka legalább 2, akkor a gráfban van kör?",
+   "correct": "Vegyünk egy leghosszabb utat. Végpontjának minden szomszédja az úton van (különben az út meghosszabbítható lenne), és legalább 2 szomszédja van, ezért az egyik nem az út előző csúcsa, így kör keletkezik",
+   "wrong": [
+    "Vegyünk egy legrövidebb utat. Végpontjának minden szomszédja az úton van (különben az út meghosszabbítható lenne), és legalább 2 szomszédja van, ezért az egyik nem az út előző csúcsa, így kör keletkezik",
+    "Vegyünk egy leghosszabb utat. Végpontjának minden szomszédja az úton kívül van, és legalább 2 szomszédja van, ezért az út meghosszabbítható, így kör keletkezik",
+    "Vegyünk egy leghosszabb utat. Végpontjának minden szomszédja az úton van, és legalább 2 szomszédja van, ezért mindkettő az út előző csúcsa, így kör keletkezik"
+   ],
+   "why": "A leghosszabb út végpontjának nincs az úton kívüli szomszédja, a második szomszéd pedig az úttal együtt kört zár."
   }
  ]
 }
