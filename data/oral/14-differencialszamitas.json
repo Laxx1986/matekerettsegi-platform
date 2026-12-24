@@ -729,6 +729,61 @@
     "(c f(x) − c f(a)) / (x − a) = c · f′(x)"
    ],
    "why": "A határérték a konstansszorzóval felcserélhető."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az inverz függvény deriválási szabálya?",
+   "correct": "(f⁻¹)′(y) = 1 / f′(x), ahol y = f(x) és f′(x) ≠ 0",
+   "wrong": [
+    "(f⁻¹)′(y) = f′(x)",
+    "(f⁻¹)′(y) = −1 / f′(x)",
+    "(f⁻¹)′(y) = 1 / f′(y)"
+   ],
+   "why": "Az f(f⁻¹(y)) = y azonosság deriválásából f′(x) · (f⁻¹)′(y) = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √(x² + 1) függvény deriváltja?",
+   "correct": "x / √(x² + 1)",
+   "wrong": [
+    "1 / (2√(x² + 1))",
+    "2x / √(x² + 1)",
+    "x / (2√(x² + 1))"
+   ],
+   "why": "Láncszabállyal f′(x) = 1 / (2√(x² + 1)) · 2x = x / √(x² + 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van és mekkora az f(x) = x · e⁻ˣ függvény maximuma?",
+   "correct": "x = 1-nél, értéke 1/e",
+   "wrong": [
+    "x = 1-nél, értéke e",
+    "x = 0-nál, értéke 0",
+    "x = −1-nél, értéke −e"
+   ],
+   "why": "f′(x) = e⁻ˣ(1 − x), ez x = 1-ben pozitívból negatívba vált, f(1) = 1/e."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le az ln x deriváltja az eˣ deriváltjából?",
+   "correct": "Az x = e^(ln x) azonosságot deriválva 1 = e^(ln x) · (ln x)′ = x · (ln x)′, így (ln x)′ = 1/x",
+   "wrong": [
+    "Az x = e^(ln x) azonosságot deriválva 1 = e^(ln x) · (ln x)′ = x · (ln x)′, így (ln x)′ = x",
+    "Az x = e^(ln x) azonosságot deriválva 1 = e^(ln x) · (ln x)′ = x² · (ln x)′, így (ln x)′ = 1/x²",
+    "Az x = e^(ln x) azonosságot deriválva 1 = e^(ln x) + (ln x)′ = x + (ln x)′, így (ln x)′ = 1 − x"
+   ],
+   "why": "A láncszabály miatt az e^(ln x) deriváltja e^(ln x) · (ln x)′, és e^(ln x) = x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-tétellel, hogy ha f′(x) > 0 egy intervallumon, akkor f szigorúan monoton növekvő?",
+   "correct": "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ) · (x₂ − x₁) > 0",
+   "wrong": [
+    "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ) / (x₂ − x₁) > 0",
+    "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) + f(x₁) = f′(ξ) · (x₂ − x₁) > 0",
+    "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ) · (x₂ − x₁) < 0"
+   ],
+   "why": "Mindkét tényező pozitív, ezért f(x₂) > f(x₁), vagyis f szigorúan növekvő."
   }
  ]
 }

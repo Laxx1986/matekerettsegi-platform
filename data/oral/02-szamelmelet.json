@@ -751,6 +751,72 @@
     "Csak páros számok esetén nincs"
    ],
    "why": "Ha n² < m² < (n + 1)², akkor n < m < n + 1, ami egész m-re lehetetlen."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két egymást követő egész szám relatív prím?",
+   "correct": "Ha d | n és d | n + 1, akkor d | (n + 1) − n = 1, ezért d = 1",
+   "wrong": [
+    "Ha d | n és d | n + 1, akkor d | (n + 1) + n = 2n + 1, ezért d = 1",
+    "Ha d | n és d | n + 1, akkor d | (n + 1) · n, ezért d = 1",
+    "Ha d | n és d | n + 1, akkor d | (n + 1) − n = 1, ezért d = n"
+   ],
+   "why": "Két szám közös osztója osztja a különbségüket is, és az 1 egyetlen pozitív osztója az 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív osztója van a 2⁴ · 3² · 5 számnak?",
+   "correct": "30",
+   "wrong": [
+    "24",
+    "15",
+    "36"
+   ],
+   "why": "Az osztók száma (4 + 1)(2 + 1)(1 + 1) = 5 · 3 · 2 = 30."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 360 pozitív osztóinak összege?",
+   "correct": "1170",
+   "wrong": [
+    "1080",
+    "1260",
+    "546"
+   ],
+   "why": "360 = 2³ · 3² · 5, az osztóösszeg (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 · 13 · 6 = 1170."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van egész megoldása az ax + by = c egyenletnek (a, b, c egész számok, a és b nem mindkettő 0)?",
+   "correct": "Akkor és csak akkor, ha lnko(a; b) osztója c-nek",
+   "wrong": [
+    "Akkor és csak akkor, ha lnko(a; b) = c",
+    "Akkor és csak akkor, ha lkkt(a; b) osztója c-nek",
+    "Akkor és csak akkor, ha c osztója lnko(a; b)-nek"
+   ],
+   "why": "Az ax + by alakú számok pontosan az lnko(a; b) többszörösei."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik a 6x + 10y = 14 egyenlet egy egész megoldása?",
+   "correct": "x = −1, y = 2",
+   "wrong": [
+    "x = 1, y = 2",
+    "x = 2, y = 1",
+    "x = −2, y = 2"
+   ],
+   "why": "Behelyettesítve: 6 · (−1) + 10 · 2 = 14. A megoldás létezik, mert lnko(6; 10) = 2 osztója 14-nek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy lnko(a; b) · lkkt(a; b) = a · b pozitív egészekre?",
+   "correct": "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők minimuma, az lkkt-ben a maximuma szerepel, és min(α; β) + max(α; β) = α + β",
+   "wrong": [
+    "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők maximuma, az lkkt-ben a minimuma szerepel, és min(α; β) + max(α; β) = α + β",
+    "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők minimuma, az lkkt-ben a maximuma szerepel, és min(α; β) + max(α; β) = α · β",
+    "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők összege, az lkkt-ben a különbsége szerepel, és min(α; β) + max(α; β) = α + β"
+   ],
+   "why": "Prímenként min(α; β) + max(α; β) = α + β, és ez az a · b felbontásában a p kitevője. A min(α; β) + max(α; β) = α · β egyenlőség általában nem igaz, pl. α = 1, β = 3 esetén 4 ≠ 3."
   }
  ]
 }

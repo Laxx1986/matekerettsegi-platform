@@ -630,6 +630,83 @@
     "A beírt kör érinti a körülírt kört"
    ],
    "why": "A kör sugara a körülírt kör sugarának fele."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög oldalai és szögei közötti nagyságviszonyról szóló tétel?",
+   "correct": "Háromszögben nagyobb oldallal szemben nagyobb szög van, és megfordítva",
+   "wrong": [
+    "Háromszögben nagyobb oldallal szemben kisebb szög van, és megfordítva",
+    "Háromszögben a szögek aránya megegyezik a szemközti oldalak arányával",
+    "Háromszögben nagyobb oldallal szemben nagyobb szög van, de a megfordítás nem igaz"
+   ],
+   "why": "Az a > b pontosan akkor igaz, ha α > β. A szögek aránya nem egyezik az oldalak arányával, csak a szinuszoké."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög külső szöge egyenlő a nem mellette fekvő két belső szög összegével?",
+   "correct": "A külső szög a mellette fekvő belső szöggel 180°-ot ad, a három belső szög összege is 180°, ezért a külső szög egyenlő a másik két belső szög összegével",
+   "wrong": [
+    "A külső szög a mellette fekvő belső szöggel 180°-ot ad, a három belső szög összege is 180°, ezért a külső szög egyenlő a másik két belső szög különbségével",
+    "A külső szög és a mellette fekvő belső szög különbsége 180°, a három belső szög összege is 180°, ezért a külső szög egyenlő a másik két belső szög összegével",
+    "A külső szög a mellette fekvő belső szöggel 180°-ot ad, ezért egyenlő a mellette fekvő belső szög és a szemközti szög összegével"
+   ],
+   "why": "Ha a külső szög γ′, akkor γ′ = 180° − γ = α + β, mert α + β + γ = 180°."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög beírt körének sugara r = T / s (s a fél kerület)?",
+   "correct": "A beírt kör középpontját a csúcsokkal összekötve három háromszög keletkezik, amelyek magassága r, így T = ½ar + ½br + ½cr = r · s",
+   "wrong": [
+    "A beírt kör középpontját a csúcsokkal összekötve három háromszög keletkezik, amelyek magassága r, így T = ½ar + ½br + ½cr = r · 2s",
+    "A beírt kör középpontját a csúcsokkal összekötve három háromszög keletkezik, amelyek magassága r, így T = ar + br + cr = r · s",
+    "A beírt kör középpontját a csúcsokkal összekötve három háromszög keletkezik, amelyek magassága a körülírt kör sugara, így T = ½aR + ½bR + ½cR = R · s"
+   ],
+   "why": "A három kis háromszög alapja a, b, c, magassága r, területük összege ½r(a + b + c) = r · s."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 13, 14, 15 oldalú háromszög területe?",
+   "correct": "84",
+   "wrong": [
+    "90",
+    "105",
+    "42"
+   ],
+   "why": "A fél kerület s = 21, a Héron-képlettel T = √(21 · 8 · 7 · 6) = √7056 = 84."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög két oldala 6 és 8, a közbezárt szög 30°. Mekkora a területe?",
+   "correct": "12",
+   "wrong": [
+    "24",
+    "12√3",
+    "6√3"
+   ],
+   "why": "T = ½ · 6 · 8 · sin 30° = 24 · ½ = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány oldalú az a konvex sokszög, amelynek belső szögeinek összege 1620°?",
+   "correct": "11",
+   "wrong": [
+    "9",
+    "10",
+    "12"
+   ],
+   "why": "(n − 2) · 180° = 1620°, ebből n − 2 = 9, tehát n = 11."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög három oldalfelező merőlegese egy pontban metszi egymást?",
+   "correct": "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldal két végpontjától. Két oldalfelező merőleges metszéspontja így mindhárom csúcstól egyenlő távol van, tehát a harmadik oldalfelezőn is rajta van",
+   "wrong": [
+    "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldalegyenesektől. Két oldalfelező merőleges metszéspontja így mindhárom oldaltól egyenlő távol van, tehát a harmadik oldalfelezőn is rajta van",
+    "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldal két végpontjától. Két oldalfelező merőleges metszéspontja így két csúcstól egyenlő távol van, ezért nem feltétlenül van a harmadik oldalfelezőn",
+    "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldal két végpontjától. Két oldalfelező merőleges metszéspontja így mindhárom csúcstól egyenlő távol van, tehát a harmadik oldalra is merőleges"
+   ],
+   "why": "A metszéspont a három csúcstól egyenlő távol van, ezért ő a körülírt kör középpontja."
   }
  ]
 }

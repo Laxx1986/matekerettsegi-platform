@@ -575,6 +575,105 @@
     "Az eltérések négyzetösszege c-től nem függ"
    ],
    "why": "A második derivált 2n > 0, tehát minimum."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 3, 5, 5, 7, 10 adatsor szórásnégyzete?",
+   "correct": "5,6",
+   "wrong": [
+    "7",
+    "6",
+    "4,6"
+   ],
+   "why": "Az átlag 6, az eltérések négyzetösszege 9 + 1 + 1 + 1 + 16 = 28, a szórásnégyzet 28 / 5 = 5,6. A 7 a 28 / 4 hányados."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy adatsor átlaga 20, az adatok négyzetének átlaga 425. Mennyi a szórás?",
+   "correct": "5",
+   "wrong": [
+    "25",
+    "√405",
+    "45"
+   ],
+   "why": "A szórásnégyzet 425 − 20² = 25, a szórás √25 = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy osztályban 30 tanuló van, ebből 12 fiú. A fiúk átlaga 4,2, a lányoké 3,8. Mennyi az osztályátlag?",
+   "correct": "3,96",
+   "wrong": [
+    "4,0",
+    "3,9",
+    "4,05"
+   ],
+   "why": "Súlyozott átlag: (12 · 4,2 + 18 · 3,8) / 30 = 118,8 / 30 = 3,96."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan változik az átlag és a szórás, ha minden adatot az x → ax + b szabállyal átalakítunk?",
+   "correct": "Az átlag a · x̄ + b lesz, a szórás |a| · σ",
+   "wrong": [
+    "Az átlag a · x̄ + b lesz, a szórás a · σ + b",
+    "Az átlag a · x̄ + b lesz, a szórás a² · σ",
+    "Az átlag a · x̄ lesz, a szórás |a| · σ"
+   ],
+   "why": "Az eltolás (b) nem változtatja a szórást, a nyújtás (a) |a|-szorosára változtatja."
+  },
+  {
+   "kind": "keplet",
+   "q": "A 2, 4, 6, 8, x adatok átlaga 6. Mennyi x?",
+   "correct": "10",
+   "wrong": [
+    "8",
+    "12",
+    "6"
+   ],
+   "why": "Az összeg 5 · 6 = 30, a négy ismert adat összege 20, tehát x = 10."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1, 2, 2, 3, 4, 4, 4, 5, 9 adatsor módusza, mediánja és terjedelme?",
+   "correct": "Módusz: 4, medián: 4, terjedelem: 8",
+   "wrong": [
+    "Módusz: 4, medián: 3, terjedelem: 8",
+    "Módusz: 2, medián: 4, terjedelem: 8",
+    "Módusz: 4, medián: 4, terjedelem: 9"
+   ],
+   "why": "A 4 háromszor szerepel, a 9 adat ötödik eleme 4, a terjedelem 9 − 1 = 8."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha minden adatot a-val szorzunk, a szórás |a|-szorosára változik?",
+   "correct": "Az új átlag a · x̄, az eltérések a(xᵢ − x̄), négyzetük a²(xᵢ − x̄)², így a szórásnégyzet a²-szeresére, a szórás |a|-szorosára változik",
+   "wrong": [
+    "Az új átlag a · x̄, az eltérések a(xᵢ − x̄), négyzetük a(xᵢ − x̄)², így a szórásnégyzet a-szorosára, a szórás √a-szorosára változik",
+    "Az új átlag a · x̄, az eltérések a(xᵢ − x̄), négyzetük a²(xᵢ − x̄)², így a szórásnégyzet a²-szeresére, a szórás a²-szeresére változik",
+    "Az új átlag nem változik, az eltérések a(xᵢ − x̄), négyzetük a²(xᵢ − x̄)², így a szórás |a|-szorosára változik"
+   ],
+   "why": "A szórás a szórásnégyzet négyzetgyöke, √(a²) = |a|."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két csoport összevont (súlyozott) átlaga a két csoportátlag közé esik?",
+   "correct": "Ha x̄₁ ≤ x̄₂, akkor (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂) ≥ (n₁x̄₁ + n₂x̄₁)/(n₁ + n₂) = x̄₁, és hasonlóan ≤ x̄₂",
+   "wrong": [
+    "Ha x̄₁ ≤ x̄₂, akkor (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂) ≤ (n₁x̄₁ + n₂x̄₁)/(n₁ + n₂) = x̄₁, és hasonlóan ≥ x̄₂",
+    "Az összevont átlag minden esetben (x̄₁ + x̄₂)/2, ami természetesen a két átlag közé esik",
+    "Ha x̄₁ ≤ x̄₂, akkor (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂) ≥ x̄₁, de felső becslés nem adható, mert n₁ és n₂ ismeretlen"
+   ],
+   "why": "Ha a nagyobb csoportátlagot a kisebbre cserélnénk, az összevont átlag éppen x̄₁ lenne, tehát az eredeti nem kisebb nála. A felső korlát hasonlóan adódik."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit mutat a kumulált (halmozott) relatív gyakoriság egy adott értéknél?",
+   "correct": "Az adott értéknél nem nagyobb adatok arányát az összes adathoz képest",
+   "wrong": [
+    "Az adott érték előfordulásának arányát az összes adathoz képest",
+    "Az adott értéknél nem kisebb adatok arányát az összes adathoz képest",
+    "Az adott értéknél nem nagyobb adatok számát"
+   ],
+   "why": "A kumulált relatív gyakoriság a relatív gyakoriságok összege az adott értékig, ezért legfeljebb 1."
   }
  ]
 }
