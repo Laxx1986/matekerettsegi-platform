@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/site-footer";
 const NEWSLETTER_CONSENT_TEXT = "Kérek hírlevelet e-mailben a platform újdonságairól és gyakorlási tippekről. Bármikor leiratkozhatok a levelek alján lévő linkkel.";
 
 export default function LoginPage() {
+  const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -21,14 +22,21 @@ export default function LoginPage() {
   const [newsletter, setNewsletter] = useState(false);
 
   useEffect(() => {
-    const error = new URLSearchParams(window.location.search).get("auth_error");
-    if (error) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mod") === "regisztracio") setMode("register");
+    if (params.get("auth_error")) {
       setMessage("A megerősítő vagy meghívó hivatkozás nem érvényes, vagy már felhasználták. Ha új fiókot hoztál létre, kérj új levelet; ha elfelejtetted a jelszavad, használd az Elfelejtett jelszó linket.");
     }
   }, []);
 
-  async function signIn(e: React.FormEvent) {
-    e.preventDefault();
+  const register = mode === "register";
+
+  function switchMode(next: "login" | "register") {
+    setMode(next);
+    setMessage("");
+  }
+
+  async function signIn() {
     setMessage("");
     setBusy(true);
     try {
@@ -96,33 +104,47 @@ export default function LoginPage() {
       <main className="container" style={{ maxWidth: 600, paddingBottom: 45 }}>
         <section className="card auth-card panel-glow">
           <div className="eyebrow">Felhasználói fiók</div>
-          <h1 style={{ fontSize: 38, marginTop: 10 }}>Folytasd a felkészülést.</h1>
+          <div className="auth-tabs" role="group" aria-label="Belépés vagy regisztráció">
+            <button type="button" className={`btn ${register ? "btn-outline" : "btn-primary"}`} aria-pressed={!register} onClick={() => switchMode("login")}>Belépés</button>
+            <button type="button" className={`btn ${register ? "btn-primary" : "btn-outline"}`} aria-pressed={register} onClick={() => switchMode("register")}>Regisztráció</button>
+          </div>
+          <h1 style={{ fontSize: 38, marginTop: 18 }}>{register ? "Hozd létre a fiókodat." : "Folytasd a felkészülést."}</h1>
           <p className="muted" style={{ lineHeight: 1.75, fontSize: 14 }}>
-            Jelentkezz be a feladatbank, a témakörök és a vizsgaszimuláció eléréséhez.
-            Még nincs fiókod? Ugyanitt néhány adat megadásával regisztrálhatsz.
+            {register
+              ? "Add meg az e-mail címedet és egy jelszót. A megerősítő levélben lévő linkkel tudod aktiválni a fiókot."
+              : "Jelentkezz be a feladatbank, a témakörök és a vizsgaszimuláció eléréséhez."}
           </p>
-          <form onSubmit={signIn} className="field-wrap" style={{ marginTop: 25 }}>
+          <form
+            onSubmit={event => { event.preventDefault(); void (register ? signUp() : signIn()); }}
+            className="field-wrap"
+            style={{ marginTop: 25 }}
+          >
             <label className="label" htmlFor="email">E-mail cím</label>
             <input id="email" className="field" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nev@email.hu" />
             <label className="label" htmlFor="password" style={{ marginTop: 8 }}>Jelszó</label>
-            <input id="password" className="field" type="password" autoComplete="current-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Legalább 8 karakter" />
-            <div style={{ textAlign: "right" }}>
-              <Link href="/elfelejtett-jelszo" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Elfelejtett jelszó</Link>
-            </div>
-            <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6, marginTop: 6 }}>
-              <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} style={{ marginTop: 3 }} />
-              <span>
-                Regisztrációhoz: elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 16 éves, vagy a szülőm, gondviselőm hozzájárult a regisztrációhoz.
-              </span>
-            </label>
-            <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6 }}>
-              <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} style={{ marginTop: 3 }} />
-              <span>Regisztrációhoz, nem kötelező: {NEWSLETTER_CONSENT_TEXT}</span>
-            </label>
+            <input id="password" className="field" type="password" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : undefined} value={password} onChange={e => setPassword(e.target.value)} placeholder={register ? "Legalább 8 karakter" : "A jelszavad"} />
+            {!register && (
+              <div style={{ textAlign: "right" }}>
+                <Link href="/elfelejtett-jelszo" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Elfelejtett jelszó</Link>
+              </div>
+            )}
+            {register && (
+              <>
+                <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6, marginTop: 6 }}>
+                  <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} style={{ marginTop: 3 }} />
+                  <span>
+                    Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 16 éves, vagy a szülőm, gondviselőm hozzájárult a regisztrációhoz.
+                  </span>
+                </label>
+                <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6 }}>
+                  <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} style={{ marginTop: 3 }} />
+                  <span>Nem kötelező: {NEWSLETTER_CONSENT_TEXT}</span>
+                </label>
+              </>
+            )}
             <button className="btn btn-primary" disabled={busy} type="submit" style={{ marginTop: 12 }}>
-              {busy ? "Folyamatban…" : "Bejelentkezés"}
+              {busy ? "Folyamatban…" : register ? "Fiók létrehozása" : "Bejelentkezés"}
             </button>
-            <button className="btn btn-outline" disabled={busy} type="button" onClick={signUp}>Új fiók létrehozása</button>
           </form>
           {message && <div className="callout" style={{ marginTop: 16 }}>{message}</div>}
           <div className="row" style={{ borderTop: "1px solid var(--line)", marginTop: 23, paddingTop: 18 }}>

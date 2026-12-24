@@ -355,3 +355,10 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
 /* A koordináta-rendszer fehér lapon van, ott sötét felirat kell. */
 .task-visual .muted { color:#475569; }
 .task-visual .btn-outline { background:#fff; color:#1e293b; border-color:#64748b; }
+
+.auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 18px; }
+#szuloknek { scroll-margin-top:90px; }
+.parent-faq { margin-top:14px; }
+.parent-faq details { border:1px solid var(--line); border-radius:14px; background:#18243f; padding:14px 18px; margin-top:10px; }
+.parent-faq summary { cursor:pointer; font-weight:800; color:#f0f3ff; }
+.parent-faq p { color:#c3cee4; font-size:14.5px; line-height:1.65; margin:10px 0 0; }
