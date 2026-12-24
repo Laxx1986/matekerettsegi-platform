@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { createClient } from "@/lib/supabase/client";
-import { ExamBankTeaser, parseExamOverview, type ExamOverview } from "@/components/task-bank-teaser";
+import { ExamBankTeaser, FreeSampleNotice, parseExamOverview, type ExamOverview } from "@/components/task-bank-teaser";
 import { getPreviousVisit } from "@/lib/last-visit";
 import { CATEGORY_LABEL, examDuration, paperCategory, sortPapers, type ExamPaperRow, type PaperCategory } from "@/lib/exam-papers";
 
@@ -105,6 +105,10 @@ export default function ExamListPage() {
           <div className="card"><div className="stat-label">Középszint</div><div className="stat-value">180 perc</div><div className="stat-note">I. rész: 45 perc · II. rész: 135 perc</div></div>
           <div className="card"><div className="stat-label">Emelt szint</div><div className="stat-value">240 perc</div><div className="stat-note">A teljes idő szabadon osztható a feladatok között</div></div>
         </div>
+
+        {!loading && papers.length > 0 && papers.every(p => p.is_free_sample) && overview && (
+          <div style={{ marginBottom: 24 }}><FreeSampleNotice total={overview.total} unit="feladatsor" /></div>
+        )}
 
         {loading ? (
           <div className="card muted">Publikált feladatsorok betöltése…</div>

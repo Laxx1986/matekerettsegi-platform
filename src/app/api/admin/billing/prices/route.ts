@@ -2,24 +2,10 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
- 
-function budapestEndOfDay(date: string) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) throw new Error("A lejárati dátum formátuma YYYY-MM-DD legyen.");
-  const parsed = new Date(`${date}T12:00:00Z`);
-  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
-    throw new Error("Érvénytelen lejárati dátum.");
-  }
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Budapest",
-    timeZoneName: "longOffset"
-  }).formatToParts(parsed);
-  const zone = parts.find(part => part.type === "timeZoneName")?.value ?? "GMT+01:00";
-  const match = zone.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
-  if (!match) throw new Error("A magyar időzóna nem határozható meg.");
-  const minutes = (Number(match[2]) * 60 + Number(match[3] ?? 0)) * (match[1] === "-" ? -1 : 1);
-  return new Date(Date.parse(`${date}T23:59:59.999Z`) - minutes * 60_000).toISOString();
-}
+import { budapestEndOfDay } from "@/lib/budapest-date";
 
+// A Stripe legkisebb terhelhető összege forintban.
+const MIN_AMOUNT_HUF = 175;
 
 export async function POST(request: Request) {
   const auth = await requireRole(["admin"]);
@@ -29,8 +15,8 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null) as { plan_id?: string; amount_huf?: number; interval?: "month"|"three_month"|"one_time"; access_until?: string | null } | null;
   const validInterval = !!body && ["month","three_month","one_time"].includes(body.interval ?? "");
   const fixedExpiry = body?.interval === "one_time" ? body.access_until : null;
-  if (!body?.plan_id || !Number.isSafeInteger(body.amount_huf) || (body.amount_huf ?? -1) < 1 || !validInterval || (body.interval === "one_time" && (!fixedExpiry || !/^\\d{4}-\\d{2}-\\d{2}$/.test(fixedExpiry)))) {
-    return NextResponse.json({ error: "Válassz csomagot, pozitív HUF árat és érvényes időszakot. Egyszeri fizetésnél a hozzáférés lejárati dátuma kötelező." }, { status: 400 });
+  if (!body?.plan_id || !Number.isSafeInteger(body.amount_huf) || (body.amount_huf ?? -1) < MIN_AMOUNT_HUF || body.amount_huf! > 999_999 || !validInterval || (body.interval === "one_time" && !fixedExpiry)) {
+    return NextResponse.json({ error: "Válassz csomagot, legalább 175 Ft-os árat és érvényes időszakot. Egyszeri fizetésnél a hozzáférés lejárati dátuma kötelező." }, { status: 400 });
   }
   let accessUntilIso: string | null = null;
   try {
@@ -54,7 +40,9 @@ export async function POST(request: Request) {
   }
   const recurring = body.interval === "month" ? { interval: "month" as const, interval_count: 1 } : body.interval === "three_month" ? { interval: "month" as const, interval_count: 3 } : null;
   const stripePrice = await stripe.prices.create({
-    product: productId, currency: "huf", unit_amount: body.amount_huf,
+    product: productId, currency: "huf",
+    // A Stripe a forintot két tizedesjeggyel várja: 3990 Ft = 399000.
+    unit_amount: body.amount_huf! * 100,
     ...(recurring ? { recurring } : {}),
     metadata: { billingPlanId: plan.id, interval: body.interval!, ...(accessUntilIso ? { accessUntil: accessUntilIso } : {}) }
   });

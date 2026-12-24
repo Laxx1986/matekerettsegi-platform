@@ -77,5 +77,5 @@ sudo chmod 440 /etc/sudoers.d/eduup
 - Naplók: `journalctl -u eduup -f` és `/var/log/apache2/eduup-error.log`.
 
 ## Megjegyzések
-- A napi feladvány generátor a GitHub Actions workflow-ból fut (`.github/workflows/daily-puzzles.yml`), nem a VPS-ről. A GitHub titkoknál (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) a beállítás még hátra lehet.
+- A napi feladvány a Supabase-ben készül (időzítés és Edge Function, lásd `docs/DAILY_PUZZLE.md`), nem a VPS-en. A GitHub Actions workflow csak kézi tartalék.
 - Az `.env.production` értékeit soha ne tedd a repóba.

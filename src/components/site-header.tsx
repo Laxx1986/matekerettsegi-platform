@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/brand-logo";
@@ -24,6 +25,11 @@ export function SiteHeader() {
   const [logoutError, setLogoutError] = useState("");
   const [hasPackage, setHasPackage] = useState(false);
   const [hasOral, setHasOral] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const current = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) ? ("page" as const) : undefined;
 
   useEffect(() => {
     const supabase = createClient();
@@ -104,14 +110,23 @@ export function SiteHeader() {
       <Link href="/" className="brand" aria-label="EduUp – főoldal">
         <BrandLogo />
       </Link>
-      <nav className="nav" aria-label="Fő navigáció">
-        <Link href="/napi-feladvany">Napi feladvány</Link>
-        <Link href="/temakorok">Témakörök</Link>
-        <Link href="/feladatok">Feladatbank</Link>
-        <Link href="/vizsgak">Vizsgák</Link>
-        {hasOral && <Link href="/szobeli">Szóbeli tételek</Link>}
-        {account.email && <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>}
-        {account.email && account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="fo-navigacio"
+        onClick={() => setMenuOpen(open => !open)}
+      >
+        {menuOpen ? "Bezárás" : "Menü"}
+      </button>
+      <nav className="nav" id="fo-navigacio" data-open={menuOpen} aria-label="Fő navigáció" onClick={event => { if ((event.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+        <Link href="/napi-feladvany" aria-current={current("/napi-feladvany")}>Napi feladvány</Link>
+        <Link href="/temakorok" aria-current={current("/temakorok")}>Témakörök</Link>
+        <Link href="/feladatok" aria-current={current("/feladatok")}>Feladatbank</Link>
+        <Link href="/vizsgak" aria-current={current("/vizsgak")}>Vizsgák</Link>
+        {hasOral && <Link href="/szobeli" aria-current={current("/szobeli")}>Szóbeli tételek</Link>}
+        {account.email && <Link href="/kesz-vizsgaim" aria-current={current("/kesz-vizsgaim")}>Kész vizsgáim</Link>}
+        {account.email && account.role !== "admin" && <Link href="/eredmenyeim" aria-current={current("/eredmenyeim")}>Eredményeim</Link>}
         <Link href="/elofizetes" className={hasPackage ? "btn btn-outline" : "btn btn-primary"}>{hasPackage ? "Előfizetésem" : "Csomagok"}</Link>
         {account.loading ? (
           <span className="nav-session-muted">Fiók ellenőrzése…</span>
@@ -126,7 +141,7 @@ export function SiteHeader() {
             <button type="button" className="btn btn-outline nav-logout" onClick={signOut}>Kilépés</button>
           </>
         ) : (
-          <Link href="/belepes" className="btn btn-primary">Belépés</Link>
+          <Link href="/belepes" className="btn btn-outline">Belépés</Link>
         )}
       </nav>
       {logoutError && <span className="nav-error" role="status">{logoutError}</span>}

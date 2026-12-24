@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TaskGroupCard } from "@/components/task-group-card";
-import { TaskBankTeaser, parseTaskOverview, type TaskOverview } from "@/components/task-bank-teaser";
+import { FreeSampleNotice, TaskBankTeaser, parseTaskOverview, type TaskOverview } from "@/components/task-bank-teaser";
 import { createClient } from "@/lib/supabase/client";
 import { getPreviousVisit } from "@/lib/last-visit";
 import { TASK_SELECT, fetchAllRows, groupTasks, relation, type TaskRow } from "@/lib/task-groups";
@@ -89,6 +89,7 @@ export default function TasksPage() {
       && haystack.includes(query.toLocaleLowerCase("hu-HU"));
   }), [tasks, category, year, topicSlug, query]);
 
+  const onlySamples = tasks.length > 0 && tasks.every(task => relation(task.exam_papers)?.is_free_sample);
   const groups = useMemo(() => groupTasks(filtered), [filtered]);
   const newGroups = useMemo(
     () => (previousVisit ? groups.filter(group => group.createdAt > previousVisit) : []),
@@ -138,12 +139,12 @@ export default function TasksPage() {
           </div>
           <div className="filters" style={{ margin: 0 }}>
             <div className="field-wrap" style={{ flex: "2 1 220px" }}>
-              <label className="label">Keresés</label>
-              <input className="field" placeholder="Feladat címe vagy szövege…" value={query} onChange={e => setQuery(e.target.value)} />
+              <label className="label" htmlFor="szuro-kereses">Keresés</label>
+              <input id="szuro-kereses" className="field" placeholder="Feladat címe vagy szövege…" value={query} onChange={e => setQuery(e.target.value)} />
             </div>
             <div className="field-wrap" style={{ flex: "1 1 180px" }}>
-              <label className="label">Felkészülési cél</label>
-              <select className="select" value={category} onChange={e => setCategory(e.target.value)}>
+              <label className="label" htmlFor="szuro-cel">Felkészülési cél</label>
+              <select id="szuro-cel" className="select" value={category} onChange={e => setCategory(e.target.value)}>
                 <option value="mind">Minden elérhető</option>
                 <option value="felveteli">Központi felvételi</option>
                 <option value="kozep">Középszintű érettségi</option>
@@ -151,15 +152,15 @@ export default function TasksPage() {
               </select>
             </div>
             <div className="field-wrap" style={{ flex: "1 1 120px" }}>
-              <label className="label">Év</label>
-              <select className="select" value={year} onChange={e => setYear(e.target.value)}>
+              <label className="label" htmlFor="szuro-ev">Év</label>
+              <select id="szuro-ev" className="select" value={year} onChange={e => setYear(e.target.value)}>
                 <option value="mind">Összes év</option>
                 {years.map(value => <option key={value} value={String(value)}>{value}</option>)}
               </select>
             </div>
             <div className="field-wrap" style={{ flex: "1 1 180px" }}>
-              <label className="label">Témakör</label>
-              <select className="select" value={topicSlug} onChange={e => setTopicSlug(e.target.value)}>
+              <label className="label" htmlFor="szuro-temakor">Témakör</label>
+              <select id="szuro-temakor" className="select" value={topicSlug} onChange={e => setTopicSlug(e.target.value)}>
                 <option value="mind">Összes témakör</option>
                 {topicOptions.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
               </select>
@@ -167,6 +168,7 @@ export default function TasksPage() {
           </div>
         </section>
 
+        {onlySamples && overview && <FreeSampleNotice total={overview.total} unit="feladat" />}
         {message && <div className="callout" style={{ marginTop: 18 }}>{message}</div>}
         <div className="row" style={{ margin: "25px 0 13px" }}>
           <div><strong>{groups.length} elérhető feladat</strong><span className="muted small"> · {filtered.length} feladatrész, a hozzáférésed alapján</span></div>

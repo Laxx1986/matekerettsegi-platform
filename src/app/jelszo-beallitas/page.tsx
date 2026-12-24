@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { authErrorMessage } from "@/lib/auth-errors";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -33,7 +34,7 @@ export default function SetPasswordPage() {
         throw new Error("A hivatkozás már nem érvényes, vagy lejárt. Kérj új levelet az Elfelejtett jelszó oldalon, vagy új meghívót az adminisztrátortól.");
       }
       const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw error;
+      if (error) throw new Error(authErrorMessage(error, "A jelszó mentése nem sikerült."));
       router.replace("/");
       router.refresh();
     } catch (error) {

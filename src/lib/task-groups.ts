@@ -6,6 +6,7 @@ export type PaperInfo = {
   session: string;
   level: "kozep" | "emelt" | null;
   exam_type: "erettsegi" | "kozepiskolai_felveteli";
+  is_free_sample?: boolean;
 };
 
 export type TopicInfo = {
@@ -43,7 +44,7 @@ export type TaskGroup = {
 };
 
 export const TASK_SELECT =
-  "id,task_number,title,statement_md,group_title:statement_json->>group_title,group_intro:statement_json->>group_intro,max_points,paper_id,created_at,exam_papers(title,year,session,level,exam_type),topics(name,slug,develops,checks)";
+  "id,task_number,title,statement_md,group_title:statement_json->>group_title,group_intro:statement_json->>group_intro,max_points,paper_id,created_at,exam_papers(title,year,session,level,exam_type,is_free_sample),topics(name,slug,develops,checks)";
 
 export function relation<T>(value: T | T[] | null | undefined): T | null {
   return Array.isArray(value) ? value[0] ?? null : value ?? null;

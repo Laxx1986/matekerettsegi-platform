@@ -81,8 +81,9 @@ export function SubscribeCta({ loggedIn }: { loggedIn: boolean }) {
       </p>
       <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
         <Link href="/elofizetes" className="btn btn-primary">Fizess elő még ma</Link>
-        {!loggedIn && <Link href="/belepes" className="btn btn-outline">Már van fiókom, belépek</Link>}
+        {!loggedIn && <Link href="/belepes" className="btn btn-outline">Belépés vagy regisztráció</Link>}
       </div>
+      {!loggedIn && <p className="muted small" style={{ margin: "16px 0 0" }}>Regisztráció után szintenként egy ingyenes, 3 feladatos mintát is kipróbálhatsz.</p>}
     </section>
   );
 }
@@ -126,5 +127,18 @@ export function ExamBankTeaser({ overview, loggedIn }: { overview: ExamOverview;
       </section>
       <SubscribeCta loggedIn={loggedIn} />
     </>
+  );
+}
+
+/** Bejelentkezett, de előfizetés nélküli felhasználónak: miért csak a mintákat látja, és mi van még. */
+export function FreeSampleNotice({ total, unit }: { total: number; unit: "feladat" | "feladatsor" }) {
+  return (
+    <div className="demo-banner" style={{ marginTop: 18 }}>
+      <div>
+        <strong>Most az ingyenes mintákat látod</strong>
+        <p>Előfizetéssel a választott szinted teljes anyaga megnyílik. A három szinten összesen {hu(total)} {unit} van.</p>
+      </div>
+      <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése</Link>
+    </div>
   );
 }

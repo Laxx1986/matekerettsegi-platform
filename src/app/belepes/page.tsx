@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { authErrorMessage } from "@/lib/auth-errors";
+import { safeNextPath } from "@/lib/safe-redirect";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -41,12 +43,13 @@ export default function LoginPage() {
           .eq("id", user.id)
           .maybeSingle();
 
-        window.location.href = profile?.role === "admin" && profile.is_active ? "/admin" : "/";
+        const next = new URLSearchParams(window.location.search).get("next");
+        window.location.href = next ? safeNextPath(next) : profile?.role === "admin" && profile.is_active ? "/admin" : "/";
       } else {
         window.location.href = "/";
       }
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Nem sikerült bejelentkezni. Ellenőrizd a Supabase beállításait.");
+      setMessage(authErrorMessage(err, "Nem sikerült bejelentkezni. Próbáld újra később."));
     } finally {
       setBusy(false);
     }
@@ -72,7 +75,7 @@ export default function LoginPage() {
       if (error) throw error;
       setMessage("Ha az e-mail cím érvényes, küldtünk egy megerősítő levelet.");
     } catch (err) {
-      setMessage(err instanceof Error ? err.message : "A regisztráció nem sikerült.");
+      setMessage(authErrorMessage(err, "A regisztráció nem sikerült. Próbáld újra később."));
     } finally {
       setBusy(false);
     }
@@ -91,9 +94,9 @@ export default function LoginPage() {
           </p>
           <form onSubmit={signIn} className="field-wrap" style={{ marginTop: 25 }}>
             <label className="label" htmlFor="email">E-mail cím</label>
-            <input id="email" className="field" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nev@email.hu" />
+            <input id="email" className="field" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nev@email.hu" />
             <label className="label" htmlFor="password" style={{ marginTop: 8 }}>Jelszó</label>
-            <input id="password" className="field" type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Legalább 8 karakter" />
+            <input id="password" className="field" type="password" autoComplete="current-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Legalább 8 karakter" />
             <div style={{ textAlign: "right" }}>
               <Link href="/elfelejtett-jelszo" className="small" style={{ color: "var(--brand)", fontWeight: 800 }}>Elfelejtett jelszó</Link>
             </div>

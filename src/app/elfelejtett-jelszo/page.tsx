@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { authErrorMessage } from "@/lib/auth-errors";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -23,7 +24,7 @@ export default function ForgotPasswordPage() {
       if (error) throw error;
       setMessage("Ha ehhez az e-mail címhez tartozik fiók, küldtünk egy levelet az új jelszó beállításához. Nézd meg a spam mappát is.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "A levél küldése nem sikerült. Próbáld újra később.");
+      setMessage(authErrorMessage(error, "A levél küldése nem sikerült. Próbáld újra később."));
     } finally {
       setBusy(false);
     }
