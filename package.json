@@ -11,9 +11,10 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --no-warnings --test src/lib/budapest-date.test.ts src/lib/safe-redirect.test.ts src/lib/exam-scoring.test.ts src/lib/server/stripe-sync.test.ts",
     "test:puzzles": "node --experimental-strip-types --no-warnings --test src/lib/daily-puzzle-generator.test.ts",
     "puzzles:generate": "node --experimental-strip-types --no-warnings scripts/generate-daily-puzzles.ts",
-    "test:scoring": "node --experimental-strip-types --no-warnings --test src/lib/exam-scoring.test.ts",
+    "test:scoring": "node --experimental-strip-types --no-warnings --test src/lib/exam-scoring.test.ts src/lib/server/stripe-sync.test.ts",
     "db:push": "supabase db push",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --project-id dnpucuyaxivkorhjzhrq > src/lib/supabase/database.types.ts",
@@ -22,18 +23,18 @@
     "oral:seed": "node scripts/seed-oral.mjs"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^0.1.68",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.99.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
-    "next": "16.4.3",
+    "next": "16.5.3",
+    "pdf-parse": "2.4.5",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.4.0",
     "stripe": "23.1.0",
-    "pdf-parse": "2.4.5",
-    "@napi-rs/canvas": "^0.1.68",
-    "pdfjs-dist": "^4.10.38",
+    "tailwind-merge": "^3.4.0",
     "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
@@ -42,7 +43,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.25.0",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.8.3"
   }

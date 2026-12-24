@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { budapestEndOfDay } from "@/lib/budapest-date";
+import { appOrigin } from "@/lib/server/app-origin";
 
 type CreateUserBody = {
   email?: string;
@@ -19,27 +21,6 @@ async function findAuthUserByEmail(admin: ReturnType<typeof createAdminClient>, 
     if (data.users.length < 1000) break;
   }
   return null;
-}
-
-function budapestEndOfDay(date: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error("A lejárati dátum formátuma YYYY-MM-DD legyen.");
-  }
-  const parsed = new Date(`${date}T12:00:00Z`);
-  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
-    throw new Error("Érvénytelen lejárati dátum.");
-  }
-
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Budapest",
-    timeZoneName: "longOffset"
-  }).formatToParts(parsed);
-  const zone = parts.find(part => part.type === "timeZoneName")?.value ?? "GMT+01:00";
-  const match = zone.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
-  if (!match) throw new Error("A magyar időzóna nem határozható meg.");
-
-  const minutes = (Number(match[2]) * 60 + Number(match[3] ?? 0)) * (match[1] === "-" ? -1 : 1);
-  return new Date(Date.parse(`${date}T23:59:59.999Z`) - minutes * 60_000).toISOString();
 }
 
 export async function GET() {
@@ -135,7 +116,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null) as (CreateUserBody & { action?: string }) | null;
   if (body?.action === "resend_invite") {
     const email = body.email?.trim().toLowerCase();
-    if (!email || !/^\\S+@\\S+\\.\\S+$/.test(email)) {
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
       return NextResponse.json({ error: "Érvényes e-mail cím szükséges." }, { status: 400 });
     }
     const db = createAdminClient();
@@ -149,7 +130,7 @@ export async function POST(request: Request) {
     const { error } = await db.auth.resend({
       type: "signup",
       email,
-      options: { emailRedirectTo: `${new URL(request.url).origin}/auth/callback?next=/jelszo-beallitas` }
+      options: { emailRedirectTo: `${appOrigin(request)}/auth/callback?next=/jelszo-beallitas` }
     });
     if (error) {
       const rateLimited = /rate.?limit|email rate limit/i.test(error.message);
@@ -194,7 +175,7 @@ export async function POST(request: Request) {
 
   const { data: invitation, error: inviteError } = await db.auth.admin.inviteUserByEmail(email, {
     data: { full_name: fullName },
-    redirectTo: `${new URL(request.url).origin}/auth/callback?next=/jelszo-beallitas`
+    redirectTo: `${appOrigin(request)}/auth/callback?next=/jelszo-beallitas`
   });
 
   if (!inviteError && invitation.user) {

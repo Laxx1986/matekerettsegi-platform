@@ -50,15 +50,9 @@ export default async function HomePage() {
       <SiteHeader />
       <main className="container">
         {hasAccess ? (
-          <section className="page-heading">
-            <div className="eyebrow">EduUp · ma</div>
-            <h1>Üdv újra! Itt tartasz ma.</h1>
-            <p className="lead">A mai feladvány, a folytatás és az újdonságok egy helyen.</p>
-            <div className="hero-actions">
-              <Link href="/feladatok" className="btn btn-primary">Feladatbank <span>→</span></Link>
-              <Link href="/temakorok" className="btn btn-outline">Témakörök</Link>
-              <Link href="/vizsgak" className="btn btn-outline">Vizsgaszimuláció</Link>
-            </div>
+          <section className="page-heading" style={{ paddingBottom: 0 }}>
+            <h1 style={{ fontSize: "clamp(28px,3.6vw,38px)", letterSpacing: "-1px" }}>Üdv újra!</h1>
+            <p className="lead">Kezdd a mai feladvánnyal, aztán folytasd a gyakorlást.</p>
           </section>
         ) : (
         <section className="hero-premium">
@@ -73,9 +67,9 @@ export default async function HomePage() {
             </p>
             <div className="hero-actions">
               <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése <span>→</span></Link>
-              <Link href="/feladatok/demo-001" className="btn btn-outline">Mintafeladat kipróbálása</Link>
+              <Link href="/vizsgak" className="btn btn-outline">Mintafeladatsor kipróbálása</Link>
             </div>
-            <div className="task-meta" style={{ marginTop: 20, color: "#98a7c7" }}>
+            <div className="task-meta" style={{ marginTop: 20 }}>
               <span>✓ Saját tempójú gyakorlás</span><span>·</span>
               <span>✓ Témakörök szerint rendezve</span><span>·</span>
               <span>✓ Vizsgaszimuláció</span>
@@ -110,10 +104,10 @@ export default async function HomePage() {
         )}
 
         <section>
-          <div className="section-heading">
-            <div className="section-kicker">Napi feladvány</div>
-            <h2>Egy feladvány minden napra</h2>
-            <p className="section-intro">Az előfizetett szintedhez igazított feladványt itt látod. A megoldás másnap kerül ki.</p>
+          <div className="section-heading" style={hasAccess ? { marginTop: 22 } : undefined}>
+            {!hasAccess && <div className="section-kicker">Napi feladvány</div>}
+            <h2>{hasAccess ? "Napi feladvány" : "Egy feladvány minden napra"}</h2>
+            {!hasAccess && <p className="section-intro">Az előfizetett szintedhez igazított feladványt itt látod. A megoldás másnap kerül ki.</p>}
           </div>
           <DailyPuzzle />
         </section>
@@ -168,8 +162,9 @@ export default async function HomePage() {
               <div className="section-kicker">Folytasd a felkészülést</div>
               <h2>Merre tovább?</h2>
             </div>
-            <div className="grid grid-3">
+            <div className="grid grid-4">
               <Link href="/feladatok" className="card topic-card"><h3>Feladatbank</h3><div className="topic-desc">Keress és gyakorolj a saját célod szerint.</div></Link>
+              <Link href="/temakorok" className="card topic-card"><h3>Témakörök</h3><div className="topic-desc">Válassz egy területet, és gyakorolj célzottan.</div></Link>
               <Link href="/vizsgak" className="card topic-card"><h3>Vizsgaszimuláció</h3><div className="topic-desc">Oldj meg egy teljes feladatsort a vizsgaidő keretei között.</div></Link>
               <Link href="/kesz-vizsgaim" className="card topic-card"><h3>Kész vizsgáim</h3><div className="topic-desc">A beadott feladatsoraid az eredményeddel.</div></Link>
             </div>

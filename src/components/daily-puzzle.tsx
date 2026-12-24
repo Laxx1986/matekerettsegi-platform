@@ -117,79 +117,61 @@ export function DailyPuzzle() {
   }
 
   return (
-    <div className="field-wrap" style={{ display: "grid", gap: 18 }}>
-      {entries.map(entry => (
-        <article className="card" key={entry.level}>
-          <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap" }}>
-            <span className="pill">{levelLabels[entry.level]}</span>
-            {entry.today && <span className="muted small">{formatDate(entry.today.date)}</span>}
-          </div>
+    <div className="puzzle-grid">
+      {entries.map(entry => {
+        const older = (entry.archive ?? []).filter(item => item.id !== entry.previous?.id);
+        return (
+          <article className="puzzle-card" key={entry.level} aria-label={`Napi feladvány, ${levelLabels[entry.level]}`}>
+            <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap" }}>
+              <span className="puzzle-flag">Mai feladvány</span>
+              <span className="pill">{levelLabels[entry.level]}</span>
+              {entry.today && <span className="muted small">{formatDate(entry.today.date)}</span>}
+            </div>
 
-          {entry.today ? (
-            <>
-              <h3 style={{ marginTop: 16 }}>{entry.today.title}</h3>
-              <div className="prose" style={{ marginTop: 12, fontSize: 16, whiteSpace: "pre-wrap" }}>
-                {entry.today.statement_md}
+            {entry.today ? (
+              <>
+                <h3>{entry.today.title}</h3>
+                <div className="puzzle-statement">{entry.today.statement_md}</div>
+                {entry.today.hint_md && (
+                  <details style={{ marginTop: 12 }}>
+                    <summary>Segítség</summary>
+                    <div className="prose" style={{ fontSize: 16, whiteSpace: "pre-wrap" }}>{entry.today.hint_md}</div>
+                  </details>
+                )}
+                <p className="muted small" style={{ margin: "12px 0 0" }}>A megoldás holnap kerül ki.</p>
+              </>
+            ) : (
+              <p className="topic-desc" style={{ marginTop: 16 }}>Mára még nincs feladvány ezen a szinten.</p>
+            )}
+
+            {(entry.previous || older.length > 0) && (
+              <div className="puzzle-more">
+                {entry.previous && <PastPuzzle item={entry.previous} label="Az előző feladvány megoldása" />}
+                {older.length > 0 && (
+                  <details>
+                    <summary>Korábbi feladványok ({older.length})</summary>
+                    <div style={{ display: "grid", gap: 6, paddingLeft: 14 }}>
+                      {older.map(item => <PastPuzzle item={item} key={item.id} />)}
+                    </div>
+                  </details>
+                )}
               </div>
-              {entry.today.hint_md && (
-                <details style={{ marginTop: 12 }}>
-                  <summary style={{ cursor: "pointer", fontWeight: 800 }}>Segítség</summary>
-                  <div className="prose" style={{ marginTop: 8, fontSize: 15, whiteSpace: "pre-wrap" }}>
-                    {entry.today.hint_md}
-                  </div>
-                </details>
-              )}
-              <p className="muted small" style={{ marginTop: 14 }}>A megoldás holnap kerül ki.</p>
-            </>
-          ) : (
-            <p className="topic-desc" style={{ marginTop: 16 }}>Mára még nincs feladvány ezen a szinten.</p>
-          )}
-
-          {entry.previous && (
-            <>
-              <hr />
-              <div className="eyebrow">Az előző feladvány · {formatDate(entry.previous.date)}</div>
-              <h4 style={{ marginTop: 8 }}>{entry.previous.title}</h4>
-              <div className="prose" style={{ marginTop: 8, fontSize: 15, whiteSpace: "pre-wrap" }}>
-                {entry.previous.statement_md}
-              </div>
-              {entry.previous.final_answer && (
-                <p style={{ marginTop: 10 }}>Végeredmény: <strong>{entry.previous.final_answer}</strong></p>
-              )}
-              {entry.previous.solution_md && (
-                <SolutionView markdown={entry.previous.solution_md} title="Megoldás" />
-              )}
-            </>
-          )}
-
-          {entry.archive && entry.archive.length > 1 && (
-            <>
-              <hr />
-              <details>
-                <summary style={{ cursor: "pointer", fontWeight: 800 }}>
-                  Korábbi feladványok (utolsó 30 nap, {entry.archive.length} db)
-                </summary>
-                <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-                  {entry.archive.map(item => (
-                    <details key={item.id}>
-                      <summary style={{ cursor: "pointer" }}>
-                        {formatDate(item.date)} · {item.title}
-                      </summary>
-                      <div className="prose" style={{ marginTop: 8, fontSize: 15, whiteSpace: "pre-wrap" }}>
-                        {item.statement_md}
-                      </div>
-                      {item.final_answer && (
-                        <p style={{ marginTop: 10 }}>Végeredmény: <strong>{item.final_answer}</strong></p>
-                      )}
-                      {item.solution_md && <SolutionView markdown={item.solution_md} title="Megoldás" />}
-                    </details>
-                  ))}
-                </div>
-              </details>
-            </>
-          )}
-        </article>
-      ))}
+            )}
+          </article>
+        );
+      })}
     </div>
+  );
+}
+
+function PastPuzzle({ item, label }: { item: PreviousPuzzle; label?: string }) {
+  return (
+    <details>
+      <summary>{label ?? `${formatDate(item.date)} · ${item.title}`}</summary>
+      {label && <p className="muted small" style={{ margin: "4px 0 0" }}>{formatDate(item.date)} · {item.title}</p>}
+      <div className="prose" style={{ marginTop: 6, fontSize: 16, whiteSpace: "pre-wrap" }}>{item.statement_md}</div>
+      {item.final_answer && <p style={{ margin: "10px 0 0" }}>Végeredmény: <strong>{item.final_answer}</strong></p>}
+      {item.solution_md && <SolutionView markdown={item.solution_md} title="Megoldás" open />}
+    </details>
   );
 }

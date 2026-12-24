@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { appOrigin } from "@/lib/server/app-origin";
 
 export async function POST(request: Request) {
   const auth = await requireRole(["user"]);
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
   }
 
   const stripe = new Stripe(secret);
-  const origin = process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
+  const origin = appOrigin(request);
   const portal = await stripe.billingPortal.sessions.create({
     customer: data.stripe_customer_id,
     return_url: `${origin}/elofizetes`

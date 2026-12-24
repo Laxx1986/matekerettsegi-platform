@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="row" style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
           <div>
             <div className="brand"><BrandLogo /></div>
-            <p style={{ color: "#8795b3", maxWidth: 360, lineHeight: 1.7, margin: "12px 0 0" }}>
+            <p style={{ maxWidth: 360, lineHeight: 1.7, margin: "12px 0 0" }}>
               Tudatos felkészülés a központi felvételire és a matematikaérettségire.
             </p>
           </div>
@@ -19,7 +19,7 @@ export function SiteFooter() {
             <Link href="/elofizetes">Csomagok</Link>
           </nav>
         </div>
-        <div className="row" style={{ borderTop: "1px solid var(--line)", paddingTop: 18, marginTop: 25, color: "#71809f", fontSize: 11 }}>
+        <div className="row" style={{ borderTop: "1px solid var(--line)", paddingTop: 18, marginTop: 25, fontSize: 13 }}>
           <span>© {new Date().getFullYear()} EduUp · online tanulási platform</span>
           <nav aria-label="Jogi információk" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <Link href="/aszf">ÁSZF</Link>

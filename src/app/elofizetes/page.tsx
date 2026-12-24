@@ -42,6 +42,20 @@ type AccessGrant = {
   created_at: string;
 };
 
+const PLAN_LABEL: Record<string, string> = {
+  felveteli: "Központi felvételi",
+  kozep: "Középszintű érettségi",
+  emelt: "Emelt szintű érettségi"
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  active: "Aktív",
+  trialing: "Próbaidőszak",
+  past_due: "Fizetés függőben",
+  canceled: "Lemondva",
+  incomplete: "Nem fejeződött be"
+};
+
 function intervalLabel(interval: string) {
   if (interval === "month") return "havonta megújuló előfizetés";
   if (interval === "three_month") return "3 havonta megújuló előfizetés";
@@ -82,13 +96,14 @@ export default function SubscriptionPage() {
   const [message, setMessage] = useState("");
   const [busyPrice, setBusyPrice] = useState("");
   const [loading, setLoading] = useState(true);
-  const status = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("status");
+  const [status, setStatus] = useState<string | null>(null);
   const hasActiveSubscription = Boolean(subscription
     && ["active", "trialing", "past_due"].includes(subscription.status)
     && (!subscription.current_period_end || new Date(subscription.current_period_end) > new Date()));
   const hasCurrentAccess = manualGrants.length > 0 || hasActiveSubscription;
 
   useEffect(() => {
+    setStatus(new URLSearchParams(window.location.search).get("status"));
     async function load() {
       const supabase = createClient();
       const { data: { user } } = await supabase.auth.getUser();
@@ -165,7 +180,7 @@ export default function SubscriptionPage() {
             <p className="lead" style={{ maxWidth: 780 }}>
               Csak azt a kategóriát fizeted elő, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
             </p>
-            <div className="task-meta" style={{ marginTop: 18, color: "#aebaff" }}>
+            <div className="task-meta" style={{ marginTop: 18 }}>
               <span>✓ Havi előfizetés</span><span>·</span>
               <span>✓ 3 havi előfizetés</span><span>·</span>
               <span>✓ Egyszeri, határidős hozzáférés</span>
@@ -175,7 +190,7 @@ export default function SubscriptionPage() {
 
         {status === "success" && (
           <div className="callout" style={{ marginTop: 18 }}>
-            A Stripe Checkout folyamat visszatért. A fizetés véglegesítését a Stripe webhook dolgozza fel; a hozzáférés a sikeres feldolgozás után jelenik meg.
+            Köszönjük! A fizetésed feldolgozása folyamatban van. Amint a Stripe visszaigazolja, a hozzáférésed itt jelenik meg. Ha pár perc múlva sem látod, frissítsd az oldalt.
           </div>
         )}
         {status === "cancelled" && (
@@ -183,15 +198,15 @@ export default function SubscriptionPage() {
         )}
         {message && <div className="callout" style={{ marginTop: 18 }}>{message}</div>}
 
-        {subscription && (
+        {subscription && subscription.status !== "inactive" && (
           <section className="card panel-glow" style={{ marginTop: 24 }}>
             <div className="row" style={{ flexWrap: "wrap" }}>
               <div>
                 <div className="eyebrow">Saját hozzáférés</div>
-                <h2 style={{ marginTop: 7 }}>Aktív csomagod</h2>
-                <p className="muted" style={{ margin: "7px 0 0", fontSize: 13 }}>Kategória: {subscription.plan_code ?? "—"}</p>
+                <h2 style={{ marginTop: 7 }}>{hasActiveSubscription ? "Aktív csomagod" : "Korábbi csomagod"}</h2>
+                <p className="muted" style={{ margin: "7px 0 0", fontSize: 13 }}>Kategória: {PLAN_LABEL[subscription.plan_code ?? ""] ?? "nincs megadva"}</p>
               </div>
-              <span className={`pill ${subscription.status === "active" || subscription.status === "trialing" ? "pill-green" : "pill-amber"}`}>{subscription.status}</span>
+              <span className={`pill ${subscription.status === "active" || subscription.status === "trialing" ? "pill-green" : "pill-amber"}`}>{STATUS_LABEL[subscription.status] ?? subscription.status}</span>
             </div>
             {subscription.current_period_end && (
               <p className="topic-desc" style={{ marginTop: 15 }}>
@@ -286,7 +301,6 @@ export default function SubscriptionPage() {
                       <div className="plan-price-option" key={price.id}>
                         <div className="row" style={{ alignItems: "baseline", gap: 8 }}>
                           <div className="plan-price">{formatPrice(price.amount_huf)}</div>
-                          <span className="small muted">{price.currency.toUpperCase()}</span>
                         </div>
                         <div className="plan-meta">{intervalLabel(price.interval)}</div>
                         {price.access_until && (
@@ -294,6 +308,7 @@ export default function SubscriptionPage() {
                             Hozzáférés eddig: {formatDate(price.access_until)}
                           </div>
                         )}
+                        {role ? (
                         <button
                           className="btn btn-primary plan-buy"
                           disabled={!!busyPrice || role !== "user" || hasCurrentAccess}
@@ -301,6 +316,9 @@ export default function SubscriptionPage() {
                         >
                           {hasCurrentAccess ? "Már van aktív hozzáférésed" : busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
                         </button>
+                        ) : (
+                          <Link href="/belepes?next=/elofizetes" className="btn btn-primary plan-buy">Belépés a vásárláshoz</Link>
+                        )}
                       </div>
                     ))}
                     {!prices.length && <p className="muted small">Ehhez a kategóriához jelenleg nincs aktív ár.</p>}
