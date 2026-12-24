@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TaskGroupCard } from "@/components/task-group-card";
+import { TaskBankTeaser, parseTaskOverview, type TaskOverview } from "@/components/task-bank-teaser";
 import { createClient } from "@/lib/supabase/client";
 import { getPreviousVisit } from "@/lib/last-visit";
 import { TASK_SELECT, fetchAllRows, groupTasks, relation, type TaskRow } from "@/lib/task-groups";
@@ -18,25 +19,33 @@ export default function TasksPage() {
   const [year, setYear] = useState("mind");
   const [topicSlug, setTopicSlug] = useState("mind");
   const [query, setQuery] = useState("");
+  const [overview, setOverview] = useState<TaskOverview | null>(null);
+  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     let active = true;
 
     async function load() {
       const supabase = createClient();
-      const [rows, previous] = await Promise.all([
-        fetchAllRows<TaskRow>((from, to) =>
-          supabase
-            .from("tasks")
-            .select(TASK_SELECT)
-            .eq("status", "published")
-            .order("created_at", { ascending: false })
-            .order("id")
-            .range(from, to)
-        ),
-        getPreviousVisit()
+      const { data: { user } } = await supabase.auth.getUser();
+      const [rows, previous, overviewRes] = await Promise.all([
+        user
+          ? fetchAllRows<TaskRow>((from, to) =>
+              supabase
+                .from("tasks")
+                .select(TASK_SELECT)
+                .eq("status", "published")
+                .order("created_at", { ascending: false })
+                .order("id")
+                .range(from, to)
+            )
+          : Promise.resolve([] as TaskRow[]),
+        getPreviousVisit(),
+        supabase.rpc("get_task_overview")
       ]);
       if (!active) return;
+      setOverview(overviewRes.error ? null : parseTaskOverview(overviewRes.data));
+      setLoggedIn(Boolean(user));
       setTasks(rows);
       setPreviousVisit(previous);
       setLoading(false);
@@ -95,6 +104,18 @@ export default function TasksPage() {
     setYear("mind");
     setTopicSlug("mind");
     setQuery("");
+  }
+
+  if (!loading && tasks.length === 0 && overview && overview.total > 0) {
+    return (
+      <div className="shell">
+        <SiteHeader />
+        <main className="container" style={{ paddingBottom: 48 }}>
+          <TaskBankTeaser overview={overview} loggedIn={loggedIn} />
+        </main>
+        <SiteFooter />
+      </div>
+    );
   }
 
   return (
