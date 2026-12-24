@@ -110,8 +110,8 @@ export function SiteHeader() {
         <Link href="/feladatok">Feladatbank</Link>
         <Link href="/vizsgak">Vizsgák</Link>
         {hasOral && <Link href="/szobeli">Szóbeli tételek</Link>}
-        <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>
-        {account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
+        {account.email && <Link href="/kesz-vizsgaim">Kész vizsgáim</Link>}
+        {account.email && account.role !== "admin" && <Link href="/eredmenyeim">Eredményeim</Link>}
         <Link href="/elofizetes" className={hasPackage ? "btn btn-outline" : "btn btn-primary"}>{hasPackage ? "Előfizetésem" : "Csomagok"}</Link>
         {account.loading ? (
           <span className="nav-session-muted">Fiók ellenőrzése…</span>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { createClient } from "@/lib/supabase/client";
+import { ExamBankTeaser, parseExamOverview, type ExamOverview } from "@/components/task-bank-teaser";
 import { getPreviousVisit } from "@/lib/last-visit";
 import { CATEGORY_LABEL, examDuration, paperCategory, sortPapers, type ExamPaperRow, type PaperCategory } from "@/lib/exam-papers";
 
@@ -36,20 +37,28 @@ export default function ExamListPage() {
   const [previousVisit, setPreviousVisit] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [overview, setOverview] = useState<ExamOverview | null>(null);
+  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     let active = true;
     async function load() {
       const sb = createClient();
-      const [papersRes, attemptsRes, previous] = await Promise.all([
-        sb.from("exam_papers").select("id,year,session,exam_type,level,title,created_at").eq("status", "published"),
-        sb.from("exam_attempts").select("paper_id"),
-        getPreviousVisit()
+      const { data: { user } } = await sb.auth.getUser();
+      const [papersRes, attemptsRes, previous, overviewRes] = await Promise.all([
+        user
+          ? sb.from("exam_papers").select("id,year,session,exam_type,level,title,created_at,is_free_sample").eq("status", "published")
+          : Promise.resolve({ data: [], error: null }),
+        user ? sb.from("exam_attempts").select("paper_id") : Promise.resolve({ data: [], error: null }),
+        getPreviousVisit(),
+        sb.rpc("get_exam_overview")
       ]);
       if (papersRes.error) throw papersRes.error;
       if (!active) return;
+      setOverview(overviewRes.error ? null : parseExamOverview(overviewRes.data));
+      setLoggedIn(Boolean(user));
       setPapers((papersRes.data ?? []) as ExamPaperRow[]);
-      setDoneIds(new Set((attemptsRes.data ?? []).map(row => row.paper_id as string)));
+      setDoneIds(new Set((attemptsRes.data ?? []).map((row: { paper_id: string }) => row.paper_id)));
       setPreviousVisit(previous);
       setLoading(false);
     }
@@ -71,6 +80,18 @@ export default function ExamListPage() {
     () => (previousVisit ? open.filter(p => p.created_at <= previousVisit) : open),
     [open, previousVisit]
   );
+
+  if (!loading && !error && papers.length === 0 && overview && overview.total > 0) {
+    return (
+      <div className="shell">
+        <SiteHeader />
+        <main className="container" style={{ paddingBottom: 48 }}>
+          <ExamBankTeaser overview={overview} loggedIn={loggedIn} />
+        </main>
+        <SiteFooter />
+      </div>
+    );
+  }
 
   return (
     <div className="shell">
