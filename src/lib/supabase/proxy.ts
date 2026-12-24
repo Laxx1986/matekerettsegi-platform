@@ -8,7 +8,7 @@ const PUBLIC_PAGE_PATHS = new Set([
   "/elofizetes", "/feladatok", "/vizsgak", "/temakorok", "/napi-feladvany",
   "/aszf", "/adatkezeles", "/sutik", "/impresszum"
 ]);
-const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans"]);
+const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans", "/api/password-check"]);
 
 function isProtectedPath(pathname: string) {
   if (pathname.startsWith("/_next/") || pathname === "/favicon.ico") return false;
