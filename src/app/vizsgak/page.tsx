@@ -17,6 +17,7 @@ function PaperRow({ paper, isNew = false }: { paper: ExamPaperRow; isNew?: boole
       <div>
         <div className="task-title">
           {paper.title}
+          {paper.is_free_sample && <span className="pill pill-green" style={{ marginLeft: 8 }}>Ingyenes minta</span>}
           {isNew && <span className="pill pill-green" style={{ marginLeft: 8 }}>Új</span>}
         </div>
         <div className="task-meta">
