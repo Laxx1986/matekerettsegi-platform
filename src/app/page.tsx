@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ParentSection } from "@/components/parent-section";
 import { DailyPuzzle } from "@/components/daily-puzzle";
 import { topics } from "@/lib/demo-data";
 import { createClient } from "@/lib/supabase/server";
@@ -29,7 +30,7 @@ const audiences = [
   {
     icon: "⌁",
     title: "8. osztályos központi felvételi",
-    description: "Gyakorolj célzottan a középiskolai felvételi matematikafeladataira, lépésről lépésre.",
+    description: "Gyakorolj célzottan a középiskolai felvételi matematikafeladataira.",
   },
   {
     icon: "∑",
@@ -74,6 +75,9 @@ export default async function HomePage() {
               <span>✓ Témakörök szerint rendezve</span><span>·</span>
               <span>✓ Vizsgaszimuláció</span>
             </div>
+            <p className="small" style={{ marginTop: 14 }}>
+              <a href="#szuloknek" style={{ color: "var(--brand)", fontWeight: 800 }}>Szülő vagy? Ezt neked írtuk →</a>
+            </p>
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="math-orbit">
@@ -132,6 +136,8 @@ export default async function HomePage() {
           </div>
         </section>
         )}
+
+        {!hasAccess && <ParentSection />}
 
         {!hasAccess && (
         <section>
