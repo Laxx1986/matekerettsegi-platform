@@ -729,6 +729,72 @@
     "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = (−b/a)² − 2 · c/a = (b² − 2ac) / a"
    ],
    "why": "Az (x₁ + x₂)² kifejtésében 2x₁x₂ szerepel, a Viète-formulák szerint x₁ + x₂ = −b/a és x₁x₂ = c/a."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a gyöktényező-tétel: ha P(a) = 0, akkor P(x) osztható (x − a)-val?",
+   "correct": "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = r, így P(a) = 0 esetén r = 0",
+   "wrong": [
+    "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = Q(a), így P(a) = 0 esetén Q(a) = 0",
+    "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = 0 helyettesítéssel P(0) = r, így P(0) = 0 esetén r = 0",
+    "A P(x) polinomot (x + a)-val osztva P(x) = (x + a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = r, így P(a) = 0 esetén r = 0"
+   ],
+   "why": "A maradék foka kisebb a osztó fokánál, tehát állandó. Az x = a helyen a szorzat tag eltűnik, ezért a maradék éppen P(a)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ax² + bx + c = 0 (a ≠ 0) egyenletnek nincs valós gyöke, ha b² − 4ac < 0?",
+   "correct": "Teljes négyzetté alakítva (x + b/(2a))² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+   "wrong": [
+    "Teljes négyzetté alakítva (x + b/(2a))² = (4ac − b²) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+    "Teljes négyzetté alakítva (x + b/a)² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+    "Teljes négyzetté alakítva (x + b/(2a))² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal pozitív, így a bal oldal is lehet pozitív"
+   ],
+   "why": "Egy valós szám négyzete nem lehet negatív, így a négyzetre kapott egyenlőség nem teljesülhet egyetlen valós x-re sem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltételrendszer ekvivalens azzal, hogy az x² + px + q = 0 egyenletnek két különböző pozitív valós gyöke van?",
+   "correct": "p² − 4q > 0, p < 0 és q > 0",
+   "wrong": [
+    "p² − 4q > 0, p > 0 és q > 0",
+    "p² − 4q > 0, p < 0 és q < 0",
+    "p² − 4q ≥ 0, p > 0 és q < 0"
+   ],
+   "why": "A diszkrimináns pozitív, a gyökök összege −p > 0, a szorzatuk q > 0 (Viète-formulák). Két azonos előjelű gyök összege akkor pozitív, ha mindkettő pozitív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az |x − 1| ≥ |x + 3| egyenlőtlenség megoldáshalmaza a valós számokon?",
+   "correct": "x ≤ −1",
+   "wrong": [
+    "x ≥ −1",
+    "x ≤ 1",
+    "−3 ≤ x ≤ 1"
+   ],
+   "why": "Mindkét oldal nemnegatív, ezért négyzetre emelhető: (x − 1)² ≥ (x + 3)², azaz −2x + 1 ≥ 6x + 9, ebből x ≤ −1. Szemléletesen az 1-hez legalább olyan messze van x, mint a −3-hoz, vagyis x a −3 és 1 felezőpontjától (−1) balra van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az √(x + 5) + √x = 5 egyenlet megoldása a valós számokon?",
+   "correct": "x = 4",
+   "wrong": [
+    "x = 20",
+    "x = 9",
+    "x = 4 és x = 20"
+   ],
+   "why": "Átrendezve √(x + 5) = 5 − √x, négyzetre emelve x + 5 = 25 − 10√x + x, ebből √x = 2, x = 4. Ellenőrzés: √9 + √4 = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (x² − 4) / (x − 2) = 0 egyenlet megoldása a valós számokon?",
+   "correct": "x = −2",
+   "wrong": [
+    "x = 2",
+    "x = 2 és x = −2",
+    "Nincs megoldás"
+   ],
+   "why": "A tört akkor nulla, ha a számláló nulla és a nevező nem: x² − 4 = 0 miatt x = ±2, de x = 2-nél a nevező nulla, ezért csak x = −2 megoldás."
   }
  ]
 }

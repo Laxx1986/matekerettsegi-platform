@@ -751,6 +751,72 @@
     "A felezőpont helyvektora f = ½(b − a), ezt koordinátánként felírva kapjuk a képletet"
    ],
    "why": "Az A-ból B-be mutató vektor b − a, ennek fele jut el A-ból a felezőpontba."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a P(x₀; y₀) pont és az ax + by + c = 0 egyenes távolságának képlete?",
+   "correct": "A merőleges talppontja T = (x₀ − t·a; y₀ − t·b), mert n(a; b) az egyenes normálvektora. T az egyenesen van, ebből t = (ax₀ + by₀ + c) / (a² + b²), a távolság |t| · |n| = |ax₀ + by₀ + c| / √(a² + b²)",
+   "wrong": [
+    "A merőleges talppontja T = (x₀ − t·a; y₀ − t·b), mert n(a; b) az egyenes normálvektora. T az egyenesen van, ebből t = (ax₀ + by₀ + c) / (a² + b²), a távolság |t| · |n| = |ax₀ + by₀ + c| / (a² + b²)",
+    "A merőleges talppontja T = (x₀ − t·b; y₀ + t·a), mert n(a; b) az egyenes normálvektora. T az egyenesen van, ebből t = (ax₀ + by₀ + c) / (a² + b²), a távolság |t| · |n| = |ax₀ + by₀ + c| / √(a² + b²)",
+    "A merőleges talppontja T = (x₀ − t·a; y₀ − t·b), mert n(a; b) az egyenes normálvektora. T az egyenesen van, ebből t = (ax₀ + by₀ + c) / √(a² + b²), a távolság |t| · |n| = |ax₀ + by₀ + c|"
+   ],
+   "why": "A T pont koordinátáit az egyenes egyenletébe írva t(a² + b²) = ax₀ + by₀ + c adódik. A PT vektor hossza |t| · √(a² + b²)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a paralelogramma átlóinak négyzetösszege az oldalak négyzetösszegének kétszerese?",
+   "correct": "Az oldalvektorok a és b, az átlók a + b és a − b. |a + b|² + |a − b|² = (|a|² + 2a·b + |b|²) + (|a|² − 2a·b + |b|²) = 2|a|² + 2|b|²",
+   "wrong": [
+    "Az oldalvektorok a és b, az átlók a + b és a − b. |a + b|² + |a − b|² = (|a|² + 2a·b + |b|²) + (|a|² + 2a·b + |b|²) = 2|a|² + 2|b|² + 4a·b",
+    "Az oldalvektorok a és b, az átlók a + b és a − b. |a + b|² − |a − b|² = (|a|² + 2a·b + |b|²) − (|a|² − 2a·b + |b|²) = 4a·b",
+    "Az oldalvektorok a és b, az átlók a + b és a − b. |a + b|² + |a − b|² = (|a|² + |b|²) + (|a|² + |b|²) = 2|a|² + 2|b|², a vegyes tagokat elhanyagolva"
+   ],
+   "why": "A skaláris szorzatot tartalmazó tagok ellentétes előjellel szerepelnek, ezért kiesnek. A tételt paralelogramma-azonosságnak is nevezik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltétel ekvivalens azzal, hogy az A(x₁; y₁), B(x₂; y₂), C(x₃; y₃) pontok egy egyenesre esnek?",
+   "correct": "(x₂ − x₁)(y₃ − y₁) − (x₃ − x₁)(y₂ − y₁) = 0",
+   "wrong": [
+    "(x₂ − x₁)(y₃ − y₁) + (x₃ − x₁)(y₂ − y₁) = 0",
+    "(x₂ − x₁)(x₃ − x₁) − (y₂ − y₁)(y₃ − y₁) = 0",
+    "(x₂ − x₁)(y₂ − y₁) − (x₃ − x₁)(y₃ − y₁) = 0"
+   ],
+   "why": "A kifejezés abszolút értéke a háromszög területének kétszerese, ez akkor nulla, ha az AB és AC vektor párhuzamos, azaz a három pont kollineáris."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik az y² = 4x parabola és az y = x − 3 egyenes metszéspontjai?",
+   "correct": "(1; −2) és (9; 6)",
+   "wrong": [
+    "(1; 2) és (9; 6)",
+    "(−1; −4) és (9; 6)",
+    "(4; 1) és (9; 6)"
+   ],
+   "why": "Behelyettesítve (x − 3)² = 4x, azaz x² − 10x + 9 = 0, ebből x = 1 vagy x = 9, és y = x − 3 miatt y = −2, illetve y = 6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora húrt metsz ki a (x − 1)² + (y − 2)² = 25 körből a 3x − 4y + 20 = 0 egyenes?",
+   "correct": "8",
+   "wrong": [
+    "6",
+    "4",
+    "10"
+   ],
+   "why": "A középpont (1; 2), távolsága az egyenestől |3 − 8 + 20| / 5 = 3. A húr fele √(25 − 9) = 4, így a húr hossza 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Milyen c értéknél érinti az y = 2x + c egyenes az y = x² + 1 parabolát?",
+   "correct": "c = 0",
+   "wrong": [
+    "c = 1",
+    "c = −1",
+    "c = 2"
+   ],
+   "why": "Az x² + 1 = 2x + c egyenlet, azaz x² − 2x + 1 − c = 0 diszkriminánsa 4 − 4(1 − c) = 4c. Érintésnél ez 0, tehát c = 0, az érintési pont (1; 2)."
   }
  ]
 }

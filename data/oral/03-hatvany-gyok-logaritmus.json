@@ -784,6 +784,72 @@
     "−7"
    ],
    "why": "A maradéktétel szerint P(−1) = 1 − 3 − 2 − 5 = −9. A −5 a P(1) értéke."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az áttérési képlet: log_a b = log_c b / log_c a?",
+   "correct": "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x · log_c a = log_c b, ebből x = log_c b / log_c a",
+   "wrong": [
+    "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x · log_c b = log_c a, ebből x = log_c a / log_c b",
+    "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x + log_c a = log_c b, ebből x = log_c b − log_c a",
+    "Legyen x = log_a b, azaz bˣ = a. Mindkét oldal c alapú logaritmusát véve x · log_c b = log_c a, ebből x = log_c a / log_c b"
+   ],
+   "why": "A hatvány logaritmusára vonatkozó azonosság szerint log_c (aˣ) = x · log_c a. Mivel log_c a ≠ 0 (a ≠ 1), az osztás elvégezhető."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a log₂ 3 irracionális szám?",
+   "correct": "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. A bal oldal páros, a jobb oldal páratlan, ez ellentmondás",
+   "wrong": [
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. A bal oldal páratlan, a jobb oldal páros, ez ellentmondás",
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(q/p) = 3, azaz 2ᵠ = 3ᵖ. A két oldal prímtényezős felbontása megegyezhet, ez nem vezet ellentmondásra",
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. Mindkét oldal páros, ezért ellentmondás"
+   ],
+   "why": "A 2ᵖ (p ≥ 1) páros, a 3ᵠ páratlan szám, így nem lehetnek egyenlők. Tehát nincs ilyen p és q."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a log₂ 3 · log₃ 4 · log₄ 5 · log₅ 8 szorzat értéke?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "1"
+   ],
+   "why": "Az áttérési képlettel a szorzat teleszkopikusan egyszerűsödik: (lg 3 / lg 2)(lg 4 / lg 3)(lg 5 / lg 4)(lg 8 / lg 5) = lg 8 / lg 2 = log₂ 8 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány jegyű a 2¹⁰⁰ szám (lg 2 ≈ 0,30103)?",
+   "correct": "31",
+   "wrong": [
+    "30",
+    "32",
+    "100"
+   ],
+   "why": "Egy N pozitív egész jegyeinek száma [lg N] + 1. Itt lg 2¹⁰⁰ = 100 · lg 2 ≈ 30,103, ezért a jegyek száma 30 + 1 = 31."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számtani és mértani közép közötti egyenlőtlenség három nemnegatív számra?",
+   "correct": "(a + b + c) / 3 ≥ ∛(abc), egyenlőség pontosan akkor, ha a = b = c",
+   "wrong": [
+    "(a + b + c) / 3 ≤ ∛(abc), egyenlőség pontosan akkor, ha a = b = c",
+    "(a + b + c) / 3 ≥ √(abc), egyenlőség pontosan akkor, ha a = b = c",
+    "(a + b + c) / 3 ≥ ∛(abc), egyenlőség pontosan akkor, ha a + b + c = 3"
+   ],
+   "why": "A három szám számtani közepe nem kisebb a mértani közepüknél. Például a = 1, b = 1, c = 8 esetén 10/3 > 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely valós a, b, c számra a² + b² + c² ≥ ab + bc + ca?",
+   "correct": "½ · [(a − b)² + (b − c)² + (c − a)²] ≥ 0, kifejtve a² + b² + c² − ab − bc − ca ≥ 0",
+   "wrong": [
+    "½ · [(a + b)² + (b + c)² + (c + a)²] ≥ 0, kifejtve a² + b² + c² + ab + bc + ca ≥ 0",
+    "(a − b)² + (b − c)² + (c − a)² ≥ 0, kifejtve a² + b² + c² − 2ab − 2bc − 2ca ≥ 0",
+    "½ · [(a − b)² + (b − c)² + (c − a)²] ≥ 0, kifejtve a² + b² + c² + ab + bc + ca ≥ 0"
+   ],
+   "why": "A három különbség négyzetének összege 2(a² + b² + c²) − 2(ab + bc + ca), és nemnegatív. Egyenlőség pontosan a = b = c esetén áll."
   }
  ]
 }

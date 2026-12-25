@@ -685,6 +685,83 @@
     "A = 2 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 2r² ∫₀^(π/2) cos² t dt = 2r² · π/4 = πr²/2"
    ],
    "why": "A negyedkör területét integráljuk és megnégyszerezzük, a ∫₀^(π/2) cos² t dt = π/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az integrálszámítás első alaptétele? (F(x) = ∫ₐˣ f(t) dt, f folytonos)",
+   "correct": "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f(x)",
+   "wrong": [
+    "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f′(x)",
+    "(F(x + h) − F(x)) / h = h · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f(x)",
+    "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [a; x] intervallumban van. h → 0 esetén ξ → a, így F′(x) = f(a)"
+   ],
+   "why": "Az F(x + h) − F(x) éppen az f integrálja az [x; x + h] intervallumon. A h-val osztott integrál az f átlagértéke ezen a rövid szakaszon, ez pedig f(x)-hez tart."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a helyettesítéses integrálás szabálya: ∫ f(g(x)) · g′(x) dx = F(g(x)) + C, ahol F az f primitív függvénye?",
+   "correct": "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) · g′(x) = f(g(x)) · g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+   "wrong": [
+    "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) + g′(x) = f(g(x)) + g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+    "A szorzat deriválási szabálya szerint (F(g(x)))′ = F′(x) · g′(x) = f(x) · g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+    "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) · g′(x) = f(g(x)) · g′(x), tehát F(g(x)) a derivált függvénye az f(g(x)) · g′(x) függvénynek"
+   ],
+   "why": "A jobb oldal deriváltja a lánc-szabállyal éppen az integrandus, így a jobb oldal valóban primitív függvény."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha f páratlan függvény, akkor ∫₋ₐᵃ f(x) dx = 0?",
+   "correct": "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = −∫₀ᵃ f(t) dt, így az összeg 0",
+   "wrong": [
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = ∫₀ᵃ f(t) dt, így az összeg 2 · ∫₀ᵃ f",
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = −∫₀ᵃ f(−t) dt = ∫₀ᵃ f(t) dt, így az összeg ∫₀ᵃ f",
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = −∫₀ᵃ f(t) dt, így az összeg −2 · ∫₀ᵃ f"
+   ],
+   "why": "A helyettesítésnél a határok felcserélődnek, és dx = −dt, ezért ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt. Páratlan f-re f(−t) = −f(t), így a két tag kioltja egymást."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az integrál monotonitásáról szóló tétel? (f és g integrálható [a; b]-n)",
+   "correct": "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ g(x) dx",
+   "wrong": [
+    "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor ∫ₐᵇ f(x) dx ≥ ∫ₐᵇ g(x) dx",
+    "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor f′(x) ≤ g′(x) minden x ∈ [a; b]-re",
+    "Ha ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ g(x) dx, akkor f(x) ≤ g(x) minden x ∈ [a; b]-re"
+   ],
+   "why": "Az integrál a függvény alatti előjeles területet adja, nagyobb függvényhez nem tartozhat kisebb integrál. A fordított irány nem igaz: az integrálok viszonya nem ad pontonkénti egyenlőtlenséget."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^π sin² x dx?",
+   "correct": "π/2",
+   "wrong": [
+    "π",
+    "1",
+    "0"
+   ],
+   "why": "sin² x = (1 − cos 2x)/2, így az integrál [x/2 − sin 2x / 4] a 0 és π között: π/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x² parabola és az y = 2 − x egyenes által közrefogott síkidom területe?",
+   "correct": "9/2",
+   "wrong": [
+    "9/4",
+    "3",
+    "27/2"
+   ],
+   "why": "A metszéspontok x² = 2 − x miatt x = −2 és x = 1. A terület ∫₋₂¹ (2 − x − x²) dx = [2x − x²/2 − x³/3] a −2 és 1 között = 7/6 + 10/3 = 9/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀² |x − 1| dx?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "2",
+    "1/2"
+   ],
+   "why": "Az integrandus két darabból áll: ∫₀¹ (1 − x) dx = 1/2 és ∫₁² (x − 1) dx = 1/2. Az összeg 1, ami két egységnyi befogójú derékszögű háromszög területe (2 · 1/2)."
   }
  ]
 }

@@ -696,6 +696,83 @@
     "A ∨ ¬B"
    ],
    "why": "Az A → B pontosan akkor hamis, ha A igaz és B hamis, vagyis a tagadása A ∧ ¬B."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás ekvivalens az A ⊆ B állítással?",
+   "correct": "A ∪ B = B",
+   "wrong": [
+    "A ∩ B = B",
+    "A \\ B = A",
+    "A ∪ B = A"
+   ],
+   "why": "Ha A ⊆ B, akkor az unióban nem kerül új elem B-hez, tehát A ∪ B = B. Megfordítva, A ∪ B = B esetén A minden eleme B-ben van. Az A ∩ B = B a B ⊆ A állítással, az A ∪ B = A is a B ⊆ A állítással ekvivalens."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy A \\ (B ∪ C) = (A \\ B) ∩ (A \\ C)?",
+   "correct": "x ∈ A \\ (B ∪ C) pontosan akkor, ha x ∈ A, x ∉ B és x ∉ C, ez pedig azt jelenti, hogy x ∈ A \\ B és x ∈ A \\ C",
+   "wrong": [
+    "x ∈ A \\ (B ∪ C) pontosan akkor, ha x ∈ A, x ∉ B vagy x ∉ C, ez pedig azt jelenti, hogy x ∈ A \\ B vagy x ∈ A \\ C",
+    "x ∈ A \\ (B ∪ C) pontosan akkor, ha x ∈ A, x ∉ B és x ∉ C, ez pedig azt jelenti, hogy x ∈ (A \\ B) ∪ (A \\ C)",
+    "x ∈ A \\ (B ∪ C) pontosan akkor, ha x ∈ A és x ∈ B ∪ C, ez pedig azt jelenti, hogy x ∈ (A ∩ B) ∩ (A ∩ C)"
+   ],
+   "why": "Az x ∉ B ∪ C állítás azt jelenti, hogy x sem B-ben, sem C-ben nincs. Így x ∈ A mellett mindkét különbséghalmaznak eleme, vagyis a metszetüknek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány páros elemszámú részhalmaza van egy n elemű halmaznak (n ≥ 1; az üres halmaz is páros elemszámú)?",
+   "correct": "2ⁿ⁻¹",
+   "wrong": [
+    "2ⁿ",
+    "2ⁿ⁻¹ − 1",
+    "2ⁿ⁻²"
+   ],
+   "why": "A páros és a páratlan elemszámú részhalmazok száma megegyezik, összegük 2ⁿ, ezért mindkettő 2ⁿ⁻¹. Kis esetek: n = 1-re 1, n = 2-re 2, n = 3-ra 4 páros elemszámú részhalmaz van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van 1 és 200 között (a határokat is beleértve), amely osztható 2-vel, 3-mal vagy 5-tel?",
+   "correct": "146",
+   "wrong": [
+    "147",
+    "154",
+    "133"
+   ],
+   "why": "A logikai szitával: 100 + 66 + 40 − 33 − 20 − 13 + 6 = 146 (a páronkénti metszetek a 6, 10, 15 többszörösei, a hármas metszet a 30 többszöröse)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy véges halmazokra |A ∪ B| = |A| + |B| − |A ∩ B|?",
+   "correct": "A ∪ B diszjunkt felbontása: A és B \\ A, így |A ∪ B| = |A| + |B \\ A|. A B halmaz diszjunkt felbontása B \\ A és A ∩ B, ezért |B \\ A| = |B| − |A ∩ B|",
+   "wrong": [
+    "A ∪ B diszjunkt felbontása: A és B, így |A ∪ B| = |A| + |B|. A metszet elemeit ezért kétszer számoltuk, de ezt nem kell korrigálni",
+    "A ∪ B diszjunkt felbontása: A és B \\ A, így |A ∪ B| = |A| + |B \\ A|. A B halmaz diszjunkt felbontása B \\ A és A ∩ B, ezért |B \\ A| = |B| + |A ∩ B|",
+    "A ∪ B diszjunkt felbontása: A \\ B és B \\ A, így |A ∪ B| = |A \\ B| + |B \\ A|. Ebből a metszet elemszámát hozzáadva kapjuk az összefüggést"
+   ],
+   "why": "Diszjunkt halmazok uniójának elemszáma az elemszámok összege. A B \\ A elemszámát B felbontásából kapjuk meg."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható indirekt úton, hogy nincs legkisebb pozitív racionális szám?",
+   "correct": "Ha r lenne a legkisebb pozitív racionális szám, akkor r/2 is pozitív racionális és r-nél kisebb, ez ellentmondás",
+   "wrong": [
+    "Ha r lenne a legkisebb pozitív racionális szám, akkor r/2 is pozitív racionális és r-nél nagyobb, ez ellentmondás",
+    "Ha r lenne a legkisebb pozitív racionális szám, akkor 2r is pozitív racionális és r-nél kisebb, ez ellentmondás",
+    "Ha r lenne a legkisebb pozitív racionális szám, akkor r/2 pozitív irracionális és r-nél kisebb, ez ellentmondás"
+   ],
+   "why": "Az r/2 két racionális szám hányadosa (r és 2), tehát racionális, pozitív, és kisebb r-nél. Ez ellentmond r minimalitásának."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az A → B és a B → A implikációkra?",
+   "correct": "Nem ekvivalensek, de az A → B ekvivalens a ¬B → ¬A állítással",
+   "wrong": [
+    "Mindig ekvivalensek egymással",
+    "Nem ekvivalensek, de az A → B ekvivalens a ¬A → ¬B állítással",
+    "Az A → B igazságából mindig következik a B → A igazsága"
+   ],
+   "why": "A megfordított állítás általában nem következik az eredetiből (például: ha egy szám osztható 6-tal, akkor osztható 3-mal, de fordítva nem). Az eredeti állítás a kontrapozíciójával ekvivalens."
   }
  ]
 }

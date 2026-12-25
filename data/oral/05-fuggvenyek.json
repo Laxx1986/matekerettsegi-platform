@@ -663,6 +663,105 @@
     "x = 4"
    ],
    "why": "x = 2-re mindkét oldal 1. A log₂ x szigorúan növekvő, a 3 − x szigorúan csökkenő, ezért legfeljebb egy közös pontjuk van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk két szigorúan monoton csökkenő függvény összetételének monotonitásáról?",
+   "correct": "Az összetett függvény szigorúan monoton növekvő",
+   "wrong": [
+    "Az összetett függvény szigorúan monoton csökkenő",
+    "Az összetett függvény nem feltétlenül monoton",
+    "Az összetett függvény konstans"
+   ],
+   "why": "Ha x₁ < x₂, akkor g(x₁) > g(x₂), ezért f(g(x₁)) < f(g(x₂)). Két csökkenő függvény irányváltása kiejti egymást. Például f(x) = g(x) = −x esetén f(g(x)) = x."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk két páratlan függvény szorzatáról?",
+   "correct": "Páros függvény",
+   "wrong": [
+    "Páratlan függvény",
+    "Nem feltétlenül páros és nem feltétlenül páratlan",
+    "Mindig a konstans nulla függvény"
+   ],
+   "why": "Ha f és g páratlan, akkor (f · g)(−x) = f(−x) · g(−x) = (−f(x)) · (−g(x)) = f(x) · g(x). Például x · x³ = x⁴ páros."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden, a 0-ra szimmetrikus értelmezési tartományú f függvény felírható egy páros és egy páratlan függvény összegeként?",
+   "correct": "f(x) = [f(x) + f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páros, a második páratlan",
+   "wrong": [
+    "f(x) = [f(x) + f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páratlan, a második páros",
+    "f(x) = [f(x) + f(−x)] + [f(x) − f(−x)], az első tag páros, a második páratlan",
+    "f(x) = [f(x) · f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páros, a második páratlan"
+   ],
+   "why": "Az első tagban x helyére −x-et írva ugyanazt kapjuk, a másodikban az ellentettjét. A két tört összege f(x), a harmadik változatban viszont 2f(x) lenne."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a páratlan függvény grafikonja szimmetrikus az origóra?",
+   "correct": "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (−x; −y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe",
+   "wrong": [
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = f(x) = y, így (−x; y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe",
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (−x; −y) is a grafikon pontja, ez pedig az (x; y) pont y tengelyre vett tükörképe",
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (x; −y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe"
+   ],
+   "why": "A (−x; −y) pont az (x; y) pont középpontos tükörképe az origóra. Az (x; −y) az x tengelyre, a (−x; y) az y tengelyre vett tükörkép."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az f függvény szigorúan monoton növekvő, akkor az inverze is szigorúan monoton növekvő?",
+   "correct": "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≥ f(x₂) = y₂, ami ellentmond y₁ < y₂-nek",
+   "wrong": [
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≤ f(x₂) = y₂, ami nem ad ellentmondást",
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≤ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≤ f(x₂) = y₂, ami ellentmond y₁ < y₂-nek",
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₂) ≥ f(x₁) = y₂, ami ellentmond y₁ < y₂-nek"
+   ],
+   "why": "Az indirekt feltevésből y₁ ≥ y₂ adódna. Így x₁ < x₂ kell, vagyis y₁ < y₂ esetén f⁻¹(y₁) < f⁻¹(y₂)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √(x − 1) + 2 függvény inverze a megfelelő értelmezési tartománnyal?",
+   "correct": "f⁻¹(x) = (x − 2)² + 1, ha x ≥ 2",
+   "wrong": [
+    "f⁻¹(x) = (x − 2)² − 1, ha x ≥ 2",
+    "f⁻¹(x) = (x − 2)² + 1, ha x ≥ 1",
+    "f⁻¹(x) = (x + 2)² − 1, ha x ≥ −2"
+   ],
+   "why": "Az y = √(x − 1) + 2 egyenletből √(x − 1) = y − 2, négyzetre emelve x = (y − 2)² + 1, és y ≥ 2, mert a gyök nemnegatív. Az inverz értelmezési tartománya az f értékkészlete: x ≥ 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 2^|x| függvény értékkészlete?",
+   "correct": "[1; ∞[",
+   "wrong": [
+    "]0; ∞[",
+    "[0; ∞[",
+    "]1; ∞["
+   ],
+   "why": "Mivel |x| ≥ 0, ezért 2^|x| ≥ 2⁰ = 1, és az x = 0 helyen éppen 1 az érték. A függvény minden 1-nél nagyobb értéket is felvesz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = sin x · cos x függvény legkisebb pozitív periódusa?",
+   "correct": "π",
+   "wrong": [
+    "2π",
+    "π/2",
+    "4π"
+   ],
+   "why": "sin x · cos x = ½ · sin 2x, a sin 2x periódusa 2π/2 = π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány valós zérushelye van az f(x) = x³ − 3x + 1 függvénynek?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "0"
+   ],
+   "why": "f(−2) = −1, f(−1) = 3, f(1) = −1, f(2) = 3. A Bolzano-tétel szerint a (−2; −1), (−1; 1) és (1; 2) intervallumok mindegyikében van zérushely, harmadfokú polinomnak pedig legfeljebb 3 gyöke lehet."
   }
  ]
 }

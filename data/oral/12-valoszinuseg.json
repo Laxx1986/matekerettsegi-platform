@@ -729,6 +729,72 @@
     "Az A ∪ B komplementere A̅ ∩ B̅, de az A̅, B̅ már nem független, ezért P(A ∪ B) = 1 − P(A̅) · P(B̅)"
    ],
    "why": "A De Morgan-azonosság szerint (A ∪ B)′ = A̅ ∩ B̅. Független események komplementerei is függetlenek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a teljes valószínűség tétele?",
+   "correct": "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(A | Bᵢ) · P(Bᵢ)",
+   "wrong": [
+    "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΠP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(A | Bᵢ) · P(Bᵢ)",
+    "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(Bᵢ | A) · P(Bᵢ)",
+    "Az A esemény a nem feltétlenül diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ) − ΣP(A ∩ Bᵢ ∩ Bⱼ)"
+   ],
+   "why": "A Bᵢ események teljes eseményrendszert alkotnak, ezért páronként kizárják egymást és uniójuk a biztos esemény. Az A ∩ Bᵢ események így szintén kizárják egymást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n; p paraméterű binomiális eloszlás szórásnégyzete n · p · (1 − p)?",
+   "correct": "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p − p² = p(1 − p). Független változók szórásnégyzete összeadódik, így D²(X) = n · p(1 − p)",
+   "wrong": [
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p² − p = −p(1 − p). Független változók szórásnégyzete összeadódik, így D²(X) = −n · p(1 − p)",
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p − p² = p(1 − p). Független változók szórása adódik össze, így D(X) = n · p(1 − p)",
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p. Független változók szórásnégyzete összeadódik, így D²(X) = n · p"
+   ],
+   "why": "Egy Bernoulli-változóra E(Xᵢ) = p és E(Xᵢ²) = p, így a szórásnégyzet p − p². A függetlenség miatt az összeg szórásnégyzete a tagok szórásnégyzeteinek összege."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk az A és B eseményekről, ha P(B) > 0 és P(A | B) = P(A)?",
+   "correct": "Az A és B esemény független",
+   "wrong": [
+    "Az A és B esemény kizárja egymást",
+    "P(A ∩ B) = P(A) + P(B)",
+    "P(A) = P(B)"
+   ],
+   "why": "P(A | B) = P(A ∩ B) / P(B) = P(A) esetén P(A ∩ B) = P(A) · P(B), ami éppen a függetlenség definíciója."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 5 piros és 3 kék golyó van. Visszatevés nélkül három golyót húzunk. Mi a valószínűsége, hogy pontosan 2 piros lesz közöttük?",
+   "correct": "15/28",
+   "wrong": [
+    "5/14",
+    "3/8",
+    "45/56"
+   ],
+   "why": "A kedvező esetek száma C(5; 2) · C(3; 1) = 30, az összes eset C(8; 3) = 56, így a valószínűség 30/56 = 15/28."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legalább hányszor kell feldobni egy szabályos érmét, hogy legalább 0,99 valószínűséggel legyen legalább egy fej?",
+   "correct": "7-szer",
+   "wrong": [
+    "6-szor",
+    "5-ször",
+    "10-szer"
+   ],
+   "why": "Annak valószínűsége, hogy n dobásból nincs fej, 2⁻ⁿ. Az 1 − 2⁻ⁿ ≥ 0,99 egyenlőtlenség n = 7-nél teljesül (1 − 1/128 ≈ 0,992), n = 6-nál nem (1 − 1/64 ≈ 0,984)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy urnában 2 piros és 3 kék golyó van. Visszatevés nélkül húzunk addig, amíg piros golyót nem kapunk. Mi a valószínűsége, hogy az első piros a 2. húzásra jön?",
+   "correct": "3/10",
+   "wrong": [
+    "3/5",
+    "6/25",
+    "2/5"
+   ],
+   "why": "Az első húzás kék (3/5), utána a 4 golyóból 2 piros: 2/4. A szorzási szabállyal 3/5 · 2/4 = 3/10."
   }
  ]
 }

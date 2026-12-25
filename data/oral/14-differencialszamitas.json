@@ -784,6 +784,72 @@
     "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ) · (x₂ − x₁) < 0"
    ],
    "why": "Mindkét tényező pozitív, ezért f(x₂) > f(x₁), vagyis f szigorúan növekvő."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Rolle-tétel? (f folytonos [a; b]-n, deriválható ]a; b[-n, és f(a) = f(b))",
+   "correct": "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol Fermat tétele szerint f′ = 0",
+   "wrong": [
+    "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f szigorúan monoton, így f′ ≠ 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol f′ = 0",
+    "Bolzano tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol Fermat tétele szerint f′ = 0",
+    "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben a szélsőérték belső pontban van, ahol f″ = 0"
+   ],
+   "why": "A végpontokban egyenlő függvényérték miatt, ha f nem állandó, legalább az egyik szélsőérték belső pontban van. A belső lokális szélsőhelyen a derivált nulla."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-féle középértéktétel a Rolle-tételből?",
+   "correct": "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = (f(b) − f(a)) / (b − a)",
+   "wrong": [
+    "A g(x) = f(x) − f(a) − (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = 1",
+    "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g(c) = 0, azaz f(c) = f(a)",
+    "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = f(b) − f(a)"
+   ],
+   "why": "A g függvény az f és a végpontjait összekötő húr különbsége. Mivel g′(x) = f′(x) − (f(b) − f(a)) / (b − a), a g′(c) = 0 éppen a középértéktétel állítása."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (1/x)′ = −1/x² (x ≠ 0)?",
+   "correct": "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h) · h) = −1 / (x(x + h)), és ennek határértéke h → 0 esetén −1/x²",
+   "wrong": [
+    "A különbségi hányados (1/(x + h) − 1/x) / h = h / (x(x + h) · h) = 1 / (x(x + h)), és ennek határértéke h → 0 esetén 1/x²",
+    "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h) · h) = −1 / (x(x + h)), és ennek határértéke h → 0 esetén −1/x",
+    "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h)), és ennek határértéke h → 0 esetén 0"
+   ],
+   "why": "Közös nevezőre hozva 1/(x + h) − 1/x = −h / (x(x + h)). A h-val való osztás után a nevező x(x + h) → x²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az origóból az y = eˣ görbéhez húzott érintő egyenlete?",
+   "correct": "y = e · x",
+   "wrong": [
+    "y = x",
+    "y = eˣ",
+    "y = x / e"
+   ],
+   "why": "Az érintési pont (t; eᵗ), az érintő egyenlete y − eᵗ = eᵗ(x − t). Az origón átmenő érintőre −eᵗ = −t · eᵗ, tehát t = 1, és az egyenes y = e · x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy a oldalú négyzet alakú lemez négy sarkából egyenlő x oldalú négyzeteket vágunk ki, és az oldalakat felhajtva nyitott dobozt hajtogatunk. Mekkora lehet a doboz legnagyobb térfogata?",
+   "correct": "2a³ / 27",
+   "wrong": [
+    "a³ / 27",
+    "4a³ / 27",
+    "a³ / 8"
+   ],
+   "why": "V(x) = x(a − 2x)², V′(x) = (a − 2x)(a − 6x) = 0. A 0 < x < a/2 intervallumon x = a/6-nál maximum van, ekkor V = (a/6) · (2a/3)² = 2a³/27."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van és mekkora az f(x) = x · ln x függvény minimuma (x > 0)?",
+   "correct": "x = 1/e helyen, értéke −1/e",
+   "wrong": [
+    "x = e helyen, értéke e",
+    "x = 1/e helyen, értéke 1/e",
+    "x = 1 helyen, értéke 0"
+   ],
+   "why": "f′(x) = ln x + 1 = 0, ebből x = 1/e. A deriváltja itt negatívból pozitívba vált, ezért minimum, f(1/e) = (1/e) · (−1) = −1/e."
   }
  ]
 }

@@ -674,6 +674,105 @@
     "Az adott értéknél nem nagyobb adatok számát"
    ],
    "why": "A kumulált relatív gyakoriság a relatív gyakoriságok összege az adott értékig, ezért legfeljebb 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik jellemző minimalizálja az adatok és egy szám közötti abszolút eltérések összegét?",
+   "correct": "A medián",
+   "wrong": [
+    "A számtani közép",
+    "A módusz",
+    "A terjedelem közepe"
+   ],
+   "why": "Az Σ|xᵢ − c| összeg a medián helyén a legkisebb. A számtani közép az eltérések négyzetösszegét minimalizálja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk a korrelációs együtthatóról, ha az y = a · x + b összefüggés pontosan teljesül minden adatpárra (a ≠ 0)?",
+   "correct": "r = 1, ha a > 0, és r = −1, ha a < 0",
+   "wrong": [
+    "r = 1 minden a ≠ 0 esetén",
+    "r = 0",
+    "r = a, ha |a| ≤ 1"
+   ],
+   "why": "Tökéletes lineáris kapcsolatnál az együttható abszolút értéke 1, az előjelét az egyenes meredekségének előjele adja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor egyenlő két pozitív szám számtani és mértani közepe?",
+   "correct": "Pontosan akkor, ha a két szám egyenlő",
+   "wrong": [
+    "Pontosan akkor, ha az egyik szám a másik kétszerese",
+    "Pontosan akkor, ha a számok szorzata 1",
+    "Soha"
+   ],
+   "why": "(a + b)/2 − √(ab) = (√a − √b)² / 2 ≥ 0, és ez pontosan akkor nulla, ha √a = √b, azaz a = b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy adatsor szórása pontosan akkor 0, ha minden adat egyenlő?",
+   "correct": "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha minden tag 0, vagyis minden xᵢ = x̄",
+   "wrong": [
+    "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha az átlag 0, vagyis x̄ = 0",
+    "A szórásnégyzet az (xᵢ − x̄)² tagok összege, amelyek előjele váltakozhat, ezért 0 lehet úgy is, hogy az adatok különbözőek",
+    "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha a tagok többsége 0"
+   ],
+   "why": "Nemnegatív számok összege csak akkor nulla, ha mindegyik nulla. Ekkor minden adat az átlaggal egyenlő, tehát az adatok mind ugyanazok."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha yᵢ = a · xᵢ + b minden i-re, akkor az átlagokra ȳ = a · x̄ + b?",
+   "correct": "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + n · b) / n = a · x̄ + b",
+   "wrong": [
+    "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + b) / n = a · x̄ + b / n",
+    "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + n · b) / n = a · x̄ + n · b",
+    "ȳ = (Σ(a · xᵢ + b)) / n = a · (Σxᵢ + b) / n = a · x̄ + a · b / n"
+   ],
+   "why": "A b konstans n-szer szerepel az összegben, ezért az n-nel való osztás után éppen b marad."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1, 2, …, n adatsor szórásnégyzete?",
+   "correct": "(n² − 1) / 12",
+   "wrong": [
+    "(n² + 1) / 12",
+    "(n² − 1) / 6",
+    "n² / 12"
+   ],
+   "why": "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6, a szórásnégyzet a kettő különbsége: (n² − 1)/12. Ellenőrzés: n = 5-re 24/12 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "A 3, 3, 4, 6, x adatok mediánja 4, átlaga 4,4. Mennyi x?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "5",
+    "8"
+   ],
+   "why": "Az átlagból az összeg 5 · 4,4 = 22, ezért 3 + 3 + 4 + 6 + x = 22 és x = 6. Rendezve 3, 3, 4, 6, 6, a medián valóban 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy adatsor átlaga 50, szórása 5. Minden adatot 2%-kal megnövelünk. Mennyi lesz az új átlag és szórás?",
+   "correct": "Átlag: 51, szórás: 5,1",
+   "wrong": [
+    "Átlag: 51, szórás: 5",
+    "Átlag: 52, szórás: 5,1",
+    "Átlag: 51, szórás: 5,2"
+   ],
+   "why": "A 2%-os növelés az adatok 1,02-szeres szorzását jelenti. Az átlag és a szórás is 1,02-szeresére változik: 50 · 1,02 = 51 és 5 · 1,02 = 5,1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 10, 20, 30, 40 adatsor szórása?",
+   "correct": "5√5",
+   "wrong": [
+    "25",
+    "√125 / 2",
+    "10√5"
+   ],
+   "why": "Az átlag 25, az eltérések négyzetei 225, 25, 25, 225, a szórásnégyzet 500 / 4 = 125, a szórás √125 = 5√5 ≈ 11,18."
   }
  ]
 }

@@ -817,6 +817,72 @@
     "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők összege, az lkkt-ben a különbsége szerepel, és min(α; β) + max(α; β) = α + β"
    ],
    "why": "Prímenként min(α; β) + max(α; β) = α + β, és ez az a · b felbontásában a p kitevője. A min(α; β) + max(α; β) = α · β egyenlőség általában nem igaz, pl. α = 1, β = 3 esetén 4 ≠ 3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p prímszám és p | a · b, akkor p | a vagy p | b?",
+   "correct": "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, a bal oldal mindkét tagja osztható p-vel, így p | b",
+   "wrong": [
+    "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, a bal oldal mindkét tagja osztható p-vel, így p | a",
+    "Ha p ∤ a, akkor lnko(p; a) = p, ezért vannak olyan x, y egészek, hogy px + ay = p. Ezt b-vel szorozva pbx + aby = pb, így p | b",
+    "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, de az első tag osztható p-vel, a második nem, így p ∤ b"
+   ],
+   "why": "Az aby tag osztható p-vel, mert p | ab, a pbx tag pedig nyilvánvalóan az. Az összegük b, ezért p | b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szám pontosan akkor osztható 3-mal, ha a számjegyeinek összege osztható 3-mal?",
+   "correct": "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 1 (mod 3). Így a szám ≡ a számjegyeinek összege (mod 3)",
+   "wrong": [
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 0 (mod 3). Így a szám ≡ az utolsó számjegye (mod 3)",
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ −1 (mod 3). Így a szám ≡ a számjegyek váltakozó előjelű összege (mod 3)",
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 1 (mod 3). Így a szám ≡ az első és az utolsó számjegy összege (mod 3)"
+   ],
+   "why": "A 10 minden hatványa 1 maradékot ad 3-mal osztva, ezért a szám 3-as maradéka megegyezik a számjegyek összegének 3-as maradékával."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk négy egymást követő egész szám szorzatáról?",
+   "correct": "Mindig osztható 24-gyel",
+   "wrong": [
+    "Mindig osztható 12-vel, de 24-gyel nem feltétlenül",
+    "Mindig osztható 16-tal",
+    "Mindig osztható 30-cal"
+   ],
+   "why": "Négy egymást követő számból pontosan kettő páros, és ezek közül az egyik 4-gyel osztható, így a szorzat osztható 8-cal. Van köztük 3-mal osztható is, tehát 24-gyel osztható. Például 1 · 2 · 3 · 4 = 24, míg 2 · 3 · 4 · 5 = 120."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív osztója van a 7! számnak?",
+   "correct": "60",
+   "wrong": [
+    "48",
+    "40",
+    "36"
+   ],
+   "why": "7! = 5040 = 2⁴ · 3² · 5 · 7, így az osztók száma (4 + 1)(2 + 1)(1 + 1)(1 + 1) = 60."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van 1 és 200 között (a határokat is beleértve), amely relatív prím a 200-hoz?",
+   "correct": "80",
+   "wrong": [
+    "100",
+    "60",
+    "40"
+   ],
+   "why": "A 200 = 2³ · 5² prímosztói 2 és 5. A nem relatív prím számok a 2 vagy 5 többszörösei: 100 + 40 − 20 = 120, így 200 − 120 = 80 szám relatív prím 200-hoz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám osztóinak száma pontosan akkor páratlan, ha a szám négyzetszám?",
+   "correct": "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d² = n. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n négyzetszám, és ekkor csak az √n párosodik önmagával",
+   "wrong": [
+    "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d² = n. Páratlan sok osztóhoz nem kell önmagával párosított osztó, tehát n tetszőleges szám lehet",
+    "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d = 2n. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n páros szám",
+    "Az osztók d és n − d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d = n/2. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n páros szám"
+   ],
+   "why": "Ha n nem négyzetszám, minden osztónak külön párja van, így az osztók száma páros. Négyzetszámnál a √n osztónak nincs külön párja, ezért páratlan az osztók száma."
   }
  ]
 }

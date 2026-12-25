@@ -707,6 +707,83 @@
     "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldal két végpontjától. Két oldalfelező merőleges metszéspontja így mindhárom csúcstól egyenlő távol van, tehát a harmadik oldalra is merőleges"
    ],
    "why": "A metszéspont a három csúcstól egyenlő távol van, ezért ő a körülírt kör középpontja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a befogótétel? (ABC derékszögű háromszög, γ = 90°, D a C-ből húzott magasság talppontja az AB átfogón)",
+   "correct": "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / AC, azaz b² = c · AD",
+   "wrong": [
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / AC, azaz b = c · AD",
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = CD / AC, azaz b² = c · CD",
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / BC, azaz a · b = c · AD"
+   ],
+   "why": "A hasonló háromszögekben a megfelelő oldalak aránya egyenlő. A befogó (AC) mértani közepe az átfogónak és a befogó átfogóra eső merőleges vetületének."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az érintőnégyszög szemközti oldalainak összege egyenlő?",
+   "correct": "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w) = BC + DA",
+   "wrong": [
+    "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w), de BC + DA = (y + z) + (w + x) csak a szimmetria esetén egyenlő",
+    "A csúcsokból a körülírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w) = BC + DA",
+    "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y)(z + w) = BC · DA"
+   ],
+   "why": "Az A, B, C, D csúcsból húzott érintőszakaszok hossza x, y, z, w, így AB = x + y, BC = y + z, CD = z + w, DA = w + x. Az összegek mindkét esetben x + y + z + w."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Ptolemaiosz tétele húrnégyszögre? (a, b, c, d a négyszög egymás után következő oldalai, e és f az átlói)",
+   "correct": "e · f = a · c + b · d",
+   "wrong": [
+    "e · f = a · b + c · d",
+    "e + f = a + c",
+    "e² + f² = a² + b² + c² + d²"
+   ],
+   "why": "A húrnégyszög átlóinak szorzata egyenlő a két szemközti oldalpár szorzatának összegével. Például a 3 és 4 oldalú téglalapban 5 · 5 = 3 · 3 + 4 · 4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy háromszög oldalai a, b, c, félkerülete s. Milyen messze van az A csúcs a beírt kör AB oldalon lévő érintési pontjától?",
+   "correct": "s − a",
+   "wrong": [
+    "s − b",
+    "s − c",
+    "s / 2"
+   ],
+   "why": "Az A csúcsból a beírt körhöz húzott két érintőszakasz egyenlő, hosszuk x. Hasonlóan y és z a B és C csúcsnál, ekkor x + y = c, y + z = a, x + z = b, ezek összegéből s = x + y + z, tehát x = s − a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy derékszögű háromszög befogói 6 és 8 egység. Mekkora a beírt kör sugara?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "2,4",
+    "4"
+   ],
+   "why": "Az átfogó 10, a félkerület s = 12, a terület T = 24, így r = T / s = 2. Derékszögű háromszögben r = (a + b − c)/2 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyenlő szárú trapéz alapjai 6 és 10, szárai 5 egység hosszúak. Mekkora a magassága?",
+   "correct": "√21",
+   "wrong": [
+    "4",
+    "3",
+    "√29"
+   ],
+   "why": "A hosszabb alap két végén (10 − 6)/2 = 2 hosszú szakaszok maradnak, így a magasság m = √(5² − 2²) = √21."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a paralelogramma átlói felezik egymást?",
+   "correct": "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek egybevágók, ezért AM = CM és BM = DM",
+   "wrong": [
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek egybevágók, ezért AM = BM és CM = DM",
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek hasonlók, ezért AM = CM és BM = DM",
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, de szögeikről semmit sem tudunk, ezért a háromszögek nem feltétlenül egybevágók, így AM = CM nem bizonyítható"
+   ],
+   "why": "Szög–oldal–szög alapján a két háromszög egybevágó, ezért a megfelelő oldalaik egyenlők: AM = CM és BM = DM."
   }
  ]
 }
