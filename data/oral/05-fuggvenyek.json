@@ -663,6 +663,193 @@
     "x = 4"
    ],
    "why": "x = 2-re mindkét oldal 1. A log₂ x szigorúan növekvő, a 3 − x szigorúan csökkenő, ezért legfeljebb egy közös pontjuk van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk két szigorúan monoton csökkenő függvény összetételének monotonitásáról?",
+   "correct": "Az összetett függvény szigorúan monoton növekvő",
+   "wrong": [
+    "Az összetett függvény szigorúan monoton csökkenő",
+    "Az összetett függvény nem feltétlenül monoton",
+    "Az összetett függvény konstans"
+   ],
+   "why": "Ha x₁ < x₂, akkor g(x₁) > g(x₂), ezért f(g(x₁)) < f(g(x₂)). Két csökkenő függvény irányváltása kiejti egymást. Például f(x) = g(x) = −x esetén f(g(x)) = x."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk két páratlan függvény szorzatáról?",
+   "correct": "Páros függvény",
+   "wrong": [
+    "Páratlan függvény",
+    "Nem feltétlenül páros és nem feltétlenül páratlan",
+    "Mindig a konstans nulla függvény"
+   ],
+   "why": "Ha f és g páratlan, akkor (f · g)(−x) = f(−x) · g(−x) = (−f(x)) · (−g(x)) = f(x) · g(x). Például x · x³ = x⁴ páros."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden, a 0-ra szimmetrikus értelmezési tartományú f függvény felírható egy páros és egy páratlan függvény összegeként?",
+   "correct": "f(x) = [f(x) + f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páros, a második páratlan",
+   "wrong": [
+    "f(x) = [f(x) + f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páratlan, a második páros",
+    "f(x) = [f(x) + f(−x)] + [f(x) − f(−x)], az első tag páros, a második páratlan",
+    "f(x) = [f(x) · f(−x)] / 2 + [f(x) − f(−x)] / 2, az első tag páros, a második páratlan"
+   ],
+   "why": "Az első tagban x helyére −x-et írva ugyanazt kapjuk, a másodikban az ellentettjét. A két tört összege f(x), a harmadik változatban viszont 2f(x) lenne."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a páratlan függvény grafikonja szimmetrikus az origóra?",
+   "correct": "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (−x; −y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe",
+   "wrong": [
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = f(x) = y, így (−x; y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe",
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (−x; −y) is a grafikon pontja, ez pedig az (x; y) pont y tengelyre vett tükörképe",
+    "Ha (x; y) a grafikon pontja, azaz y = f(x), akkor f(−x) = −f(x) = −y, így (x; −y) is a grafikon pontja, ez pedig az (x; y) pont origóra vett tükörképe"
+   ],
+   "why": "A (−x; −y) pont az (x; y) pont középpontos tükörképe az origóra. Az (x; −y) az x tengelyre, a (−x; y) az y tengelyre vett tükörkép."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az f függvény szigorúan monoton növekvő, akkor az inverze is szigorúan monoton növekvő?",
+   "correct": "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≥ f(x₂) = y₂, ami ellentmond y₁ < y₂-nek",
+   "wrong": [
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≤ f(x₂) = y₂, ami nem ad ellentmondást",
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≤ x₂ lenne, akkor f növekedése miatt y₁ = f(x₁) ≤ f(x₂) = y₂, ami ellentmond y₁ < y₂-nek",
+    "Legyen y₁ < y₂, x₁ = f⁻¹(y₁), x₂ = f⁻¹(y₂). Ha x₁ ≥ x₂ lenne, akkor f növekedése miatt y₁ = f(x₂) ≥ f(x₁) = y₂, ami ellentmond y₁ < y₂-nek"
+   ],
+   "why": "Az indirekt feltevésből y₁ ≥ y₂ adódna. Így x₁ < x₂ kell, vagyis y₁ < y₂ esetén f⁻¹(y₁) < f⁻¹(y₂)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √(x − 1) + 2 függvény inverze a megfelelő értelmezési tartománnyal?",
+   "correct": "f⁻¹(x) = (x − 2)² + 1, ha x ≥ 2",
+   "wrong": [
+    "f⁻¹(x) = (x − 2)² − 1, ha x ≥ 2",
+    "f⁻¹(x) = (x − 2)² + 1, ha x ≥ 1",
+    "f⁻¹(x) = (x + 2)² − 1, ha x ≥ −2"
+   ],
+   "why": "Az y = √(x − 1) + 2 egyenletből √(x − 1) = y − 2, négyzetre emelve x = (y − 2)² + 1, és y ≥ 2, mert a gyök nemnegatív. Az inverz értelmezési tartománya az f értékkészlete: x ≥ 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 2^|x| függvény értékkészlete?",
+   "correct": "[1; ∞[",
+   "wrong": [
+    "]0; ∞[",
+    "[0; ∞[",
+    "]1; ∞["
+   ],
+   "why": "Mivel |x| ≥ 0, ezért 2^|x| ≥ 2⁰ = 1, és az x = 0 helyen éppen 1 az érték. A függvény minden 1-nél nagyobb értéket is felvesz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = sin x · cos x függvény legkisebb pozitív periódusa?",
+   "correct": "π",
+   "wrong": [
+    "2π",
+    "π/2",
+    "4π"
+   ],
+   "why": "sin x · cos x = ½ · sin 2x, a sin 2x periódusa 2π/2 = π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány valós zérushelye van az f(x) = x³ − 3x + 1 függvénynek?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "0"
+   ],
+   "why": "f(−2) = −1, f(−1) = 3, f(1) = −1, f(2) = 3. A Bolzano-tétel szerint a (−2; −1), (−1; 1) és (1; 2) intervallumok mindegyikében van zérushely, harmadfokú polinomnak pedig legfeljebb 3 gyöke lehet."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan helyezkedik el egy kölcsönösen egyértelmű f függvény és az f⁻¹ inverz grafikonja a koordináta-rendszerben?",
+   "correct": "Egymás tükörképei az y = x egyenesre",
+   "wrong": [
+    "Egymás tükörképei az x tengelyre",
+    "Egymás tükörképei az y tengelyre",
+    "Egymás tükörképei az origóra"
+   ],
+   "why": "Ha (a; b) rajta van f grafikonján, akkor f(a) = b, így f⁻¹(b) = a, azaz (b; a) az inverz grafikonján van. Az (a; b) és (b; a) pontok az y = x egyenesre szimmetrikusak."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik függvény páros és páratlan is egyszerre (szimmetrikus értelmezési tartományon)?",
+   "correct": "Csak az azonosan nulla függvény",
+   "wrong": [
+    "Csak az f(x) = 1 konstans függvény",
+    "Az f(x) = |x| függvény",
+    "Nincs ilyen függvény"
+   ],
+   "why": "Ha f(−x) = f(x) és f(−x) = −f(x), akkor f(x) = −f(x), vagyis 2f(x) = 0 minden x-re."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor szimmetrikus az f függvény grafikonja az x = a egyenesre?",
+   "correct": "Ha minden x-re f(a + x) = f(a − x)",
+   "wrong": [
+    "Ha minden x-re f(a + x) = −f(a − x)",
+    "Ha minden x-re f(x + a) = f(x)",
+    "Ha minden x-re f(a − x) = f(x)"
+   ],
+   "why": "Az a + x és a − x pontok az x = a egyenesre szimmetrikusak, az egyenlő függvényértékek jelentik a tükrözés melletti egybeesést. Az f(a − x) = f(x) azt jelenti, hogy a szimmetriatengely x = a/2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = x² függvény szigorúan monoton növekvő a [0; ∞[ intervallumon?",
+   "correct": "Legyen 0 ≤ x₁ < x₂. Ekkor x₂² − x₁² = (x₂ − x₁)(x₂ + x₁), ahol x₂ − x₁ > 0 és x₂ + x₁ > 0, ezért a szorzat pozitív, vagyis x₁² < x₂²",
+   "wrong": [
+    "Legyen 0 ≤ x₁ < x₂. Ekkor x₂² − x₁² = (x₂ − x₁)(x₂ − x₁), ahol x₂ − x₁ > 0, ezért a szorzat pozitív, vagyis x₁² < x₂²",
+    "Legyen x₁ < x₂ tetszőleges valós szám. Ekkor x₂² − x₁² = (x₂ − x₁)(x₂ + x₁), ahol x₂ − x₁ > 0 és x₂ + x₁ > 0, ezért x₁² < x₂²",
+    "Legyen 0 ≤ x₁ < x₂. Ekkor x₂² − x₁² = (x₂ − x₁)(x₂ + x₁), ahol x₂ − x₁ > 0 és x₂ + x₁ > 0, ezért a szorzat pozitív, vagyis x₁² > x₂²"
+   ],
+   "why": "Az x₂ + x₁ összeg pozitív, mert x₂ > x₁ ≥ 0. A negatív számok között a négyzetfüggvény csökken, ezért a feltétel (0 ≤ x₁) lényeges."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy páros és páratlan függvény szorzata páratlan függvény?",
+   "correct": "Legyen f páros, g páratlan, és h = f · g. Ekkor h(−x) = f(−x) · g(−x) = f(x) · (−g(x)) = −f(x)g(x) = −h(x)",
+   "wrong": [
+    "Legyen f páros, g páratlan, és h = f · g. Ekkor h(−x) = f(−x) · g(−x) = f(x) · g(x) = h(x)",
+    "Legyen f páros, g páratlan, és h = f · g. Ekkor h(−x) = f(−x) · g(−x) = (−f(x)) · (−g(x)) = f(x)g(x) = h(x)",
+    "Legyen f páros, g páratlan, és h = f · g. Ekkor h(−x) = f(−x) · g(−x) = (−f(x)) · g(x) = −h(x), de ehhez f-nek páratlannak kell lennie"
+   ],
+   "why": "A páros függvény előjele nem változik, a páratlané igen, így a szorzat függvényértéke előjelet vált: h(−x) = −h(x)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az x³ + x − 1 = 0 egyenletnek van valós gyöke a [0; 1] intervallumban?",
+   "correct": "Az f(x) = x³ + x − 1 polinom folytonos, f(0) = −1 < 0 és f(1) = 1 > 0. A Bolzano-tétel szerint van olyan x₀ ∈ ]0; 1[, amelyre f(x₀) = 0",
+   "wrong": [
+    "Az f(x) = x³ + x − 1 polinom folytonos, f(0) = −1 < 0 és f(1) = 1 > 0. A Weierstrass-tétel szerint van olyan x₀ ∈ ]0; 1[, amelyre f(x₀) = 0",
+    "Az f(x) = x³ + x − 1 polinom folytonos, f(0) = −1 és f(1) = 1. Mivel f(0) · f(1) > 0, a Bolzano-tétel szerint van gyök",
+    "Az f(x) = x³ + x − 1 polinom folytonos, f(0) = 1 > 0 és f(1) = 1 > 0. A Bolzano-tétel szerint van olyan x₀ ∈ ]0; 1[, amelyre f(x₀) = 0"
+   ],
+   "why": "A Bolzano-tétel szerint a zárt intervallumon folytonos függvény felveszi a két végpontbeli érték közötti összes értéket, így a 0-t is. A függvény szigorúan növekvő, ezért ez az egyetlen gyök."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a szinuszfüggvény legkisebb pozitív periódusa 2π?",
+   "correct": "A 2π periódus. Ha p > 0 is periódus, akkor sin(π/2 + p) = sin(π/2) = 1, azaz cos p = 1, ahonnan p = 2kπ, tehát p ≥ 2π",
+   "wrong": [
+    "A 2π periódus. Ha p > 0 is periódus, akkor sin(π/2 + p) = sin(π/2) = 1, azaz sin p = 1, ahonnan p = π/2 + 2kπ, tehát p ≥ π/2",
+    "A 2π periódus. Ha p > 0 is periódus, akkor sin(π/2 + p) = sin(π/2) = 1, azaz cos p = 1, ahonnan p = kπ, tehát p ≥ π",
+    "A 2π periódus. Ha p > 0 is periódus, akkor sin(p) = sin(0) = 0, azaz p = kπ, tehát p ≥ π"
+   ],
+   "why": "sin(π/2 + p) = cos p, és ez csak p = 2kπ esetén 1. A szinusz tehát 2π-nél kisebb pozitív számmal nem tolható el önmagába."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik az f(x) = (x − 1) / (x + 2) (x ≠ −2) függvény inverze?",
+   "correct": "f⁻¹(x) = (2x + 1) / (1 − x), x ≠ 1",
+   "wrong": [
+    "f⁻¹(x) = (2x − 1) / (1 − x), x ≠ 1",
+    "f⁻¹(x) = (2x + 1) / (x − 1), x ≠ 1",
+    "f⁻¹(x) = (x + 2) / (x − 1), x ≠ 1"
+   ],
+   "why": "Az y = (x − 1) / (x + 2) egyenletből y(x + 2) = x − 1, azaz x(y − 1) = −1 − 2y, így x = (2y + 1) / (1 − y). Az x és y felcserélése adja az inverzet."
   }
  ]
 }

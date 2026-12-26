@@ -685,6 +685,171 @@
     "Ha A ≠ B két határérték, akkor ε = |A − B|/2 mellett az A és a B körüli ε sugarú környezetek diszjunktak, de végtelen sok tag aₙ mindkettőben benne van, ami ellentmondás"
    ],
    "why": "A határérték definíciója szerint a környezeten kívül csak véges sok tag lehet. Két diszjunkt környezetnek nem lehet majdnem minden tag a közös eleme."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a számtani sorozat bármely tagja (a második tagtól) a két szomszédja számtani közepe?",
+   "correct": "A sorozatra aₙ₊₁ − aₙ = d = aₙ − aₙ₋₁, ebből 2aₙ = aₙ₋₁ + aₙ₊₁, azaz aₙ = (aₙ₋₁ + aₙ₊₁) / 2",
+   "wrong": [
+    "A sorozatra aₙ₊₁ − aₙ = d = aₙ − aₙ₋₁, ebből aₙ = aₙ₋₁ + aₙ₊₁",
+    "A sorozatra aₙ₊₁ / aₙ = q = aₙ / aₙ₋₁, ebből aₙ² = aₙ₋₁ · aₙ₊₁, azaz aₙ = (aₙ₋₁ + aₙ₊₁) / 2",
+    "A sorozatra aₙ₊₁ − aₙ = d = aₙ − aₙ₋₁, ebből aₙ = (aₙ₋₁ + aₙ₊₁) / 4"
+   ],
+   "why": "A szomszédos tagok különbsége állandó. Átrendezve 2aₙ = aₙ₋₁ + aₙ₊₁, ez éppen a számtani közép."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a pozitív tagú mértani sorozat bármely tagja (a második tagtól) a két szomszédja mértani közepe?",
+   "correct": "A sorozatra aₙ₊₁ / aₙ = q = aₙ / aₙ₋₁, ebből aₙ² = aₙ₋₁ · aₙ₊₁, azaz aₙ = √(aₙ₋₁ · aₙ₊₁)",
+   "wrong": [
+    "A sorozatra aₙ₊₁ / aₙ = q = aₙ / aₙ₋₁, ebből aₙ = aₙ₋₁ · aₙ₊₁, azaz aₙ = √(aₙ₋₁ · aₙ₊₁)",
+    "A sorozatra aₙ₊₁ − aₙ = d = aₙ − aₙ₋₁, ebből aₙ² = aₙ₋₁ · aₙ₊₁, azaz aₙ = √(aₙ₋₁ · aₙ₊₁)",
+    "A sorozatra aₙ₊₁ / aₙ = q = aₙ / aₙ₋₁, ebből aₙ² = aₙ₋₁ + aₙ₊₁, azaz aₙ = √(aₙ₋₁ + aₙ₊₁)"
+   ],
+   "why": "A hányados állandó, ezért keresztbe szorozva aₙ² = aₙ₋₁ · aₙ₊₁. Pozitív tagoknál a négyzetgyök pozitív ágát vesszük."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a felülről korlátos, monoton növekvő sorozat konvergens?",
+   "correct": "A tagok halmazának van legkisebb felső korlátja, S. Bármely ε > 0-hoz van olyan N, hogy aₙ > S − ε, és a monotonitás miatt n > N esetén S − ε < aₙ ≤ S, azaz aₙ → S",
+   "wrong": [
+    "A tagok halmazának van legkisebb felső korlátja, S. Bármely ε > 0-hoz van olyan N, hogy aₙ > S − ε, de n > N esetén aₙ értéke S-nél nagyobb is lehet, így csak korlátos marad",
+    "A tagok halmazának van legkisebb alsó korlátja, s. Bármely ε > 0-hoz van olyan N, hogy aₙ < s + ε, és a monotonitás miatt n > N esetén s ≤ aₙ < s + ε, azaz aₙ → s",
+    "A tagok halmazának van legkisebb felső korlátja, S. Bármely ε > 0-hoz van olyan N, hogy aₙ > S − ε, és n > N esetén aₙ = S, azaz a sorozat állandó"
+   ],
+   "why": "A legkisebb felső korlát létezése a valós számok teljességi tulajdonsága. A növekedés miatt a tagok az S − ε érték elérése után már nem csökkenhetnek vissza."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondanak ki a határértékek műveleti szabályai, ha aₙ → A és bₙ → B?",
+   "correct": "aₙ + bₙ → A + B és aₙ · bₙ → A · B, valamint B ≠ 0 és bₙ ≠ 0 esetén aₙ / bₙ → A / B",
+   "wrong": [
+    "aₙ + bₙ → A + B és aₙ · bₙ → A + B, valamint B ≠ 0 és bₙ ≠ 0 esetén aₙ / bₙ → A / B",
+    "aₙ + bₙ → A + B és aₙ · bₙ → A · B, valamint aₙ / bₙ → A / B bármely B esetén",
+    "aₙ + bₙ → A · B és aₙ · bₙ → A + B, valamint B ≠ 0 és bₙ ≠ 0 esetén aₙ / bₙ → A / B"
+   ],
+   "why": "Konvergens sorozatok összege és szorzata konvergens, a hányados pedig akkor, ha a nevező határértéke nem nulla."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat első 5 tagjának összege 35, az első 10 tagjának összege 120. Mennyi a sorozat differenciája?",
+   "correct": "d = 2",
+   "wrong": [
+    "d = 3",
+    "d = 4",
+    "d = 1"
+   ],
+   "why": "S₅ = 5a₁ + 10d = 35 és S₁₀ = 10a₁ + 45d = 120. Az első egyenlet kétszeresét kivonva: 25d = 50, így d = 2, és a₁ = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/(1 · 3) + 1/(3 · 5) + … + 1/((2n − 1)(2n + 1)) összeg?",
+   "correct": "n / (2n + 1)",
+   "wrong": [
+    "n / (n + 1)",
+    "(n + 1) / (2n + 1)",
+    "1 / (2n + 1)"
+   ],
+   "why": "1/((2k − 1)(2k + 1)) = ½ · (1/(2k − 1) − 1/(2k + 1)), az összeg teleszkopikus: ½ · (1 − 1/(2n + 1)) = n/(2n + 1). Ellenőrzés: n = 1-re 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány teljes év alatt duplázódik meg legalább a tőke évi 6%-os kamatos kamat mellett (ln 2 ≈ 0,6931, ln 1,06 ≈ 0,05827)?",
+   "correct": "12 év",
+   "wrong": [
+    "11 év",
+    "10 év",
+    "17 év"
+   ],
+   "why": "Az 1,06ⁿ ≥ 2 egyenlőtlenségből n ≥ ln 2 / ln 1,06 ≈ 11,9, ezért 12 év kell. 11 év után a tőke 1,06¹¹ ≈ 1,898-szoros."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a (1 + 2/n)ⁿ sorozat határértéke?",
+   "correct": "e²",
+   "wrong": [
+    "e",
+    "2e",
+    "1"
+   ],
+   "why": "(1 + 2/n)ⁿ = [(1 + 1/m)ᵐ]² alakban írható az m = n/2 jelöléssel, ezért a határérték e²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik a (qⁿ) mértani sorozat, ha |q| < 1?",
+   "correct": "Konvergens, határértéke 0",
+   "wrong": [
+    "Konvergens, határértéke 1",
+    "Konvergens, határértéke q",
+    "Divergens, mert nem monoton"
+   ],
+   "why": "Ha |q| < 1, akkor a hatványok abszolút értéke szigorúan csökken, és tetszőlegesen közel kerül a 0-hoz. Például (1/2)ⁿ → 0 és (−1/2)ⁿ → 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az aₙ = (1 + 1/n)ⁿ sorozatról a tétel?",
+   "correct": "Monoton növekvő és felülről korlátos, ezért konvergens, határértéke az e szám",
+   "wrong": [
+    "Monoton csökkenő és alulról korlátos, ezért konvergens, határértéke az e szám",
+    "Monoton növekvő, de nem korlátos, ezért divergens",
+    "Konvergens, határértéke 1, mert 1 + 1/n → 1"
+   ],
+   "why": "A sorozat első tagjai 2; 2,25; 2,370; … a határértéke e ≈ 2,718. A határérték nem egyezik a tagok határértékéből számolt 1ⁿ = 1 értékkel, mert a kitevő is nő."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a konvergens sorozat részsorozatairól a tétel?",
+   "correct": "Ha aₙ → A, akkor minden részsorozata is A-hoz tart",
+   "wrong": [
+    "Ha aₙ → A, akkor legalább egy részsorozata A-hoz tart, a többi tetszőleges",
+    "Ha aₙ → A, akkor a részsorozatai korlátosak, de határértékük nem feltétlenül A",
+    "Ha aₙ → A, akkor minden részsorozata monoton"
+   ],
+   "why": "A részsorozat tagjai a sorozat tagjai közül, növekvő indexekkel kerülnek ki. Az N küszöb utáni tagok ε-sugarú környezetben vannak, így a részsorozat végtelen sok tagja is ott marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden konvergens sorozat korlátos?",
+   "correct": "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. A K = max(|a₁|, …, |a_N|, |A| + 1) szám minden tagnál nagyobb vagy egyenlő abszolút értékben",
+   "wrong": [
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. Ez minden tagra érvényes, ezért K = |A| + 1 korlát",
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| − 1. A K = max(|a₁|, …, |a_N|, |A| − 1) szám korlát",
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. Ez csak az N utáni tagokra érvényes, ezért a sorozat nem feltétlenül korlátos"
+   ],
+   "why": "Az első N tag véges sok szám, ezek között van legnagyobb abszolút értékű. A farok tagjait az |A| + 1 korlátozza, a kettő maximuma az egész sorozat korlátja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1³ + 2³ + … + n³ = (n(n + 1)/2)²?",
+   "correct": "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n + 1) = (n + 1)² (n + 2)² / 4 = ((n + 1)(n + 2)/2)²",
+   "wrong": [
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n) = (n + 1)² (n + 2)² / 4",
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)² = (n + 1)² · (n²/4 + 1) = ((n + 1)(n + 2)/2)²",
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n + 1) = ((n + 1)(n + 2)/2)², de n = 1-re az állítás nem ellenőrizendő"
+   ],
+   "why": "Az n²/4 + n + 1 = (n + 2)²/4 teljes négyzet. Az indukciós lépés az (n + 1)-re vonatkozó állítást adja, az alapeset n = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 7ⁿ − 1 osztható 6-tal minden pozitív egész n-re?",
+   "correct": "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) + 6, ami két 6-tal osztható szám összege",
+   "wrong": [
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) + 1, ami 6-tal osztva 1 maradékot ad",
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7ᵏ − 1 + 6, ami két 6-tal osztható szám összege",
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) − 6, ami 6-tal osztható, de ehhez 7 osztható kell legyen 6-tal"
+   ],
+   "why": "7ᵏ⁺¹ − 1 = 7ᵏ · 7 − 1 = 7(7ᵏ − 1) + 7 − 1. Mindkét tag osztható 6-tal."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat harmadik tagja 7, nyolcadik tagja 22. Mennyi az első 10 tagjának összege?",
+   "correct": "145",
+   "wrong": [
+    "140",
+    "150",
+    "155"
+   ],
+   "why": "Az 5d = 22 − 7 = 15, így d = 3 és a₁ = 7 − 6 = 1. Az a₁₀ = 28, S₁₀ = (1 + 28) · 10 / 2 = 145."
   }
  ]
 }

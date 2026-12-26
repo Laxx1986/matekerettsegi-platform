@@ -663,6 +663,193 @@
     "Vegyünk egy leghosszabb utat. Végpontjának minden szomszédja az úton van, és legalább 2 szomszédja van, ezért mindkettő az út előző csúcsa, így kör keletkezik"
    ],
    "why": "A leghosszabb út végpontjának nincs az úton kívüli szomszédja, a második szomszéd pedig az úttal együtt kört zár."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy n elemű (n ≥ 1) halmaznak ugyanannyi páros elemszámú részhalmaza van, mint páratlan elemszámú?",
+   "correct": "Az (1 − 1)ⁿ = 0 binomiális kifejtése: C(n,0) − C(n,1) + C(n,2) − … = 0, tehát a páros indexű együtthatók összege egyenlő a páratlan indexűekével",
+   "wrong": [
+    "Az (1 + 1)ⁿ = 2ⁿ binomiális kifejtése: C(n,0) + C(n,1) + C(n,2) + … = 2ⁿ, tehát a páros indexű együtthatók összege egyenlő a páratlan indexűekével",
+    "Az (1 − 1)ⁿ = 1 binomiális kifejtése: C(n,0) − C(n,1) + C(n,2) − … = 1, tehát a páros indexű együtthatók összege eggyel nagyobb a páratlan indexűekénél",
+    "Az (1 − 1)ⁿ = 0 binomiális kifejtése: C(n,0) + C(n,1) + C(n,2) + … = 0, tehát az együtthatók összege 0"
+   ],
+   "why": "A kifejtésben a páros indexű tagok pozitív, a páratlan indexűek negatív előjellel szerepelnek, és az összeg 0. A (1 + 1)ⁿ csak az összes részhalmaz számát adja meg."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden legalább két csúcsú fának van legalább két elsőfokú csúcsa (levele)?",
+   "correct": "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb nem lehet (különben kör lenne), ezért mindkét végpont foka 1",
+   "wrong": [
+    "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), de az úton lévő szomszédok számára nincs megkötés, ezért a végpontok foka tetszőleges",
+    "Vegyük a fa egy legrövidebb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb nem lehet (különben kör lenne), ezért mindkét végpont foka 1",
+    "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb is lehet, ezért mindkét végpont foka 2"
+   ],
+   "why": "Ha a végpontnak lenne az úton kívüli szomszédja, az út meghosszabbítható lenne. Ha az úton belül még egy szomszédja lenne, kör keletkezne, de a fában nincs kör."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a gráfok fokszámairól szóló tétel egy legalább két csúcsú egyszerű gráfra?",
+   "correct": "Van két olyan csúcs, amelynek fokszáma azonos",
+   "wrong": [
+    "Minden csúcs fokszáma különböző",
+    "Van legalább egy páros fokú csúcs",
+    "Van olyan csúcs, amelynek fokszáma n − 1"
+   ],
+   "why": "Ez a skatulyaelv egy alkalmazása. Az n csúcsú gráfban a fokszámok 0 és n − 1 közötti értékeket vehetnek fel, de a 0 és az n − 1 nem fordulhat elő egyszerre."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy legalább két csúcsú egyszerű gráfban van két azonos fokszámú csúcs?",
+   "correct": "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs nem lehet egyszerre jelen, így legfeljebb n − 1 különböző érték van n csúcsra, és a skatulyaelv szerint kettő megegyezik",
+   "wrong": [
+    "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs egyszerre is jelen lehet, így n különböző érték is előfordulhat, tehát nincs két azonos",
+    "A fokszámok a 0, 1, …, n értékek közül kerülnek ki. A 0 és az n fokú csúcs nem lehet egyszerre jelen, így legfeljebb n különböző érték van n csúcsra, és a skatulyaelv szerint kettő megegyezik",
+    "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs nem lehet egyszerre jelen, így legfeljebb n − 2 különböző érték van, ezért legalább három csúcs fokszáma megegyezik"
+   ],
+   "why": "Az n − 1 fokú csúcs minden más csúccsal össze van kötve, így nincs 0 fokú csúcs. A lehetséges értékek tehát n − 1 féle szám közül kerülnek ki, n csúcs esetén ez skatulyaelvvel kettős előfordulást jelent."
+  },
+  {
+   "kind": "tetel",
+   "q": "Legfeljebb hány éle lehet egy n csúcsú, nem összefüggő egyszerű gráfnak?",
+   "correct": "C(n − 1; 2) = (n − 1)(n − 2) / 2",
+   "wrong": [
+    "C(n; 2) − 1",
+    "C(n − 1; 2) + 1",
+    "C(n − 2; 2)"
+   ],
+   "why": "A maximumot az az eset adja, amikor egy csúcs izolált, a többi n − 1 csúcs teljes gráfot alkot. Például n = 4-re legfeljebb 3 él lehet, K₄ elhagyva egy élét viszont még összefüggő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan 4 elemű részhalmaza van az {1, 2, …, 10} halmaznak, amelyben nincs két szomszédos szám?",
+   "correct": "35",
+   "wrong": [
+    "210",
+    "70",
+    "84"
+   ],
+   "why": "Ha a kiválasztott a₁ < a₂ < a₃ < a₄ számok között legalább 2 a különbség, a bᵢ = aᵢ − (i − 1) szám négy különböző elem az {1, …, 7} halmazból. Ezek száma C(7; 4) = 35."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 8 egyforma golyót 3 különböző dobozba úgy, hogy mindegyikbe jusson legalább egy golyó?",
+   "correct": "21",
+   "wrong": [
+    "45",
+    "56",
+    "28"
+   ],
+   "why": "Minden dobozba előre teszünk egy golyót, majd a maradék 5 golyót osztjuk szét 3 dobozba ismétléses kombinációval: C(5 + 3 − 1; 2) = C(7; 2) = 21."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan ötjegyű szám van, amelyben pontosan egy 7-es számjegy szerepel?",
+   "correct": "29 889",
+   "wrong": [
+    "32 805",
+    "26 244",
+    "36 000"
+   ],
+   "why": "Ha a 7-es az első helyen áll, a többi négy helyen 9 számjegy közül választhatunk: 9⁴ = 6561. Ha a 7-es a négy másik hely valamelyikén áll, az első helyre 8, a többi három helyre 9 számjegy jön szóba: 4 · 8 · 9³ = 23 328. Összesen 29 889."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféle legrövidebb úton juthatunk el a rácson a (0; 0) pontból a (4; 3) pontba, ha csak jobbra és felfelé léphetünk egységnyit?",
+   "correct": "35",
+   "wrong": [
+    "12",
+    "28",
+    "70"
+   ],
+   "why": "Az úton 4 lépés jobbra és 3 lépés felfelé van, összesen 7 lépés. A sorrendek száma C(7; 3) = 35."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen rendezhető sorba n elem, ha közöttük k₁, k₂, …, k_r darab egymással megegyező elem van (k₁ + k₂ + … + k_r = n)?",
+   "correct": "n! / (k₁! · k₂! · … · k_r!)",
+   "wrong": [
+    "n! / (k₁ + k₂ + … + k_r)!",
+    "n! · k₁! · k₂! · … · k_r!",
+    "n! / (k₁ · k₂ · … · k_r)"
+   ],
+   "why": "Az n! sorrendben az egyforma elemek felcserélése nem ad új sorrendet. Az i-edik csoportban k_i! felcserélés ugyanazt a sorrendet adja, ezért osztunk k_i!-sal. Például az ANNA szó betűit 4!/(2! · 2!) = 6 féleképpen rendezhetjük."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen ültethetünk le n különböző embert egy kör alakú asztal köré, ha két ülésrend azonos, ha forgatással egymásba vihető?",
+   "correct": "(n − 1)!",
+   "wrong": [
+    "n!",
+    "(n − 1)! / 2",
+    "n! / 2"
+   ],
+   "why": "Az egyik embert rögzítve a többi n − 1 ember (n − 1)! féleképpen ülhet körülötte. Összesen n forgatás vihető egymásba, n!/n = (n − 1)!."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány éle van egy n csúcsú, k komponensből álló erdőnek (körmentes gráfnak)?",
+   "correct": "n − k",
+   "wrong": [
+    "n − k + 1",
+    "n − 1",
+    "n + k"
+   ],
+   "why": "Mindegyik komponens fa, az i-edik komponens n_i csúcsú és n_i − 1 élű. Az élek száma ∑(n_i − 1) = n − k."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy C(n, k) = C(n, n − k)?",
+   "correct": "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+   "wrong": [
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! (k + 1)!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért C(n, k) = 2 · C(n, n − k). Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott k elem kiválasztása, ezért C(n, k) = C(n, k). Képlettel: n! / (k! (n − k)!) = n! / (k! k!)"
+   ],
+   "why": "A képletben a nevezőben a k! és (n − k)! tényezők felcserélhetők. A szimmetria miatt például C(10; 3) = C(10; 7) = 120."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha egy összefüggő gráfban van Euler-kör, akkor minden csúcs foka páros?",
+   "correct": "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépést az utolsó belépés zárja",
+   "wrong": [
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépésnek nincs párja, ezért ott a fokszám páratlan",
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, de egy élt többször is használhatunk. Így a csúcsra illeszkedő élek páros számú párt alkotnak",
+    "Az Euler-kört bejárva minden csúcsba pontosan egyszer lépünk be. Így a csúcsra illeszkedő élek száma 2, tehát minden csúcs foka 2"
+   ],
+   "why": "Az Euler-kör zárt út, ezért a kiindulócsúcs is páros fokú. Ez a feltétel szükséges, az összefüggőséggel együtt elégséges is (Euler tétele)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a fa bármely két csúcsa között pontosan egy út van?",
+   "correct": "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes",
+   "wrong": [
+    "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, a két út közös pontjai között hurokél lenne, de a fában nincs hurokél, ezért az út egyértelmű, és minden csúcs foka 1",
+    "A fa körmentes, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa összefüggő",
+    "A fa összefüggő, ezért két csúcs között van út. Ha csak egy út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes"
+   ],
+   "why": "Két különböző út szétválásától az újbóli találkozásig tartó szakaszok együtt kört alkotnának. Ez ellentmond annak, hogy a fa körmentes."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∑ k · C(n, k) = n · 2ⁿ⁻¹ (k = 0, 1, …, n)?",
+   "correct": "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ⁻¹, mert egy (n − 1) elemű halmaz részhalmazainak száma 2ⁿ⁻¹",
+   "wrong": [
+    "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ, mert egy n elemű halmaz részhalmazainak száma 2ⁿ",
+    "A k · C(n, k) = (n − 1) · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = (n − 1) · ∑ C(n − 1, k − 1) = (n − 1) · 2ⁿ⁻¹",
+    "A k · C(n, k) = n · C(n − 1, k) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k) = n · 2ⁿ⁻¹, mert k = 0 és k = n eseteket nem kell figyelembe venni"
+   ],
+   "why": "k · n! / (k! (n − k)!) = n · (n − 1)! / ((k − 1)! (n − k)!) = n · C(n − 1, k − 1). Az összegzésnél k − 1 végigfut 0-tól (n − 1)-ig."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 5 különböző könyvet 3 gyerek között úgy, hogy mindegyikük kapjon legalább egyet?",
+   "correct": "150",
+   "wrong": [
+    "147",
+    "243",
+    "90"
+   ],
+   "why": "Az összes szétosztás 3⁵ = 243. Ebből levonjuk azokat, amikor valaki kimarad: 3 · 2⁵ = 96, de a két gyerek is kimaradt eseteket (3 db, mindent egy gyerek kap) kétszer vontuk le, ezért vissza kell adni 3-at: 243 − 96 + 3 = 150."
   }
  ]
 }
