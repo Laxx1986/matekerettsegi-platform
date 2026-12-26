@@ -784,6 +784,83 @@
     "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, de szögeikről semmit sem tudunk, ezért a háromszögek nem feltétlenül egybevágók, így AM = CM nem bizonyítható"
    ],
    "why": "Szög–oldal–szög alapján a két háromszög egybevágó, ezért a megfelelő oldalaik egyenlők: AM = CM és BM = DM."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Heron tétele a háromszög területéről (a, b, c oldalak, s a fél kerület)?",
+   "correct": "T = √(s(s − a)(s − b)(s − c))",
+   "wrong": [
+    "T = s(s − a)(s − b)(s − c)",
+    "T = √(s(s − a) + (s − b)(s − c))",
+    "T = √((s − a)(s − b)(s − c))"
+   ],
+   "why": "A képlet a koszinusztételből és a T = ½ab sin γ összefüggésből vezethető le. Például az 5, 5, 6 oldalú háromszögben s = 8, T = √(8 · 3 · 3 · 2) = 12."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a párhuzamos szelők tétele?",
+   "correct": "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok aránya megegyezik a másik száron keletkező megfelelő szakaszok arányával",
+   "wrong": [
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok különbsége megegyezik a másik száron keletkező szakaszok különbségével",
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok összege megegyezik a másik száron keletkező szakaszok összegével",
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor a keletkező szakaszok mindegyike egyenlő hosszú"
+   ],
+   "why": "Ha az O csúcsú szög száraira az A, A′ és B, B′ pontok kerülnek, és AB ∥ A′B′, akkor OA : OA′ = OB : OB′. Ez a hasonlóság arányából adódik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szimmetrikus trapéz (húrtrapéz) átlóiról a tétel?",
+   "correct": "Az átlók egyenlő hosszúak",
+   "wrong": [
+    "Az átlók merőlegesek egymásra",
+    "Az átlók felezik egymást",
+    "Az átlók az alapokkal párhuzamosak"
+   ],
+   "why": "Az ABD és BAC háromszögek egybevágók (AB közös, AD = BC, és az alapon fekvő szögek egyenlők), így AC = BD. Az átlók nem felezik egymást, ha a trapéz nem paralelogramma."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög belső szögfelezői egy pontban metszik egymást?",
+   "correct": "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így mindhárom oldaltól egyenlő távolságra van, ezért rajta van a harmadik szögfelezőn is",
+   "wrong": [
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két csúcsától. Két szögfelező metszéspontja így mindhárom csúcstól egyenlő távolságra van, ezért rajta van a harmadik szögfelezőn is",
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így két oldaltól egyenlő távolságra van, ezért a harmadik szögfelezőn is rajta van",
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így mindhárom oldaltól egyenlő távolságra van, ezért rajta van a harmadik oldal felezőmerőlegesén is"
+   ],
+   "why": "A metszéspont a beírt kör középpontja. A harmadik szögfelezőn lévő pontok éppen azok, amelyek a két oldaltól egyenlő távolságra vannak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kör érintője merőleges az érintési pontba húzott sugárra?",
+   "correct": "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ = OP miatt a körön is, így e-nek két közös pontja lenne a körrel, ami ellentmondás",
+   "wrong": [
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ = OP miatt a körön is. Ez nem ellentmondás, mert az érintőnek lehet két közös pontja a körrel",
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ ≠ OP miatt kívül esik a körön, így e-nek két közös pontja lenne a körrel",
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. Ekkor OQ > OP, ezért a Q pont a körön kívül van, így e-nek nincs közös pontja a körrel, ami ellentmondás"
+   ],
+   "why": "Az OQ merőleges az e egyenesre, ezért OP′ = OP, ahol P′ a P tükörképe Q-ra. Az érintőnek csak egy közös pontja lehet a körrel, így Q = P, azaz OP ⊥ e."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a rombusz átlói merőlegesek egymásra?",
+   "correct": "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, a BD felezőpontja is, ezért az AC egyenes a BD felezőmerőlegese",
+   "wrong": [
+    "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, ezért az AC egyenes a BD felezőmerőlegese, bármely paralelogrammában",
+    "A rombusz trapéz, így az átlók a metszéspontban aránylag osztják egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, a BD felezőpontja is, ezért az AC egyenes a BD felezőmerőlegese",
+    "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = BC miatt B rajta van az AC szakasz felezőmerőlegesén, ezért az átlók egyenlő hosszúak"
+   ],
+   "why": "Az egyenlő oldalak adják, hogy A és C is egyenlő távolságra van B-től és D-től, ezért az AC egyenes a BD felezőmerőlegese. A téglalap átlói felezik egymást, de nem merőlegesek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szimmetrikus trapéz alapjai 10 és 16, szárai 5-5 hosszúak. Mekkora a területe?",
+   "correct": "52",
+   "wrong": [
+    "65",
+    "48",
+    "104"
+   ],
+   "why": "A magasság Pitagorasz-tétellel √(5² − 3²) = 4, mert az alapok különbségének fele 3. A terület (10 + 16)/2 · 4 = 52."
   }
  ]
 }

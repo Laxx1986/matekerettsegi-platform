@@ -773,6 +773,83 @@
     "1"
    ],
    "why": "(1 + 2/n)ⁿ = [(1 + 1/m)ᵐ]² alakban írható az m = n/2 jelöléssel, ezért a határérték e²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik a (qⁿ) mértani sorozat, ha |q| < 1?",
+   "correct": "Konvergens, határértéke 0",
+   "wrong": [
+    "Konvergens, határértéke 1",
+    "Konvergens, határértéke q",
+    "Divergens, mert nem monoton"
+   ],
+   "why": "Ha |q| < 1, akkor a hatványok abszolút értéke szigorúan csökken, és tetszőlegesen közel kerül a 0-hoz. Például (1/2)ⁿ → 0 és (−1/2)ⁿ → 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az aₙ = (1 + 1/n)ⁿ sorozatról a tétel?",
+   "correct": "Monoton növekvő és felülről korlátos, ezért konvergens, határértéke az e szám",
+   "wrong": [
+    "Monoton csökkenő és alulról korlátos, ezért konvergens, határértéke az e szám",
+    "Monoton növekvő, de nem korlátos, ezért divergens",
+    "Konvergens, határértéke 1, mert 1 + 1/n → 1"
+   ],
+   "why": "A sorozat első tagjai 2; 2,25; 2,370; … a határértéke e ≈ 2,718. A határérték nem egyezik a tagok határértékéből számolt 1ⁿ = 1 értékkel, mert a kitevő is nő."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a konvergens sorozat részsorozatairól a tétel?",
+   "correct": "Ha aₙ → A, akkor minden részsorozata is A-hoz tart",
+   "wrong": [
+    "Ha aₙ → A, akkor legalább egy részsorozata A-hoz tart, a többi tetszőleges",
+    "Ha aₙ → A, akkor a részsorozatai korlátosak, de határértékük nem feltétlenül A",
+    "Ha aₙ → A, akkor minden részsorozata monoton"
+   ],
+   "why": "A részsorozat tagjai a sorozat tagjai közül, növekvő indexekkel kerülnek ki. Az N küszöb utáni tagok ε-sugarú környezetben vannak, így a részsorozat végtelen sok tagja is ott marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden konvergens sorozat korlátos?",
+   "correct": "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. A K = max(|a₁|, …, |a_N|, |A| + 1) szám minden tagnál nagyobb vagy egyenlő abszolút értékben",
+   "wrong": [
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. Ez minden tagra érvényes, ezért K = |A| + 1 korlát",
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| − 1. A K = max(|a₁|, …, |a_N|, |A| − 1) szám korlát",
+    "Ha aₙ → A, akkor ε = 1-hez van olyan N, hogy n > N esetén |aₙ − A| < 1, azaz |aₙ| < |A| + 1. Ez csak az N utáni tagokra érvényes, ezért a sorozat nem feltétlenül korlátos"
+   ],
+   "why": "Az első N tag véges sok szám, ezek között van legnagyobb abszolút értékű. A farok tagjait az |A| + 1 korlátozza, a kettő maximuma az egész sorozat korlátja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1³ + 2³ + … + n³ = (n(n + 1)/2)²?",
+   "correct": "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n + 1) = (n + 1)² (n + 2)² / 4 = ((n + 1)(n + 2)/2)²",
+   "wrong": [
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n) = (n + 1)² (n + 2)² / 4",
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)² = (n + 1)² · (n²/4 + 1) = ((n + 1)(n + 2)/2)²",
+    "n = 1-re 1 = 1². Ha igaz n-re, akkor (n(n + 1)/2)² + (n + 1)³ = (n + 1)² · (n²/4 + n + 1) = ((n + 1)(n + 2)/2)², de n = 1-re az állítás nem ellenőrizendő"
+   ],
+   "why": "Az n²/4 + n + 1 = (n + 2)²/4 teljes négyzet. Az indukciós lépés az (n + 1)-re vonatkozó állítást adja, az alapeset n = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 7ⁿ − 1 osztható 6-tal minden pozitív egész n-re?",
+   "correct": "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) + 6, ami két 6-tal osztható szám összege",
+   "wrong": [
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) + 1, ami 6-tal osztva 1 maradékot ad",
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7ᵏ − 1 + 6, ami két 6-tal osztható szám összege",
+    "n = 1-re 7 − 1 = 6. Ha 7ᵏ − 1 osztható 6-tal, akkor 7ᵏ⁺¹ − 1 = 7(7ᵏ − 1) − 6, ami 6-tal osztható, de ehhez 7 osztható kell legyen 6-tal"
+   ],
+   "why": "7ᵏ⁺¹ − 1 = 7ᵏ · 7 − 1 = 7(7ᵏ − 1) + 7 − 1. Mindkét tag osztható 6-tal."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy számtani sorozat harmadik tagja 7, nyolcadik tagja 22. Mennyi az első 10 tagjának összege?",
+   "correct": "145",
+   "wrong": [
+    "140",
+    "150",
+    "155"
+   ],
+   "why": "Az 5d = 22 − 7 = 15, így d = 3 és a₁ = 7 − 6 = 1. Az a₁₀ = 28, S₁₀ = (1 + 28) · 10 / 2 = 145."
   }
  ]
 }

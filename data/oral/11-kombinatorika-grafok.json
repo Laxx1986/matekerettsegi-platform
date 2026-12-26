@@ -762,6 +762,94 @@
     "70"
    ],
    "why": "Az úton 4 lépés jobbra és 3 lépés felfelé van, összesen 7 lépés. A sorrendek száma C(7; 3) = 35."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen rendezhető sorba n elem, ha közöttük k₁, k₂, …, k_r darab egymással megegyező elem van (k₁ + k₂ + … + k_r = n)?",
+   "correct": "n! / (k₁! · k₂! · … · k_r!)",
+   "wrong": [
+    "n! / (k₁ + k₂ + … + k_r)!",
+    "n! · k₁! · k₂! · … · k_r!",
+    "n! / (k₁ · k₂ · … · k_r)"
+   ],
+   "why": "Az n! sorrendben az egyforma elemek felcserélése nem ad új sorrendet. Az i-edik csoportban k_i! felcserélés ugyanazt a sorrendet adja, ezért osztunk k_i!-sal. Például az ANNA szó betűit 4!/(2! · 2!) = 6 féleképpen rendezhetjük."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen ültethetünk le n különböző embert egy kör alakú asztal köré, ha két ülésrend azonos, ha forgatással egymásba vihető?",
+   "correct": "(n − 1)!",
+   "wrong": [
+    "n!",
+    "(n − 1)! / 2",
+    "n! / 2"
+   ],
+   "why": "Az egyik embert rögzítve a többi n − 1 ember (n − 1)! féleképpen ülhet körülötte. Összesen n forgatás vihető egymásba, n!/n = (n − 1)!."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány éle van egy n csúcsú, k komponensből álló erdőnek (körmentes gráfnak)?",
+   "correct": "n − k",
+   "wrong": [
+    "n − k + 1",
+    "n − 1",
+    "n + k"
+   ],
+   "why": "Mindegyik komponens fa, az i-edik komponens n_i csúcsú és n_i − 1 élű. Az élek száma ∑(n_i − 1) = n − k."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy C(n, k) = C(n, n − k)?",
+   "correct": "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+   "wrong": [
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! (k + 1)!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért C(n, k) = 2 · C(n, n − k). Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott k elem kiválasztása, ezért C(n, k) = C(n, k). Képlettel: n! / (k! (n − k)!) = n! / (k! k!)"
+   ],
+   "why": "A képletben a nevezőben a k! és (n − k)! tényezők felcserélhetők. A szimmetria miatt például C(10; 3) = C(10; 7) = 120."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha egy összefüggő gráfban van Euler-kör, akkor minden csúcs foka páros?",
+   "correct": "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépést az utolsó belépés zárja",
+   "wrong": [
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépésnek nincs párja, ezért ott a fokszám páratlan",
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, de egy élt többször is használhatunk. Így a csúcsra illeszkedő élek páros számú párt alkotnak",
+    "Az Euler-kört bejárva minden csúcsba pontosan egyszer lépünk be. Így a csúcsra illeszkedő élek száma 2, tehát minden csúcs foka 2"
+   ],
+   "why": "Az Euler-kör zárt út, ezért a kiindulócsúcs is páros fokú. Ez a feltétel szükséges, az összefüggőséggel együtt elégséges is (Euler tétele)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a fa bármely két csúcsa között pontosan egy út van?",
+   "correct": "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes",
+   "wrong": [
+    "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, a két út közös pontjai között hurokél lenne, de a fában nincs hurokél, ezért az út egyértelmű, és minden csúcs foka 1",
+    "A fa körmentes, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa összefüggő",
+    "A fa összefüggő, ezért két csúcs között van út. Ha csak egy út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes"
+   ],
+   "why": "Két különböző út szétválásától az újbóli találkozásig tartó szakaszok együtt kört alkotnának. Ez ellentmond annak, hogy a fa körmentes."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∑ k · C(n, k) = n · 2ⁿ⁻¹ (k = 0, 1, …, n)?",
+   "correct": "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ⁻¹, mert egy (n − 1) elemű halmaz részhalmazainak száma 2ⁿ⁻¹",
+   "wrong": [
+    "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ, mert egy n elemű halmaz részhalmazainak száma 2ⁿ",
+    "A k · C(n, k) = (n − 1) · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = (n − 1) · ∑ C(n − 1, k − 1) = (n − 1) · 2ⁿ⁻¹",
+    "A k · C(n, k) = n · C(n − 1, k) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k) = n · 2ⁿ⁻¹, mert k = 0 és k = n eseteket nem kell figyelembe venni"
+   ],
+   "why": "k · n! / (k! (n − k)!) = n · (n − 1)! / ((k − 1)! (n − k)!) = n · C(n − 1, k − 1). Az összegzésnél k − 1 végigfut 0-tól (n − 1)-ig."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 5 különböző könyvet 3 gyerek között úgy, hogy mindegyikük kapjon legalább egyet?",
+   "correct": "150",
+   "wrong": [
+    "147",
+    "243",
+    "90"
+   ],
+   "why": "Az összes szétosztás 3⁵ = 243. Ebből levonjuk azokat, amikor valaki kimarad: 3 · 2⁵ = 96, de a két gyerek is kimaradt eseteket (3 db, mindent egy gyerek kap) kétszer vontuk le, ezért vissza kell adni 3-at: 243 − 96 + 3 = 150."
   }
  ]
 }

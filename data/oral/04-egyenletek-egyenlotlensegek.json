@@ -795,6 +795,83 @@
     "Nincs megoldás"
    ],
    "why": "A tört akkor nulla, ha a számláló nulla és a nevező nem: x² − 4 = 0 miatt x = ±2, de x = 2-nél a nevező nulla, ezért csak x = −2 megoldás."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a diszkrimináns az ax² + bx + c = 0 (a ≠ 0, valós együtthatók) egyenlet valós gyökeinek számáról?",
+   "correct": "D > 0 esetén két különböző valós gyök, D = 0 esetén egy (kétszeres) gyök, D < 0 esetén nincs valós gyök",
+   "wrong": [
+    "D > 0 esetén két különböző valós gyök, D = 0 esetén nincs gyök, D < 0 esetén egy gyök",
+    "D ≥ 0 esetén két különböző valós gyök, D < 0 esetén nincs valós gyök",
+    "D > 0 esetén egy valós gyök, D = 0 esetén két gyök, D < 0 esetén nincs valós gyök"
+   ],
+   "why": "A D = b² − 4ac a megoldóképletben a gyökjel alatt áll. Pozitív értéknél a ± előjel két különböző értéket ad, nullánál egyet, negatívnál nincs valós gyök."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor teljesül az ax² + bx + c > 0 egyenlőtlenség minden valós x-re (a, b, c valós, a ≠ 0)?",
+   "correct": "Ha a > 0 és D = b² − 4ac < 0",
+   "wrong": [
+    "Ha a > 0 és D = b² − 4ac > 0",
+    "Ha a < 0 és D = b² − 4ac < 0",
+    "Ha a > 0 és D = b² − 4ac ≤ 0"
+   ],
+   "why": "A parabola akkor van végig az x tengely felett, ha felfelé nyílik (a > 0) és nincs valós zérushelye (D < 0). D = 0 esetén az érintési pontban az érték 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a kétismeretlenes lineáris egyenletrendszer megoldhatóságáról az a₁b₂ − a₂b₁ ≠ 0 feltétel (a₁x + b₁y = c₁, a₂x + b₂y = c₂)?",
+   "correct": "Az egyenletrendszernek pontosan egy megoldása van",
+   "wrong": [
+    "Az egyenletrendszernek nincs megoldása",
+    "Az egyenletrendszernek végtelen sok megoldása van",
+    "Az egyenletrendszernek legalább egy, de legfeljebb két megoldása van"
+   ],
+   "why": "A két egyenes irányvektora ekkor nem párhuzamos, ezért az egyenesek egy pontban metszik egymást. Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva x = (c₁b₂ − c₂b₁) / (a₁b₂ − a₂b₁) adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az x³ − 3x + 1 = 0 egyenletnek nincs egész gyöke, sőt racionális gyöke sem?",
+   "correct": "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0 és −1 + 3 + 1 = 3 ≠ 0, tehát nincs racionális gyök",
+   "wrong": [
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak a 3 osztója lehet, azaz ±1 vagy ±3. Behelyettesítve egyik sem gyök",
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0, ezért −1 sem gyök",
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0 és −1 + 3 + 1 = 3 ≠ 0, tehát nincs valós gyök"
+   ],
+   "why": "Az x³ − 3x + 1 főegyütthatója 1, konstans tagja 1, a lehetséges racionális gyök p/q alakban q | 1 és p | 1. A két jelölt egyike sem gyök. A harmadfokú egyenletnek van valós gyöke, csak irracionális."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy pozitív a, b, c esetén (a + b)(b + c)(c + a) ≥ 8abc?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≥ 8√(a²b²c²) = 8abc",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≥ 8√(abc) · √(abc) = 8abc√(abc)",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Az egyenlőtlenségeket összeadva 2(a + b + c) ≥ 2(√(ab) + √(bc) + √(ca)), ebből a kívánt állítás következik",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≤ 2√(ab), b + c ≤ 2√(bc), c + a ≤ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≤ 8abc"
+   ],
+   "why": "Pozitív számokra az egyenlőtlenségek szorzása megengedett. A szorzat gyöke √(a²b²c²) = abc, az egyenlőség a = b = c esetén áll fenn."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha c ≥ 0, akkor |x| ≤ c pontosan akkor teljesül, ha −c ≤ x ≤ c?",
+   "correct": "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c. Ha x < 0, akkor |x| = −x, és x < 0 ≤ c, így |x| ≤ c ⇔ −x ≤ c ⇔ −c ≤ x ⇔ −c ≤ x ≤ c",
+   "wrong": [
+    "Ha x ≥ 0, akkor |x| = x, így |x| ≤ c ⇔ x ≤ c. Ha x < 0, akkor |x| = −x, így |x| ≤ c ⇔ −x ≤ c ⇔ x ≤ −c, tehát −c ≥ x ≥ c",
+    "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c. Ha x < 0, akkor |x| = x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c",
+    "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c. Ha x < 0, akkor |x| = −x, és |x| ≤ c ⇔ −x ≤ c ⇔ x ≤ −c ⇔ −c ≤ x ≤ c"
+   ],
+   "why": "Az abszolút érték definíciója szerint két esetet kell szétválasztani. Negatív x esetén a −x ≤ c egyenlőtlenség mindkét oldalát −1-gyel szorozva az irány megfordul: x ≥ −c."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² − 5x + 6 ≤ 0 egyenlőtlenség megoldáshalmaza a valós számok halmazán?",
+   "correct": "[2; 3]",
+   "wrong": [
+    "]2; 3[",
+    "]−∞; 2] ∪ [3; ∞[",
+    "[−3; −2]"
+   ],
+   "why": "Az x² − 5x + 6 = (x − 2)(x − 3), a felfelé nyíló parabola a gyökök között nempozitív, a gyököket is beleértve."
   }
  ]
 }

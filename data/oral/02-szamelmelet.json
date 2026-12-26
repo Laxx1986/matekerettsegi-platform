@@ -883,6 +883,83 @@
     "Az osztók d és n − d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d = n/2. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n páros szám"
    ],
    "why": "Ha n nem négyzetszám, minden osztónak külön párja van, így az osztók száma páros. Négyzetszámnál a √n osztónak nincs külön párja, ezért páratlan az osztók száma."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány pozitív osztója van az n = p₁^α₁ · p₂^α₂ · … · p_k^α_k (p_i különböző prímek) számnak?",
+   "correct": "(α₁ + 1)(α₂ + 1) · … · (α_k + 1)",
+   "wrong": [
+    "α₁ · α₂ · … · α_k",
+    "(α₁ + α₂ + … + α_k) + 1",
+    "(α₁ + 1) + (α₂ + 1) + … + (α_k + 1)"
+   ],
+   "why": "Az osztók p_i kitevője 0 és α_i között bármi lehet, ez α_i + 1 lehetőség prímenként, az egyes választások függetlenek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a négyzetszámok 4-gyel való osztási maradékára?",
+   "correct": "Csak 0 vagy 1 lehet",
+   "wrong": [
+    "Csak 0, 1 vagy 2 lehet",
+    "Csak 1 lehet",
+    "Csak 0 vagy 3 lehet"
+   ],
+   "why": "Páros n = 2k esetén n² = 4k² ≡ 0, páratlan n = 2k + 1 esetén n² = 4k² + 4k + 1 ≡ 1 (mod 4)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám pontosan akkor osztható 11-gyel, ha jegyeinek váltakozó előjelű összege osztható 11-gyel?",
+   "correct": "Mivel 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ (−1)ᵏ (mod 11). A szám így a₀ − a₁ + a₂ − … összeggel kongruens modulo 11, tehát a két szám 11-es maradéka megegyezik",
+   "wrong": [
+    "Mivel 10 ≡ 1 (mod 11), ezért 10ᵏ ≡ 1 (mod 11). A szám így a₀ + a₁ + a₂ + … összeggel kongruens modulo 11",
+    "Mivel 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ −1 (mod 11) minden k-ra. A szám így −(a₀ + a₁ + a₂ + …) összeggel kongruens modulo 11",
+    "Mivel 100 ≡ −1 (mod 11), ezért 10ᵏ ≡ (−1)ᵏ (mod 11). A szám így a₀ − a₁ + a₂ − … összeggel kongruens modulo 11"
+   ],
+   "why": "A 10 hatványai 11-gyel osztva felváltva 1 és −1 maradékot adnak, innen a váltakozó összeg szabály."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két páratlan szám négyzetének összege nem lehet négyzetszám?",
+   "correct": "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg nem négyzetszám",
+   "wrong": [
+    "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva 0, 1 vagy 2 maradékot adhat, ezért az összeg négyzetszám is lehet",
+    "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 1 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg négyzetszám",
+    "Páratlan szám négyzete 4-gyel osztva 3 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg nem négyzetszám"
+   ],
+   "why": "Például 3² + 5² = 34 ≡ 2 (mod 4), és a 34 nem négyzetszám. Az általános eset ugyanígy adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha d = lnko(a; b), akkor van olyan x, y egész, amelyre ax + by = d?",
+   "correct": "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ ≤ d, ugyanakkor d | d′, tehát d′ = d",
+   "wrong": [
+    "Legyen d′ az ax + by alakú pozitív számok legnagyobbika. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ = d",
+    "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol 0 ≤ r < d′. Mivel r nem lehet ax + by alakú, r > 0 is lehet, ezért d′ | a nem következik, így d′ = d csak speciális esetben igaz",
+    "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ ≥ d, ugyanakkor d′ | d, tehát d′ = d"
+   ],
+   "why": "d′ közös osztója a-nak és b-nek, így d′ ≤ d. Másrészt d osztja ax + by minden értékét, így d | d′ is, ezért d′ = d."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az lnko(84; 126) és az lkkt(84; 126)?",
+   "correct": "lnko = 42, lkkt = 252",
+   "wrong": [
+    "lnko = 21, lkkt = 504",
+    "lnko = 42, lkkt = 504",
+    "lnko = 21, lkkt = 252"
+   ],
+   "why": "84 = 2² · 3 · 7, 126 = 2 · 3² · 7, így lnko = 2 · 3 · 7 = 42, lkkt = 2² · 3² · 7 = 252. Ellenőrzés: 42 · 252 = 84 · 126."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi maradékot ad a 2¹⁰⁰ hetes osztásnál?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "4",
+    "3"
+   ],
+   "why": "A 2 hatványai 7-tel osztva 2, 4, 1 maradékot adnak, 3-as periódussal. 100 = 3 · 33 + 1, ezért 2¹⁰⁰ ≡ 2¹ = 2 (mod 7)."
   }
  ]
 }

@@ -817,6 +817,83 @@
     "c = 2"
    ],
    "why": "Az x² + 1 = 2x + c egyenlet, azaz x² − 2x + 1 − c = 0 diszkriminánsa 4 − 4(1 − c) = 4c. Érintésnél ez 0, tehát c = 0, az érintési pont (1; 2)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik egyenlőtlenség igaz bármely két vektor skaláris szorzatára?",
+   "correct": "|a · b| ≤ |a| · |b|, egyenlőség pontosan akkor áll, ha a és b párhuzamosak",
+   "wrong": [
+    "|a · b| ≥ |a| · |b|, egyenlőség pontosan akkor áll, ha a és b párhuzamosak",
+    "|a · b| ≤ |a| · |b|, egyenlőség pontosan akkor áll, ha a és b merőlegesek",
+    "|a · b| ≤ |a| + |b|, egyenlőség pontosan akkor áll, ha a és b azonos irányúak"
+   ],
+   "why": "Mivel a · b = |a| · |b| · cos φ, az abszolút értéke |a| · |b| · |cos φ| ≤ |a| · |b|. A |cos φ| = 1 akkor teljesül, ha φ = 0° vagy 180°, azaz a vektorok párhuzamosak."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor párhuzamos az a(a₁; a₂) és a b(b₁; b₂) nem nulla vektor?",
+   "correct": "Ha a₁b₂ − a₂b₁ = 0",
+   "wrong": [
+    "Ha a₁b₁ + a₂b₂ = 0",
+    "Ha a₁b₂ + a₂b₁ = 0",
+    "Ha a₁b₁ − a₂b₂ = 0"
+   ],
+   "why": "A párhuzamos vektorok egymás skalárszorosai: b = λa, így b₁ = λa₁ és b₂ = λa₂, amiből a₁b₂ − a₂b₁ = 0. Az a₁b₁ + a₂b₂ = 0 a merőlegesség feltétele."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Pitagorasz-tétel vektoros alakja két vektorra?",
+   "correct": "Ha a ⊥ b, akkor |a + b|² = |a|² + |b|²",
+   "wrong": [
+    "Ha a ⊥ b, akkor |a + b| = |a| + |b|",
+    "Ha a ∥ b, akkor |a + b|² = |a|² + |b|²",
+    "Ha a ⊥ b, akkor |a + b|² = |a|² − |b|²"
+   ],
+   "why": "A skaláris szorzat tulajdonságai szerint |a + b|² = |a|² + 2 a · b + |b|². Merőleges vektoroknál a · b = 0, így a középső tag elmarad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható vektorokkal Thalész tétele?",
+   "correct": "Legyen a kör középpontja O, OA = u, OB = −u, OC = v, ahol |u| = |v|. Ekkor CA · CB = (u − v) · (−u − v) = −(u − v) · (u + v) = −(|u|² − |v|²) = 0, tehát CA ⊥ CB",
+   "wrong": [
+    "Legyen a kör középpontja O, OA = u, OB = −u, OC = v, ahol |u| = |v|. Ekkor CA · CB = (u − v) · (−u − v) = −(u − v) · (u − v) = −|u − v|², ami nem 0",
+    "Legyen a kör középpontja O, OA = u, OB = −u, OC = v, ahol |u| = |v|. Ekkor CA · CB = (u − v) · (−u − v) = −(|u|² + |v|²) = −2|u|², tehát CA ⊥ CB",
+    "Legyen a kör középpontja O, OA = u, OB = −u, OC = v, ahol |u| = |v|. Ekkor CA · CB = (u + v) · (−u + v) = |v|² − |u|² = 0, tehát AC ⊥ CB, de ez csak A és B felcserélésével igaz"
+   ],
+   "why": "A CA = u − v és CB = −u − v vektorok skaláris szorzata |v|² − |u|² = 0, mert mindkét vektor a kör sugara. A skaláris szorzat nulla, így a szög derékszög."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ax + by + c = 0 egyenes egyik normálvektora n(a; b)?",
+   "correct": "Legyen P₁(x₁; y₁) és P₂(x₂; y₂) az egyenes két pontja. Ekkor ax₁ + by₁ + c = 0 és ax₂ + by₂ + c = 0, kivonva a(x₁ − x₂) + b(y₁ − y₂) = 0, azaz n · P₂P₁ = 0. Az irányvektor merőleges n-re",
+   "wrong": [
+    "Legyen P₁(x₁; y₁) és P₂(x₂; y₂) az egyenes két pontja. Ekkor ax₁ + by₁ + c = 0 és ax₂ + by₂ + c = 0, összeadva a(x₁ + x₂) + b(y₁ + y₂) + 2c = 0, azaz n · P₂P₁ = 0. Az irányvektor merőleges n-re",
+    "Legyen P₁(x₁; y₁) és P₂(x₂; y₂) az egyenes két pontja. Ekkor ax₁ + by₁ + c = 0 és ax₂ + by₂ + c = 0, kivonva a(x₁ − x₂) + b(y₁ − y₂) = 0, azaz n(a; b) párhuzamos P₂P₁-gyel",
+    "Legyen P₁(x₁; y₁) és P₂(x₂; y₂) az egyenes két pontja. Ekkor ax₁ + by₁ + c = 0 és ax₂ + by₂ + c = 0, kivonva a(x₁ − x₂) + b(y₂ − y₁) = 0, azaz n(b; a) merőleges P₂P₁-re"
+   ],
+   "why": "Az egyenes bármely irányvektora az egyenes két pontjának különbsége. A kivonás kiejti a c-t, a skaláris szorzat nulla, így n merőleges az egyenesre."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ABC háromszög területe T = ½ · |(x₂ − x₁)(y₃ − y₁) − (x₃ − x₁)(y₂ − y₁)|?",
+   "correct": "Legyen u = AB, v = AC. T = ½ |u| |v| sin α, és (|u| |v| sin α)² = |u|² |v|² − (u · v)² = (u₁v₂ − u₂v₁)², így T = ½ |u₁v₂ − u₂v₁|",
+   "wrong": [
+    "Legyen u = AB, v = AC. T = ½ |u| |v| cos α, és (|u| |v| cos α)² = |u|² |v|² − (u · v)² = (u₁v₂ − u₂v₁)², így T = ½ |u₁v₂ − u₂v₁|",
+    "Legyen u = AB, v = AC. T = ½ |u| |v| sin α, és (|u| |v| sin α)² = |u|² |v|² + (u · v)² = (u₁v₂ + u₂v₁)², így T = ½ |u₁v₂ + u₂v₁|",
+    "Legyen u = AB, v = AC. T = |u| |v| sin α, és (|u| |v| sin α)² = |u|² |v|² − (u · v)² = (u₁v₂ − u₂v₁)², így T = |u₁v₂ − u₂v₁|"
+   ],
+   "why": "A sin² α = 1 − cos² α és a skaláris szorzat definíciója adja az első egyenlőséget. Az (u₁² + u₂²)(v₁² + v₂²) − (u₁v₁ + u₂v₂)² kifejtés után (u₁v₂ − u₂v₁)²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az A(1; 2) és B(5; 4) pontokat összekötő szakasz felezőmerőlegesének egyenlete?",
+   "correct": "2x + y = 9",
+   "wrong": [
+    "x + 2y = 9",
+    "2x + y = 7",
+    "2x − y = 3"
+   ],
+   "why": "A felezőpont F(3; 3), az AB = (4; 2) vektor a felezőmerőleges normálvektora (a (2; 1) ennek konstansszorosa), így 2(x − 3) + 1(y − 3) = 0, azaz 2x + y = 9."
   }
  ]
 }

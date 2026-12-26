@@ -773,6 +773,83 @@
     "Az A → B igazságából mindig következik a B → A igazsága"
    ],
    "why": "A megfordított állítás általában nem következik az eredetiből (például: ha egy szám osztható 6-tal, akkor osztható 3-mal, de fordítva nem). Az eredeti állítás a kontrapozíciójával ekvivalens."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a logikai szita (befogás-kizárás) három véges halmazra?",
+   "correct": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|",
+   "wrong": [
+    "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| − |A ∩ B ∩ C|",
+    "|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B ∩ C|",
+    "|A ∪ B ∪ C| = |A| + |B| + |C| + |A ∩ B| + |A ∩ C| + |B ∩ C| − |A ∩ B ∩ C|"
+   ],
+   "why": "A háromszor számolt elemeket a páros metszetek levonása háromszor kivonja, ezért a hármas metszetet vissza kell adni."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik formula tautológia (szillogizmus, az implikáció láncolása)?",
+   "correct": "((A → B) ∧ (B → C)) → (A → C)",
+   "wrong": [
+    "((A → B) ∧ (B → C)) → (C → A)",
+    "((A → B) ∧ (A → C)) → (B → C)",
+    "((A → B) ∨ (B → C)) → (A → C)"
+   ],
+   "why": "Ha A-ból B, B-ből C következik, akkor A-ból C is. A többi formula hamis például A = 0, B = 1, C = 0 értéknél."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány eleme van két véges halmaz Descartes-szorzatának?",
+   "correct": "|A × B| = |A| · |B|",
+   "wrong": [
+    "|A × B| = |A| + |B|",
+    "|A × B| = |A|^|B|",
+    "|A × B| = |A| · |B| − |A ∩ B|"
+   ],
+   "why": "A rendezett párok első tagját |A|, a másodikat |B| féleképpen választhatjuk, a szorzási szabály szerint."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy A ⊆ B pontosan akkor teljesül, ha A ∪ B = B?",
+   "correct": "Ha A ⊆ B, akkor A ∪ B minden eleme A-ban vagy B-ben van, mindkét esetben B-ben, tehát A ∪ B ⊆ B, a B ⊆ A ∪ B pedig mindig igaz. Ha A ∪ B = B, akkor minden x ∈ A eleme A ∪ B-nek, azaz B-nek",
+   "wrong": [
+    "Ha A ⊆ B, akkor A ∪ B minden eleme A-ban vagy B-ben van, mindkét esetben B-ben, tehát A ∪ B ⊆ B. A fordított irány nem bizonyítható, mert A ∪ B = B esetén A nem feltétlenül része B-nek",
+    "Ha A ⊆ B, akkor A ∪ B minden eleme A-ban van, tehát A ∪ B ⊆ A, a B ⊆ A ∪ B pedig mindig igaz. Ha A ∪ B = B, akkor minden x ∈ B eleme A-nak",
+    "Ha A ⊆ B, akkor A ∪ B minden eleme A-ban vagy B-ben van, mindkét esetben B-ben, tehát A ∪ B ⊆ B. Ha A ∪ B = B, akkor minden x ∈ B eleme A-nak"
+   ],
+   "why": "Mindkét irányt külön kell igazolni. A B ⊆ A ∪ B tartalmazás minden A, B-re igaz, a másik irány adja a feltételt."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha A ⊆ B, akkor B′ ⊆ A′ (komplementer az U alaphalmazban)?",
+   "correct": "Legyen x ∈ B′, azaz x ∉ B. Ha x ∈ A lenne, akkor A ⊆ B miatt x ∈ B lenne, ami ellentmondás. Így x ∉ A, vagyis x ∈ A′",
+   "wrong": [
+    "Legyen x ∈ B′, azaz x ∉ B. Ha x ∈ A lenne, akkor A ⊆ B miatt x ∈ B lenne. Ez nem ellentmondás, ezért x ∈ A′ nem következik",
+    "Legyen x ∈ A′, azaz x ∉ A. Ha x ∈ B lenne, akkor A ⊆ B miatt x ∈ A lenne, ami ellentmondás. Így x ∉ B, vagyis x ∈ B′",
+    "Legyen x ∈ B′, azaz x ∉ B. Mivel A ⊆ B, ebből x ∈ A következik, tehát x ∈ A′"
+   ],
+   "why": "Indirekt módon igazolható: ha egy elem B-n kívül van, nem lehet A-ban, mert A minden eleme B-ben van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a skatulyaelvvel, hogy 13 ember között van kettő, akinek ugyanabban a hónapban van a születésnapja?",
+   "correct": "A 12 hónap a skatulya, a 13 ember a tárgy. Mivel 13 > 12, valamelyik hónapba legalább két ember kerül",
+   "wrong": [
+    "A 13 hónap a skatulya, a 12 ember a tárgy. Mivel 13 > 12, valamelyik hónapba legalább két ember kerül",
+    "A 12 hónap a skatulya, a 13 ember a tárgy. Mivel 13 > 12, minden hónapba legalább egy ember kerül",
+    "A 12 hónap a skatulya, a 13 ember a tárgy. Mivel 13 páratlan, valamelyik hónapba legalább két ember kerül"
+   ],
+   "why": "Ha minden hónapba legfeljebb egy ember esne, legfeljebb 12 embert tudnánk elhelyezni, de 13-an vannak."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 30 fős osztályban 18-an járnak matematika-, 15-en fizikaszakkörre, 6-an mindkettőre. Hányan nem járnak egyikre sem?",
+   "correct": "3",
+   "wrong": [
+    "27",
+    "9",
+    "6"
+   ],
+   "why": "A legalább az egyikre járók száma 18 + 15 − 6 = 27, így 30 − 27 = 3 tanuló nem jár egyikre sem."
   }
  ]
 }

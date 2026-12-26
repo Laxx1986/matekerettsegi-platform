@@ -850,6 +850,83 @@
     "½ · [(a − b)² + (b − c)² + (c − a)²] ≥ 0, kifejtve a² + b² + c² + ab + bc + ca ≥ 0"
    ],
    "why": "A három különbség négyzetének összege 2(a² + b² + c²) − 2(ab + bc + ca), és nemnegatív. Egyenlőség pontosan a = b = c esetén áll."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik az f(x) = log_a x függvény, ha 0 < a < 1?",
+   "correct": "Szigorúan monoton csökkenő a ]0; ∞[ intervallumon",
+   "wrong": [
+    "Szigorúan monoton növekvő a ]0; ∞[ intervallumon",
+    "Szigorúan monoton csökkenő a ℝ-en",
+    "Szigorúan monoton csökkenő a ]−∞; 0[ intervallumon"
+   ],
+   "why": "A log_a x az aˣ inverze. Az aˣ függvény 0 < a < 1 esetén szigorúan csökkenő, ezért az inverze is az, és értelmezési tartománya a pozitív számok halmaza."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő a^(log_a b), ha a > 0, a ≠ 1 és b > 0?",
+   "correct": "b",
+   "wrong": [
+    "a",
+    "log_a b",
+    "a · b"
+   ],
+   "why": "A log_a b definíció szerint az a kitevője, amelyre a-t emelve b-t kapjuk, így a^(log_a b) = b."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő √(x²) minden valós x esetén?",
+   "correct": "|x|",
+   "wrong": [
+    "x",
+    "−x",
+    "x²"
+   ],
+   "why": "A négyzetgyök nemnegatív értéket ad. Negatív x-re például √((−3)²) = 3 = |−3|, nem pedig −3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy log_a (x / y) = log_a x − log_a y (x, y > 0)?",
+   "correct": "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ⁻ᵛ, ezért log_a (x / y) = u − v",
+   "wrong": [
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ/ᵛ, ezért log_a (x / y) = u / v",
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ − aᵛ, ezért log_a (x / y) = u − v",
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ⁻ᵛ, ezért log_a (x / y) = a^(u − v)"
+   ],
+   "why": "Az azonos alapú hatványok hányadosánál a kitevők kivonódnak. A hatvány kitevője pedig éppen az x / y logaritmusa."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két pozitív szám harmonikus közepe nem nagyobb a mértani közepüknél, azaz 2ab / (a + b) ≤ √(ab)?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≤ 2ab / (2√(ab)) = √(ab)",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≥ 2ab / (2√(ab)) = √(ab)",
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≤ 2√(ab), ezért 2ab / (a + b) ≥ 2ab / (2√(ab)) = √(ab)",
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≤ 2ab / (2√(ab)) = ab"
+   ],
+   "why": "Nagyobb nevezőnél kisebb a tört. Az egyenlőség pontosan a = b esetén áll fenn."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval a Bernoulli-egyenlőtlenség: (1 + h)ⁿ ≥ 1 + nh, ha h ≥ −1 és n pozitív egész?",
+   "correct": "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh² ≥ 1 + (k + 1)h",
+   "wrong": [
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h − kh² ≥ 1 + (k + 1)h",
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh² ≥ 1 + (k + 1)h, az 1 + h ≥ 0 feltétel felhasználása nélkül",
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh², ami nem kisebb 1 + (k + 1)h-nál, mert h ≥ 0"
+   ],
+   "why": "Az egyenlőtlenséget csak nemnegatív számmal szabad szorozni, ezért kell az 1 + h ≥ 0 feltétel. A kh² tag nemnegatív, elhagyásával az érték nem nő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a log₃ 5 · log₅ 81 értéke?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "16"
+   ],
+   "why": "Az áttérési képlettel log₅ 81 = log₃ 81 / log₃ 5 = 4 / log₃ 5, így a szorzat 4."
   }
  ]
 }

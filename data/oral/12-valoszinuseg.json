@@ -795,6 +795,83 @@
     "2/5"
    ],
    "why": "Az első húzás kék (3/5), utána a 4 golyóból 2 piros: 2/4. A szorzási szabállyal 3/5 · 2/4 = 3/10."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít két független valószínűségi változó összegének szórásnégyzetéről a tétel?",
+   "correct": "D²(X + Y) = D²(X) + D²(Y)",
+   "wrong": [
+    "D²(X + Y) = D²(X) · D²(Y)",
+    "D(X + Y) = D(X) + D(Y)",
+    "D²(X + Y) = D²(X) + D²(Y) + 2 · E(X) · E(Y)"
+   ],
+   "why": "Független X és Y esetén a kovariancia 0. A szórások nem additívak, a szórásnégyzetek igen: például két független kockadobás összegére D² = 35/12 + 35/12."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő P(A \\ B) (az A esemény bekövetkezik, B nem)?",
+   "correct": "P(A) − P(A ∩ B)",
+   "wrong": [
+    "P(A) − P(B)",
+    "P(A) + P(B) − P(A ∩ B)",
+    "P(A) · (1 − P(B)), minden esetben"
+   ],
+   "why": "Az A esemény két, kizáró részre bontható: A = (A \\ B) ∪ (A ∩ B). A valószínűségek additivitásából P(A \\ B) = P(A) − P(A ∩ B). A P(A)(1 − P(B)) alak csak független A, B esetén igaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a p sikerességi valószínűségű geometriai eloszlás várható értéke (a valószínűségi változó az első sikeres kísérlet sorszáma)?",
+   "correct": "1 / p",
+   "wrong": [
+    "p",
+    "1 / (1 − p)",
+    "(1 − p) / p"
+   ],
+   "why": "P(X = k) = (1 − p)ᵏ⁻¹ · p. Szemléletesen: ha p = 1/6, akkor átlagosan 6 dobás kell az első hatosig. A várható érték 1/p = 6."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha A ⊆ B, akkor P(A) ≤ P(B)?",
+   "correct": "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) + P(B \\ A) ≥ P(A), mert P(B \\ A) ≥ 0",
+   "wrong": [
+    "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) + P(B \\ A) ≤ P(A), mert P(B \\ A) ≥ 0",
+    "B felbontható két kizáró eseményre: B = A ∪ (B ∩ A). Az additivitás miatt P(B) = P(A) + P(B ∩ A) = 2P(A) ≥ P(A)",
+    "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) · P(B \\ A) ≥ P(A), mert P(B \\ A) ≥ 0"
+   ],
+   "why": "A valószínűség nemnegatív, ezért a felbontásból P(B) legalább P(A). Az A és a B \\ A diszjunkt, ezért az additivitás használható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy D²(X) = E(X²) − (E(X))²?",
+   "correct": "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ² + μ² = E(X²) − μ²",
+   "wrong": [
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ² + μ² = E(X²) + μ²",
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X²) − E(μ²) = E(X²) − μ²",
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ + μ² = E(X²) − 2μ² + μ²"
+   ],
+   "why": "A várható érték linearitását használjuk, és azt, hogy E(μ²) = μ², mert μ² konstans. A képlet a statisztikai σ² = (x²-ek átlaga) − (átlag)² megfelelője."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely A, B eseményre P(A ∩ B) ≥ P(A) + P(B) − 1?",
+   "correct": "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≥ P(A) + P(B) − 1",
+   "wrong": [
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≥ 0, ezért P(A ∩ B) ≤ P(A) + P(B)",
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) + P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≤ P(A) + P(B) + 1",
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≤ P(A) + P(B) − 1"
+   ],
+   "why": "Például P(A) = 0,7 és P(B) = 0,6 esetén a metszet valószínűsége legalább 0,3. A határ éles, ha A ∪ B a biztos esemény."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy lövő minden lövésnél 0,8 valószínűséggel talál. Háromszor lő, a lövések függetlenek. Mi a valószínűsége, hogy legalább kétszer talál?",
+   "correct": "0,896",
+   "wrong": [
+    "0,384",
+    "0,512",
+    "0,992"
+   ],
+   "why": "Pontosan két találat valószínűsége 3 · 0,8² · 0,2 = 0,384, három találaté 0,8³ = 0,512. A kettő összege 0,896."
   }
  ]
 }

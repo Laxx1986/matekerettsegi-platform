@@ -773,6 +773,83 @@
     "10√5"
    ],
    "why": "Az átlag 25, az eltérések négyzetei 225, 25, 25, 225, a szórásnégyzet 500 / 4 = 125, a szórás √125 = 5√5 ≈ 11,18."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az átlag és a medián érzékenységéről a kiugró értékekre?",
+   "correct": "Az átlag érzékeny a kiugró értékre, a medián lényegében nem",
+   "wrong": [
+    "A medián érzékeny a kiugró értékre, az átlag nem",
+    "Mindkettő egyformán érzékeny a kiugró értékre",
+    "Mindkettő teljesen érzéketlen a kiugró értékre"
+   ],
+   "why": "Az 1, 2, 3, 4, 100 adatsor átlaga 22, mediánja 3. A nagy érték az átlagot sokkal jobban eltolja, mint a mediánt."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik ponton halad át mindig az y = ax + b legkisebb négyzetek módszerével illesztett regressziós egyenes?",
+   "correct": "Az (x̄; ȳ) ponton, azaz az átlagok pontján",
+   "wrong": [
+    "Az (0; 0) ponton",
+    "Az (x̄; 0) ponton",
+    "Az (m_x; m_y) ponton, ahol m_x és m_y a mediánok"
+   ],
+   "why": "A legkisebb négyzetek módszere szerint a b = ȳ − a · x̄, ezért ȳ = a · x̄ + b. A mediánok pontja csak speciális esetben van az egyenesen."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan változik a medián, ha minden adatot a-val (a > 0) szorzunk és b-t hozzáadunk?",
+   "correct": "A medián a · m + b lesz",
+   "wrong": [
+    "A medián a · m lesz",
+    "A medián m + b lesz",
+    "A medián változatlan marad"
+   ],
+   "why": "Az x → ax + b leképezés (a > 0) monoton növekvő, ezért nem változtatja meg az adatok sorrendjét, és a középső adat képe a középső adat marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a szórás legalább akkora, mint az átlagos abszolút eltérés?",
+   "correct": "A (∑|xᵢ − x̄|/n)² ≤ ∑(xᵢ − x̄)²/n állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik a |xᵢ − x̄| számokra. Gyököt vonva az átlagos abszolút eltérés ≤ σ",
+   "wrong": [
+    "A (∑|xᵢ − x̄|/n)² ≥ ∑(xᵢ − x̄)²/n állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik a |xᵢ − x̄| számokra. Gyököt vonva az átlagos abszolút eltérés ≥ σ",
+    "A (∑|xᵢ − x̄|/n)² ≤ ∑(xᵢ − x̄)²/n állítás a számtani és mértani közép közötti egyenlőtlenségből következik az xᵢ számokra. Gyököt vonva az átlagos abszolút eltérés ≤ σ",
+    "A (∑|xᵢ − x̄|)² ≤ ∑(xᵢ − x̄)² állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik. Gyököt vonva az abszolút eltérések összege ≤ σ"
+   ],
+   "why": "A négyzetes közép legalább akkora, mint a számtani közép. Egyenlőség akkor áll, ha minden |xᵢ − x̄| egyenlő. Például a 0 és 10 adatnál mindkettő 5."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely c számra ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + n · (x̄ − c)²?",
+   "correct": "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + 2(x̄ − c) ∑(xᵢ − x̄) + n(x̄ − c)². A középső tag 0, mert ∑(xᵢ − x̄) = 0",
+   "wrong": [
+    "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + 2(x̄ − c) ∑(xᵢ − x̄) + n(x̄ − c)². A középső tag n-nel egyenlő, mert ∑(xᵢ − x̄) = n",
+    "xᵢ − c = (xᵢ − x̄) − (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² − 2(x̄ − c) ∑(xᵢ − x̄) − n(x̄ − c)². A középső tag 0, mert ∑(xᵢ − x̄) = 0",
+    "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + (x̄ − c)². A többi tag kiesik, mert ∑(xᵢ − x̄) = 0"
+   ],
+   "why": "Az azonosságból látszik, hogy az ∑(xᵢ − c)² értéke c = x̄ esetén a legkisebb. A különbség n · (x̄ − c)²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n adat átlaga x̄, akkor egy új x adat hozzávételével az átlag x̄ + (x − x̄)/(n + 1) lesz?",
+   "correct": "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x − x̄) / (n + 1)",
+   "wrong": [
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x − x̄) / n",
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / n = x̄ + x / n",
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x + x̄) / (n + 1)"
+   ],
+   "why": "Az új adat átlag fölötti többlete (x − x̄) az új elemszámon oszlik el. Például 4 adat átlaga 10, az ötödik adat 20: az új átlag 10 + 10/5 = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Öt adat átlaga 8, szórása 2. Hozzáveszünk egy hatodik adatot, amely 8. Mennyi lesz az új szórás?",
+   "correct": "√(10/3)",
+   "wrong": [
+    "2",
+    "√(20/7)",
+    "√(12/5)"
+   ],
+   "why": "Az eredeti négyzetes eltérések összege 5 · 2² = 20. Az új adat 8, így az átlag marad 8, és az eltérésnégyzetek összege is 20. Az új szórásnégyzet 20/6 = 10/3."
   }
  ]
 }

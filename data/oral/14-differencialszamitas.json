@@ -850,6 +850,83 @@
     "x = 1 helyen, értéke 0"
    ],
    "why": "f′(x) = ln x + 1 = 0, ebből x = 1/e. A deriváltja itt negatívból pozitívba vált, ezért minimum, f(1/e) = (1/e) · (−1) = −1/e."
+  },
+  {
+   "kind": "tetel",
+   "q": "Deriválható-e az f(x) = |x| függvény a 0 pontban?",
+   "correct": "Nem, mert a bal oldali derivált −1, a jobb oldali derivált 1",
+   "wrong": [
+    "Igen, f′(0) = 0",
+    "Igen, f′(0) = 1",
+    "Nem, mert a függvény nem folytonos a 0-ban"
+   ],
+   "why": "A (|h| − 0)/h hányados h > 0 esetén 1, h < 0 esetén −1, így nincs határértéke. A függvény folytonos, tehát a folytonosságból nem következik a deriválhatóság."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk f′-ről, ha az f függvény deriválható és monoton növekvő egy intervallumon?",
+   "correct": "f′(x) ≥ 0 az intervallum minden pontjában",
+   "wrong": [
+    "f′(x) > 0 az intervallum minden pontjában",
+    "f′(x) ≤ 0 az intervallum minden pontjában",
+    "f′(x) = 0 az intervallum legalább egy pontjában"
+   ],
+   "why": "A különbségi hányados monoton növekvő függvénynél nemnegatív, így a határértéke is. Szigorú monotonitásnál a derivált lehet 0 egyes pontokban: az x³ szigorúan növekvő, de f′(0) = 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-tétellel, hogy ha f′(x) = 0 egy intervallum minden pontjában, akkor f konstans az intervallumon?",
+   "correct": "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₁) = f(x₂)",
+   "wrong": [
+    "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₁) = 0",
+    "Legyen x₁ < x₂ az intervallum két pontja. A Rolle-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f′(ξ) = 0, tehát f(x₁) = f(x₂)",
+    "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₂) = f(x₁) csak ξ környezetében"
+   ],
+   "why": "Az x₁, x₂ tetszőleges, ezért f minden két pontban ugyanazt az értéket veszi fel. A tétel feltétele, hogy az intervallum összefüggő: két különálló intervallumon más-más konstans is lehet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (√x)′ = 1 / (2√x), ha x > 0?",
+   "correct": "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) + √x)) = 1 / (√(x + h) + √x), és ez h → 0 esetén 1 / (2√x)-hez tart",
+   "wrong": [
+    "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) + √x)) = 1 / (√(x + h) + √x), és ez h → 0 esetén 1 / √x-hez tart",
+    "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) − √x)) = 1 / (√(x + h) − √x), és ez h → 0 esetén nem létezik",
+    "(√(x + h) − √x)/h = (√h) / h = 1 / √h, és ez h → 0 esetén 1 / (2√x)-hez tart"
+   ],
+   "why": "A gyökös különbséget a konjugálttal bővítve a számláló x + h − x = h lesz, így h-val egyszerűsíthetünk. Az x > 0 feltétel kell, hogy a nevező határértéke ne legyen 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az összetett függvény deriválási szabályával, hogy (cos x)′ = −sin x, ha a (sin x)′ = cos x ismert?",
+   "correct": "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) · (−1) = −sin x",
+   "wrong": [
+    "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) · (−1) = −cos x",
+    "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) = sin x",
+    "cos x = sin(π/2 + x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 + x) · (−1) = sin x"
+   ],
+   "why": "A belső függvény π/2 − x, deriváltja −1. A külső függvény szinusz, deriváltja koszinusz, és cos(π/2 − x) = sin x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a hányados deriválási szabályából, hogy (tg x)′ = 1 / cos² x?",
+   "correct": "(sin x / cos x)′ = (cos x · cos x − sin x · (−sin x)) / cos² x = (cos² x + sin² x) / cos² x = 1 / cos² x",
+   "wrong": [
+    "(sin x / cos x)′ = (cos x · cos x + sin x · (−sin x)) / cos² x = (cos² x − sin² x) / cos² x = cos 2x / cos² x",
+    "(sin x / cos x)′ = (cos x · cos x − sin x · (−sin x)) / cos x = (cos² x + sin² x) / cos x = 1 / cos x",
+    "(sin x / cos x)′ = (cos x · (−sin x) − sin x · cos x) / cos² x = −2 sin x cos x / cos² x = −2 tg x"
+   ],
+   "why": "A hányados szabálya szerint (u/v)′ = (u′v − uv′)/v². Itt u = sin x, v = cos x, és a trigonometrikus Pitagorasz-tétel adja a számlálót."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik az f(x) = x³ − 3x² + 2 függvény lokális szélsőértékei?",
+   "correct": "Lokális maximum x = 0-nál (f(0) = 2), lokális minimum x = 2-nél (f(2) = −2)",
+   "wrong": [
+    "Lokális minimum x = 0-nál (f(0) = 2), lokális maximum x = 2-nél (f(2) = −2)",
+    "Lokális maximum x = 0-nál (f(0) = 2), lokális minimum x = 2-nél (f(2) = 2)",
+    "Lokális maximum x = 1-nél (f(1) = 0), lokális minimum x = 2-nél (f(2) = −2)"
+   ],
+   "why": "Az f′(x) = 3x² − 6x = 3x(x − 2). Az f′ pozitív x < 0 és x > 2 esetén, negatív 0 < x < 2 esetén, így 0-ban maximum, 2-ben minimum van."
   }
  ]
 }

@@ -751,6 +751,94 @@
     "Egy csúcsban legalább 2 lap találkozik, és a lapszögek összege kisebb 360°-nál. Szabályos háromszögből 3, 4 vagy 5, négyzetből és szabályos ötszögből 3 lap illeszthető egy csúcsba, hatszögből már nem"
    ],
    "why": "A háromszögből 3, 4, 5 lap (tetraéder, oktaéder, ikozaéder), a négyzetből 3 lap (kocka), az ötszögből 3 lap (dodekaéder) adódik. Hatszögből 3 · 120° = 360° már síkot adna, nem csúcsot."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a térbeli párhuzamosság tranzitivitásáról a tétel?",
+   "correct": "Ha két egyenes ugyanazzal a harmadik egyenessel párhuzamos, akkor egymással is párhuzamosak",
+   "wrong": [
+    "Ha két egyenes ugyanazzal a harmadik egyenessel párhuzamos, akkor egymással kitérők vagy párhuzamosak",
+    "Ha két egyenes ugyanarra a harmadik egyenesre merőleges, akkor egymással párhuzamosak",
+    "Ha két sík ugyanazzal a harmadik síkkal metsző, akkor egymással párhuzamosak"
+   ],
+   "why": "A tétel a síkban is igaz, a térben bizonyítása külön gondolatmenetet kíván. A merőlegességnél ez nem igaz: a kocka egy csúcsából induló három él páronként merőleges."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány síkot fektethetünk három olyan pontra, amelyek nincsenek egy egyenesen?",
+   "correct": "Pontosan egyet",
+   "wrong": [
+    "Végtelen sokat",
+    "Legfeljebb kettőt",
+    "Egyet sem feltétlenül"
+   ],
+   "why": "Három nem egy egyenesbe eső pont egyértelműen meghatároz egy síkot. Ha a három pont egy egyenesen van, akkor az egyenesre végtelen sok sík illeszkedik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk egy konvex poliéder éleinek (E) és lapjainak (F) számáról?",
+   "correct": "2E ≥ 3F",
+   "wrong": [
+    "2E ≤ 3F",
+    "E ≥ 3F",
+    "2E = 3F minden esetben"
+   ],
+   "why": "Minden lapnak legalább 3 éle van, és minden él pontosan két laphoz tartozik. Az élek lapok szerinti összeszámolása 2E-t ad, ez legalább 3F. Egyenlőség akkor áll, ha minden lap háromszög."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a élű szabályos tetraéder lapjainak az alaplappal bezárt hajlásszögére cos φ = 1/3?",
+   "correct": "A csúcs vetülete az alaplap középpontja, ez az alapélektől az alaplap magasságának harmadára van: a√3/6. Az oldallap magassága a√3/2, így cos φ = (a√3/6) / (a√3/2) = 1/3",
+   "wrong": [
+    "A csúcs vetülete az alaplap középpontja, ez az alapélektől az alaplap magasságának harmadára van: a√3/6. Az oldallap magassága a√3/2, így cos φ = (a√3/2) / (a√3/6) = 3",
+    "A csúcs vetülete az alaplap középpontja, ez az alapélektől az alaplap magasságának felére van: a√3/4. Az oldallap magassága a√3/2, így cos φ = (a√3/4) / (a√3/2) = 1/2",
+    "A csúcs vetülete az alaplap középpontja, ez az alapélektől az alaplap magasságának harmadára van: a√3/6. Az oldallap magassága a/2, így cos φ = (a√3/6) / (a/2) = √3/3"
+   ],
+   "why": "A hajlásszög a lapmagasság és az alaplapra eső vetülete között van. Ez a vetület az alaplap középpontjából az élre húzott merőleges, hossza a háromszög magasságának harmada. φ ≈ 70,5°."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a forgáskúp kiterített palástjának középponti szöge 2πr/l (r az alapkör sugara, l az alkotó)?",
+   "correct": "A kiterített palást l sugarú körcikk, ívhossza az alapkör kerülete, 2πr. Az ívhossz l · φ, így φ = 2πr / l",
+   "wrong": [
+    "A kiterített palást l sugarú körcikk, ívhossza az alapkör kerülete, 2πr. Az ívhossz l · φ, így φ = πr / l",
+    "A kiterített palást r sugarú körcikk, ívhossza az alapkör kerülete, 2πl. Az ívhossz r · φ, így φ = 2πl / r",
+    "A kiterített palást l sugarú körcikk, területe az alapkör területe, πr². A körcikk területe l²φ/2, így φ = 2πr² / l²"
+   ],
+   "why": "Az alkotók a körcikk sugarai, az alapkör kerülete a körcikk ívével esik egybe. Például r = 3, l = 6 esetén φ = π, azaz félkör."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a gúla alaplappal párhuzamos síkmetszetének területe T · (d/m)² (T az alapterület, m a magasság, d a metszet távolsága a csúcstól)?",
+   "correct": "A csúcsból d/m arányú középpontos hasonlóság az alaplapot a metszetbe viszi. A hasonlóság aránya λ = d/m, a területek aránya λ², így a metszet területe T · (d/m)²",
+   "wrong": [
+    "A csúcsból d/m arányú középpontos hasonlóság az alaplapot a metszetbe viszi. A hasonlóság aránya λ = d/m, a területek aránya λ, így a metszet területe T · d/m",
+    "A csúcsból m/d arányú középpontos hasonlóság az alaplapot a metszetbe viszi. A hasonlóság aránya λ = m/d, a területek aránya λ², így a metszet területe T · (m/d)²",
+    "A csúcsból d/m arányú középpontos hasonlóság az alaplapot a metszetbe viszi. A hasonlóság aránya λ = d/m, a térfogatok aránya λ³, így a metszet területe T · (d/m)³"
+   ],
+   "why": "A hasonlóság a távolságokat λ-szorosára, a területeket λ²-szeresére változtatja. Ha d = m/2, a metszet területe az alap negyede."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a élű kocka köré írható gömb sugara a√3/2?",
+   "correct": "A gömb középpontja a kocka középpontja, mert ez egyenlő távolságra van mind a nyolc csúcstól. A távolság a testátló fele, a√3/2",
+   "wrong": [
+    "A gömb középpontja a kocka alaplapjának középpontja, mert ez egyenlő távolságra van mind a nyolc csúcstól. A távolság a lapátló fele, a√2/2",
+    "A gömb középpontja a kocka középpontja, mert ez egyenlő távolságra van mind a nyolc csúcstól. A távolság az él fele, a/2",
+    "A gömb középpontja a kocka középpontja, mert ez egyenlő távolságra van mind a nyolc csúcstól. A távolság a testátló, a√3"
+   ],
+   "why": "A kocka középpontjára tükrözve a kocka önmagába megy, így a középpont minden csúcstól a testátló felének megfelelő távolságra van. A kocka beírt gömbjének sugara a/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 6 egység élű kockát gömbbe írunk. Mekkora a gömb térfogata?",
+   "correct": "108√3 · π",
+   "wrong": [
+    "36√3 · π",
+    "288 · π",
+    "72√3 · π"
+   ],
+   "why": "A gömb sugara a testátló fele, 6√3/2 = 3√3. A térfogat 4/3 · π · (3√3)³ = 4/3 · π · 81√3 = 108√3 · π."
   }
  ]
 }
