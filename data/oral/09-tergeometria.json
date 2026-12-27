@@ -839,6 +839,94 @@
     "72√3 · π"
    ],
    "why": "A gömb sugara a testátló fele, 6√3/2 = 3√3. A térfogat 4/3 · π · (3√3)³ = 4/3 · π · 81√3 = 108√3 · π."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a, b, c élű téglatest testátlója √(a² + b² + c²)?",
+   "correct": "Az alaplap átlójára d² = a² + b² (Pitagorasz). A testátló, az alaplapi átló és a c él derékszögű háromszöget alkot, így e² = d² + c² = a² + b² + c²",
+   "wrong": [
+    "Az alaplap átlójára d² = a² + b² (Pitagorasz). A testátló, az alaplapi átló és a c él derékszögű háromszöget alkot, így e² = d² − c² = a² + b² − c²",
+    "Az alaplap átlójára d² = a² + b² (Pitagorasz). A testátló, az alaplapi átló és a c él derékszögű háromszöget alkot, így e = d + c = √(a² + b²) + c",
+    "Az alaplap átlójára d² = a² + b² (Pitagorasz). A testátló, az alaplapi átló és a c él derékszögű háromszöget alkot, így e² = d² + c², vagyis e = a + b + c"
+   ],
+   "why": "A Pitagorasz-tételt kétszer alkalmazzuk: előbb az alaplapon, majd a testátlót tartalmazó függőleges derékszögű háromszögben."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a gömb és egy sík metszete kör (ha a sík a gömbbel közös pontot tartalmaz, és a középpont távolsága a síktól d < r)?",
+   "correct": "Legyen O a gömb középpontja, P az O merőleges vetülete a síkon, d = OP. A síkon fekvő bármely X gömbi pontra OX = r és OP ⊥ PX, így PX² = r² − d², ami állandó. A metszet a P középpontú, √(r² − d²) sugarú kör",
+   "wrong": [
+    "Legyen O a gömb középpontja, P az O merőleges vetülete a síkon, d = OP. A síkon fekvő bármely X gömbi pontra OX = r és OP ⊥ PX, így PX² = r² + d², ami állandó. A metszet a P középpontú, √(r² + d²) sugarú kör",
+    "Legyen O a gömb középpontja, P az O merőleges vetülete a síkon, d = OP. A síkon fekvő bármely X gömbi pontra OX = r és OP ⊥ PX, így PX = r − d, ami állandó. A metszet a P középpontú, r − d sugarú kör",
+    "Legyen O a gömb középpontja, P az O merőleges vetülete a síkon, d = OP. A síkon fekvő bármely X gömbi pontra OX = r és OP ⊥ PX, így PX² = r² − d², ami állandó. A metszet az O középpontú, √(r² − d²) sugarú kör"
+   ],
+   "why": "Az OPX derékszögű háromszögben PX² = OX² − OP². Mivel r és d állandó, a P-től mért távolság is az."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan igazolható a kocka három gúlára bontásával, hogy az a élű kockában kapott, négyzet alapú, a magasságú gúla térfogata T · m / 3?",
+   "correct": "Az a élű kocka egyik csúcsát a rá nem illeszkedő három lappal, mint alapokkal, három egybevágó, négyzet alapú gúlát kapunk. Mindegyik alapja a², magassága a, együtt kiadják a kockát, így egy gúla térfogata a³/3 = T · m / 3",
+   "wrong": [
+    "Az a élű kocka egyik csúcsát a rá nem illeszkedő három lappal, mint alapokkal, két egybevágó, négyzet alapú gúlát kapunk. Mindegyik alapja a², magassága a, együtt kiadják a kockát, így egy gúla térfogata a³/2 = T · m / 2",
+    "Az a élű kocka egyik csúcsát a rá nem illeszkedő három lappal, mint alapokkal, három egybevágó, négyzet alapú gúlát kapunk. Mindegyik alapja a², magassága a, együtt kiadják a kockát, így egy gúla térfogata a³/3 = T · m / 6",
+    "Az a élű kocka egyik csúcsát a rá nem illeszkedő három lappal, mint alapokkal, négy egybevágó, négyzet alapú gúlát kapunk. Mindegyik alapja a², magassága a, együtt kiadják a kockát, így egy gúla térfogata a³/4 = T · m / 4"
+   ],
+   "why": "A kocka térfogata a³, és a három egybevágó gúla osztozik rajta, így mindegyiké a³/3. Ez az általános V = T · m / 3 képlet speciális esete."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a hasonló testek térfogatáról szóló tétel?",
+   "correct": "Ha két test hasonlóságának aránya k, akkor térfogataik aránya k³",
+   "wrong": [
+    "Ha két test hasonlóságának aránya k, akkor térfogataik aránya k²",
+    "Ha két test hasonlóságának aránya k, akkor térfogataik aránya k",
+    "Ha két test hasonlóságának aránya k, akkor térfogataik aránya 3k"
+   ],
+   "why": "A hasonlóság mindhárom kiterjedést k-szorosára nagyítja, a felszín k²-szeres, a térfogat k³-szoros."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor merőleges két sík egymásra?",
+   "correct": "Ha az egyik tartalmaz egy olyan egyenest, amely merőleges a másik síkra",
+   "wrong": [
+    "Ha az egyik tartalmaz egy olyan egyenest, amely párhuzamos a másik síkkal",
+    "Ha van olyan egyenes, amely mindkét síkra merőleges",
+    "Ha az egyik síkban bármely egyenes merőleges a másik síkra"
+   ],
+   "why": "Két sík hajlásszöge derékszög, ha az egyik sík tartalmaz a másikra merőleges egyenest. Ha egy egyenes mindkét síkra merőleges, a síkok párhuzamosak."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a gömb érintősíkjáról a tétel?",
+   "correct": "A gömb érintősíkja merőleges az érintési pontba húzott sugárra",
+   "wrong": [
+    "A gömb érintősíkja párhuzamos az érintési pontba húzott sugárral",
+    "A gömb érintősíkja átmegy a gömb középpontján",
+    "A gömb érintősíkja a gömböt egy kör mentén metszi"
+   ],
+   "why": "Az érintősík a gömbnek csak egy pontját tartalmazza, a középpont távolsága tőle a sugár, ezért az érintési pontba húzott sugár merőleges rá."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy forgáskúp alapkörének sugara 6, alkotója 10. Mekkora a térfogata?",
+   "correct": "96π",
+   "wrong": [
+    "120π",
+    "288π",
+    "80π"
+   ],
+   "why": "A magasság √(10² − 6²) = 8. A térfogat π · 6² · 8 / 3 = 96π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy hengerbe gömböt írunk (a gömb érinti az alapokat és a palástot). Mi a gömb és a henger térfogatának aránya?",
+   "correct": "2 : 3",
+   "wrong": [
+    "1 : 2",
+    "3 : 4",
+    "1 : 3"
+   ],
+   "why": "A henger sugara r, magassága 2r, térfogata 2πr³. A gömb térfogata 4πr³/3, így az arány 2 : 3."
   }
  ]
 }

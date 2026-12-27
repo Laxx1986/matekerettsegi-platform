@@ -850,6 +850,83 @@
     "155"
    ],
    "why": "Az 5d = 22 − 7 = 15, így d = 3 és a₁ = 7 − 6 = 1. Az a₁₀ = 28, S₁₀ = (1 + 28) · 10 / 2 = 145."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a határérték definíciójából, hogy az (1/n) sorozat határértéke 0?",
+   "correct": "Tetszőleges ε > 0-hoz válasszunk olyan N egész számot, amelyre N > 1/ε. Ekkor n > N esetén |1/n − 0| = 1/n < 1/N < ε, tehát a sorozat határértéke 0",
+   "wrong": [
+    "Tetszőleges ε > 0-hoz válasszunk olyan N egész számot, amelyre N < 1/ε. Ekkor n > N esetén |1/n − 0| = 1/n < 1/N < ε, tehát a sorozat határértéke 0",
+    "Tetszőleges ε > 0-hoz válasszunk olyan N egész számot, amelyre N > 1/ε. Ekkor n > N esetén |1/n − 0| = 1/n > 1/N > ε, tehát a sorozat határértéke 0",
+    "Tetszőleges ε > 0-hoz válasszunk olyan N egész számot, amelyre N > ε. Ekkor n > N esetén |1/n − 0| = 1/n < 1/N < ε, tehát a sorozat határértéke 0"
+   ],
+   "why": "Az N > 1/ε választással az n > N feltételből 1/n < 1/N < ε következik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az 1 + 1/2 + 1/3 + … harmonikus sor divergens?",
+   "correct": "Az 1/3 + 1/4 > 1/2, 1/5 + … + 1/8 > 1/2, 1/9 + … + 1/16 > 1/2, és így tovább: az 1/(2ᵏ⁻¹ + 1)-től 1/2ᵏ-ig tartó csoport összege mindig nagyobb 1/2-nél. A részletösszegek így minden határon túl nőnek",
+   "wrong": [
+    "Az 1/3 + 1/4 < 1/2, 1/5 + … + 1/8 < 1/2, 1/9 + … + 1/16 < 1/2, és így tovább: az 1/(2ᵏ⁻¹ + 1)-től 1/2ᵏ-ig tartó csoport összege mindig kisebb 1/2-nél. A részletösszegek így korlátosak",
+    "Az 1/3 + 1/4 > 1/2, 1/5 + … + 1/8 > 1/2, 1/9 + … + 1/16 > 1/2, és így tovább: az 1/(2ᵏ⁻¹ + 1)-től 1/2ᵏ-ig tartó csoport összege mindig nagyobb 1/2-nél. A tagok 0-hoz tartanak, ezért a sor konvergens",
+    "Az 1/3 + 1/4 > 1/2, 1/5 + … + 1/8 > 1/2, 1/9 + … + 1/16 > 1/2, és így tovább: az 1/(2ᵏ⁻¹ + 1)-től 1/2ᵏ-ig tartó csoport összege mindig nagyobb 1/2-nél. A részletösszegek így korlátosak, ezért a sor konvergens"
+   ],
+   "why": "Minden csoportban 2ᵏ⁻¹ tag van, mindegyik legalább 1/2ᵏ, ezért az összeg legalább 1/2. Végtelen sok ilyen csoport összege nem korlátos."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1/(1 · 2) + 1/(2 · 3) + … + 1/(n(n + 1)) = n/(n + 1)?",
+   "correct": "n = 1-re 1/2 = 1/2. Ha az állítás n-re igaz, akkor az (n + 1)-edik taggal n/(n + 1) + 1/((n + 1)(n + 2)) = (n(n + 2) + 1)/((n + 1)(n + 2)) = (n + 1)²/((n + 1)(n + 2)) = (n + 1)/(n + 2)",
+   "wrong": [
+    "n = 1-re 1/2 = 1/2. Ha az állítás n-re igaz, akkor az (n + 1)-edik taggal n/(n + 1) + 1/((n + 1)(n + 2)) = (n(n + 2) + 1)/((n + 1)(n + 2)) = (n + 1)²/((n + 1)(n + 2)) = (n + 1)/(n + 3)",
+    "n = 1-re 1/2 = 1/2. Ha az állítás n-re igaz, akkor az (n + 1)-edik taggal n/(n + 1) + 1/((n + 1)(n + 2)) = (n + 1)/((n + 1)(n + 2)) = 1/(n + 2)",
+    "n = 1-re 1/2 = 1/2. Ha az állítás n-re igaz, akkor az (n + 1)-edik taggal n/(n + 1) + 1/(n(n + 1)) = (n² + 1)/(n(n + 1)), ami nem adja az állítást"
+   ],
+   "why": "Az (n + 1)-edik tag 1/((n + 1)(n + 2)). Közös nevezőre hozva n(n + 2) + 1 = (n + 1)², ami egyszerűsíthető."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy a Fibonacci-sorozatra (F₁ = F₂ = 1, Fₙ₊₂ = Fₙ₊₁ + Fₙ) F₁ + F₂ + … + Fₙ = Fₙ₊₂ − 1?",
+   "correct": "n = 1-re F₁ = 1 = F₃ − 1 = 2 − 1. Ha az állítás n-re igaz, akkor Fₙ₊₁-et hozzáadva Fₙ₊₂ + Fₙ₊₁ − 1 = Fₙ₊₃ − 1",
+   "wrong": [
+    "n = 1-re F₁ = 1 = F₃ − 1 = 2 − 1. Ha az állítás n-re igaz, akkor Fₙ₊₁-et hozzáadva Fₙ₊₂ + Fₙ₊₁ − 1 = Fₙ₊₃ + 1",
+    "n = 1-re F₁ = 1 = F₃ = 2. Ha az állítás n-re igaz, akkor Fₙ₊₁-et hozzáadva Fₙ₊₂ + Fₙ₊₁ − 1 = Fₙ₊₃ − 1",
+    "n = 1-re F₁ = 1 = F₃ − 1 = 2 − 1. Ha az állítás n-re igaz, akkor Fₙ₊₁-et hozzáadva Fₙ₊₂ + Fₙ − 1 = Fₙ₊₃ − 1"
+   ],
+   "why": "A rekurzió szerint Fₙ₊₂ + Fₙ₊₁ = Fₙ₊₃, ezért az indukciós lépés azonnal adódik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Bolzano–Weierstrass-tétel sorozatokra?",
+   "correct": "Minden korlátos sorozatnak van konvergens részsorozata",
+   "wrong": [
+    "Minden korlátos sorozat konvergens",
+    "Minden sorozatnak van konvergens részsorozata",
+    "Minden monoton sorozat korlátos"
+   ],
+   "why": "Az (−1)ⁿ korlátos, de nem konvergens, viszont a páros indexű tagok részsorozata konvergens."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a végtelen sor konvergenciájának szükséges feltétele?",
+   "correct": "Ha a ∑ aₙ sor konvergens, akkor aₙ → 0",
+   "wrong": [
+    "Ha aₙ → 0, akkor a ∑ aₙ sor konvergens",
+    "Ha a ∑ aₙ sor konvergens, akkor az (aₙ) sorozat monoton csökkenő",
+    "Ha a ∑ aₙ sor konvergens, akkor aₙ = 0 minden n-re"
+   ],
+   "why": "A feltétel nem elégséges: a harmonikus sor tagjai 0-hoz tartanak, a sor mégis divergens."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az aₙ = √(n² + n) − n sorozat határértéke?",
+   "correct": "1/2",
+   "wrong": [
+    "0",
+    "1",
+    "∞"
+   ],
+   "why": "Gyöktelenítéssel aₙ = n/(√(n² + n) + n) = 1/(√(1 + 1/n) + 1) → 1/2."
   }
  ]
 }

@@ -839,6 +839,94 @@
     "π/2 − 1"
    ],
    "why": "Parciális integrálással u = x, v′ = sin x, így ∫ x sin x dx = −x cos x + sin x. A határokat behelyettesítve (0 + 1) − (0 + 0) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∫ (1/x) dx = ln|x| + C az x < 0 tartományban is?",
+   "correct": "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = (1/(−x)) · (−1) = 1/x",
+   "wrong": [
+    "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = (1/(−x)) · (−1) = −1/x",
+    "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = 1/(−x) = −1/x",
+    "Ha x < 0, akkor ln|x| = ln x, és ezért (ln x)′ = 1/x"
+   ],
+   "why": "A belső függvény −x deriváltja −1, ez a mínuszjelet kioltja. Az ln x negatív x-re nem is értelmezett."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha m ≤ f(x) ≤ M az [a; b] intervallumon, akkor m(b − a) ≤ ∫ₐᵇ f(x) dx ≤ M(b − a)?",
+   "correct": "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c(b − a)",
+   "wrong": [
+    "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c · b",
+    "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c/(b − a)",
+    "Az integrál additivitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c(b − a)"
+   ],
+   "why": "Az m és M állandó függvény, amelyek integrálja a téglalap területe. A sorrendet az integrál monotonitása adja át."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |∫ₐᵇ f(x) dx| ≤ ∫ₐᵇ |f(x)| dx (a < b, f és |f| integrálható)?",
+   "correct": "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≤ ∫ₐᵇ f ≤ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+   "wrong": [
+    "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≥ ∫ₐᵇ f ≥ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+    "Minden x-re f(x) ≤ |f(x)|. Az integrál monotonitása miatt ∫ₐᵇ f ≤ ∫ₐᵇ |f|, ezért |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+    "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≤ ∫ₐᵇ f ≤ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| = ∫ₐᵇ |f|"
+   ],
+   "why": "A kétoldali egyenlőtlenség integrálásával kapjuk az abszolút értékes alakot. Egyenlőség csak állandó előjelű f-nél van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha F és G is primitív függvénye f-nek egy intervallumon, akkor különbségük állandó?",
+   "correct": "(F − G)′ = f − f = 0. A Lagrange-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, így F − G = C",
+   "wrong": [
+    "(F − G)′ = f + f = 2f. A Lagrange-tétel szerint az intervallumon deriválható, 2f deriváltú függvény állandó, így F − G = C",
+    "(F − G)′ = f − f = 0. A Lagrange-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, és ez az állandó 0, így F = G",
+    "(F − G)′ = f − f = 0. A Bolzano-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, így F − G = C"
+   ],
+   "why": "Ezért adja a primitív függvények halmazát az F + C alakú függvények összessége egy intervallumon."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a folytonos függvények integrálhatóságáról a tétel?",
+   "correct": "Zárt [a; b] intervallumon folytonos függvény integrálható",
+   "wrong": [
+    "Csak az [a; b]-n monoton és folytonos függvény integrálható",
+    "Minden [a; b]-n korlátos függvény integrálható",
+    "Az [a; b]-n folytonos függvény csak akkor integrálható, ha deriválható is"
+   ],
+   "why": "A folytonosság elégséges, de nem szükséges feltétel: például a monoton függvények is integrálhatók."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a T szerint periodikus, folytonos f függvény integráljáról?",
+   "correct": "∫ₐᵃ⁺ᵀ f(x) dx = ∫₀ᵀ f(x) dx minden a-ra",
+   "wrong": [
+    "∫ₐᵃ⁺ᵀ f(x) dx = 0 minden a-ra",
+    "∫ₐᵃ⁺ᵀ f(x) dx = a · ∫₀ᵀ f(x) dx",
+    "∫ₐᵃ⁺ᵀ f(x) dx = ∫₀ᵀ f(x) dx csak a = 0 esetén"
+   ],
+   "why": "Egy teljes periódusnyi hosszon az integrál ugyanannyi, bárhol kezdjük. Például a sin x függvény bármely 2π hosszú intervallumon vett integrálja 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a sin x függvény határozott integrálja a [0; π] intervallumon?",
+   "correct": "2",
+   "wrong": [
+    "0",
+    "1",
+    "−2"
+   ],
+   "why": "A primitív függvény −cos x, így az integrál (−cos π) − (−cos 0) = 1 + 1 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁ᵉ x · ln x dx?",
+   "correct": "(e² + 1)/4",
+   "wrong": [
+    "(e² − 1)/4",
+    "e²/4",
+    "(e² + 1)/2"
+   ],
+   "why": "Parciális integrálással ∫ x ln x dx = (x²/2) ln x − x²/4, így az integrál e²/2 − e²/4 + 1/4 = (e² + 1)/4."
   }
  ]
 }

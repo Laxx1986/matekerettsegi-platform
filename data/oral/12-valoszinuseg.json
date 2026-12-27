@@ -872,6 +872,83 @@
     "0,992"
    ],
    "why": "Pontosan két találat valószínűsége 3 · 0,8² · 0,2 = 0,384, három találaté 0,8³ = 0,512. A kettő összege 0,896."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy D²(aX + b) = a² · D²(X)?",
+   "correct": "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke a² · E((X − E(X))²) = a² · D²(X)",
+   "wrong": [
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke a · E((X − E(X))²) = a · D²(X)",
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)) + b. Ennek négyzetének várható értéke a² · D²(X) + b²",
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke (a · E(X − E(X)))² = 0"
+   ],
+   "why": "A b konstans az átlaggal együtt kiesik az eltérésből, az a pedig a négyzetes eltérésben a²-tel szorzódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a p sikerességi valószínűségű geometriai eloszlás (az első siker sorszáma) várható értéke 1/p?",
+   "correct": "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker (1 kísérlet), 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p)(1 + E). Ebből pE = 1, vagyis E = 1/p",
+   "wrong": [
+    "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker, 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p) · E. Ebből E = 1",
+    "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker (1 kísérlet), 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p)(1 + E). Ebből (1 − p)E = 1, vagyis E = 1/(1 − p)",
+    "Legyen E a várható érték. Az első kísérlet 1 − p valószínűséggel siker (1 kísérlet), p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = (1 − p) · 1 + p(1 + E). Ebből E = 1/(1 − p)"
+   ],
+   "why": "Az első lépés után kudarc esetén a folyamat ugyanúgy újraindul, csak egy kísérlettel később. Ebből E-re egy egyenletet kapunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha 0 < P(B) < 1 és P(A | B) = P(A | B̅), akkor A és B független?",
+   "correct": "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = P(A | B). Így P(A ∩ B) = P(A | B)P(B) = P(A)P(B), tehát A és B független",
+   "wrong": [
+    "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = 2P(A | B). Így P(A ∩ B) = P(A | B)P(B) = P(A)P(B), tehát A és B független",
+    "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = P(A | B). Így P(A ∩ B) = P(A | B) + P(B) = P(A) + P(B), tehát A és B független",
+    "Az A és B kizárják egymást, ezért P(A ∩ B) = 0 = P(A)P(B), tehát A és B független"
+   ],
+   "why": "P(B) + P(B̅) = 1, ezért a feltétel miatt P(A | B) megegyezik P(A)-val, ami éppen a függetlenség."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Csebisev-egyenlőtlenség?",
+   "correct": "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D²(X)/ε²",
+   "wrong": [
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D(X)/ε",
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≥ D²(X)/ε²",
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D²(X)/ε"
+   ],
+   "why": "Az egyenlőtlenség a szórásnégyzet segítségével felülről korlátozza, hogy X mennyire térhet el a várható értékétől."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a kizáró és a független események kapcsolatáról a tétel?",
+   "correct": "Ha két pozitív valószínűségű esemény kizárja egymást, akkor nem függetlenek",
+   "wrong": [
+    "Ha két pozitív valószínűségű esemény kizárja egymást, akkor függetlenek",
+    "Ha két pozitív valószínűségű esemény független, akkor kizárja egymást",
+    "Két pozitív valószínűségű esemény pontosan akkor független, ha kizárja egymást"
+   ],
+   "why": "Kizáró eseményekre P(A ∩ B) = 0, miközben P(A) · P(B) > 0, így a szorzási szabály nem teljesül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két szabályos dobókockával dobunk. Mi a valószínűsége, hogy a dobott számok összege 9?",
+   "correct": "1/9",
+   "wrong": [
+    "1/12",
+    "5/36",
+    "1/6"
+   ],
+   "why": "Az összeg 9: (3,6), (4,5), (5,4), (6,3), ez 4 eset a 36-ból, vagyis 4/36 = 1/9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy urnában 5 piros és 3 kék golyó van. Visszatevés nélkül kihúzunk 2 golyót. Mi a valószínűsége, hogy mindkettő piros?",
+   "correct": "5/14",
+   "wrong": [
+    "25/64",
+    "5/28",
+    "3/14"
+   ],
+   "why": "A kedvező esetek száma C(5, 2) = 10, az összes eset C(8, 2) = 28, a valószínűség 10/28 = 5/14. A 25/64 a visszatevéses húzás eredménye."
   }
  ]
 }

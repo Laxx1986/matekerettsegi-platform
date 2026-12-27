@@ -960,6 +960,83 @@
     "3"
    ],
    "why": "A 2 hatványai 7-tel osztva 2, 4, 1 maradékot adnak, 3-as periódussal. 100 = 3 · 33 + 1, ezért 2¹⁰⁰ ≡ 2¹ = 2 (mod 7)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha lnko(a; b) = 1 és a | b · c, akkor a | c?",
+   "correct": "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és a | bcy, ezért a | c",
+   "wrong": [
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és b | bcy, ezért a | c",
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és a | bcy, ezért a | b",
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = c. Szorozva c-vel: c² = acx + bcy. Itt a | acx és a | bcy, ezért a | c²"
+   ],
+   "why": "A bcy tag azért osztható a-val, mert a | bc. Így a az 1-ből szorzással kapott c lineáris kombinációját is osztja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám pontosan akkor osztható 4-gyel, ha az utolsó két számjegyéből alkotott szám osztható 4-gyel?",
+   "correct": "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | m",
+   "wrong": [
+    "Az N szám N = 10 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 10k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | m",
+    "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 8-cal, ezért 4 | N pontosan akkor, ha 4 | m",
+    "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | k"
+   ],
+   "why": "Mivel 4 | 100, az N és az m ugyanazt a maradékot adja 4-gyel osztva."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n² + n + 1 szám minden egész n esetén páratlan?",
+   "correct": "Az n² + n + 1 = n(n + 1) + 1. Két egymást követő egész szám egyike páros, így n(n + 1) páros, tehát a szám páratlan",
+   "wrong": [
+    "Az n² + n + 1 = n(n + 1) + 1. Két egymást követő egész szám egyike páros, így n(n + 1) páratlan, tehát a szám páros",
+    "Az n² + n + 1 = n(n + 1) + 1. Ha n páros, akkor n(n + 1) páros, ha n páratlan, akkor n(n + 1) páratlan, ezért a szám nem mindig páratlan",
+    "Ha n páros, akkor n² + n páros, ha n páratlan, akkor n² + n páratlan, így az összeg minden esetben páratlan"
+   ],
+   "why": "Két szomszédos egész szám közül az egyik páros, ezért a szorzatuk is az. Ehhez 1-et adva páratlan számot kapunk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk a 3-nál nagyobb prímszámok 6-tal való osztási maradékáról?",
+   "correct": "A maradék 1 vagy 5, vagyis a prím 6k + 1 vagy 6k − 1 alakú",
+   "wrong": [
+    "A maradék csak 1 lehet",
+    "A maradék 1 vagy 3 lehet",
+    "A maradék 1, 3 vagy 5 lehet"
+   ],
+   "why": "A 0, 2, 4 maradékú számok párosak, a 3 maradékú szám osztható 3-mal. Ezek 3-nál nagyobb prímek nem lehetnek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a kis Fermat-tétel?",
+   "correct": "Ha p prímszám és p ∤ a, akkor aᵖ⁻¹ ≡ 1 (mod p)",
+   "wrong": [
+    "Ha p prímszám, akkor aᵖ⁻¹ ≡ 1 (mod p) minden egész a-ra",
+    "Ha p prímszám és p ∤ a, akkor aᵖ ≡ 1 (mod p)",
+    "Ha p prímszám és p ∤ a, akkor aᵖ⁻¹ ≡ −1 (mod p)"
+   ],
+   "why": "Például p = 7, a = 2 esetén 2⁶ = 64 = 9 · 7 + 1. Ha p | a, akkor aᵖ⁻¹ ≡ 0 (mod p)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 7¹⁰⁰ szám 4-gyel való osztási maradéka?",
+   "correct": "1",
+   "wrong": [
+    "3",
+    "0",
+    "2"
+   ],
+   "why": "A 7 ≡ 3 ≡ −1 (mod 4), ezért 7¹⁰⁰ ≡ (−1)¹⁰⁰ = 1 (mod 4)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy az a és b egész szám kongruens modulo m (a ≡ b (mod m))?",
+   "correct": "Azt, hogy m | a − b",
+   "wrong": [
+    "Azt, hogy m | a + b",
+    "Azt, hogy a − b | m",
+    "Azt, hogy a és b hányadosa m"
+   ],
+   "why": "Két szám pontosan akkor kongruens modulo m, ha m-mel osztva ugyanazt a maradékot adják, azaz különbségük osztható m-mel."
   }
  ]
 }

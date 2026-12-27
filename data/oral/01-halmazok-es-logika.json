@@ -850,6 +850,94 @@
     "6"
    ],
    "why": "A legalább az egyikre járók száma 18 + 15 − 6 = 27, így 30 − 27 = 3 tanuló nem jár egyikre sem."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha A ∪ B = A ∩ B, akkor A = B?",
+   "correct": "Az A ⊆ A ∪ B = A ∩ B ⊆ B miatt A ⊆ B, és ugyanígy B ⊆ A ∪ B = A ∩ B ⊆ A miatt B ⊆ A, tehát A = B",
+   "wrong": [
+    "Az A ∩ B ⊆ A ∪ B miatt A ⊆ B, és ugyanígy B ⊆ A, tehát A = B",
+    "Az A ⊆ A ∪ B = A ∩ B ⊆ B miatt A ⊆ B, ez pedig már az A = B egyenlőséget jelenti",
+    "Az A ⊆ A ∪ B = A ∩ B ⊆ B miatt A ⊆ B, és ugyanígy B ⊆ A ∪ B = A ∩ B ⊆ A miatt A ⊆ B, tehát A = B"
+   ],
+   "why": "Az egyenlőséghez mindkét tartalmazást külön be kell látni: A ⊆ B és B ⊆ A együtt adja A = B-t."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha A ∩ B = ∅ és A ∪ B = U, akkor B = A′?",
+   "correct": "Ha x ∈ B, akkor a metszet üressége miatt x ∉ A, vagyis x ∈ A′. Ha x ∈ A′, akkor x ∈ U = A ∪ B és x ∉ A miatt x ∈ B. Így B = A′",
+   "wrong": [
+    "Ha x ∈ B, akkor a metszet üressége miatt x ∉ A, vagyis x ∈ A′. Ezzel B ⊆ A′, és mivel A′ ⊆ U, ebből már B = A′ következik",
+    "Ha x ∈ B, akkor az A ∪ B = U miatt x ∈ A, vagyis x ∈ A′. Ha x ∈ A′, akkor x ∉ A, ezért x ∈ B. Így B = A′",
+    "Ha x ∈ B, akkor a metszet üressége miatt x ∉ A, vagyis x ∈ A′. Ha x ∈ A′, akkor x ∈ U = A ∩ B és x ∉ A miatt x ∈ B. Így B = A′"
+   ],
+   "why": "Mindkét irányt be kell látni. A B ⊆ A′ a metszet üressége, az A′ ⊆ B pedig az A ∪ B = U feltétel következménye."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható igazságtáblával, hogy A ∧ (B ∨ C) ekvivalens az (A ∧ B) ∨ (A ∧ C) formulával?",
+   "correct": "Három változónál 8 értékadás van, és mindegyikre a két formula igazságértéke megegyezik. Ha A hamis, mindkettő hamis, ha A igaz, mindkettő B ∨ C értékét veszi fel",
+   "wrong": [
+    "Három változónál 8 értékadás van, és mindegyikre a két formula igazságértéke megegyezik. Ha A hamis, mindkettő igaz, ha A igaz, mindkettő B ∨ C értékét veszi fel",
+    "Három változónál 8 értékadás van, és mindegyikre a két formula igazságértéke megegyezik. Ha A hamis, mindkettő hamis, ha A igaz, mindkettő B ∧ C értékét veszi fel",
+    "Három változónál 4 értékadás van, és mindegyikre a két formula igazságértéke megegyezik. Ha A hamis, mindkettő hamis, ha A igaz, mindkettő B ∨ C értékét veszi fel"
+   ],
+   "why": "A 2³ = 8 esetet kell végignézni. Ha A hamis, mindkét konjunkció hamis. Ha A igaz, A ∧ X értéke X értékével egyezik meg."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik kifejezéssel egyenlő az A \\ B különbséghalmaz tetszőleges A, B halmazokra (a komplementer az U alaphalmazban értendő)?",
+   "correct": "A ∩ B′",
+   "wrong": [
+    "A ∪ B′",
+    "A′ ∩ B",
+    "(A ∩ B)′"
+   ],
+   "why": "Az A \\ B az A azon elemei, amelyek nincsenek B-ben, vagyis az A és a B′ közös elemei."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a ∀x P(x) állítás tagadása?",
+   "correct": "∃x ¬P(x)",
+   "wrong": [
+    "∀x ¬P(x)",
+    "∃x P(x)",
+    "¬∃x ¬P(x)"
+   ],
+   "why": "Az „minden x-re igaz” tagadása az, hogy van olyan x, amelyre nem igaz. A ¬∃x ¬P(x) az eredeti állítással ekvivalens."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha |A| = 12, |B| = 9 és |A ∩ B| = 4, hány eleme van az A ∪ B halmaznak?",
+   "correct": "17",
+   "wrong": [
+    "21",
+    "25",
+    "13"
+   ],
+   "why": "|A ∪ B| = |A| + |B| − |A ∩ B| = 12 + 9 − 4 = 17."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az A, B, C halmazokra |A| = 10, |B| = 12, |C| = 8, |A ∩ B| = 4, |A ∩ C| = 3, |B ∩ C| = 5 és |A ∩ B ∩ C| = 2. Hány eleme van az A ∪ B ∪ C halmaznak?",
+   "correct": "20",
+   "wrong": [
+    "18",
+    "22",
+    "30"
+   ],
+   "why": "A logikai szita szerint 10 + 12 + 8 − 4 − 3 − 5 + 2 = 20."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy az A és B halmaz diszjunkt?",
+   "correct": "Azt, hogy nincs közös elemük, vagyis A ∩ B = ∅",
+   "wrong": [
+    "Azt, hogy az egyik részhalmaza a másiknak",
+    "Azt, hogy az uniójuk az üres halmaz",
+    "Azt, hogy minden elemük közös"
+   ],
+   "why": "Diszjunkt halmazok metszete üres. Például a páros és a páratlan számok halmaza diszjunkt."
   }
  ]
 }

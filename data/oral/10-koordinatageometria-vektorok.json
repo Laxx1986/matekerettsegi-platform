@@ -894,6 +894,83 @@
     "2x − y = 3"
    ],
    "why": "A felezőpont F(3; 3), az AB = (4; 2) vektor a felezőmerőleges normálvektora (a (2; 1) ennek konstansszorosa), így 2(x − 3) + 1(y − 3) = 0, azaz 2x + y = 9."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely a és b vektorra |a · b| ≤ |a| · |b|?",
+   "correct": "a · b = |a| · |b| · cos φ, ahol φ az a és b hajlásszöge. Mivel |cos φ| ≤ 1, ezért |a · b| = |a| · |b| · |cos φ| ≤ |a| · |b|",
+   "wrong": [
+    "a · b = |a| · |b| · sin φ, ahol φ az a és b hajlásszöge. Mivel |sin φ| ≤ 1, ezért |a · b| = |a| · |b| · |sin φ| ≤ |a| · |b|",
+    "a · b = |a| · |b| · cos φ, ahol φ az a és b hajlásszöge. Mivel |cos φ| ≥ 1, ezért |a · b| = |a| · |b| · |cos φ| ≥ |a| · |b|",
+    "a · b = |a| · |b| · cos φ, ahol φ az a és b hajlásszöge. Mivel |cos φ| ≤ 1, ezért |a · b| = |a| · |b| · |cos φ| ≤ |a| + |b|"
+   ],
+   "why": "A skaláris szorzat definíciójából a koszinusz abszolút értékének korlátja adja az egyenlőtlenséget. Egyenlőség párhuzamos vektoroknál van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható vektorokkal, hogy a háromszög magasságvonalai egy pontban metszik egymást?",
+   "correct": "Legyen a két magasságvonal metszéspontja H, a csúcsok és H helyvektora a, b, c, h. Ekkor (h − a) · (b − c) = 0 és (h − b) · (c − a) = 0. Mivel (h − a) · (b − c) + (h − b) · (c − a) + (h − c) · (a − b) = 0 azonosság, ebből (h − c) · (a − b) = 0, tehát H a harmadik magasságvonalon is rajta van",
+   "wrong": [
+    "Legyen a két magasságvonal metszéspontja H, a csúcsok és H helyvektora a, b, c, h. Ekkor (h − a) · (b − c) = 0 és (h − b) · (c − a) = 0. Mivel (h − a) · (b − c) + (h − b) · (c − a) + (h − c) · (a − b) = 0 azonosság, ebből (h − c) · (a + b) = 0, tehát H a harmadik magasságvonalon is rajta van",
+    "Legyen a két magasságvonal metszéspontja H, a csúcsok és H helyvektora a, b, c, h. Ekkor (h − a) · (b − c) = 0 és (h − b) · (c − a) = 0. Mivel (h − a) · (b − c) + (h − b) · (c − a) + (h − c) · (a − b) = 1 azonosság, ebből (h − c) · (a − b) = 1, tehát H a harmadik magasságvonalon is rajta van",
+    "Legyen a két magasságvonal metszéspontja H, a csúcsok és H helyvektora a, b, c, h. Ekkor (h − a) × (b − c) = 0 és (h − b) × (c − a) = 0. Mivel a vektorok párhuzamosak, H a harmadik magasságvonalon is rajta van"
+   ],
+   "why": "Az azonosság a skaláris szorzás disztributivitásából adódik. A (h − c) · (a − b) = 0 éppen azt jelenti, hogy CH ⊥ AB."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le az (x − u)² + (y − v)² = r² kör P(x₀; y₀) pontbeli érintőjének egyenlete?",
+   "correct": "Az érintő merőleges az OP sugárra, ezért normálvektora OP = (x₀ − u; y₀ − v). Az egyenlete (x₀ − u)(x − x₀) + (y₀ − v)(y − y₀) = 0, ami (x₀ − u)(x − u) + (y₀ − v)(y − v) = r² alakra hozható",
+   "wrong": [
+    "Az érintő párhuzamos az OP sugárral, ezért irányvektora (x₀ − u; y₀ − v). Az egyenlete (y₀ − v)(x − x₀) = (x₀ − u)(y − y₀), ami (x₀ − u)(x − u) + (y₀ − v)(y − v) = r² alakra hozható",
+    "Az érintő merőleges az OP sugárra, ezért normálvektora OP = (x₀ − u; y₀ − v). Az egyenlete (x₀ − u)(x − x₀) + (y₀ − v)(y − y₀) = 0, ami (x₀ − u)(x − u) + (y₀ − v)(y − v) = r alakra hozható",
+    "Az érintő merőleges az OP sugárra, ezért normálvektora (v − y₀; x₀ − u). Az egyenlete (v − y₀)(x − x₀) + (x₀ − u)(y − y₀) = 0, ami (x₀ − u)(x − u) + (y₀ − v)(y − v) = r² alakra hozható"
+   ],
+   "why": "Az (x₀ − u)(x − x₀) + (y₀ − v)(y − y₀) = 0 egyenletben x − x₀ = (x − u) − (x₀ − u), és (x₀ − u)² + (y₀ − v)² = r², ebből adódik a végső alak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a parabola egyenlete az F(0; p) fókuszpontból és az y = −p vezéregyenesből (p > 0)?",
+   "correct": "Az (x; y) pont akkor van a parabolán, ha √(x² + (y − p)²) = |y + p|. Négyzetre emelve x² + y² − 2py + p² = y² + 2py + p², ahonnan x² = 4py",
+   "wrong": [
+    "Az (x; y) pont akkor van a parabolán, ha √(x² + (y − p)²) = |y + p|. Négyzetre emelve x² + y² − 2py + p² = y² + 2py + p², ahonnan x² = 2py",
+    "Az (x; y) pont akkor van a parabolán, ha √(x² + (y − p)²) = |y + p|. Négyzetre emelve x² + y² − 2py + p² = y² + 2py + p², ahonnan x² = −4py",
+    "Az (x; y) pont akkor van a parabolán, ha √(x² + (y − p)²) = |y − p|. Négyzetre emelve x² + y² − 2py + p² = y² − 2py + p², ahonnan x² = 0"
+   ],
+   "why": "A parabola pontjai egyenlő távolságra vannak a fókusztól és a vezéregyenestől. A négyzetre emelés után y² és p² kiesik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő két egyenes φ hajlásszögének tangense, ha meredekségük m₁ és m₂ (m₁m₂ ≠ −1)?",
+   "correct": "tg φ = |(m₁ − m₂)/(1 + m₁m₂)|",
+   "wrong": [
+    "tg φ = |(m₁ + m₂)/(1 − m₁m₂)|",
+    "tg φ = |(m₁ − m₂)/(1 − m₁m₂)|",
+    "tg φ = (m₁ − m₂)/(m₁ + m₂)"
+   ],
+   "why": "Az egyenesek α₁ és α₂ hajlásszögére m = tg α, és a tg(α₁ − α₂) addíciós képletéből adódik a formula."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az A(1; 2) és B(7; 10) pontok távolsága?",
+   "correct": "10",
+   "wrong": [
+    "8",
+    "12",
+    "14"
+   ],
+   "why": "AB = √((7 − 1)² + (10 − 2)²) = √(36 + 64) = 10."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² + y² − 6x + 4y − 12 = 0 egyenletű kör középpontja és sugara?",
+   "correct": "K(3; −2), r = 5",
+   "wrong": [
+    "K(−3; 2), r = 5",
+    "K(3; −2), r = 25",
+    "K(3; 2), r = 5"
+   ],
+   "why": "Teljes négyzetté alakítva (x − 3)² + (y + 2)² = 25."
   }
  ]
 }

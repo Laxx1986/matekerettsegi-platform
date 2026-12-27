@@ -927,6 +927,83 @@
     "Lokális maximum x = 1-nél (f(1) = 0), lokális minimum x = 2-nél (f(2) = −2)"
    ],
    "why": "Az f′(x) = 3x² − 6x = 3x(x − 2). Az f′ pozitív x < 0 és x > 2 esetén, negatív 0 < x < 2 esetén, így 0-ban maximum, 2-ben minimum van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (aˣ)′ = aˣ · ln a (a > 0)?",
+   "correct": "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · ln a",
+   "wrong": [
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · (1/a)",
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · x",
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ / ln a"
+   ],
+   "why": "A külső függvény deriváltja ismét e^(x · ln a), a belső (x · ln a)′ = ln a, mert ln a konstans."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (x⁻ᵐ)′ = −m · x⁻ᵐ⁻¹ pozitív egész m-re és x ≠ 0 esetén?",
+   "correct": "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/x²ᵐ = −m · xᵐ⁻¹/x²ᵐ = −m · x⁻ᵐ⁻¹",
+   "wrong": [
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (1 · xᵐ − 0 · m · xᵐ⁻¹)/x²ᵐ = 1/xᵐ",
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/xᵐ = −m · x⁻¹",
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/x²ᵐ = m · x⁻ᵐ⁻¹"
+   ],
+   "why": "A nevező négyzete x²ᵐ, a számláló −m · xᵐ⁻¹, a hatványokat összevonva x^(m − 1 − 2m) = x⁻ᵐ⁻¹ adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy eˣ ≥ 1 + x minden valós x-re?",
+   "correct": "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 0, ezért eˣ ≥ 1 + x",
+   "wrong": [
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra pozitív, x > 0-ra negatív. Így f-nek x = 0-ban abszolút maximuma van, és f(0) = 0, ezért eˣ ≤ 1 + x",
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − x, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 0, ezért eˣ ≥ 1 + x",
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 1, ezért eˣ ≥ 2 + x"
+   ],
+   "why": "A derivált előjele x = 0-nál negatívból pozitívba vált, az f(0) = e⁰ − 1 − 0 = 0 érték tehát a legkisebb."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-tétellel, hogy |sin x − sin y| ≤ |x − y| minden valós x, y-ra?",
+   "correct": "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x − y). Mivel |cos ξ| ≤ 1, ezért |sin x − sin y| ≤ |x − y|",
+   "wrong": [
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x − y). Mivel |cos ξ| ≥ 1, ezért |sin x − sin y| ≥ |x − y|",
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = sin ξ · (x − y). Mivel |sin ξ| ≤ 1, ezért |sin x − sin y| ≤ |x − y|",
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x + y). Mivel |cos ξ| ≤ 1, ezért |sin x − sin y| ≤ |x + y|"
+   ],
+   "why": "A sin deriváltja cos, és a koszinusz abszolút értéke legfeljebb 1, ezért a függvény meredeksége minden szakaszon legfeljebb 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az inflexiós pontról a szükséges feltétel (az f függvény kétszer folytonosan deriválható)?",
+   "correct": "Ha az a pont inflexiós pont, akkor f″(a) = 0",
+   "wrong": [
+    "Ha f″(a) = 0, akkor az a pont inflexiós pont",
+    "Ha az a pont inflexiós pont, akkor f′(a) = 0",
+    "Ha az a pont inflexiós pont, akkor f″(a) > 0"
+   ],
+   "why": "A feltétel nem elégséges: az x⁴ függvény második deriváltja 0-ban nulla, de ott nincs inflexió. Az x³-nél van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a lokális szélsőérték első deriváltas feltétele (f folytonos, a-ban f′(a) = 0)?",
+   "correct": "Ha f′ az a pontban negatívból pozitívba vált, akkor f-nek a-ban lokális minimuma van",
+   "wrong": [
+    "Ha f′ az a pontban pozitívból negatívba vált, akkor f-nek a-ban lokális minimuma van",
+    "Ha f′ az a pontban nem vált előjelet, akkor f-nek a-ban lokális minimuma van",
+    "Ha f′ az a pontban negatívból pozitívba vált, akkor f-nek a-ban lokális maximuma van"
+   ],
+   "why": "Ha az f csökken az a előtt és nő az a után, akkor az a-beli érték a közeli értékek közül a legkisebb."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van az f(x) = x³ − 3x² + 2 függvény lokális minimumhelye?",
+   "correct": "x = 2",
+   "wrong": [
+    "x = 0",
+    "x = 1",
+    "x = −2"
+   ],
+   "why": "f′(x) = 3x² − 6x = 3x(x − 2), a gyökök 0 és 2. A második derivált f″(x) = 6x − 6, ez x = 2-nél pozitív, tehát ott minimum van."
   }
  ]
 }

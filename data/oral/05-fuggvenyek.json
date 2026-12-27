@@ -850,6 +850,83 @@
     "f⁻¹(x) = (x + 2) / (x − 1), x ≠ 1"
    ],
    "why": "Az y = (x − 1) / (x + 2) egyenletből y(x + 2) = x − 1, azaz x(y − 1) = −1 − 2y, így x = (2y + 1) / (1 − y). Az x és y felcserélése adja az inverzet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha f és g szigorúan monoton növekvő, akkor f ∘ g is szigorúan monoton növekvő?",
+   "correct": "Ha x < y, akkor g szigorú növekedése miatt g(x) < g(y), majd f szigorú növekedése miatt f(g(x)) < f(g(y)). Így f ∘ g szigorúan monoton növekvő",
+   "wrong": [
+    "Ha x < y, akkor g(x) > g(y), majd f szigorú növekedése miatt f(g(x)) > f(g(y)). Így f ∘ g szigorúan monoton csökkenő",
+    "Ha x < y, akkor f(x) < f(y), majd g szigorú növekedése miatt g(f(x)) < g(f(y)). Így f ∘ g szigorúan monoton növekvő",
+    "Ha x < y, akkor g szigorú növekedése miatt g(x) < g(y), majd f szigorú növekedése miatt f(g(x)) ≤ f(g(y)). Így f ∘ g monoton növekvő, de nem feltétlenül szigorúan"
+   ],
+   "why": "Az egyenlőtlenség két lépésben öröklődik: először g őrzi meg a sorrendet, utána f."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = x + 1/x függvény minimuma a ]0; ∞[ intervallumon 2?",
+   "correct": "x + 1/x − 2 = (√x − 1/√x)² ≥ 0, ezért x + 1/x ≥ 2, és egyenlőség pontosan x = 1-nél áll fenn, így a minimum 2",
+   "wrong": [
+    "x + 1/x − 2 = (x − 1/x)² ≥ 0, ezért x + 1/x ≥ 2, és egyenlőség pontosan x = 1-nél áll fenn, így a minimum 2",
+    "x + 1/x − 2 = (√x − 1/√x)² ≥ 0, ezért x + 1/x ≥ 2, és egyenlőség pontosan x = 2-nél áll fenn, így a minimum 2",
+    "x + 1/x + 2 = (√x + 1/√x)² ≥ 0, ezért x + 1/x ≥ −2, így a minimum −2"
+   ],
+   "why": "A (√x − 1/√x)² kifejtve x − 2 + 1/x, ezért a különbség nemnegatív, és csak x = 1-nél nulla."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két szigorúan monoton növekvő függvény összege is szigorúan monoton növekvő?",
+   "correct": "Ha x < y, akkor f(x) < f(y) és g(x) < g(y). A két egyenlőtlenséget összeadva f(x) + g(x) < f(y) + g(y)",
+   "wrong": [
+    "Ha x < y, akkor f(x) < f(y) és g(x) < g(y). A két egyenlőtlenséget összeszorozva f(x) · g(x) < f(y) · g(y), ezért az összeg is növekvő",
+    "Ha x < y, akkor f(x) < f(y) és g(x) < g(y). A két egyenlőtlenséget kivonva f(x) − g(x) < f(y) − g(y)",
+    "Ha x < y, akkor f(x) < f(y) vagy g(x) < g(y). A két egyenlőtlenséget összeadva f(x) + g(x) < f(y) + g(y)"
+   ],
+   "why": "Az azonos irányú egyenlőtlenségek összeadhatók. Szorzatnál ez csak pozitív értékeknél igaz, különbségnél nem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk egy páros és egy páratlan függvény f(g(x)) összetételéről, ha f páros, g páratlan?",
+   "correct": "Páros függvény",
+   "wrong": [
+    "Páratlan függvény",
+    "Nem feltétlenül sem páros, sem páratlan",
+    "Páros és páratlan is egyszerre"
+   ],
+   "why": "f(g(−x)) = f(−g(x)) = f(g(x)), mert g páratlan, f pedig páros."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít két folytonos függvény összetételéről a tétel?",
+   "correct": "Az összetett függvény is folytonos ott, ahol értelmezett",
+   "wrong": [
+    "Az összetett függvény nem feltétlenül folytonos",
+    "Az összetett függvény csak akkor folytonos, ha mindkét függvény monoton",
+    "Az összetett függvény csak akkor folytonos, ha f ∘ g = g ∘ f"
+   ],
+   "why": "Folytonos függvények összetétele folytonos, ezért például az |sin x| és az e^(cos x) is folytonos."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 3 − 2x függvény inverze?",
+   "correct": "f⁻¹(x) = (3 − x)/2",
+   "wrong": [
+    "f⁻¹(x) = (x − 3)/2",
+    "f⁻¹(x) = (3 + x)/2",
+    "f⁻¹(x) = 3 − x/2"
+   ],
+   "why": "Az y = 3 − 2x egyenletből x = (3 − y)/2, majd x és y szerepét felcserélve kapjuk az inverzet."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √(x − 3) + 1 függvény értékkészlete?",
+   "correct": "[1; ∞[",
+   "wrong": [
+    "[0; ∞[",
+    "[3; ∞[",
+    "]1; ∞["
+   ],
+   "why": "A √(x − 3) értéke minden x ≥ 3-ra 0 vagy pozitív, ezért f(x) ≥ 1, és az 1-et x = 3-nál felveszi."
   }
  ]
 }

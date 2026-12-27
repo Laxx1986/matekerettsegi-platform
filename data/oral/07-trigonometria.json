@@ -872,6 +872,83 @@
     "2π/3; 4π/3"
    ],
    "why": "A cos x = t helyettesítéssel 2t² − t − 1 = 0, azaz t = 1 vagy t = −1/2. A cos x = 1 megoldása x = 0, a cos x = −1/2 megoldásai 2π/3 és 4π/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy tg α + ctg α = 2 / sin 2α (α ≠ k · π/2)?",
+   "correct": "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 2/sin 2α",
+   "wrong": [
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 1/sin 2α",
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α − cos² α)/(sin α cos α) = −2 ctg 2α",
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 2/cos 2α"
+   ],
+   "why": "A közös nevező sin α cos α, a számláló a trigonometrikus Pitagorasz-tétel miatt 1. A nevező sin 2α/2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy cos 3α = 4cos³ α − 3cos α?",
+   "correct": "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 4cos³ α − 3cos α",
+   "wrong": [
+    "cos 3α = cos(2α + α) = cos 2α cos α + sin 2α sin α = (2cos² α − 1) cos α + 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α + 2cos α − 2cos³ α = cos α",
+    "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 4cos³ α − cos α",
+    "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 3cos α − 4cos³ α"
+   ],
+   "why": "Az addíciós tételt a 2α és α szögre alkalmazzuk, majd a sin² α-t cos² α-val fejezzük ki."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy sin α + sin β = 2 sin((α + β)/2) · cos((α − β)/2)?",
+   "correct": "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság",
+   "wrong": [
+    "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 cos x sin y, ami a bizonyítandó azonosság",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) − sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság",
+    "Legyen x = α + β és y = α − β, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság"
+   ],
+   "why": "A sin(x + y) + sin(x − y) kifejtésekor a cos x sin y tagok kiesnek, a sin x cos y tagok megkettőződnek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk az y = sin x függvény monotonitásáról a [−π/2; π/2] intervallumon?",
+   "correct": "Szigorúan monoton növekvő, ezért ezen az intervallumon invertálható",
+   "wrong": [
+    "Szigorúan monoton csökkenő, ezért ezen az intervallumon invertálható",
+    "Szigorúan monoton növekvő, de ezen az intervallumon nem invertálható",
+    "Nem monoton, ezért ezen az intervallumon nem invertálható"
+   ],
+   "why": "A [−π/2; π/2] intervallumon a szinusz −1-ről 1-re nő, ezért kölcsönösen egyértelmű. Az inverze az arkusz szinusz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az y = tg x függvény periódusa és értelmezési tartománya?",
+   "correct": "A legkisebb pozitív periódus π, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}",
+   "wrong": [
+    "A legkisebb pozitív periódus 2π, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}",
+    "A legkisebb pozitív periódus π, az értelmezési tartomány ℝ \\ {kπ | k ∈ ℤ}",
+    "A legkisebb pozitív periódus π/2, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}"
+   ],
+   "why": "A tg x = sin x / cos x ott nem értelmezett, ahol cos x = 0, és tg(x + π) = tg x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van a 2 sin² x = 1 egyenletnek a [0; 2π[ intervallumon?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "3",
+    "8"
+   ],
+   "why": "A sin² x = 1/2 miatt sin x = ±√2/2, és mindkét értékhez két-két megoldás tartozik: x = π/4, 3π/4, 5π/4, 7π/4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyek a cos x = −1/2 egyenlet megoldásai a [0; 2π[ intervallumon?",
+   "correct": "x = 2π/3 és x = 4π/3",
+   "wrong": [
+    "x = π/3 és x = 5π/3",
+    "x = 5π/6 és x = 7π/6",
+    "x = 2π/3 és x = 5π/3"
+   ],
+   "why": "A koszinusz a második és harmadik negyedben negatív. A 60°-os hegyesszög pótszögei 120° és 240°, vagyis 2π/3 és 4π/3."
   }
  ]
 }

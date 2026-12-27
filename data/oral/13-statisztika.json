@@ -850,6 +850,83 @@
     "√(12/5)"
    ],
    "why": "Az eredeti négyzetes eltérések összege 5 · 2² = 20. Az új adat 8, így az átlag marad 8, és az eltérésnégyzetek összege is 20. Az új szórásnégyzet 20/6 = 10/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a korrelációs együttható abszolút értéke legfeljebb 1?",
+   "correct": "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≤ √(∑uᵢ² · ∑vᵢ²), ezért |r| ≤ 1",
+   "wrong": [
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≥ √(∑uᵢ² · ∑vᵢ²), ezért |r| ≥ 1",
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≤ ∑uᵢ² + ∑vᵢ², ezért |r| ≤ 1",
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) nevezője mindig kisebb a számlálónál, ezért |r| ≤ 1"
+   ],
+   "why": "A Cauchy–Schwarz-egyenlőtlenség pontosan azt mondja ki, hogy a számláló abszolút értéke nem nagyobb a nevezőnél."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n adathoz hozzáveszünk egy, az átlaggal egyenlő új adatot, akkor az átlag nem változik, a szórás pedig (σ > 0 esetén) csökken?",
+   "correct": "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = n · σ²/(n + 1) < σ²",
+   "wrong": [
+    "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = (n + 1) · σ²/n > σ²",
+    "Az új átlag (n · x̄ + x̄)/n = 2x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = n · σ²/(n + 1) < σ²",
+    "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = σ²/(n + 1)"
+   ],
+   "why": "Az eltérésnégyzetek összege n · σ² marad, és most (n + 1)-gyel osztunk, ezért a szórásnégyzet n/(n + 1)-szeresére csökken."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az 1, 2, …, n adatok szórásnégyzete (n² − 1)/12?",
+   "correct": "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² − 1)/12",
+   "wrong": [
+    "Az átlag n/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − (n/2)² = (n² + 6n + 2)/12",
+    "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² − 1)/6",
+    "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² + 1)/12"
+   ],
+   "why": "A σ² = (négyzetek átlaga) − (átlag)² képletbe az 1² + … + n² = n(n + 1)(2n + 1)/6 összeget kell behelyettesíteni."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a korrelációról és az okságról a tétel?",
+   "correct": "A nagy korreláció önmagában nem bizonyít ok-okozati kapcsolatot a két mennyiség között",
+   "wrong": [
+    "A nagy korreláció mindig azt jelenti, hogy az egyik mennyiség okozza a másikat",
+    "A nagy korreláció azt jelenti, hogy a két mennyiség között nincs kapcsolat",
+    "A korrelációs együttható abszolút értéke 1-nél nagyobb is lehet"
+   ],
+   "why": "Két mennyiség együtt mozoghat közös háttértényező miatt is, ezért a korreláció csak statisztikai együttjárást jelez."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk az átlagról, a mediánról és a módusz szimmetrikus, egycsúcsú eloszlás esetén?",
+   "correct": "Mindhárom egybeesik",
+   "wrong": [
+    "Az átlag mindig nagyobb a mediánnál",
+    "A módusz mindig nagyobb az átlagnál",
+    "A medián mindig különbözik az átlagtól"
+   ],
+   "why": "A szimmetria miatt az átlag és a medián a szimmetriaközéppontban van, az egy csúcs pedig ugyanott a módusz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 3, 5, 5, 6, 8, 9, 9, 9, 12 adatok mediánja?",
+   "correct": "8",
+   "wrong": [
+    "9",
+    "7",
+    "6"
+   ],
+   "why": "A 9 adat közül az 5. a medián, ez a 8. A 9 a módusz, az átlag pedig 66/9 ≈ 7,3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az (1; 2), (2; 3), (3; 5) pontokra a legkisebb négyzetek módszerével illesztett regressziós egyenes meredeksége?",
+   "correct": "3/2",
+   "wrong": [
+    "1",
+    "2",
+    "5/3"
+   ],
+   "why": "x̄ = 2, ȳ = 10/3. ∑(x − x̄)(y − ȳ) = 4/3 + 0 + 5/3 = 3, ∑(x − x̄)² = 2, a meredekség 3/2."
   }
  ]
 }

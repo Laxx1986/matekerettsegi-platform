@@ -927,6 +927,83 @@
     "16"
    ],
    "why": "Az áttérési képlettel log₅ 81 = log₃ 81 / log₃ 5 = 4 / log₃ 5, így a szorzat 4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy log_a b · log_b a = 1 (a, b > 0, a ≠ 1, b ≠ 1)?",
+   "correct": "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így a szorzat log_a b · (1 / log_a b) = 1",
+   "wrong": [
+    "Az áttérési képlettel log_b a = log_a b / log_a a = log_a b, így a szorzat (log_a b)² = 1",
+    "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így a szorzat log_a b · (1 / log_a b) = log_a b",
+    "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így az összeg log_a b + 1 / log_a b = 1"
+   ],
+   "why": "Az a alapra áttérve log_a a = 1, ezért a két logaritmus egymás reciproka."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely a, b valós számra (a² + b²)/2 ≥ ((a + b)/2)²?",
+   "correct": "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a − b)²/4 ≥ 0",
+   "wrong": [
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a − b)²/2 ≥ 0",
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a² − b²)/4 ≥ 0",
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a + b)²/4 ≥ 0"
+   ],
+   "why": "A különbség teljes négyzet osztva 4-gyel, ezért nemnegatív. Egyenlőség pontosan a = b esetén van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha két pozitív szám szorzata állandó (k), akkor az összegük akkor a legkisebb, ha a két szám egyenlő?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2√k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≤ 2√(ab) = 2√k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2√k, és egyenlőség pontosan a = 2b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket"
+   ],
+   "why": "Az a + b ≥ 2√k egyenlőtlenségben egyenlőség csak a = b esetén lehet, és az a = b = √k pár ténylegesen létezik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik az f(x) = aˣ függvény, ha 0 < a < 1?",
+   "correct": "Szigorúan monoton csökkenő, értékkészlete ]0; ∞[",
+   "wrong": [
+    "Szigorúan monoton növekvő, értékkészlete ]0; ∞[",
+    "Szigorúan monoton csökkenő, értékkészlete ]−∞; 0[",
+    "Szigorúan monoton csökkenő, értékkészlete ℝ"
+   ],
+   "why": "Például (1/2)ˣ minden x-re pozitív, és x növekedésével csökken."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log₂ 6 + log₂ 12 − log₂ 9?",
+   "correct": "3",
+   "wrong": [
+    "9",
+    "4",
+    "6"
+   ],
+   "why": "log₂ (6 · 12 / 9) = log₂ 8 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ³√(−27) + √16?",
+   "correct": "1",
+   "wrong": [
+    "7",
+    "−7",
+    "−1"
+   ],
+   "why": "A páratlan kitevőjű gyök negatív alapra is értelmezett: ³√(−27) = −3. Ehhez √16 = 4-et adva 1-et kapunk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk az a ≥ 0 szám n-edik gyökének (n ≥ 2 egész)?",
+   "correct": "Azt a nemnegatív számot, amelynek n-edik hatványa a",
+   "wrong": [
+    "Azt a számot, amelynek n-szerese a",
+    "Azt a nemnegatív számot, amelynek a-adik hatványa n",
+    "Azt a számot, amelynek négyzete a, függetlenül n-től"
+   ],
+   "why": "Az n-edik gyök jele ⁿ√a, és (ⁿ√a)ⁿ = a."
   }
  ]
 }

@@ -861,6 +861,83 @@
     "104"
    ],
    "why": "A magasság Pitagorasz-tétellel √(5² − 3²) = 4, mert az alapok különbségének fele 3. A terület (10 + 16)/2 · 4 = 52."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható Ceva tételével, hogy a háromszög súlyvonalai egy pontban metszik egymást?",
+   "correct": "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek egy ponton mennek át",
+   "wrong": [
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek párhuzamosak",
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 2, így a szorzatuk 8, és Ceva tétele szerint az AD, BE, CF egyenesek egy ponton mennek át",
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek csak szabályos háromszögben mennek át egy ponton"
+   ],
+   "why": "Ceva tétele szerint az AD, BE, CF pontosan akkor megy át egy ponton, ha AF/FB · BD/DC · CE/EA = 1. Felezőpontoknál mindhárom arány 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy külső pontból a körhöz húzott két érintőszakasz egyenlő hosszú?",
+   "correct": "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (A-nál és B-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² − OA² = OP² − OB² = PB²",
+   "wrong": [
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (P-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² − OA² = OP² − OB² = PB²",
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (A-nál és B-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² + OA² = OP² + OB² = PB²",
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OA = OB miatt PA = PB, mert egyenlő sugarakhoz egyenlő érintőszakaszok tartoznak"
+   ],
+   "why": "Az érintő merőleges az érintési pontba húzott sugárra, ezért a két háromszög derékszöge A-nál és B-nél van, az átfogójuk közös."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a és c alapú, m magasságú trapéz területe (a + c)/2 · m?",
+   "correct": "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = a · m/2 + c · m/2 = (a + c)/2 · m",
+   "wrong": [
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = a · m + c · m = (a + c) · m",
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, magasságuk a két szár hossza, így T = a · b/2 + c · d/2",
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = (a · m/2) · (c · m/2)"
+   ],
+   "why": "A két háromszög magassága megegyezik a trapéz magasságával, mert a két alap párhuzamos. A területek összeadódnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a konvex n-szög belső szögeinek összege (n − 2) · 180°?",
+   "correct": "Egy csúcsból húzott átlók a konvex n-szöget n − 2 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 2) · 180°",
+   "wrong": [
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 1 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 1) · 180°",
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 3 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 3) · 180°",
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 2 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 2) · 360°"
+   ],
+   "why": "Egy csúcsból n − 3 átló indul, ezek n − 2 háromszögre osztják a sokszöget. Minden háromszög szögösszege 180°."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltétel elégséges két háromszög hasonlóságához?",
+   "correct": "Két szögük páronként egyenlő",
+   "wrong": [
+    "Két oldaluk páronként arányos",
+    "Egy-egy szögük és egy-egy oldaluk egyenlő",
+    "Kerületük egyenlő"
+   ],
+   "why": "Ha két szög páronként egyenlő, akkor a harmadik is, így a háromszögek szögei megegyeznek, ami hasonlóságot jelent."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a trapéz középvonalának tétele?",
+   "correct": "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok számtani közepe",
+   "wrong": [
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok mértani közepe",
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok különbségének fele",
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok összege"
+   ],
+   "why": "A középvonal hossza (a + c)/2. Például a 10 és 16 hosszú alapú trapéz középvonala 13."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a területe a 4 egység oldalú szabályos hatszögnek?",
+   "correct": "24√3",
+   "wrong": [
+    "16√3",
+    "12√3",
+    "48√3"
+   ],
+   "why": "A szabályos hatszög 6 darab szabályos háromszögre bontható: 6 · (√3/4) · 4² = 24√3."
   }
  ]
 }

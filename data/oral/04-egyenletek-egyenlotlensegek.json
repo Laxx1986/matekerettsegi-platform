@@ -872,6 +872,83 @@
     "[−3; −2]"
    ],
    "why": "Az x² − 5x + 6 = (x − 2)(x − 3), a felfelé nyíló parabola a gyökök között nempozitív, a gyököket is beleértve."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a, b > 0, akkor (a + b)(1/a + 1/b) ≥ 4?",
+   "correct": "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≥ 2 (pozitív szám és reciprokának összege), az érték legalább 4",
+   "wrong": [
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 1 + a/b + b/a. Mivel a/b + b/a ≥ 2 (pozitív szám és reciprokának összege), az érték legalább 3",
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≤ 2 (pozitív szám és reciprokának összege), az érték legfeljebb 4",
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≥ 1 (pozitív szám és reciprokának összege), az érték legalább 3"
+   ],
+   "why": "Az a/b és b/a egymás reciproka, összegük legalább 2. Egyenlőség pontosan a = b esetén van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az ax² + bx + c = 0 (a, c ≠ 0) egyenlet gyökei x₁ és x₂, akkor 1/x₁ + 1/x₂ = −b/c?",
+   "correct": "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (−b/a)/(c/a) = −b/c",
+   "wrong": [
+    "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (c/a)/(−b/a) = −c/b",
+    "1/x₁ + 1/x₂ = 1/(x₁ + x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, így az érték −a/b",
+    "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (−b/a)/(c/a) = b/c"
+   ],
+   "why": "A c ≠ 0 miatt a gyökök nem nullák. A közös nevezőre hozás után csak a gyökök összege és szorzata kell."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy x⁴ + 1 ≥ 2x² minden valós x-re?",
+   "correct": "x⁴ + 1 − 2x² = (x² − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség x = 1 vagy x = −1 esetén áll fenn",
+   "wrong": [
+    "x⁴ + 1 − 2x² = (x² + 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség x = 1 vagy x = −1 esetén áll fenn",
+    "x⁴ + 1 − 2x² = (x − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség csak x = 1 esetén áll fenn",
+    "x⁴ + 1 − 2x² = (x² − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség csak x = 1 esetén áll fenn"
+   ],
+   "why": "A különbség (x² − 1)², ami x = 1 és x = −1 helyen nulla, máshol pozitív."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz arra, ha egy egyenlet mindkét oldalát négyzetre emeljük?",
+   "correct": "Az új egyenlet következménye az eredetinek, ezért a kapott gyököket ellenőrizni kell",
+   "wrong": [
+    "Az új egyenlet mindig ekvivalens az eredetivel",
+    "Az új egyenlet gyökei között csak az eredeti egyenlet gyökei szerepelnek",
+    "Az eredeti egyenlet gyökei közül néhány elvész"
+   ],
+   "why": "Például az x = −2 egyenletből négyzetre emeléssel x² = 4 lesz, aminek x = 2 is gyöke, de az eredetinek nem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az |x − a| < r egyenlőtlenség megoldáshalmaza (r > 0)?",
+   "correct": "a − r < x < a + r, vagyis x ∈ ]a − r; a + r[",
+   "wrong": [
+    "x < a − r vagy x > a + r",
+    "−r < x < r",
+    "a − r ≤ x ≤ a + r"
+   ],
+   "why": "Az |x − a| az x és a távolsága, ez r-nél kisebb, ha x az a körüli r sugarú nyílt intervallumban van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az x² − 7x + 12 = 0 egyenlet gyökeinek négyzetösszege?",
+   "correct": "25",
+   "wrong": [
+    "49",
+    "24",
+    "13"
+   ],
+   "why": "A gyökök 3 és 4, négyzetösszegük 9 + 16 = 25. Viète-formulával: 7² − 2 · 12 = 25."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mely pozitív m értékre lesz az x² + mx + 9 = 0 egyenletnek pontosan egy valós gyöke?",
+   "correct": "6",
+   "wrong": [
+    "3",
+    "9",
+    "18"
+   ],
+   "why": "A diszkrimináns m² − 36 = 0, ebből m = 6 (a pozitív megoldás)."
   }
  ]
 }
