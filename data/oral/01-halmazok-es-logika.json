@@ -938,6 +938,83 @@
     "Azt, hogy minden elemük közös"
    ],
    "why": "Diszjunkt halmazok metszete üres. Például a páros és a páratlan számok halmaza diszjunkt."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik a helyes következtetési szabály (modus tollens)?",
+   "correct": "Ha A → B igaz és B hamis, akkor A is hamis",
+   "wrong": [
+    "Ha A → B igaz és A hamis, akkor B is hamis",
+    "Ha A → B igaz és B igaz, akkor A is igaz",
+    "Ha A → B igaz és B hamis, akkor A igaz"
+   ],
+   "why": "Kontrapozícióval: A → B ≡ ¬B → ¬A. A másik két szabály hibás (az előtag tagadása, illetve az utótag állítása). Például A = „esik”, B = „nedves az út”: ha nedves az út, abból nem következik, hogy esett."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szimmetrikus differencia asszociativitásáról szóló tétel?",
+   "correct": "A △ (B △ C) = (A △ B) △ C minden A, B, C halmazra",
+   "wrong": [
+    "A △ (B △ C) = (A △ B) ∪ C minden A, B, C halmazra",
+    "A △ (B △ C) = (A ∩ B) △ C minden A, B, C halmazra",
+    "A △ (B △ C) = (A △ B) ∩ C minden A, B, C halmazra"
+   ],
+   "why": "Egy elem pontosan akkor van a kétoldali kifejezésben, ha az A, B, C halmazok közül páratlan sok halmaznak eleme. Ez a feltétel szimmetrikus, ezért a zárójelezés mindegy."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az általánosított skatulyaelv, ha N tárgyat n skatulyába helyezünk el?",
+   "correct": "Valamelyik skatulyában legalább ⌈N/n⌉ tárgy van",
+   "wrong": [
+    "Valamelyik skatulyában pontosan ⌈N/n⌉ tárgy van",
+    "Valamelyik skatulyában legalább ⌊N/n⌋ + 1 tárgy van",
+    "Minden skatulyában legalább ⌊N/n⌋ tárgy van"
+   ],
+   "why": "Ha mindegyikben legfeljebb ⌈N/n⌉ − 1 tárgy lenne, az összesen legfeljebb n(⌈N/n⌉ − 1) < N tárgy volna. Például 25 tárgy 4 skatulyában: ⌈25/4⌉ = 7."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy A ⊆ B pontosan akkor teljesül, ha A ∩ B′ = ∅ (a komplementer az U alaphalmazban)?",
+   "correct": "Ha A ⊆ B, akkor nincs olyan elem, amely A-ban van, B-ben nem, ezért A ∩ B′ = ∅. Megfordítva, ha A ∩ B′ = ∅ és x ∈ A, akkor x ∉ B′, azaz x ∈ B, tehát A ⊆ B",
+   "wrong": [
+    "Ha A ⊆ B, akkor nincs olyan elem, amely A-ban van, B-ben nem, ezért A ∩ B′ = A. Megfordítva, ha A ∩ B′ = ∅ és x ∈ A, akkor x ∉ B′, azaz x ∈ B, tehát A ⊆ B",
+    "Ha A ⊆ B, akkor nincs olyan elem, amely A-ban van, B-ben nem, ezért A ∩ B′ = ∅. Megfordítva, ha A ∩ B′ = ∅ és x ∈ A, akkor x ∈ B′, azaz x ∉ B, tehát A ⊆ B′",
+    "Ha A ⊆ B, akkor A ∪ B = A, ezért A ∩ B′ = ∅. Megfordítva, ha A ∩ B′ = ∅ és x ∈ A, akkor x ∉ B′, azaz x ∈ B, tehát A ⊆ B"
+   ],
+   "why": "Az x ∈ A és x ∈ B′ egyszerre azt jelentené, hogy x ∈ A, de x ∉ B. Az A ⊆ B pontosan az ilyen elem hiányát jelenti."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható igazságtáblával, hogy ¬(A → B) ekvivalens az A ∧ ¬B formulával?",
+   "correct": "A négy sort végigvizsgálva: A → B csak az (A igaz, B hamis) sorban hamis, ezért ¬(A → B) csak ebben igaz, és A ∧ ¬B is csak ebben igaz, tehát minden sorban azonos az értékük",
+   "wrong": [
+    "A négy sort végigvizsgálva: A → B csak az (A hamis, B igaz) sorban hamis, ezért ¬(A → B) csak ebben igaz, és A ∧ ¬B is csak ebben igaz, tehát minden sorban azonos az értékük",
+    "A négy sort végigvizsgálva: A → B csak az (A igaz, B hamis) sorban hamis, ezért ¬(A → B) három sorban igaz, és A ∧ ¬B is három sorban igaz, tehát minden sorban azonos az értékük",
+    "A négy sort végigvizsgálva: A → B csak az (A igaz, B hamis) sorban hamis, ezért ¬(A → B) csak ebben igaz, az A ∧ ¬B viszont csak az (A hamis, B igaz) sorban, tehát nem ekvivalensek"
+   ],
+   "why": "Az (A, B) = (igaz, hamis) sorban A → B hamis, ¬(A → B) igaz, A ∧ ¬B igaz. A másik három sorban A → B igaz, így ¬(A → B) hamis, és A ∧ ¬B is hamis."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható indirekt úton, hogy 50 ember között van legalább 5 olyan, aki ugyanabban a hónapban született?",
+   "correct": "Ha minden hónapban legfeljebb 4 ember született volna, összesen legfeljebb 12 · 4 = 48 ember lenne, de 50 van, tehát valamelyik hónapban legalább 5-en születtek",
+   "wrong": [
+    "Ha minden hónapban legfeljebb 5 ember született volna, összesen legfeljebb 12 · 5 = 60 ember lenne, de 50 van, tehát valamelyik hónapban legalább 6-an születtek",
+    "Ha minden hónapban legfeljebb 4 ember született volna, összesen legfeljebb 12 + 4 = 16 ember lenne, de 50 van, tehát valamelyik hónapban legalább 5-en születtek",
+    "Ha minden hónapban legalább 4 ember született volna, összesen legalább 12 · 4 = 48 ember lenne, de 50 van, tehát valamelyik hónapban legalább 5-en születtek"
+   ],
+   "why": "Az ellentmondás kulcsa, hogy 48 < 50. Az általános alak: ⌈50/12⌉ = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van 1 és 120 között (a határokat is beleértve), amely sem 2-vel, sem 3-mal, sem 5-tel nem osztható?",
+   "correct": "32",
+   "wrong": [
+    "34",
+    "30",
+    "36"
+   ],
+   "why": "Szitaformulával: 120 − (60 + 40 + 24) + (20 + 12 + 8) − 4 = 32."
   }
  ]
 }

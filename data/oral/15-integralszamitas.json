@@ -927,6 +927,83 @@
     "(e² + 1)/2"
    ],
    "why": "Parciális integrálással ∫ x ln x dx = (x²/2) ln x − x²/4, így az integrál e²/2 − e²/4 + 1/4 = (e² + 1)/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan számítható ki egy test térfogata, ha az x tengelyre merőleges síkmetszetének területe T(x) (a ≤ x ≤ b)?",
+   "correct": "V = ∫ₐᵇ T(x) dx",
+   "wrong": [
+    "V = ∫ₐᵇ T′(x) dx",
+    "V = π · ∫ₐᵇ T(x)² dx",
+    "V = (b − a) · T(b)"
+   ],
+   "why": "A forgástestnél T(x) = π · f(x)², innen V = π ∫ f². A gúla esetén T(x) = T · (x/m)², és V = ∫₀ᵐ T · (x/m)² dx = T · m/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a monoton függvények integrálhatóságáról a tétel?",
+   "correct": "Minden zárt, korlátos intervallumon monoton függvény Riemann-integrálható, akkor is, ha nem folytonos",
+   "wrong": [
+    "Egy monoton függvény csak akkor integrálható, ha folytonos",
+    "Egy monoton függvény nem integrálható, ha van szakadási helye",
+    "Csak a szigorúan monoton függvények integrálhatók"
+   ],
+   "why": "Például az egészrész-függvény monoton, szakadásos, mégis integrálható: ∫₀³ ⌊x⌋ dx = 0 + 1 + 2 = 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az ∫ₐᵇ f(x) dx és az ∫ₐᵇ f(a + b − x) dx kapcsolatáról a tétel (f folytonos)?",
+   "correct": "Egyenlők: ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx",
+   "wrong": [
+    "Egymás ellentettjei: ∫ₐᵇ f(x) dx = −∫ₐᵇ f(a + b − x) dx",
+    "Egyenlők, ha f páros",
+    "A második a (b − a)-szorosa az elsőnek"
+   ],
+   "why": "Az x → a + b − x helyettesítés az intervallum felezőpontjára való tükrözés, a határozott integrál értéke nem változik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx azonosság?",
+   "correct": "Legyen t = a + b − x, ekkor dt = −dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = −∫_b^a f(t) dt = ∫ₐᵇ f(t) dt",
+   "wrong": [
+    "Legyen t = a + b − x, ekkor dt = dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = ∫_b^a f(t) dt = −∫ₐᵇ f(t) dt",
+    "Legyen t = a − b − x, ekkor dt = −dx, és x = a-nál t = −b, x = b-nél t = −a. Így ∫ₐᵇ f(a + b − x) dx = −∫_{−b}^{−a} f(t) dt",
+    "Legyen t = a + b − x, ekkor dt = −dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = −∫_b^a f(t) dt = −∫ₐᵇ f(t) dt"
+   ],
+   "why": "A határok felcserélése és a dt = −dx előjele kiegyenlíti egymást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a monoton növekvő f függvény integrálható az [a; b] intervallumon?",
+   "correct": "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége Σ(f(xᵢ) − f(xᵢ₋₁)) · (b − a)/n = (f(b) − f(a)) · (b − a)/n, ami n → ∞ esetén 0-hoz tart, így az alsó és a felső integrál egyenlő",
+   "wrong": [
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) − f(a)) · (b − a) · n, ami n → ∞ esetén ∞-hez tart, így az alsó és a felső integrál nem egyenlő",
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) + f(a)) · (b − a)/n, ami n → ∞ esetén 0-hoz tart, így az alsó és a felső integrál egyenlő",
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) − f(a)) · (b − a)/n, ami n → ∞ esetén (b − a)-hoz tart, így az alsó és a felső integrál egyenlő"
+   ],
+   "why": "A tagok teleszkopikusan összegződnek: Σ(f(xᵢ) − f(xᵢ₋₁)) = f(b) − f(a). A folytonosság nem kellett."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∫₀^(π/2) sin x/(sin x + cos x) dx = π/4?",
+   "correct": "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) 1 dx = π/2, I = π/4",
+   "wrong": [
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = −J. Mivel I − J = ∫₀^(π/2) 1 dx = π/2, I = π/4",
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) (sin x + cos x) dx = 2, I = 1",
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) 1 dx = π/2, I = π/2"
+   ],
+   "why": "Ez az előző tétel alkalmazása az [0; π/2] intervallumra: a + b − x = π/2 − x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = eˣ és y = e⁻ˣ görbék, valamint az x = 1 egyenes és az y tengely által közrefogott terület?",
+   "correct": "e + 1/e − 2",
+   "wrong": [
+    "e − 1/e",
+    "e + 1/e",
+    "e − 1/e − 2"
+   ],
+   "why": "A [0; 1] intervallumon eˣ ≥ e⁻ˣ, ezért T = ∫₀¹ (eˣ − e⁻ˣ) dx = [eˣ + e⁻ˣ]₀¹ = (e + 1/e) − 2 ≈ 1,086."
   }
  ]
 }

@@ -949,6 +949,83 @@
     "x = 2π/3 és x = 5π/3"
    ],
    "why": "A koszinusz a második és harmadik negyedben negatív. A 60°-os hegyesszög pótszögei 120° és 240°, vagyis 2π/3 és 4π/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a koszinuszok különbségének szorzattá alakítása?",
+   "correct": "cos α − cos β = −2 sin((α + β)/2) · sin((α − β)/2)",
+   "wrong": [
+    "cos α − cos β = 2 sin((α + β)/2) · sin((α − β)/2)",
+    "cos α − cos β = −2 cos((α + β)/2) · cos((α − β)/2)",
+    "cos α − cos β = −2 sin((α + β)/2) · cos((α − β)/2)"
+   ],
+   "why": "Például α = 90°, β = 0°: cos 90° − cos 0° = −1, és a jobb oldal −2 sin 45° · sin 45° = −2 · ½ = −1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan fejezhető ki a háromszög területe a körülírt kör R sugarával és a szögeivel?",
+   "correct": "T = 2R² · sin α · sin β · sin γ",
+   "wrong": [
+    "T = R² · sin α · sin β · sin γ",
+    "T = 4R² · sin α · sin β · sin γ",
+    "T = 2R · sin α · sin β · sin γ"
+   ],
+   "why": "Az a = 2R sin α és b = 2R sin β összefüggést a T = ½ab sin γ képletbe írjuk. Például az 1 sugarú körbe írt szabályos háromszögre: 2 · (√3/2)³ = 3√3/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög szögeinek tangenseiről a tétel (a háromszög nem derékszögű)?",
+   "correct": "tg α + tg β + tg γ = tg α · tg β · tg γ",
+   "wrong": [
+    "tg α + tg β + tg γ = 1",
+    "tg α + tg β + tg γ = −tg α · tg β · tg γ",
+    "tg α · tg β · tg γ = 1"
+   ],
+   "why": "Mivel γ = 180° − (α + β), tg γ = −tg(α + β). Például 45°, 60°, 75°: a tangensek 1, √3, 2 + √3, összegük és szorzatuk is 3 + 2√3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy nem derékszögű háromszögben tg α + tg β + tg γ = tg α · tg β · tg γ?",
+   "correct": "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ − tg α · tg β · tg γ = −tg α − tg β, ebből tg α + tg β + tg γ = tg α · tg β · tg γ",
+   "wrong": [
+    "Mivel γ = 180° − (α + β), tg γ = tg(α + β) = (tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ − tg α · tg β · tg γ = tg α + tg β, ebből tg γ − tg α − tg β = tg α · tg β · tg γ",
+    "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α − tg β)/(1 + tg α · tg β). Átszorozva: tg γ + tg α · tg β · tg γ = −tg α + tg β, ebből tg α + tg γ = tg β · (1 − tg α · tg γ)",
+    "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ + tg α · tg β · tg γ = −tg α − tg β, ebből tg α + tg β + tg γ = −tg α · tg β · tg γ"
+   ],
+   "why": "A tangens addíciós tétele és a tg(180° − x) = −tg x azonosság elég. A feltétel (nem derékszög) biztosítja, hogy a tangensek értelmesek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a cos α − cos β = −2 sin((α + β)/2) · sin((α − β)/2) azonosság?",
+   "correct": "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y − sin x sin y) − (cos x cos y + sin x sin y) = −2 sin x sin y",
+   "wrong": [
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y + sin x sin y) − (cos x cos y − sin x sin y) = 2 sin x sin y",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y − sin x sin y) − (cos x cos y + sin x sin y) = −2 cos x cos y",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = y − x. Az addíciós képletekből cos(x + y) − cos(y − x) = 0, ezért az azonosság minden α, β-ra azonosan 0"
+   ],
+   "why": "A cos x cos y tagok kiesnek, a sin x sin y tagok előjele ellentétes, ezért összeadódnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög területe T = 2R² · sin α · sin β · sin γ?",
+   "correct": "A szinusztételből a = 2R sin α és b = 2R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · 2R sin α · 2R sin β · sin γ = 2R² sin α sin β sin γ",
+   "wrong": [
+    "A szinusztételből a = 2R sin α és b = 2R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · 2R sin α · 2R sin β · sin γ = 4R² sin α sin β sin γ",
+    "A szinusztételből a = R sin α és b = R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · R sin α · R sin β · sin γ = ½R² sin α sin β sin γ",
+    "A szinusztételből a = sin α/(2R) és b = sin β/(2R). A T = ½ · a · b · sin γ képletbe helyettesítve T = sin α sin β sin γ/(8R²)"
+   ],
+   "why": "A szinusztétel szerint a/sin α = 2R, így a = 2R sin α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 36° − cos 72° értéke?",
+   "correct": "1/2",
+   "wrong": [
+    "√5/4",
+    "1/4",
+    "√3/2"
+   ],
+   "why": "Az előző azonosság szerint cos 36° − cos 72° = 2 sin 54° · sin 18° = 2 cos 36° · sin 18°. Itt cos 36° = (√5 + 1)/4 és sin 18° = (√5 − 1)/4, szorzatuk 1/4, így az érték 1/2."
   }
  ]
 }

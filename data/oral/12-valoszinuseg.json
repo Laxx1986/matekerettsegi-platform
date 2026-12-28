@@ -949,6 +949,83 @@
     "3/14"
    ],
    "why": "A kedvező esetek száma C(5, 2) = 10, az összes eset C(8, 2) = 28, a valószínűség 10/28 = 5/14. A 25/64 a visszatevéses húzás eredménye."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Markov-egyenlőtlenség a nemnegatív X valószínűségi változóra (a > 0)?",
+   "correct": "P(X ≥ a) ≤ E(X)/a",
+   "wrong": [
+    "P(X ≥ a) ≥ E(X)/a",
+    "P(X ≥ a) ≤ E(X) · a",
+    "P(X ≥ a) ≤ E(X²)/a"
+   ],
+   "why": "Például ha az átlagfizetés 200 ezer Ft, legfeljebb 25% keres legalább 800 ezret: 200/800 = 0,25."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szitaformula három eseményre?",
+   "correct": "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) + P(A ∩ B ∩ C)",
+   "wrong": [
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) − P(A ∩ B ∩ C)",
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C)",
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) + P(A ∩ B) + P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C)"
+   ],
+   "why": "Például az 1, …, 30 számok közül a 2-vel, 3-mal vagy 5-tel oszthatók aránya (15 + 10 + 6 − 5 − 3 − 2 + 1)/30 = 22/30."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít független valószínűségi változók szorzatának várható értékéről a tétel?",
+   "correct": "E(X · Y) = E(X) · E(Y)",
+   "wrong": [
+    "E(X · Y) = E(X) + E(Y)",
+    "E(X · Y) = E(X) · E(Y) függetlenség nélkül is minden X, Y-ra",
+    "E(X · Y) = E(X²) · E(Y²)"
+   ],
+   "why": "Függetlenség nélkül nem igaz. Például X = Y ∈ {0, 1} egyenlő eséllyel: E(XY) = 1/2, de E(X) · E(Y) = 1/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Markov-egyenlőtlenség diszkrét, nemnegatív X-re?",
+   "correct": "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a), mert a tagok nemnegatívak. Osztunk a-val",
+   "wrong": [
+    "E(X) = Σ x · P(X = x) ≤ Σ_{x ≥ a} x · P(X = x) ≤ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a). Osztunk a-val",
+    "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≤ a} P(X = x) = a · P(X ≤ a), mert a tagok nemnegatívak. Osztunk a-val",
+    "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a), mert a tagok nemnegatívak. Szorzunk a-val"
+   ],
+   "why": "A nemnegativitás miatt elhagyhatók azok a tagok, ahol x < a. A megmaradó tagokban x ≥ a."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a háromeseményes szitaformula a kételemesből?",
+   "correct": "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+   "wrong": [
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∩ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∩ (B ∩ C)) = P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) + P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) + P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás"
+   ],
+   "why": "Az (A ∩ C) ∩ (B ∩ C) = A ∩ B ∩ C, ezért a hármas metszet jelenik meg az utolsó tagban."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható diszkrét, független X és Y esetén E(XY) = E(X) · E(Y)?",
+   "correct": "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ) · P(Y = yⱼ) = (Σᵢ xᵢ P(X = xᵢ)) · (Σⱼ yⱼ P(Y = yⱼ)) = E(X) · E(Y)",
+   "wrong": [
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · (P(X = xᵢ) + P(Y = yⱼ)) = E(X) + E(Y)",
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ) · P(Y = yⱼ) = Σᵢ xᵢ P(X = xᵢ) + Σⱼ yⱼ P(Y = yⱼ) = E(X) + E(Y)",
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ xᵢyᵢ · P(X = xᵢ) · P(Y = yᵢ), mert a közös eloszlás csak az i = j esetben nem nulla"
+   ],
+   "why": "A függetlenség azt jelenti, hogy P(X = xᵢ, Y = yⱼ) = P(X = xᵢ) · P(Y = yⱼ), így a kettős összeg szorzattá bomlik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legkevesebb hány fős társaságban nagyobb 1/2-nél annak a valószínűsége, hogy van két azonos napon születő (365 napos évvel és egyenletes eloszlással számolva)?",
+   "correct": "23",
+   "wrong": [
+    "183",
+    "30",
+    "46"
+   ],
+   "why": "Annak valószínűsége, hogy nincs egyezés: 365 · 364 · … · (365 − n + 1)/365ⁿ. Ez n = 22-nél ≈ 0,524, n = 23-nál ≈ 0,493, ezért 23 főnél már több mint 1/2 az egyezés valószínűsége."
   }
  ]
 }

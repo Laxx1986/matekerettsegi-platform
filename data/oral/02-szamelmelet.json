@@ -1037,6 +1037,83 @@
     "Azt, hogy a és b hányadosa m"
    ],
    "why": "Két szám pontosan akkor kongruens modulo m, ha m-mel osztva ugyanazt a maradékot adják, azaz különbségük osztható m-mel."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Csebisev–Bertrand-tétel (Bertrand-posztulátum)?",
+   "correct": "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < 2n",
+   "wrong": [
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < n + 2",
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < n + 5",
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < 3n/2"
+   ],
+   "why": "A tételt Csebisev bizonyította. Például n = 10 esetén a 11, 13, 17 és 19 prímek is 10 és 20 közé esnek. A gyengébb korlátok nem igazak: n = 8-nál a 8 és 10 között nincs prím, n = 23-nál a 23 és 28 között sincs, n = 2-nél pedig a 2 és 3 között."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az lnko(ka; kb) és az lnko(a; b) kapcsolatáról a tétel (k pozitív egész)?",
+   "correct": "lnko(ka; kb) = k · lnko(a; b)",
+   "wrong": [
+    "lnko(ka; kb) = lnko(a; b)",
+    "lnko(ka; kb) = k² · lnko(a; b)",
+    "lnko(ka; kb) = k + lnko(a; b)"
+   ],
+   "why": "Az ka és kb közös osztói éppen k és az a, b közös osztóinak szorzatai. Például lnko(12; 18) = 6 = 3 · lnko(4; 6)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van megoldása az ax ≡ b (mod m) lineáris kongruenciának (a, b egész, m pozitív egész)?",
+   "correct": "Pontosan akkor, ha lnko(a; m) osztója b-nek",
+   "wrong": [
+    "Pontosan akkor, ha lnko(a; m) = 1",
+    "Pontosan akkor, ha lnko(b; m) osztója a-nak",
+    "Pontosan akkor, ha lnko(a; b) osztója m-nek"
+   ],
+   "why": "Az ax − my = b egyenlet pontosan akkor oldható meg egészekben, ha lnko(a; m) | b. Például 6x ≡ 4 (mod 10) megoldható (lnko(6; 10) = 2 | 4), de 6x ≡ 3 (mod 10) nem."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy √3 irracionális szám?",
+   "correct": "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², és mivel 3 prím, 3 | p. Ekkor p = 3k, így 9k² = 3q², azaz q² = 3k², tehát 3 | q is, ami ellentmond az egyszerűsítettségnek",
+   "wrong": [
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², és mivel 3 prím, 3 | p. Ekkor p = 3k, így 9k² = 3q², azaz q² = 3k², tehát q páros, ami ellentmond az egyszerűsítettségnek",
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | q², és mivel 3 prím, 3 | q. Ekkor q = 3k, így p² = 27k², azaz 3 | p is, ami ellentmond az egyszerűsítettségnek",
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², ezért 3 | p és p = 3k. Ekkor q² = 3k², tehát 3 | q², de 3 nem osztja q-t, ami ellentmondás"
+   ],
+   "why": "A prímtulajdonság (p | ab esetén p | a vagy p | b) miatt a 3 | p² következik 3 | p-ből, és ugyanez ismétlődik q-ra."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha lnko(a; b) = 1, akkor lnko(a + b; a · b) = 1?",
+   "correct": "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a vagy p | b. Ha p | a, akkor p | (a + b) − a = b is, tehát p közös osztója a-nak és b-nek, ami ellentmond lnko(a; b) = 1-nek. A p | b eset ugyanígy megy",
+   "wrong": [
+    "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a és p | b. Ezért p közös osztója a-nak és b-nek, ami ellentmond lnko(a; b) = 1-nek",
+    "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a vagy p | b. Ha p | a, akkor p | (a + b) − a = b is, tehát lnko(a; b) ≥ p, ami nem mond ellent a feltevésnek",
+    "Közvetlenül: az a + b és az ab prímtényezői megegyeznek az a és b prímtényezőivel, ezért nincs közös prímtényezőjük"
+   ],
+   "why": "Például a = 4, b = 9: a + b = 13, ab = 36, lnko(13; 36) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n > 1 és a 2ⁿ − 1 szám prím, akkor n is prím?",
+   "correct": "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ − 1-gyel, mert xᵇ − 1 = (x − 1)(xᵇ⁻¹ + … + x + 1). Itt 1 < 2ᵃ − 1 < 2ⁿ − 1, tehát 2ⁿ − 1 összetett, ellentmondás",
+   "wrong": [
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ + 1-gyel, mert xᵇ − 1 = (x + 1)(xᵇ⁻¹ + … + x + 1). Itt 1 < 2ᵃ + 1 < 2ⁿ − 1, tehát 2ⁿ − 1 összetett, ellentmondás",
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ − 1)(2ᵇ − 1), tehát 2ⁿ − 1 összetett, ellentmondás",
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ − 1-gyel. Itt 2ᵃ − 1 = 1 is lehet, tehát 2ⁿ − 1 összetett, ellentmondás"
+   ],
+   "why": "A megfordítás nem igaz: 11 prím, de 2¹¹ − 1 = 2047 = 23 · 89."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív egész szám van 1 és 360 között (a határokat is beleértve), amely relatív prím a 360-hoz?",
+   "correct": "96",
+   "wrong": [
+    "120",
+    "108",
+    "72"
+   ],
+   "why": "360 = 2³ · 3² · 5, ezért 360 · (1 − 1/2)(1 − 1/3)(1 − 1/5) = 360 · 1/2 · 2/3 · 4/5 = 96."
   }
  ]
 }

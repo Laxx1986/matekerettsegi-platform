@@ -927,6 +927,94 @@
     "1 : 3"
    ],
    "why": "A henger sugara r, magassága 2r, térfogata 2πr³. A gömb térfogata 4πr³/3, így az arány 2 : 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a kitérő egyenesek közös merőlegeséről szóló tétel?",
+   "correct": "Két kitérő egyenesnek pontosan egy olyan egyenese van, amely mindkettőt metszi és mindkettőre merőleges (normáltranszverzális)",
+   "wrong": [
+    "Két kitérő egyenesnek végtelen sok olyan egyenese van, amely mindkettőt metszi és mindkettőre merőleges",
+    "Két kitérő egyenesnek pontosan egy olyan egyenese van, amely mindkettőre merőleges, de nem feltétlenül metszi őket",
+    "Két kitérő egyenesnek nincs olyan egyenese, amely mindkettőt metszi és mindkettőre merőleges"
+   ],
+   "why": "A normáltranszverzális szakasza adja a két egyenes távolságát. Például a kocka AB és CC′ élei kitérők, normáltranszverzálisuk a BC él, így a távolságuk a kocka éle."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a tétel az egyenes és a sík hajlásszögéről a sík egyeneseivel bezárt szögekhez képest?",
+   "correct": "Az egyenes és a sík hajlásszöge kisebb vagy egyenlő bármely, a sík egyeneseivel bezárt szögnél, tehát a legkisebb közülük",
+   "wrong": [
+    "Az egyenes és a sík hajlásszöge nagyobb vagy egyenlő bármely, a sík egyeneseivel bezárt szögnél, tehát a legnagyobb közülük",
+    "Az egyenes és a sík hajlásszöge egyenlő a sík egyeneseivel bezárt szögek számtani közepével",
+    "Az egyenes és a sík hajlásszöge egyenlő a sík minden egyenesével bezárt szöggel"
+   ],
+   "why": "A hajlásszög az egyenes és a síkra vett merőleges vetülete által bezárt szög. A vetület irányához tartozik a legkisebb szög."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a konvex poliéder lapszögeinek összegéről szóló tétel (V a csúcsok száma)?",
+   "correct": "Az összes lap szögeinek összege (V − 2) · 360°",
+   "wrong": [
+    "Az összes lap szögeinek összege (V − 2) · 180°",
+    "Az összes lap szögeinek összege (V − 1) · 360°",
+    "Az összes lap szögeinek összege (E − 2) · 360°"
+   ],
+   "why": "A kockában V = 8, a 6 négyzetlap szögösszege 6 · 360° = (8 − 2) · 360°. A tetraéderben V = 4, a négy háromszög összege 4 · 180° = 720° = (4 − 2) · 360°."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a konvex poliéder lapszögösszegére vonatkozó tétel az Euler-poliédertételből?",
+   "correct": "Az n oldalú lap szögeinek összege (n − 2) · 180°. Az összes lapra összegezve 180° · (2E − 2F), mert a lapok oldalszámainak összege 2E. Euler szerint V − E + F = 2, így E − F = V − 2, és az összeg 360° · (V − 2)",
+   "wrong": [
+    "Az n oldalú lap szögeinek összege (n − 2) · 180°. Az összes lapra összegezve 180° · (E − 2F), mert a lapok oldalszámainak összege E. Euler szerint V − E + F = 2, így E − F = V − 2, és az összeg 180° · (V − 2)",
+    "Az n oldalú lap szögeinek összege (n − 2) · 180°. Az összes lapra összegezve 180° · (2E − 2F), mert a lapok oldalszámainak összege 2E. Euler szerint V − E + F = 2, így E − F = V + 2, és az összeg 360° · (V + 2)",
+    "Az n oldalú lap szögeinek összege n · 180°. Az összes lapra összegezve 180° · 2E, mert a lapok oldalszámainak összege 2E. Euler szerint V − E + F = 2, és az összeg 360° · E"
+   ],
+   "why": "Minden él pontosan két laphoz tartozik, ezért a lapok oldalszámainak összege 2E."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a szabályos tetraéder beírt gömbjének sugara a tetraéder magasságának negyede?",
+   "correct": "A beírt gömb K középpontját a négy csúccsal összekötve a tetraéder négy egybevágó gúlára bomlik, amelyek magassága r. Így V = 4 · (1/3) · T · r, másrészt V = (1/3) · T · m, ahonnan r = m/4",
+   "wrong": [
+    "A beírt gömb K középpontját a négy csúccsal összekötve a tetraéder négy egybevágó gúlára bomlik, amelyek magassága r. Így V = 4 · T · r, másrészt V = (1/3) · T · m, ahonnan r = m/12",
+    "A beírt gömb K középpontját a négy csúccsal összekötve a tetraéder négy egybevágó gúlára bomlik, amelyek magassága r. Így V = 4 · (1/3) · T · r, másrészt V = T · m, ahonnan r = 3m/4",
+    "A beírt gömb K középpontját a négy csúccsal összekötve a tetraéder három egybevágó gúlára bomlik, amelyek magassága r. Így V = 3 · (1/3) · T · r, másrészt V = (1/3) · T · m, ahonnan r = m/3"
+   ],
+   "why": "A négy gúla alaplapja a tetraéder lapja (területe T), magassága a gömb sugara, mert a gömb érinti a lapokat."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a csonkakúp térfogatképlete V = πm/3 · (R² + Rr + r²)?",
+   "correct": "A csonkakúpot kiegészítjük kúppá. Ha a kis kúp magassága x, a hasonlóság miatt x/(x + m) = r/R, innen x = mr/(R − r). V = (π/3)(R²(x + m) − r²x) = (π/3) · m(R³ − r³)/(R − r) = (πm/3)(R² + Rr + r²)",
+   "wrong": [
+    "A csonkakúpot kiegészítjük kúppá. Ha a kis kúp magassága x, a hasonlóság miatt x/(x + m) = r²/R², innen x = mr²/(R² − r²). V = (π/3)(R²(x + m) − r²x) = (πm/3)(R² + Rr + r²)",
+    "A csonkakúpot kiegészítjük kúppá. Ha a kis kúp magassága x, a hasonlóság miatt x/(x + m) = r/R, innen x = mr/(R − r). V = (π/3)(R²(x + m) + r²x) = (πm/3)(R² + Rr + r²)",
+    "A csonkakúpot kiegészítjük kúppá. Ha a kis kúp magassága x, a hasonlóság miatt x/(x + m) = r/R, innen x = mr/(R − r). V = (π/3)(R²(x + m) − r²x) = (πm/3)(R² + r²)"
+   ],
+   "why": "A nagy kúp magassága x + m = mR/(R − r). Az R³ − r³ = (R − r)(R² + Rr + r²) tényezőbontás egyszerűsít."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 6 egység élű szabályos tetraéder beírt gömbjének sugara?",
+   "correct": "√6 / 2",
+   "wrong": [
+    "√6",
+    "√6 / 4",
+    "√3 / 2"
+   ],
+   "why": "A tetraéder magassága m = a√(2/3) = 6√(2/3) = 2√6, a beírt gömb sugara ennek negyede: r = m/4 = √6/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 4 egység élű kocka lapközéppontjai által meghatározott szabályos oktaéder felszíne?",
+   "correct": "16√3",
+   "wrong": [
+    "8√3",
+    "32√3",
+    "16√2"
+   ],
+   "why": "Két szomszédos lapközéppont távolsága 4/√2 = 2√2, ez az oktaéder éle. A szabályos oktaéder felszíne 2√3 · e² = 2√3 · 8 = 16√3."
   }
  ]
 }

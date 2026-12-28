@@ -1004,6 +1004,83 @@
     "Azt a számot, amelynek négyzete a, függetlenül n-től"
    ],
    "why": "Az n-edik gyök jele ⁿ√a, és (ⁿ√a)ⁿ = a."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számtani és mértani közép közötti egyenlőtlenség n darab nemnegatív számra?",
+   "correct": "(a₁ + a₂ + … + aₙ)/n ≥ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+   "wrong": [
+    "(a₁ + a₂ + … + aₙ)/n ≤ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+    "(a₁ + a₂ + … + aₙ)/n ≥ √(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+    "(a₁ + a₂ + … + aₙ)/n ≥ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha az egyik szám 0"
+   ],
+   "why": "Például 1, 2, 4, 8-ra: (1 + 2 + 4 + 8)/4 = 3,75 ≥ ⁴√64 = 2√2 ≈ 2,83."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a polinomok maradékos osztásának tétele?",
+   "correct": "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka kisebb D fokánál",
+   "wrong": [
+    "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka legfeljebb D foka",
+    "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka kisebb Q fokánál",
+    "Ha P és D polinomok, D ≠ 0, akkor léteznek Q és R polinomok, hogy P = Q · D + R, ahol R foka kisebb D fokánál, de Q és R nem feltétlenül egyértelmű"
+   ],
+   "why": "Például x² + 1 = (x − 1)(x + 1) + 2: a maradék konstans, a fokszáma kisebb, mint az (x − 1) osztó foka."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Cauchy–Schwarz-egyenlőtlenség két-két valós számra?",
+   "correct": "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha ad = bc",
+   "wrong": [
+    "(a² + b²)(c² + d²) ≤ (ac + bd)², egyenlőség pontosan akkor, ha ad = bc",
+    "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha ac = bd",
+    "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha a = c és b = d"
+   ],
+   "why": "Az (a² + b²)(c² + d²) − (ac + bd)² = (ad − bc)² azonosságból adódik. Például a = 1, b = 2, c = 3, d = 4: 5 · 25 = 125 ≥ 11² = 121."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az a³ + b³ + c³ − 3abc azonosságából, hogy x, y, z ≥ 0 esetén (x + y + z)/3 ≥ ³√(xyz)?",
+   "correct": "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca) = ½(a + b + c)((a − b)² + (b − c)² + (c − a)²) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+   "wrong": [
+    "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² + ab + bc + ca) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+    "Az a³ + b³ + c³ − 3abc = ½(a + b + c)((a + b)² + (b + c)² + (c + a)²) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+    "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca) ≤ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≤ 3 · ³√(xyz)"
+   ],
+   "why": "Az egyenlőség akkor áll fenn, ha a = b = c, azaz x = y = z."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy √2 + √3 irracionális szám (felhasználva, hogy √3 irracionális)?",
+   "correct": "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 1. Ekkor √3 = (r + 1/r)/2 is racionális lenne, ellentmondás",
+   "wrong": [
+    "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 5. Ekkor √3 = (r + 1/r)/2 is racionális lenne, ellentmondás",
+    "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 1. Ekkor √3 = (r − 1/r)/2 is racionális lenne, ellentmondás",
+    "√2 és √3 irracionálisak, ezért az összegük is az (két irracionális szám összege mindig irracionális)"
+   ],
+   "why": "Két irracionális szám összege lehet racionális is, például √2 + (2 − √2) = 2. Ezért kell az (r + 1/r)/2 trükk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az (a² + b²)(c² + d²) ≥ (ac + bd)² egyenlőtlenség?",
+   "correct": "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² + b²c² − 2abcd = (ad − bc)² ≥ 0",
+   "wrong": [
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² + b²c² + 2abcd = (ad + bc)² ≥ 0",
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²c² + b²d² − 2abcd = (ac − bd)² ≥ 0",
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² − b²c² = (ad − bc)(ad + bc), ami nemnegatív"
+   ],
+   "why": "A szorzat kifejtése a²c² + a²d² + b²c² + b²d², a (ac + bd)² kifejtése a²c² + 2abcd + b²d²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 25^(log₅ 3) értéke?",
+   "correct": "9",
+   "wrong": [
+    "6",
+    "15",
+    "75"
+   ],
+   "why": "25^(log₅ 3) = (5²)^(log₅ 3) = (5^(log₅ 3))² = 3² = 9."
   }
  ]
 }

@@ -927,6 +927,94 @@
     "]1; ∞["
    ],
    "why": "A √(x − 3) értéke minden x ≥ 3-ra 0 vagy pozitív, ezért f(x) ≥ 1, és az 1-et x = 3-nál felveszi."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a konvex függvényre a Jensen-egyenlőtlenség két pontra?",
+   "correct": "f((x + y)/2) ≤ (f(x) + f(y))/2 az intervallum bármely x, y pontjára",
+   "wrong": [
+    "f((x + y)/2) ≥ (f(x) + f(y))/2 az intervallum bármely x, y pontjára",
+    "f(x + y) ≤ f(x) + f(y) az intervallum bármely x, y pontjára",
+    "f((x + y)/2) ≤ √(f(x) · f(y)) az intervallum bármely x, y pontjára"
+   ],
+   "why": "A húr felezőpontja a grafikon felett van. Például f(x) = x², x = 1, y = 3: f(2) = 4 ≤ (1 + 9)/2 = 5."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az összefüggés az f függvény és az inverze értelmezési tartománya és értékkészlete között?",
+   "correct": "D(f⁻¹) = R(f) és R(f⁻¹) = D(f)",
+   "wrong": [
+    "D(f⁻¹) = D(f) és R(f⁻¹) = R(f)",
+    "D(f⁻¹) = R(f) és R(f⁻¹) = R(f)",
+    "D(f⁻¹) = D(f) ∩ R(f) és R(f⁻¹) = D(f)"
+   ],
+   "why": "Az f⁻¹ bemenetei az f értékei, kimenetei az f bemenetei. Például az f(x) = x² (x ≥ 0) inverze az f⁻¹(x) = √x: D(f⁻¹) = [0; ∞[ = R(f)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az f(x) = (ax + b)/(cx + d) (c ≠ 0, ad − bc ≠ 0) törtlineáris függvény grafikonjáról a tétel?",
+   "correct": "Hiperbola, aszimptotái az x = −d/c és az y = a/c egyenesek",
+   "wrong": [
+    "Hiperbola, aszimptotái az x = d/c és az y = a/c egyenesek",
+    "Hiperbola, aszimptotái az x = −d/c és az y = b/d egyenesek",
+    "Hiperbola, aszimptotái az x = −c/d és az y = a/c egyenesek"
+   ],
+   "why": "f(x) = a/c + (b − ad/c)/(cx + d), ez egy eltolt 1/x típusú függvény. Például (3x − 2)/(x + 1): aszimptotái x = −1 és y = 3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a > 1 esetén a log_a x függvény szigorúan monoton növekvő?",
+   "correct": "Legyen 0 < x < y, és tegyük fel, hogy log_a x ≥ log_a y. Az aˣ növekvő, ezért x = a^(log_a x) ≥ a^(log_a y) = y, ami ellentmond x < y-nak",
+   "wrong": [
+    "Legyen 0 < x < y, és tegyük fel, hogy log_a x ≤ log_a y. Az aˣ növekvő, ezért x = a^(log_a x) ≤ a^(log_a y) = y, ami összhangban van x < y-nal, tehát az állítás igaz",
+    "Legyen 0 < x < y, és tegyük fel, hogy log_a x ≥ log_a y. Az aˣ csökkenő, ezért x = a^(log_a x) ≤ a^(log_a y) = y, ami nem mond ellent x < y-nak",
+    "Legyen 0 < x < y, és tegyük fel, hogy log_a x ≥ log_a y. Az aˣ növekvő, ezért x = a^(log_a x) ≥ a^(log_a y) = y, ami ellentmond x < y-nak, tehát log_a x ≥ log_a y"
+   ],
+   "why": "Az indirekt feltevés a monoton növekedés tagadása. Az aˣ szigorú monotonitása adja az ellentmondást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = x² függvényre f((x + y)/2) ≤ (f(x) + f(y))/2?",
+   "correct": "(x² + y²)/2 − ((x + y)/2)² = (2x² + 2y² − x² − 2xy − y²)/4 = (x − y)²/4 ≥ 0",
+   "wrong": [
+    "(x² + y²)/2 − ((x + y)/2)² = (2x² + 2y² − x² − 2xy − y²)/4 = (x + y)²/4 ≥ 0",
+    "(x² + y²)/2 − ((x + y)/2)² = (2x² + 2y² − x² − 2xy − y²)/4 = (x² − y²)/4 ≥ 0",
+    "(x² + y²)/2 − ((x + y)/2)² = (2x² + 2y² − x² − 2xy − y²)/4 = (x − y)²/2 ≥ 0"
+   ],
+   "why": "Egyenlőség pontosan x = y esetén van. A különbség négyzet, ezért nemnegatív."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két páratlan függvény összetétele páratlan?",
+   "correct": "f(g(−x)) = f(−g(x)) = −f(g(x)), mert előbb g, majd f is páratlan",
+   "wrong": [
+    "f(g(−x)) = f(g(x)), mert g páratlan",
+    "f(g(−x)) = g(−f(x)) = −g(f(x)), mert f és g páratlan",
+    "f(g(−x)) = f(−g(x)) = f(g(x)), mert f páratlan"
+   ],
+   "why": "Páros és páratlan összetétele páros (ha f páros), páratlan és páratlan összetétele pedig páratlan."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyek az f(x) = (2x + 1)/(x − 3) függvény grafikonjának aszimptotái?",
+   "correct": "x = 3 és y = 2",
+   "wrong": [
+    "x = −3 és y = 2",
+    "x = 3 és y = 1/2",
+    "x = 2 és y = 3"
+   ],
+   "why": "A nevező x = 3-nál nulla, ez a függőleges aszimptota. Az x → ±∞ esetén (2x + 1)/(x − 3) → 2, ez a vízszintes aszimptota."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány valós megoldása van a 2ˣ = x² egyenletnek?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "1"
+   ],
+   "why": "Az f(x) = 2ˣ − x² függvényre f(−1) < 0 < f(0), így van egy negatív gyök. Az f(2) = 0 és f(4) = 0 is gyök, közöttük f(3) = −1 < 0, és 4 felett az exponenciális gyorsabban nő, ezért összesen 3 megoldás van."
   }
  ]
 }

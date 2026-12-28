@@ -927,6 +927,94 @@
     "∞"
    ],
    "why": "Gyöktelenítéssel aₙ = n/(√(n² + n) + n) = 1/(√(1 + 1/n) + 1) → 1/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő egy mértani sorozat első n tagjának szorzata (a₁ az első tag, q a hányados)?",
+   "correct": "a₁ⁿ · q^(n(n−1)/2)",
+   "wrong": [
+    "a₁ⁿ · q^(n(n+1)/2)",
+    "a₁ⁿ · qⁿ⁻¹",
+    "a₁ · q^(n(n−1)/2)"
+   ],
+   "why": "A tagok a₁, a₁q, …, a₁qⁿ⁻¹, a kitevők összege 0 + 1 + … + (n − 1) = n(n − 1)/2. Például a₁ = 1, q = 2, n = 5: 1 · 2 · 4 · 8 · 16 = 2¹⁰."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Binet-képlet a Fibonacci-sorozatról (F₁ = F₂ = 1, Fₙ₊₂ = Fₙ₊₁ + Fₙ)?",
+   "correct": "Fₙ = (φⁿ − ψⁿ)/√5, ahol φ = (1 + √5)/2 és ψ = (1 − √5)/2",
+   "wrong": [
+    "Fₙ = (φⁿ + ψⁿ)/√5, ahol φ = (1 + √5)/2 és ψ = (1 − √5)/2",
+    "Fₙ = (φⁿ − ψⁿ)/5, ahol φ = (1 + √5)/2 és ψ = (1 − √5)/2",
+    "Fₙ = φⁿ/√5 pontosan, minden n-re, ahol φ = (1 + √5)/2"
+   ],
+   "why": "φ és ψ az x² = x + 1 egyenlet gyökei. Például n = 5: (φ⁵ − ψ⁵)/√5 = 5 = F₅."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a nᵏ / aⁿ sorozat határértékéről a tétel, ha a > 1 és k rögzített pozitív egész?",
+   "correct": "A sorozat 0-hoz tart (az exponenciális sorozat gyorsabban nő bármely hatványnál)",
+   "wrong": [
+    "A sorozat ∞-hez tart",
+    "A sorozat 1-hez tart",
+    "A sorozat csak k = 1 esetén tart 0-hoz"
+   ],
+   "why": "Például n²/2ⁿ értékei: n = 10-re 100/1024 ≈ 0,098, n = 20-ra 400/1 048 576 ≈ 0,0004, n = 30-ra pedig már kisebb, mint 10⁻⁶."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 0 < q < 1 esetén qⁿ → 0?",
+   "correct": "Legyen q = 1/(1 + h), h > 0. A Bernoulli-egyenlőtlenség szerint (1 + h)ⁿ ≥ 1 + nh, így 0 < qⁿ ≤ 1/(1 + nh), ami n → ∞ esetén 0-hoz tart, a rendőrelv miatt qⁿ → 0",
+   "wrong": [
+    "Legyen q = 1/(1 + h), h > 0. A Bernoulli-egyenlőtlenség szerint (1 + h)ⁿ ≤ 1 + nh, így qⁿ ≥ 1/(1 + nh), ami n → ∞ esetén 0-hoz tart, tehát qⁿ → 0",
+    "Legyen q = 1 + h, h < 0. A Bernoulli-egyenlőtlenség szerint (1 + h)ⁿ ≥ 1 + nh, ami n → ∞ esetén −∞-hez tart, tehát qⁿ → −∞",
+    "Legyen q = 1/(1 + h), h > 0. A Bernoulli-egyenlőtlenség szerint (1 + h)ⁿ ≥ 1 + nh, így 0 < qⁿ ≤ 1/(1 + nh), ami n → ∞ esetén ∞-hez tart, tehát qⁿ → ∞"
+   ],
+   "why": "Például q = 1/2: h = 1, qⁿ ≤ 1/(1 + n) → 0. A rendőrelv a 0 és az 1/(1 + nh) sorozat közé fogja a qⁿ-t."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha aₙ → A és bₙ → B, akkor aₙ + bₙ → A + B?",
+   "correct": "Adott ε > 0-hoz van olyan N₁, hogy n > N₁ esetén |aₙ − A| < ε/2, és olyan N₂, hogy n > N₂ esetén |bₙ − B| < ε/2. Ha n > max(N₁, N₂), akkor |(aₙ + bₙ) − (A + B)| ≤ |aₙ − A| + |bₙ − B| < ε",
+   "wrong": [
+    "Adott ε > 0-hoz van olyan N₁, hogy n > N₁ esetén |aₙ − A| < ε/2, és olyan N₂, hogy n > N₂ esetén |bₙ − B| < ε/2. Ha n > min(N₁, N₂), akkor |(aₙ + bₙ) − (A + B)| ≤ |aₙ − A| + |bₙ − B| < ε",
+    "Adott ε > 0-hoz van olyan N₁, hogy n > N₁ esetén |aₙ − A| < ε/2, és olyan N₂, hogy n > N₂ esetén |bₙ − B| < ε/2. Ha n > max(N₁, N₂), akkor |(aₙ + bₙ) − (A + B)| ≤ |aₙ − A| · |bₙ − B| < ε²/4",
+    "Adott ε > 0-hoz van olyan N₁, hogy n > N₁ esetén |aₙ − A| < ε, és olyan N₂, hogy n > N₂ esetén |bₙ − B| < ε. Ha n > max(N₁, N₂), akkor |(aₙ + bₙ) − (A + B)| ≤ |aₙ − A| + |bₙ − B| < ε"
+   ],
+   "why": "Az ε/2 választás kell ahhoz, hogy a két eltérés összege ε alatt maradjon. Mindkét küszöb fölött kell lennünk, ezért a maximum szerepel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy n! ≥ 2ⁿ⁻¹ minden n ≥ 1 egészre?",
+   "correct": "n = 1-re 1! = 1 = 2⁰. Ha n! ≥ 2ⁿ⁻¹, akkor (n + 1)! = (n + 1) · n! ≥ (n + 1) · 2ⁿ⁻¹ ≥ 2 · 2ⁿ⁻¹ = 2ⁿ, mert n + 1 ≥ 2",
+   "wrong": [
+    "n = 1-re 1! = 1 = 2⁰. Ha n! ≥ 2ⁿ⁻¹, akkor (n + 1)! = (n + 1) + n! ≥ (n + 1) + 2ⁿ⁻¹ ≥ 2ⁿ, mert n + 1 ≥ 2",
+    "n = 1-re 1! = 1 = 2⁰. Ha n! ≥ 2ⁿ⁻¹, akkor (n + 1)! = (n + 1) · n! ≥ (n + 1) · 2ⁿ⁻¹ ≥ 2 · 2ⁿ⁻¹ = 2ⁿ⁺¹, mert n + 1 ≥ 2",
+    "n = 1-re 1! = 1 > 2⁰ = 1. Ha n! ≥ 2ⁿ⁻¹, akkor (n + 1)! = (n + 1) · n! ≥ (n + 1) · 2ⁿ⁻¹ ≥ 2 · 2ⁿ⁻¹ = 2ⁿ, mert n + 1 ≥ 2"
+   ],
+   "why": "Az indukciós lépésben a szorzó (n + 1) legalább 2, ezért legalább kétszeresére nő a becslés. Például 5! = 120 ≥ 2⁴ = 16."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy mértani sorozat első tagja 2, hányadosa 3. Mennyi az első négy tagjának szorzata?",
+   "correct": "11 664",
+   "wrong": [
+    "5 832",
+    "23 328",
+    "1 296"
+   ],
+   "why": "A tagok 2, 6, 18, 54, szorzatuk 2⁴ · 3⁶ = 16 · 729 = 11 664. A képlet: a₁⁴ · q^(4 · 3/2) = 2⁴ · 3⁶."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az aₙ = (3ⁿ − 2ⁿ)/(3ⁿ + 2ⁿ) sorozat határértéke?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "1/5",
+    "−1"
+   ],
+   "why": "Osztunk 3ⁿ-nel: (1 − (2/3)ⁿ)/(1 + (2/3)ⁿ) → (1 − 0)/(1 + 0) = 1."
   }
  ]
 }

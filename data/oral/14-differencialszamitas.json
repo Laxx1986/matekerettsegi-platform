@@ -1004,6 +1004,83 @@
     "x = −2"
    ],
    "why": "f′(x) = 3x² − 6x = 3x(x − 2), a gyökök 0 és 2. A második derivált f″(x) = 6x − 6, ez x = 2-nél pozitív, tehát ott minimum van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Cauchy-féle középértéktétel?",
+   "correct": "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = f′(ξ)/g′(ξ)",
+   "wrong": [
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = f′(ξ) · g′(ξ)",
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = g′(ξ)/f′(ξ)",
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ [a; b], amelyre f′(ξ) = g′(ξ)"
+   ],
+   "why": "A g(x) = x esetben a Lagrange-féle középértéktételt kapjuk. A L'Hospital-szabály bizonyítása is erre épül."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az eˣ és a hatványfüggvények növekedéséről szóló tétel (n pozitív egész)?",
+   "correct": "Az eˣ / xⁿ hányados ∞-hez tart, ha x → ∞",
+   "wrong": [
+    "Az eˣ / xⁿ hányados 0-hoz tart, ha x → ∞",
+    "Az eˣ / xⁿ hányados n!-hoz tart, ha x → ∞",
+    "Az eˣ / xⁿ hányados n értékétől függően tart 0-hoz vagy ∞-hez, ha x → ∞"
+   ],
+   "why": "A L'Hospital-szabályt n-szer alkalmazva eˣ/xⁿ → eˣ/n! → ∞. Például e²⁰/20² ≈ 1,2 · 10⁶."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = xᵅ (x > 0, α tetszőleges valós szám) függvény deriváltja?",
+   "correct": "α · xᵅ⁻¹",
+   "wrong": [
+    "xᵅ⁻¹ / α",
+    "α · xᵅ",
+    "(α − 1) · xᵅ⁻¹"
+   ],
+   "why": "Az xᵅ = e^(α ln x) alakból az összetett függvény deriválási szabályával: e^(α ln x) · α/x = α · xᵅ⁻¹. Például (√x)′ = ½ · x^(−1/2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (xᵅ)′ = α · xᵅ⁻¹ (x > 0, α valós)?",
+   "correct": "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α/x = α · xᵅ⁻¹",
+   "wrong": [
+    "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α ln x",
+    "Írjuk xᵅ = α ln x alakba. A derivált (α ln x)′ = α/x",
+    "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α · x = α · xᵅ⁺¹"
+   ],
+   "why": "Az exponenciális és a logaritmus függvény deriváltját használjuk: (eᵘ)′ = eᵘ · u′ és (ln x)′ = 1/x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Cauchy-féle középértéktétel a Rolle-tételből?",
+   "correct": "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = f(a)g(b) − g(a)f(b) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) − g(a)) = g′(ξ)(f(b) − f(a)). Mivel g′ ≠ 0, g(b) ≠ g(a), osztással kapjuk az állítást",
+   "wrong": [
+    "Legyen h(x) = f(x)(g(b) + g(a)) − g(x)(f(b) + f(a)). Ekkor h(a) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) + g(a)) = g′(ξ)(f(b) + f(a)), és osztással kapjuk az állítást",
+    "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) − g(a)) = g′(ξ)(f(b) − f(a)). Osztással (f(b) − f(a))/(g(b) − g(a)) = g′(ξ)/f′(ξ)",
+    "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = 0 és h(b) ≠ 0, így a Bolzano-tétel szerint van olyan ξ, hogy h(ξ) = 0, azaz f(ξ)(g(b) − g(a)) = g(ξ)(f(b) − f(a))"
+   ],
+   "why": "A h(a) = h(b) egyenlőség egyszerű kifejtéssel ellenőrizhető. A g(b) ≠ g(a) abból következik, hogy különben a Rolle-tétel szerint g′ valahol nulla lenne."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy ln x ≤ x − 1 minden x > 0 esetén?",
+   "correct": "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél negatív, x > 1-nél pozitív, ezért g-nek x = 1-ben abszolút minimuma van, és g(1) = 0. Tehát g(x) ≥ 0",
+   "wrong": [
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél pozitív, x > 1-nél negatív, ezért g-nek x = 1-ben abszolút maximuma van, és g(1) = 0. Tehát g(x) ≤ 0",
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 + 1/x, ami mindenütt pozitív, ezért g szigorúan növekvő, és g(1) = 0. Tehát g(x) ≥ 0",
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél negatív, x > 1-nél pozitív, ezért g-nek x = 1-ben abszolút minimuma van, és g(1) = 1. Tehát g(x) ≥ 1"
+   ],
+   "why": "Egyenlőség csak x = 1-ben van. Következmény: ln x ≤ x − 1, innen például ln 2 ≤ 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az (eˣ − 1 − x)/x² kifejezés határértéke, ha x → 0?",
+   "correct": "1/2",
+   "wrong": [
+    "1",
+    "0",
+    "1/6"
+   ],
+   "why": "A L'Hospital-szabályt kétszer alkalmazva: (eˣ − 1 − x)/x² → (eˣ − 1)/(2x) → eˣ/2 → 1/2."
   }
  ]
 }

@@ -938,6 +938,83 @@
     "48√3"
    ],
    "why": "A szabályos hatszög 6 darab szabályos háromszögre bontható: 6 · (√3/4) · 4² = 24√3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít Euler tétele a háromszög körülírt és beírt körének középpontja (O és I) közti távolságról (R és r a két kör sugara)?",
+   "correct": "OI² = R² − 2Rr",
+   "wrong": [
+    "OI² = R² − Rr",
+    "OI² = R² + 2Rr",
+    "OI = R − 2r"
+   ],
+   "why": "Következmény: mivel OI² ≥ 0, R ≥ 2r. Szabályos háromszögben R = 2r, ekkor O = I."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Stewart tétele? (Az ABC háromszög BC = a oldalán D pont, BD = m, DC = n, AD = d, b = CA, c = AB.)",
+   "correct": "b²m + c²n = a(d² + mn)",
+   "wrong": [
+    "b²n + c²m = a(d² + mn)",
+    "b²m + c²n = a(d² − mn)",
+    "b²m + c²n = d²(a + mn)"
+   ],
+   "why": "Súlyvonalra (m = n = a/2): b² + c² = 2d² + a²/2, azaz d² = (2b² + 2c² − a²)/4. A D = B és D = C esetben a tétel azonosság."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít Varignon tétele egy tetszőleges konvex négyszög oldalfelező pontjairól?",
+   "correct": "Az oldalfelező pontok paralelogrammát alkotnak, amelynek területe a négyszög területének fele",
+   "wrong": [
+    "Az oldalfelező pontok paralelogrammát alkotnak, amelynek területe a négyszög területének negyede",
+    "Az oldalfelező pontok rombuszt alkotnak, amelynek területe a négyszög területének fele",
+    "Az oldalfelező pontok téglalapot alkotnak, amelynek területe a négyszög területének fele"
+   ],
+   "why": "A paralelogramma oldalai az átlókkal párhuzamosak, hosszuk az átlók fele. Rombusz akkor lesz, ha az átlók egyenlők, téglalap akkor, ha az átlók merőlegesek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ABCD négyszög oldalfelező pontjai (P, Q, R, S az AB, BC, CD, DA oldalon) paralelogrammát alkotnak?",
+   "correct": "A PS az ABD háromszög középvonala, ezért PS ∥ BD és PS = BD/2. A QR a CBD háromszög középvonala, ezért QR ∥ BD és QR = BD/2. Így PS ∥ QR és PS = QR, tehát PQRS paralelogramma",
+   "wrong": [
+    "A PS az ABD háromszög középvonala, ezért PS ∥ AB és PS = AB/2. A QR a CBD háromszög középvonala, ezért QR ∥ CB és QR = CB/2. Így PQRS paralelogramma",
+    "A PS az ABD háromszög középvonala, ezért PS ∥ BD és PS = BD/2. A QR a CBD háromszög középvonala, ezért QR ∥ BD és QR = BD. Így PS ∥ QR, de PS ≠ QR, tehát PQRS trapéz",
+    "A PS az ABD háromszög középvonala, ezért PS ∥ BD. A QR a CBA háromszög középvonala, ezért QR ∥ AC. Így PS és QR párhuzamos, tehát PQRS paralelogramma"
+   ],
+   "why": "A középvonal-tétel kétszeri használata: két szemközti oldal párhuzamos és egyenlő hosszú."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható Stewart tétele a koszinusztétellel?",
+   "correct": "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m + n) = a(d² + mn)",
+   "wrong": [
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² − 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m + n) = a(d² + mn)",
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt m-mel, a másodikat n-nel szorozva és összeadva a cos θ tagok kiesnek: c²m + b²n = d²(m + n) + mn(m + n) = a(d² + mn)",
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m − n) = a(d² + mn)"
+   ],
+   "why": "A cos(180° − θ) = −cos θ tulajdonság miatt a két koszinusztételben a cos θ tag ellentétes előjelű, és az n, illetve m szorzók éppen kiejtik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a metsző szelők tétele? (A P pontból húzott két szelő a kört A, B, illetve C, D pontban metszi, PA < PB, PC < PD.)",
+   "correct": "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó kerületi szögek). Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD",
+   "wrong": [
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó kerületi szögek). Ezért PA/PC = PB/PD, azaz PA · PD = PB · PC",
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és PA = PC. Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD",
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó középponti szögek). Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD"
+   ],
+   "why": "A kerületi szögek azért egyenlők, mert ugyanazt az AC ívet látják. Az arányokat keresztbe szorozva kapjuk a szelőszakaszok szorzatát."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög oldalai 13, 14, 15. Mekkora a körülírt és a beírt kör középpontjának távolsága?",
+   "correct": "√65 / 8",
+   "wrong": [
+    "√65 / 4",
+    "65 / 64",
+    "√13 / 4"
+   ],
+   "why": "T = 84, R = abc/(4T) = 2730/336 = 65/8, r = T/s = 84/21 = 4. Euler tétele szerint OI² = R² − 2Rr = 4225/64 − 65 = 65/64, tehát OI = √65/8."
   }
  ]
 }

@@ -927,6 +927,83 @@
     "5/3"
    ],
    "why": "x̄ = 2, ȳ = 10/3. ∑(x − x̄)(y − ȳ) = 4/3 + 0 + 5/3 = 3, ∑(x − x̄)² = 2, a meredekség 3/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Csebisev-egyenlőtlenség adatsorra (átlag x̄, szórás σ > 0, k > 1)?",
+   "correct": "Az adatok legalább 1 − 1/k² része esik az x̄ − kσ és x̄ + kσ közé",
+   "wrong": [
+    "Az adatok legalább 1/k² része esik az x̄ − kσ és x̄ + kσ közé",
+    "Az adatok legalább 1 − 1/k része esik az x̄ − kσ és x̄ + kσ közé",
+    "Az adatok legfeljebb 1 − 1/k² része esik az x̄ − kσ és x̄ + kσ közé"
+   ],
+   "why": "k = 2 esetén legalább 75%, k = 3 esetén legalább 8/9 ≈ 88,9% esik az átlag körüli kétszeres, illetve háromszoros szórásnyi sávba."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az átlag és a medián távolságáról a tétel?",
+   "correct": "Az átlag és a medián különbségének abszolút értéke legfeljebb a szórás",
+   "wrong": [
+    "Az átlag és a medián különbségének abszolút értéke legalább a szórás",
+    "Az átlag és a medián különbségének abszolút értéke legfeljebb a szórásnégyzet",
+    "Az átlag és a medián különbségének abszolút értéke mindig pontosan a szórás fele"
+   ],
+   "why": "Az 1, 2, 3, 4, 100 adatsor átlaga 22, mediánja 3, a különbség 19, a szórás ≈ 39,0, így 19 ≤ 39,0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan számítható két csoport (n₁ és n₂ elemű, átlagok x̄₁ és x̄₂, szórásnégyzetek s₁² és s₂²) összevont szórásnégyzete (x̄ az összevont átlag, n = n₁ + n₂)?",
+   "correct": "s² = (n₁s₁² + n₂s₂²)/n + (n₁(x̄₁ − x̄)² + n₂(x̄₂ − x̄)²)/n",
+   "wrong": [
+    "s² = (n₁s₁² + n₂s₂²)/n",
+    "s² = (n₁s₁² + n₂s₂²)/n − (n₁(x̄₁ − x̄)² + n₂(x̄₂ − x̄)²)/n",
+    "s² = (s₁² + s₂²)/2 + (x̄₁ − x̄₂)²"
+   ],
+   "why": "A csoporton belüli és a csoportok közötti ingadozás összege adja a teljes szórásnégyzetet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |x̄ − M| ≤ σ (M a medián, x̄ az átlag, σ a szórás)?",
+   "correct": "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ √((1/n)Σ(xᵢ − x̄)²) = σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét, az utolsóban a négyzetes közép legalább akkora, mint a számtani közép",
+   "wrong": [
+    "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≥ σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét",
+    "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ σ. A második becslésben az átlag minimalizálja az abszolút eltérések összegét, az utolsóban a négyzetes közép legalább akkora, mint a számtani közép",
+    "|x̄ − M| = (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét"
+   ],
+   "why": "Az első becslés az abszolút érték és az összegzés felcserélése (háromszög-egyenlőtlenség). Az utolsó a négyzetes és a számtani közép viszonya."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Csebisev-egyenlőtlenség adatsorra?",
+   "correct": "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · k²σ², így m/n ≤ 1/k², tehát az adatok legalább 1 − 1/k² része a sávon belül van",
+   "wrong": [
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · kσ, így m/n ≤ 1/k, tehát az adatok legalább 1 − 1/k része a sávon belül van",
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≤ m · k²σ², így m/n ≥ 1/k², tehát az adatok legfeljebb 1 − 1/k² része van a sávon belül",
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · k²σ², így m/n ≥ 1/k², tehát az adatok legalább 1 − 1/k² része a sávon belül van"
+   ],
+   "why": "Az összegből elhagyjuk a közeli adatok tagjait, a távoliakra pedig legalább k²σ-t írunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a legkisebb négyzetek módszerével illesztett y = ax + b egyenes átmegy az (x̄; ȳ) ponton?",
+   "correct": "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². A b szerinti derivált a minimumhelyen 0: −2Σ(yᵢ − axᵢ − b) = 0, innen nȳ − a · nx̄ − nb = 0, azaz ȳ = ax̄ + b",
+   "wrong": [
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². A b szerinti derivált a minimumhelyen 0: −2Σ(yᵢ − axᵢ − b) = 0, innen nȳ − a · nx̄ − nb = 0, azaz ȳ = ax̄ − b",
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². Az a szerinti derivált a minimumhelyen 0: −2Σxᵢ(yᵢ − axᵢ − b) = 0, innen ȳ = ax̄ + b",
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b). A b szerinti derivált a minimumhelyen 0: −nb = 0, azaz b = 0, tehát az egyenes az origón megy át"
+   ],
+   "why": "Az egyenlet azt jelenti, hogy a hibák összege 0, vagyis az egyenes az átlagponton halad."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 10 fős csoport átlaga 4, szórása 1, egy 30 fős csoporté átlaga 6, szórása 2. Mekkora az összevont 40 fős adatsor szórásnégyzete?",
+   "correct": "4",
+   "wrong": [
+    "3,25",
+    "4,5",
+    "2"
+   ],
+   "why": "Az összevont átlag (40 + 180)/40 = 5,5. A csoporton belüli rész (10 · 1 + 30 · 4)/40 = 3,25, a csoportok közötti rész (10 · 1,5² + 30 · 0,5²)/40 = 0,75, az összeg 4."
   }
  ]
 }

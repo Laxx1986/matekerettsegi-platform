@@ -927,6 +927,83 @@
     "41507642"
    ],
    "why": "C(90, 5) = 90 · 89 · 88 · 87 · 86 / 120 = 43 949 268."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Cayley tétele?",
+   "correct": "Az n címkézett (megkülönböztetett) csúcsú fák száma nⁿ⁻²",
+   "wrong": [
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma nⁿ⁻¹",
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma n!/2",
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma 2ⁿ⁻²"
+   ],
+   "why": "Például n = 4: 4² = 16 fa van a 4 számozott csúcson (12 út és 4 csillag)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Dirac tétele a Hamilton-körről?",
+   "correct": "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legalább n/2, akkor van Hamilton-kör",
+   "wrong": [
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legalább n/3, akkor van Hamilton-kör",
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legfeljebb n/2, akkor van Hamilton-kör",
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka páros, akkor van Hamilton-kör"
+   ],
+   "why": "A feltétel elégséges, de nem szükséges: a 6 csúcsú kör minden csúcsának foka 2 < 3, mégis van benne Hamilton-kör."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Vandermonde-azonosság (m, n, k nemnegatív egészek)?",
+   "correct": "C(m + n, k) = Σ C(m, i) · C(n, k − i), ahol i = 0, 1, …, k",
+   "wrong": [
+    "C(m + n, k) = Σ (C(m, i) + C(n, k − i)), ahol i = 0, 1, …, k",
+    "C(m · n, k) = Σ C(m, i) · C(n, k − i), ahol i = 0, 1, …, k",
+    "C(m + n, k) = Σ C(m, i) · C(n, i), ahol i = 0, 1, …, k"
+   ],
+   "why": "Például m = n = 2, k = 2: C(4, 2) = 6 = 1 · 1 + 2 · 2 + 1 · 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható kombinatorikusan a Vandermonde-azonosság?",
+   "correct": "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+   "wrong": [
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) + C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m, k) · C(n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg"
+   ],
+   "why": "Mindkét oldal a k fős csoportok számát adja, a jobb oldalon a fiúk száma szerint szétbontva."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n ≥ 3 csúcsú egyszerű síkgráfnak legfeljebb 3n − 6 éle van?",
+   "correct": "Összefüggő gráfra (az általános eset ebből adódik) minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≤ n − E + 2E/3, innen E ≤ 3n − 6",
+   "wrong": [
+    "Összefüggő gráfra minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≥ n − E + 2E/3, innen E ≥ 3n − 6",
+    "Összefüggő gráfra minden lapot legalább 2 él határol, és minden él legfeljebb két lapot határol, ezért 2F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≤ n, innen E ≤ 2n − 4",
+    "Összefüggő gráfra minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3E ≤ 2F. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≥ n − E + 3E/2, innen E ≤ 3n − 6"
+   ],
+   "why": "Például a K₄ gráfra n = 4, E = 6 = 3 · 4 − 6, a korlát éles."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy páros gráf nem tartalmaz páratlan hosszú kört?",
+   "correct": "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, és a kör visszaér a kiindulóponthoz, ezért a lépések száma páros",
+   "wrong": [
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, és a kör visszaér a kiindulóponthoz, ezért a lépések száma páratlan",
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva az élek mind A-n belül futnak, ezért a kör hossza páros",
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, ezért a csúcsok száma páros, így a kör hossza páratlan"
+   ],
+   "why": "Visszaérni csak úgy lehet, hogy ugyanabban a részben végzünk, ahol kezdtünk, ez páros számú lépést igényel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 10 különböző diákot két egyforma, 5 fős csapatba (a csapatok nem különböztethetők meg)?",
+   "correct": "126",
+   "wrong": [
+    "252",
+    "63",
+    "210"
+   ],
+   "why": "Az 5 fős csapat kiválasztása C(10, 5) = 252, de minden felosztást kétszer számoltunk (a két csapat felcserélésével), így 252/2 = 126."
   }
  ]
 }

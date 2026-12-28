@@ -949,6 +949,83 @@
     "18"
    ],
    "why": "A diszkrimináns m² − 36 = 0, ebből m = 6 (a pozitív megoldás)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondanak ki a Viète-formulák az ax³ + bx² + cx + d = 0 (a ≠ 0) egyenlet x₁, x₂, x₃ gyökeire?",
+   "correct": "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = −d/a",
+   "wrong": [
+    "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = d/a",
+    "x₁ + x₂ + x₃ = b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = −d/a",
+    "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = −c/a, x₁x₂x₃ = −d/a"
+   ],
+   "why": "Az a(x − x₁)(x − x₂)(x − x₃) kifejtésének együtthatóit hasonlítjuk össze. Például x³ − 6x² + 11x − 6 gyökei 1, 2, 3: összegük 6, páronkénti szorzataik összege 11, szorzatuk 6."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az ax² + bx + c > 0 egyenlőtlenség megoldáshalmaza, ha a > 0 és a diszkrimináns pozitív (x₁ < x₂ a gyökök)?",
+   "correct": "x < x₁ vagy x > x₂",
+   "wrong": [
+    "x₁ < x < x₂",
+    "x ≤ x₁ vagy x ≥ x₂",
+    "x < x₁ és x > x₂"
+   ],
+   "why": "A parabola felfelé nyílik, ezért a két gyökön kívül pozitív. Például x² − 5x + 6 > 0 megoldása x < 2 vagy x > 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Cramer-szabály az a₁x + b₁y = c₁, a₂x + b₂y = c₂ egyenletrendszerre, ha D = a₁b₂ − a₂b₁ ≠ 0?",
+   "correct": "x = (c₁b₂ − c₂b₁)/D és y = (a₁c₂ − a₂c₁)/D",
+   "wrong": [
+    "x = (c₁b₂ − c₂b₁)/D és y = (a₂c₁ − a₁c₂)/D",
+    "x = (c₁b₂ + c₂b₁)/D és y = (a₁c₂ + a₂c₁)/D",
+    "x = (a₁c₂ − a₂c₁)/D és y = (c₁b₂ − c₂b₁)/D"
+   ],
+   "why": "Például x + y = 3, x − y = 1: D = −2, x = (3 · (−1) − 1 · 1)/(−2) = 2, y = (1 · 1 − 1 · 3)/(−2) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az egész együtthatós aₙxⁿ + … + a₁x + a₀ polinomnak p/q (lnko(p; q) = 1) gyöke, akkor p | a₀ és q | aₙ?",
+   "correct": "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ, és lnko(p; q) = 1 miatt p | a₀. Hasonlóan q | aₙpⁿ, így q | aₙ",
+   "wrong": [
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | aₙpⁿ, ezért p | aₙ. Hasonlóan q | a₀qⁿ, így q | a₀",
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ, és mivel p | q is teljesül, p | a₀. Hasonlóan q | aₙ",
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ és q | aₙpⁿ, ezért p | aₙ és q | a₀"
+   ],
+   "why": "Például a 2x² − 3x − 2 = 0 gyökei 2 és −1/2: a −1/2 esetén p = −1, q = 2, és valóban −1 | −2 és 2 | 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Cramer-szabály x-re? (a₁x + b₁y = c₁, a₂x + b₂y = c₂, D = a₁b₂ − a₂b₁ ≠ 0)",
+   "correct": "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁b₂ − c₂b₁, innen x = (c₁b₂ − c₂b₁)/D",
+   "wrong": [
+    "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁b₂ + c₂b₁, innen x = (c₁b₂ + c₂b₁)/D",
+    "Az első egyenletet a₂-vel, a másodikat a₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁a₂ − c₂a₁, innen x = (c₁a₂ − c₂a₁)/D",
+    "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és összeadva: (a₁b₂ + a₂b₁)x = c₁b₂ + c₂b₁, innen x = (c₁b₂ + c₂b₁)/(a₁b₂ + a₂b₁)"
+   ],
+   "why": "A b₂ és b₁ szorzóval az y együtthatója b₁b₂ és −b₁b₂ lesz, így kiesik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |a| − |b| ≤ |a − b| minden valós a, b-re?",
+   "correct": "A háromszög-egyenlőtlenséggel |a| = |(a − b) + b| ≤ |a − b| + |b|, innen |a| − |b| ≤ |a − b|",
+   "wrong": [
+    "A háromszög-egyenlőtlenséggel |a| = |(a − b) − b| ≤ |a − b| + |b|, innen |a| − |b| ≤ |a − b|",
+    "A háromszög-egyenlőtlenséggel |a| = |(a + b) − b| ≤ |a + b| + |b|, innen |a| − |b| ≤ |a + b|",
+    "A háromszög-egyenlőtlenséggel |a| = |(a − b) + b| ≥ |a − b| + |b|, innen |a| − |b| ≥ |a − b|"
+   ],
+   "why": "Ugyanígy |b| − |a| ≤ |a − b|, ezért ||a| − |b|| ≤ |a − b|."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az x³ − 7x + 6 = 0 egyenlet gyökeinek négyzetösszege?",
+   "correct": "14",
+   "wrong": [
+    "49",
+    "12",
+    "−14"
+   ],
+   "why": "Viète-formulákkal: x₁ + x₂ + x₃ = 0, x₁x₂ + x₁x₃ + x₂x₃ = −7, ezért x₁² + x₂² + x₃² = 0² − 2 · (−7) = 14. (A gyökök 1, 2 és −3.)"
   }
  ]
 }

@@ -971,6 +971,83 @@
     "K(3; 2), r = 5"
    ],
    "why": "Teljes négyzetté alakítva (x − 3)² + (y + 2)² = 25."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az x²/a² + y²/b² = 1 ellipszis által határolt síkidom területe?",
+   "correct": "π · a · b",
+   "wrong": [
+    "π · (a + b)",
+    "π · a² · b",
+    "2π · a · b"
+   ],
+   "why": "Az y = b√(1 − x²/a²) függvényből T = 4 · ∫₀ᵃ b√(1 − x²/a²) dx = πab. Az a = b = r esetben a kör területét, πr²-et kapjuk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Thalész-tétel megfordítása az A és B pontokra: hol helyezkednek el azok a P pontok, ahonnan az AB szakasz derékszögben látszik?",
+   "correct": "Az AB átmérőjű körön (az A és B pontok kivételével)",
+   "wrong": [
+    "Az AB szakasz felezőmerőlegesén",
+    "Az A középpontú, AB sugarú körön",
+    "Az AB átmérőjű körön, az A és B pontokat is beleértve"
+   ],
+   "why": "A P pontból pontosan akkor látszik AB derékszögben, ha PA ⊥ PB, azaz a skaláris szorzatuk nulla. Az A és B pontnál a szög nincs értelmezve."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az Apollóniusz-tétel azon P pontok halmazáról, amelyekre PA : PB = k állandó (k > 0, k ≠ 1, A ≠ B)?",
+   "correct": "Kör (az Apollóniusz-kör), amelynek középpontja az AB egyenesen van",
+   "wrong": [
+    "Egyenes, az AB szakasz felezőmerőlegese",
+    "Ellipszis, amelynek fókuszai A és B",
+    "Hiperbola, amelynek fókuszai A és B"
+   ],
+   "why": "A k = 1 esetben a felezőmerőleges adódik. Például A(0; 0), B(3; 0), k = 2 esetén az (x − 4)² + y² = 4 kör."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az y² = 2px parabola P(x₀; y₀) pontbeli érintőjének egyenlete y · y₀ = p(x + x₀)?",
+   "correct": "Az egyenest x = y · y₀/p − x₀ alakban a parabola egyenletébe helyettesítve y² = 2y · y₀ − 2px₀ = 2y · y₀ − y₀², azaz (y − y₀)² = 0. Egyetlen közös pont (kétszeres gyök) van, tehát az egyenes érinti a parabolát",
+   "wrong": [
+    "Az egyenest x = y · y₀/p − x₀ alakban a parabola egyenletébe helyettesítve y² = 2y · y₀ − 2px₀ = 2y · y₀ − y₀², azaz (y + y₀)² = 0. Egyetlen közös pont van, tehát az egyenes érinti a parabolát",
+    "Az egyenest x = y · y₀/p − x₀ alakban a parabola egyenletébe helyettesítve y² = 2y · y₀ − 2px₀ = 2y · y₀ + y₀², azaz (y − y₀)² = 2y₀². Két közös pont van, tehát az egyenes metszi a parabolát",
+    "Az egyenest x = y · y₀/p − x₀ alakban a parabola egyenletébe helyettesítve y² = 2y · y₀ − 2px₀ = 2y · y₀ − y₀², azaz (y − y₀)(y + y₀) = 0. Két közös pont van, tehát az egyenes metszi a parabolát"
+   ],
+   "why": "Az y₀² = 2px₀ összefüggést használtuk. A kétszeres gyök azt jelenti, hogy az egyenes és a parabola csak a P pontban találkozik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható koordinátákkal, hogy az A(0; 0), B(3; 0) pontokra a PA = 2 · PB feltételt kielégítő P(x; y) pontok kört alkotnak?",
+   "correct": "PA² = 4 · PB² ⇔ x² + y² = 4((x − 3)² + y²) ⇔ x² − 8x + y² + 12 = 0 ⇔ (x − 4)² + y² = 4, ez a K(4; 0) középpontú, 2 sugarú kör",
+   "wrong": [
+    "PA² = 2 · PB² ⇔ x² + y² = 2((x − 3)² + y²) ⇔ x² − 12x + y² + 18 = 0 ⇔ (x − 6)² + y² = 18, ez a K(6; 0) középpontú, 3√2 sugarú kör",
+    "PA² = 4 · PB² ⇔ x² + y² = 4((x − 3)² + y²) ⇔ x² − 8x + y² + 12 = 0 ⇔ (x + 4)² + y² = 4, ez a K(−4; 0) középpontú, 2 sugarú kör",
+    "PA² = 4 · PB² ⇔ x² + y² = 4((x − 3)² + y²) ⇔ x² − 8x + y² + 12 = 0 ⇔ (x − 4)² + y² = 16, ez a K(4; 0) középpontú, 4 sugarú kör"
+   ],
+   "why": "A távolságok négyzetét hasonlítjuk, mert mindkét oldal nemnegatív. A 3x² − 24x + 3y² + 36 = 0 egyenletet 3-mal osztjuk, majd teljes négyzetté alakítunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a(a₁; a₂) és b(b₁; b₂) vektorok skaláris szorzata a₁b₁ + a₂b₂ a koszinusztétel segítségével?",
+   "correct": "Az a, b és a − b vektorokból háromszög készül, a koszinusztétel: |a − b|² = |a|² + |b|² − 2|a||b| cos φ. Koordinátákkal (a₁ − b₁)² + (a₂ − b₂)² = a₁² + a₂² + b₁² + b₂² − 2(a₁b₁ + a₂b₂), így |a||b| cos φ = a₁b₁ + a₂b₂",
+   "wrong": [
+    "Az a, b és a − b vektorokból háromszög készül, a koszinusztétel: |a − b|² = |a|² + |b|² + 2|a||b| cos φ. Koordinátákkal (a₁ − b₁)² + (a₂ − b₂)² = a₁² + a₂² + b₁² + b₂² − 2(a₁b₁ + a₂b₂), így |a||b| cos φ = −(a₁b₁ + a₂b₂)",
+    "Az a, b és a − b vektorokból háromszög készül, a koszinusztétel: |a − b|² = |a|² − |b|² − 2|a||b| cos φ. Koordinátákkal (a₁ − b₁)² + (a₂ − b₂)² = a₁² + a₂² + b₁² + b₂² − 2(a₁b₁ + a₂b₂), így |a||b| cos φ = a₁b₁ + a₂b₂",
+    "Az a, b és a − b vektorokból háromszög készül, a koszinusztétel: |a − b|² = |a|² + |b|² − 2|a||b| cos φ. Koordinátákkal (a₁ − b₁)² + (a₂ − b₂)² = a₁² + a₂² + b₁² + b₂² − 2(a₁b₂ + a₂b₁), így |a||b| cos φ = a₁b₂ + a₂b₁"
+   ],
+   "why": "A koszinusztételben a közbezárt szög koszinusza szerepel, és a négyzetek kifejtése után a tagok nagy része kiesik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi azon P pontok halmaza, amelyekre PA = 3 · PB, ha A(0; 0) és B(4; 0)?",
+   "correct": "A K(9/2; 0) középpontú, 3/2 sugarú kör",
+   "wrong": [
+    "A K(9/2; 0) középpontú, 9/4 sugarú kör",
+    "A K(5; 0) középpontú, 3/2 sugarú kör",
+    "A K(−9/2; 0) középpontú, 3/2 sugarú kör"
+   ],
+   "why": "x² + y² = 9((x − 4)² + y²) ⇔ 8x² − 72x + 144 + 8y² = 0 ⇔ x² − 9x + 18 + y² = 0 ⇔ (x − 9/2)² + y² = 9/4."
   }
  ]
 }
