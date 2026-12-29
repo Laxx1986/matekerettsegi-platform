@@ -16,7 +16,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Stripe még nincs élesítve: hiányzik a titkos kulcs." }, { status: 503 });
   }
 
-  const { price_id } = await request.json().catch(() => ({ price_id: null })) as { price_id?: string | null };
+  const { price_id, utm_source, utm_campaign } = await request.json().catch(() => ({ price_id: null })) as { price_id?: string | null; utm_source?: unknown; utm_campaign?: unknown };
+  const utm = (value: unknown) => (typeof value === "string" ? value.slice(0, 80) : "");
   if (!price_id) return NextResponse.json({ error: "Árazási azonosító szükséges." }, { status: 400 });
 
   const db = createAdminClient();
@@ -80,6 +81,7 @@ export async function POST(request: Request) {
     billingPriceId: price.id,
     billingPlanId: price.plan_id,
     billingPlanCode: planJoin.code,
+    ...(utm(utm_source) ? { utmSource: utm(utm_source), utmCampaign: utm(utm_campaign) } : {}),
     ...(price.access_until ? { accessUntil: price.access_until } : {})
   };
 

@@ -87,3 +87,20 @@ export async function syncOneTimePurchase(db: Db, session: Stripe.Checkout.Sessi
 export function invoiceSubscriptionId(invoice: Stripe.Invoice) {
   return idOf(invoice.parent?.subscription_details?.subscription);
 }
+
+/** Befizetés rögzítése a dashboardhoz. Hiba esetén a hozzáférés kiosztása nem akadhat el. */
+export async function recordPayment(db: Db, payment: { ref: string; userId: string | null | undefined; amount: number | null; metadata: Stripe.Metadata | null | undefined; first: boolean }) {
+  // A Stripe a forintot fillérben adja meg.
+  const amount = Math.round((payment.amount ?? 0) / 100);
+  if (!payment.userId || amount <= 0) return;
+  const { error } = await db.from("billing_payments").upsert({
+    user_id: payment.userId,
+    plan_code: payment.metadata?.billingPlanCode ?? null,
+    amount_huf: amount,
+    stripe_ref: payment.ref,
+    is_first: payment.first,
+    utm_source: payment.metadata?.utmSource || null,
+    utm_campaign: payment.metadata?.utmCampaign || null
+  }, { onConflict: "stripe_ref", ignoreDuplicates: true });
+  if (error) console.error("Befizetés rögzítése:", payment.ref, error.message);
+}

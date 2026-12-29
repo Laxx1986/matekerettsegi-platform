@@ -53,6 +53,15 @@ export default function PrivacyPage() {
         részletek a <Link href="/sutik">Sütitájékoztatóban</Link> olvashatók.
       </p>
 
+      <p>
+        <strong>Használati adatok a felületen.</strong> Belépett felhasználónál rögzítjük, mely percekben
+        használta az oldalt, telefonról vagy számítógépről, és mely feladatokat, feladatsorokat, tételeket
+        nyitotta meg. Cél: a szolgáltatás működtetése és fejlesztése, az ügyfelek segítése. Jogalap: jogos érdek.
+        Az adatokat legfeljebb 1 évig őrizzük, és nem adjuk át hirdetőnek. Az adatkezelés ellen a lenti
+        címen tiltakozhatsz. Ha statisztikai sütihez hozzájárultál, a vásárlásnál azt is eltároljuk, melyik
+        hirdetésből vagy linkről érkeztél.
+      </p>
+
       <h2>3. Megőrzési idők</h2>
       <p>
         A fiók és a tanulási adatok a fiók fennállásáig, a fiók megszűnése vagy törlési kérelem után legfeljebb
