@@ -63,10 +63,10 @@ const CHECKLIST = [
   "Nincs kitalált vélemény, felhasználószám vagy siker.",
   "Csak meglévő funkciót említ (magyarázat csak a kész feladatsoroknál van).",
   "Nem ijesztget, kiskorúnak is rendben van.",
-  "Nincs hosszú kötőjel, Detti hangján szól."
+  "Nincs hosszú kötőjel, Tegező, közvetlen hangon szól."
 ];
 
-const EMPTY_BODY = "Szia!\n\nIde jön a levél szövege.\n\n## Alcím\n\n- első pont\n- második pont\n\n[Gyakorlás indítása](https://example.hu)\n\nDetti";
+const EMPTY_BODY = "Szia!\n\nIde jön a levél szövege.\n\n## Alcím\n\n- első pont\n- második pont\n\n[Gyakorlás indítása](https://example.hu)\n\nLaci";
 
 function formatDate(value: string | null) {
   if (!value) return "—";
