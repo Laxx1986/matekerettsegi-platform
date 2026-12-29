@@ -28,8 +28,13 @@ export default function TermsPage() {
 
       <h2>3. Regisztráció, fiók, életkor</h2>
       <p>
-        A feladatok eléréséhez regisztráció szükséges e-mail címmel és jelszóval. A felhasználó felel a
+        Az ingyenes mintafeladatok belépés nélkül is megoldhatók. A többi feladat eléréséhez fiók szükséges e-mail címmel és jelszóval. A felhasználó felel a
         megadott adatok pontosságáért és a jelszava titokban tartásáért. A fiók személyes, nem adható át.
+      </p>
+      <p>
+        A megrendelés előzetes regisztráció nélkül is leadható. Ilyenkor a fiók a sikeres fizetés után jön
+        létre a megadott e-mail címmel, a kezdő jelszót e-mailben küldjük, és azt az első belépéskor meg kell
+        változtatni.
       </p>
       <p>
         Regisztrálni és vásárolni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője

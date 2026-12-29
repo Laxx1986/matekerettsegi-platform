@@ -6,9 +6,14 @@ import { appOrigin } from "@/lib/server/app-origin";
 const PUBLIC_PAGE_PATHS = new Set([
   "/", "/szuloknek", "/belepes", "/elfelejtett-jelszo", "/jelszo-beallitas", "/auth/callback", "/auth/confirm",
   "/elofizetes", "/feladatok", "/vizsgak", "/temakorok", "/napi-feladvany",
+  "/aszf", "/adatkezeles", "/sutik", "/impresszum", "/szuloknek/rendeles", "/szuloknek/koszonjuk", "/mintafeladatok"
+]);
+const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans", "/api/password-check", "/api/checkout/parent", "/api/samples/check"]);
+// Kezdő jelszóval belépve csak ezek érhetők el, amíg a felhasználó nem állít be sajátot.
+const BEFORE_PASSWORD_CHANGE = new Set([
+  "/jelszo-beallitas", "/api/account/password", "/api/password-check", "/auth/callback", "/auth/confirm",
   "/aszf", "/adatkezeles", "/sutik", "/impresszum"
 ]);
-const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans", "/api/password-check"]);
 
 function isProtectedPath(pathname: string) {
   if (pathname.startsWith("/_next/") || pathname === "/favicon.ico") return false;
@@ -50,6 +55,13 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
+
+  if (user?.app_metadata?.must_change_password === true && !BEFORE_PASSWORD_CHANGE.has(pathname) && !pathname.startsWith("/_next/") && pathname !== "/favicon.ico") {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Előbb állíts be saját jelszót." }, { status: 403 });
+    }
+    return NextResponse.redirect(new URL("/jelszo-beallitas", appOrigin(request)));
+  }
 
   if (isProtectedPath(pathname) && !user) {
     if (pathname.startsWith("/api/")) {

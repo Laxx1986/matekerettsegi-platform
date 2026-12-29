@@ -1,0 +1,94 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { readSource } from "@/components/cookie-consent";
+
+export type OrderOption = { priceId: string; code: string; name: string; amount: number; interval: string; accessUntil: string | null };
+
+const forint = (value: number) => `${value.toLocaleString("hu-HU")} Ft`;
+function terms(option: OrderOption) {
+  if (option.interval === "one_time") {
+    const until = option.accessUntil
+      ? new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.accessUntil))
+      : null;
+    return until ? `Egyszeri fizetés, hozzáférés eddig: ${until}` : "Egyszeri fizetés";
+  }
+  return option.interval === "month" ? "Havonta megújul, bármikor lemondható" : "3 havonta megújul, bármikor lemondható";
+}
+
+export function OrderForm({ options, initialCode }: { options: OrderOption[]; initialCode: string }) {
+  const [priceId, setPriceId] = useState(() => options.find(o => o.code === initialCode)?.priceId ?? (options.length === 1 ? options[0].priceId : ""));
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailAgain, setEmailAgain] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [startNow, setStartNow] = useState(false);
+  const [newsletter, setNewsletter] = useState(false);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const selected = options.find(o => o.priceId === priceId);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setMessage("");
+    if (!selected) return setMessage("Válaszd ki a csomagot.");
+    if (email.trim().toLowerCase() !== emailAgain.trim().toLowerCase()) return setMessage("A két e-mail cím nem egyezik.");
+    setBusy(true);
+    try {
+      const response = await fetch("/api/checkout/parent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ price_id: priceId, name, email, accept_terms: acceptTerms, start_now: startNow, newsletter, ...readSource() })
+      });
+      const json = await response.json();
+      if (!response.ok) throw new Error(json.error ?? "A fizetés indítása nem sikerült.");
+      window.location.assign(json.url);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "A fizetés indítása nem sikerült.");
+      setBusy(false);
+    }
+  }
+
+  const check = { display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6, marginTop: 10 } as const;
+  const accent = { color: "var(--brand)" };
+
+  return (
+    <form onSubmit={submit} className="field-wrap" style={{ marginTop: 20 }}>
+      <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 10 }}>
+        <legend className="label" style={{ marginBottom: 8 }}>Melyik csomagot kéred?</legend>
+        {options.map(option => (
+          <label key={option.priceId} className="card" style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 14, cursor: "pointer", borderColor: priceId === option.priceId ? "var(--brand)" : undefined }}>
+            <input type="radio" name="price" value={option.priceId} checked={priceId === option.priceId} onChange={() => setPriceId(option.priceId)} style={{ marginTop: 4 }} />
+            <span><strong>{option.name} · {forint(option.amount)}</strong><br /><span className="small muted">{terms(option)}</span></span>
+          </label>
+        ))}
+      </fieldset>
+      <label className="label" htmlFor="name" style={{ marginTop: 14 }}>A neved (szülő vagy 18 év feletti vásárló)</label>
+      <input id="name" className="field" autoComplete="name" required maxLength={100} value={name} onChange={e => setName(e.target.value)} />
+      <label className="label" htmlFor="email" style={{ marginTop: 8 }}>E-mail cím (ez lesz a felhasználónév)</label>
+      <input id="email" className="field" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} />
+      <label className="label" htmlFor="email2" style={{ marginTop: 8 }}>E-mail cím még egyszer</label>
+      <input id="email2" className="field" type="email" autoComplete="email" required value={emailAgain} onChange={e => setEmailAgain(e.target.value)} />
+      <label className="small muted" style={check}>
+        <input type="checkbox" required checked={acceptTerms} onChange={e => setAcceptTerms(e.target.checked)} style={{ marginTop: 3 }} />
+        <span>Elfogadom az <Link href="/aszf" target="_blank" style={accent}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={accent}>adatkezelési tájékoztatót</Link>, és elmúltam 18 éves.</span>
+      </label>
+      <label className="small muted" style={check}>
+        <input type="checkbox" required checked={startNow} onChange={e => setStartNow(e.target.checked)} style={{ marginTop: 3 }} />
+        <span>Kérem, hogy a hozzáférés a fizetés után azonnal induljon. Tudomásul veszem, hogy ha 14 napon belül elállok, az addig eltelt időre arányos díjat kell fizetnem.</span>
+      </label>
+      <label className="small muted" style={check}>
+        <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)} style={{ marginTop: 3 }} />
+        <span>Nem kötelező: Kérek hírlevelet e-mailben a platform újdonságairól és gyakorlási tippekről. Bármikor leiratkozhatok a levelek alján lévő linkkel.</span>
+      </label>
+      {message && <div className="callout" role="alert" style={{ marginTop: 14 }}>{message}</div>}
+      <button type="submit" className="btn btn-primary" disabled={busy} style={{ marginTop: 16 }}>
+        {busy ? "Fizetési oldal megnyitása…" : selected ? `Fizetek: ${forint(selected.amount)}` : "Tovább a fizetéshez"}
+      </button>
+      <p className="small muted" style={{ marginTop: 8 }}>
+        A megrendelés fizetési kötelezettséggel jár. A kártyaadatokat a Stripe biztonságos oldalán adod meg. A számlázási címet is ott kérjük. Az árak alanyi adómentesek.
+      </p>
+    </form>
+  );
+}
