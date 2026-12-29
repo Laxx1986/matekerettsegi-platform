@@ -35,7 +35,7 @@ export function LeadForm({ initialLevel }: { initialLevel: LeadLevel | "" }) {
     return (
       <div className="card" role="status">
         <h2 style={{ fontSize: 24, marginBottom: 10 }}>Köszönjük!</h2>
-        <p style={{ lineHeight: 1.7, marginBottom: 14 }}>Feljegyeztük az e-mail címedet. Az anyagot ide küldjük: <strong>{email}</strong></p>
+        <p style={{ lineHeight: 1.7, marginBottom: 14 }}>Küldtünk egy levelet ide: <strong>{email}</strong>. A benne lévő linkről tudod letölteni a feladatsort. Ha pár percen belül nem látod, nézd meg a spam mappát is.</p>
         <Link href="/mintafeladatok" className="btn btn-outline">Addig nézzétek meg a mintafeladatokat</Link>
       </div>
     );

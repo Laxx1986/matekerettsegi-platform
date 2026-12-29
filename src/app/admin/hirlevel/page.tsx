@@ -51,6 +51,7 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 const SUB_STATUS_LABEL: Record<string, string> = {
+  pending: "Megerősítésre vár",
   subscribed: "Feliratkozva",
   unsubscribed: "Leiratkozott",
   bounced: "Visszapattant",
@@ -413,7 +414,7 @@ export default function NewsletterAdminPage() {
           <section className="card">
             <div className="row" style={{ marginBottom: 14, flexWrap: "wrap" }}>
               <p className="small muted" style={{ margin: 0, maxWidth: 620, lineHeight: 1.6 }}>
-                Csak az kerül ide, aki regisztrációkor külön bepipálta a hírlevelet, és megerősítette az e-mail címét.
+                Ide az kerül, aki regisztrációkor bepipálta a hírlevelet, vagy az ingyenes anyagot kérte. Levelet csak a megerősített, „Feliratkozva” állapotú cím kap.
                 Kézi felvétel szándékosan nincs, mert ahhoz igazolható hozzájárulás kell.
               </p>
               <button className="btn btn-outline" type="button" disabled={busy || !provider?.configured} onClick={sync}>Szinkron a Brevóval</button>
