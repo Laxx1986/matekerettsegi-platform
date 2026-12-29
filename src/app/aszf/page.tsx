@@ -37,9 +37,9 @@ export default function TermsPage() {
         megadott adatok pontosságáért és a jelszava titokban tartásáért. A fiók személyes, nem adható át.
       </p>
       <p>
-        A regisztrációhoz a felhasználónak legalább 16 évesnek kell lennie, vagy a szülő, gondviselő
-        hozzájárulása szükséges. Fizetni csak nagykorú személy vagy a szülő, gondviselő jóváhagyásával
-        jogosult. A Szolgáltató kérheti a hozzájárulás igazolását.
+        Regisztrálni és vásárolni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője
+        jogosult. A szülő, gondviselő által létrehozott fiókot a kiskorú az ő felügyeletével és felelősségére
+        használhatja. A Szolgáltató kérheti a jogosultság igazolását.
       </p>
 
       <h2>4. Csomagok, árak, fizetés</h2>
@@ -64,8 +64,22 @@ export default function TermsPage() {
       </p>
       <p>
         Az automatikusan megújuló előfizetés a fizetési időszak végén a megadott fizetési móddal megújul,
-        amíg a felhasználó le nem mondja. Lemondás menete: {"[KITÖLTENDŐ: lemondás módja, például a Stripe ügyfélportálon keresztül, és mikorra szól a hatálya]"}.
-        Sikertelen fizetés esetén a hozzáférés a fizetés rendezéséig szünetelhet.
+        amíg a felhasználó le nem mondja. Sikertelen fizetés esetén a hozzáférés a fizetés rendezéséig szünetelhet.
+      </p>
+      <p>
+        Az előfizetést a <Link href="/elofizetes">Csomagok</Link> menüpontban, bejelentkezés után, az
+        „Előfizetés kezelése” gombbal lehet lemondani. A gomb a Stripe ügyfélfelületét nyitja meg. A
+        lemondást a rendszer azonnal rögzíti, a hozzáférés pedig a már kifizetett időszak végéig megmarad.
+        Ezután az előfizetés nem újul meg, és további díjat nem vonunk le. A megkezdett időszak díjából
+        a lemondás miatt nem jár időarányos visszatérítés. Ha a gomb nem működik, a lemondás a{" "}
+        {LEGAL.email} címre küldött e-mailben is jelezhető.
+      </p>
+      <p>
+        A Szolgáltató önkéntes pénzvisszafizetési garanciát nem vállal. Ilyen garanciát jogszabály nem ír
+        elő, az a vállalkozás saját, önkéntes vállalása lenne. Ez nem érinti a fogyasztót jogszabály alapján
+        megillető jogokat, így a 6. pont szerinti elállási jogot és a digitális tartalomra, illetve digitális
+        szolgáltatásra vonatkozó kellékszavatossági jogokat (373/2021. (VI. 30.) Korm. rendelet), amelyek
+        alapján a díj arányos leszállítása vagy visszatérítése is járhat.
       </p>
 
       <h2>6. Elállási jog és a digitális tartalom</h2>
@@ -117,7 +131,7 @@ export default function TermsPage() {
         számított 30 napon belül érdemben válaszol. Ha a fogyasztó a panasz kezelésével nem ért egyet, a
         lakóhelye vagy tartózkodási helye szerint illetékes megyei (fővárosi) kereskedelmi és iparkamara mellett
         működő békéltető testülethez, a fogyasztóvédelmi hatósághoz, vagy bírósághoz fordulhat. A
-        Szolgáltató székhelye szerint illetékes békéltető testület: {"[KITÖLTENDŐ: név és elérhetőség]"}.
+        Szolgáltató székhelye szerint illetékes békéltető testület: Pest Vármegyei Békéltető Testület, 1055 Budapest, Balassi Bálint utca 25. IV/2., pmbekelteto@pmkik.hu.
       </p>
 
       <h2>11. Módosítás, záró rendelkezések</h2>

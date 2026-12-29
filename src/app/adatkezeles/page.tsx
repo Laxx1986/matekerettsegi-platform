@@ -71,10 +71,10 @@ export default function PrivacyPage() {
 
       <h2>5. Kiskorúak</h2>
       <p>
-        A regisztrációhoz a felhasználónak legalább 16 évesnek kell lennie, ennél fiatalabb felhasználó
-        adatait csak a szülő vagy gondviselő hozzájárulásával kezeljük. A fizetést nagykorú vagy a szülő,
-        gondviselő jóváhagyásával lehet teljesíteni. Ha azt észleljük, hogy hozzájárulás nélkül regisztrált
-        fiatalabb felhasználó, a fiókot töröljük.
+        Regisztrálni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője jogosult. A
+        kiskorú adatait a szülő, gondviselő hozzájárulásával kezeljük, fizetni is csak nagykorú vagy a szülő,
+        gondviselő tud. Ha azt észleljük, hogy kiskorú a szülő, gondviselő nélkül regisztrált, a fiókot
+        töröljük.
       </p>
 
       <h2>6. Az érintett jogai</h2>

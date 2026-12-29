@@ -133,7 +133,7 @@ export default function LoginPage() {
                 <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6, marginTop: 6 }}>
                   <input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} style={{ marginTop: 3 }} />
                   <span>
-                    Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 16 éves, vagy a szülőm, gondviselőm hozzájárult a regisztrációhoz.
+                    Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et, megismertem az <Link href="/adatkezeles" target="_blank" style={{ color: "var(--brand)" }}>adatkezelési tájékoztatót</Link>, és elmúltam 18 éves, vagy szülőként, gondviselőként regisztrálok.
                   </span>
                 </label>
                 <label className="small muted" style={{ display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.6 }}>

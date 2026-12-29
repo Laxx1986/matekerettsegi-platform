@@ -10,7 +10,6 @@ export const LEGAL = {
   taxNumber: "[KITÖLTENDŐ: adószám]",
   registrationNumber: "[KITÖLTENDŐ: nyilvántartási szám / cégjegyzékszám]",
   email: "hello.eduup@gmail.com",
-  phone: "[KITÖLTENDŐ: telefonszám, ha van]",
   hosting: "Rackforest Zrt., 1132 Budapest, Victor Hugo utca 11. 5. em. B05001, info@rackforest.hu",
   mailProvider: "[KITÖLTENDŐ: rendszerlevelek küldője]",
   lastUpdated: "2027. január 1."
