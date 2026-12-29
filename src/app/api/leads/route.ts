@@ -17,7 +17,7 @@ function mailText(level: LeadLevel, link: string) {
     link,
     "Elöl vannak a feladatok, a megoldások külön oldalakon, úgyhogy először csak az első két oldalt add oda neki.",
     "Ha nem te kérted, hagyd figyelmen kívül ezt a levelet, nem küldünk többet.",
-    "Szép napot kívánok,\nDetti"
+    "Szép napot kívánok,\nLaci"
   ].join("\n\n");
 }
 
