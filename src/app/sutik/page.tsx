@@ -7,24 +7,36 @@ export default function CookiesPage() {
   return (
     <LegalPage title="Sütitájékoztató">
       <p>
-        Az EduUp jelenleg csak a működéshez szükséges sütiket és böngészőtárolót használ. Marketing- vagy
-        követő sütit, statisztikai szkriptet nem alkalmazunk. Ha ez később változik, a bevezetés előtt
-        frissítjük ezt a tájékoztatót, és ahol szükséges, hozzájárulást kérünk.
+        Az EduUp a működéshez szükséges sütiket és böngészőtárolót mindig használja. Statisztikai és
+        marketing sütit csak a hozzájárulásoddal, külön-külön bekapcsolható módon alkalmazunk. A hozzájárulás
+        nélkül is minden funkció elérhető.
       </p>
-      <h2>Használt sütik</h2>
+      <h2>Szükséges (mindig aktív)</h2>
       <p>
-        <strong>Bejelentkezési munkamenet (Supabase).</strong> Ezek azonosítják a bejelentkezett felhasználót,
-        és nélkülük a belépés nem működik. Jogalap: a szolgáltatás nyújtásához szükséges működés. A süti a
-        munkamenet vagy a bejelentkezés érvényességi ideje szerint törlődik.
-      </p>
-      <p>
-        <strong>Fizetés (Stripe).</strong> A bankkártyás fizetés a Stripe oldalán történik. A Stripe saját
-        sütiket használhat a csalásmegelőzéshez és a fizetés lebonyolításához, ezekre a Stripe tájékoztatója
-        vonatkozik.
+        <strong>Bejelentkezési munkamenet (Supabase).</strong> Azonosítja a bejelentkezett felhasználót,
+        nélküle a belépés nem működik. A munkamenet vagy a bejelentkezés érvényessége szerint törlődik.
       </p>
       <p>
-        <strong>Sütitájékoztató sáv.</strong> A „Rendben” gomb megnyomását a böngésződ helyi tárolójában
-        jegyezzük meg, hogy a sáv ne jelenjen meg újra.
+        <strong>Fizetés (Stripe).</strong> A bankkártyás fizetés a Stripe oldalán történik, a Stripe saját
+        sütiket használhat a csalásmegelőzéshez és a fizetés lebonyolításához.
+      </p>
+      <p>
+        <strong>Süti beállítás.</strong> A döntésedet a böngésződ helyi tárolójában jegyezzük meg 12 hónapig.
+      </p>
+      <h2>Statisztikai (hozzájárulással)</h2>
+      <p>
+        <strong>Google Analytics</strong> (Google Ireland Limited): a látogatottság és a használat mérése.
+        Sütik: _ga, _ga_*, legfeljebb 2 évig.
+      </p>
+      <h2>Marketing (hozzájárulással)</h2>
+      <p>
+        <strong>Meta Pixel</strong> (Meta Platforms Ireland Limited): a Facebook- és Instagram-hirdetések
+        mérése és célzása. Sütik: _fbp, _fbc, legfeljebb 3 hónapig.
+      </p>
+      <h2>Hozzájárulás módosítása</h2>
+      <p>
+        A döntésedet bármikor megváltoztathatod vagy visszavonhatod az oldal alján a „Süti beállítások”
+        gombbal. A visszavonás a korábbi kezelés jogszerűségét nem érinti.
       </p>
       <h2>Sütik kezelése</h2>
       <p>

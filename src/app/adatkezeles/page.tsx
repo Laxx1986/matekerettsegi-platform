@@ -45,6 +45,14 @@ export default function PrivacyPage() {
         {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. A leveleket a Brevo (Sendinblue SAS, 9-17 rue Salneuve, 75017 Párizs) küldi adatfeldolgozóként.
       </p>
 
+      <p>
+        <strong>Látogatottság mérése és hirdetés.</strong> Sütiazonosító, IP-cím, eszköz- és böngészőadatok, a
+        megnyitott oldalak. Cél: statisztika, illetve a hirdetések mérése és célzása. Jogalap: hozzájárulás
+        (GDPR 6. cikk (1) a)), amely a „Süti beállítások” gombbal bármikor visszavonható. Az adatokat a Google
+        Ireland Limited és a Meta Platforms Ireland Limited kaphatja meg, a
+        részletek a <Link href="/sutik">Sütitájékoztatóban</Link> olvashatók.
+      </p>
+
       <h2>3. Megőrzési idők</h2>
       <p>
         A fiók és a tanulási adatok a fiók fennállásáig, a fiók megszűnése vagy törlési kérelem után legfeljebb
