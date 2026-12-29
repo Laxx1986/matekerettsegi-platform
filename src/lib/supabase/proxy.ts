@@ -4,7 +4,7 @@ import { appOrigin } from "@/lib/server/app-origin";
 
 // Bejelentkezés nélkül is megnyitható oldalak. Minden más oldal és API belépést kér.
 const PUBLIC_PAGE_PATHS = new Set([
-  "/", "/belepes", "/elfelejtett-jelszo", "/jelszo-beallitas", "/auth/callback", "/auth/confirm",
+  "/", "/szuloknek", "/belepes", "/elfelejtett-jelszo", "/jelszo-beallitas", "/auth/callback", "/auth/confirm",
   "/elofizetes", "/feladatok", "/vizsgak", "/temakorok", "/napi-feladvany",
   "/aszf", "/adatkezeles", "/sutik", "/impresszum"
 ]);
