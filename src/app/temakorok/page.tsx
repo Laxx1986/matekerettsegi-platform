@@ -23,10 +23,13 @@ export default async function TopicsPage() {
     .order("sort_order")
     .order("name");
 
-  const topics = ((data ?? []) as unknown as TopicRow[]).map(topic => ({
+  const allTopics = ((data ?? []) as unknown as TopicRow[]).map(topic => ({
     ...topic,
     taskCount: topic.tasks?.[0]?.count ?? 0
   }));
+  // A hozzáférhető szinten üres témakör nem jelenik meg. Hozzáférés nélkül minden látszik.
+  const withTasks = allTopics.filter(topic => topic.taskCount > 0);
+  const topics = withTasks.length > 0 ? withTasks : allTopics;
 
   return (
     <div className="shell">
