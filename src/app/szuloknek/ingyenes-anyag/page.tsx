@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { LEGAL } from "@/lib/legal-config";
 import { LEAD_LEVELS } from "@/lib/lead";
+import { turnstileSiteKey } from "@/lib/server/turnstile";
 import styles from "../page.module.css";
 import { LeadForm } from "./lead-form";
 
@@ -42,7 +43,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
                 emelt szinten 4 összetett feladat lépésenkénti pontozással.
               </p>
             </div>
-            <div id="urlap"><LeadForm initialLevel={initialLevel} /></div>
+            <div id="urlap"><LeadForm initialLevel={initialLevel} siteKey={turnstileSiteKey()} /></div>
           </div>
         </div>
       </section>
