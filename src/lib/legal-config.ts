@@ -3,15 +3,15 @@
 export const LEGAL = {
   brand: "EduUp",
   site: "eduup.hu",
-  companyName: "[KITÖLTENDŐ: szolgáltató neve]",
-  legalForm: "[KITÖLTENDŐ: egyéni vállalkozó / kft. stb.]",
-  seat: "[KITÖLTENDŐ: székhely]",
-  mailingAddress: "[KITÖLTENDŐ: levelezési cím, ha eltér]",
+  companyName: "Szendrey László e.v.",
+  legalForm: "egyéni vállalkozó",
+  seat: "2200 Monor, Kossuth Lajos u. 205.",
+  mailingAddress: "megegyezik a székhellyel",
   taxNumber: "[KITÖLTENDŐ: adószám]",
   registrationNumber: "[KITÖLTENDŐ: nyilvántartási szám / cégjegyzékszám]",
-  email: "[KITÖLTENDŐ: ügyfélszolgálati e-mail]",
+  email: "hello.eduup@gmail.com",
   phone: "[KITÖLTENDŐ: telefonszám, ha van]",
-  hosting: "[KITÖLTENDŐ: tárhelyszolgáltató neve és címe]",
+  hosting: "Rackforest Zrt., 1132 Budapest, Victor Hugo utca 11. 5. em. B05001, info@rackforest.hu",
   mailProvider: "[KITÖLTENDŐ: rendszerlevelek küldője]",
-  lastUpdated: "[KITÖLTENDŐ: hatályba lépés dátuma]"
+  lastUpdated: "2027. január 1."
 } as const;

@@ -141,7 +141,7 @@ export function SiteHeader() {
             <button type="button" className="btn btn-outline nav-logout" onClick={signOut}>Kilépés</button>
           </>
         ) : (
-          <Link href="/belepes" className="btn btn-outline">Belépés</Link>
+          <Link href="/belepes" className="btn btn-outline">Belépés / Regisztráció</Link>
         )}
       </nav>
       {logoutError && <span className="nav-error" role="status">{logoutError}</span>}
