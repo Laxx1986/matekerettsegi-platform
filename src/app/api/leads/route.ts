@@ -20,9 +20,12 @@ function mailText(level: LeadLevel, link: string) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null) as { website?: unknown } | null;
+  const body = await request.json().catch(() => null) as { hp_x7?: unknown } | null;
   // Rejtett mező: ember nem látja, a kitöltő robot viszont igen.
-  if (body?.website) return NextResponse.json({ ok: true });
+  if (body?.hp_x7) {
+    console.warn("Feliratkozás: a rejtett mező ki volt töltve, nem küldtünk levelet.");
+    return NextResponse.json({ ok: true });
+  }
   const lead = parseLead(body);
   if (typeof lead === "string") return NextResponse.json({ error: lead }, { status: 400 });
   if (!mailConfigured()) return NextResponse.json({ error: FAILED }, { status: 503 });
