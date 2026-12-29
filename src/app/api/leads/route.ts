@@ -5,6 +5,7 @@ import { appOrigin } from "@/lib/server/app-origin";
 import { leadToken } from "@/lib/server/lead-token";
 import { mailConfigured, sendMail } from "@/lib/server/mail";
 import { allowRequest, clientIp } from "@/lib/server/rate-limit";
+import { verifyTurnstile } from "@/lib/server/turnstile";
 
 const RESEND_AFTER_MS = 10 * 60 * 1000;
 const FAILED = "Most nem sikerült, próbáld újra később.";
@@ -24,9 +25,12 @@ export async function POST(request: Request) {
   if (!allowRequest(`lead:${clientIp(request)}`, 5, RESEND_AFTER_MS)) {
     return NextResponse.json({ error: "Túl sok kérés érkezett. Próbáld újra pár perc múlva." }, { status: 429 });
   }
-  const body = await request.json().catch(() => null);
+  const body = await request.json().catch(() => null) as { token?: unknown } | null;
   const lead = parseLead(body);
   if (typeof lead === "string") return NextResponse.json({ error: lead }, { status: 400 });
+  if (!await verifyTurnstile(body?.token, clientIp(request))) {
+    return NextResponse.json({ error: "Az ellenőrzés nem sikerült. Próbáld újra." }, { status: 400 });
+  }
   if (!mailConfigured()) return NextResponse.json({ error: FAILED }, { status: 503 });
 
   const db = createAdminClient();

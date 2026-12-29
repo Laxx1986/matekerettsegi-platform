@@ -77,7 +77,8 @@ export default function PrivacyPage() {
         Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Szingapúr 049513 (adatbázis, hitelesítés).
         Az adatbázis az Európai Unióban, Frankfurtban található. Támogatási és üzemeltetési célból a Supabase,
         Inc. (USA) is hozzáférhet. Google (az ügyfélszolgálati e-mail fiók szolgáltatója).
-        Stripe Payments Europe, Ltd. (fizetés). Tárhely: {LEGAL.hosting}. Rendszerlevelek küldése: {LEGAL.mailProvider}.
+        Stripe Payments Europe, Ltd. (fizetés). Cloudflare, Inc. (USA): az ingyenes anyag űrlapján a robotok
+        kiszűrése (Turnstile), ehhez a látogató IP-címét és a böngésző technikai adatait kezeli. Tárhely: {LEGAL.hosting}. Rendszerlevelek küldése: {LEGAL.mailProvider}.
       </p>
       <p>
         Ha egy szolgáltató az adatokat az Európai Gazdasági Térségen kívülre továbbítja, azt megfelelő
