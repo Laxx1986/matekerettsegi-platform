@@ -140,20 +140,16 @@ const notFits = [
 
 const faq = [
   {
-    q: "Tényleg használni fogja, vagy kifizetem, és rá se néz?",
-    a: "Ezt helyette nem tudom megígérni. Azt javaslom, fizetés előtt nézzétek meg együtt ezt az oldalt, és kérdezd meg, szánna-e rá heti pár estét."
-  },
-  {
     q: "Akkor is megéri, ha gyengébb matekból?",
-    a: "Témakörönként, a saját tempójában haladhat, és a beküldött válasz után megnézheti a megoldást. Elméleti tananyag nincs az oldalon, ezért ha az alapok nagyon hiányoznak, tanári segítség is kellhet mellé."
+    a: "Témakörönként, a saját tempójában haladhat, és a beküldött válasz után megnézheti a megoldást. Tehát igen, nagyon sokat segíthet neki a felkészülésben és a feladatok megértésében."
   },
   {
     q: "Ki regisztráljon, ha még nincs 18 éves?",
-    a: "Te. A fiókot szülőként hozod létre, ő pedig a te felügyeleteddel használja."
+    a: "Mindenképpen szülő regisztráljon, közösen a gyermekkel, hogy tudja a belépési adatokat."
   },
   {
     q: "Hivatalos vizsgafeladatok vannak benne?",
-    a: "Nem, saját mintafeladatok. A feladatok és a megoldások mesterséges intelligencia segítségével készülnek. Ha valamelyikben hibát láttok, írjatok, és kijavítjuk."
+    a: "Nem, saját mintafeladatok. A feladatok és a megoldások mesterséges intelligencia segítségével készülnek, folyamatos ellenőrzés mellett. De ha valamelyikben hibát láttok, írjatok, és kijavítjuk."
   },
   {
     q: "Telefonon is működik?",
@@ -165,7 +161,7 @@ const faq = [
   },
   {
     q: "Mi van, ha meggondoljuk magunkat?",
-    a: "A vásárlástól számított 14 napon belül elállhatsz. Ha kérted, hogy a hozzáférés azonnal induljon, az addig eltelt időre arányos díjat kell fizetni. Ezen felül pénzvisszafizetési garanciát nem vállalunk."
+    a: "Csak mondd le az előfizetést. Az előfizetési időszak végéig még tudtok gyakorolni, de utána megszűnik és nem újul meg automatikusan. Az egyszeri fizetés nem újul meg, ott nincs mit lemondani. A vásárlástól számított 14 napon belül el is állhatsz, a részletek az ÁSZF-ben vannak."
   }
 ];
 
