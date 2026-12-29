@@ -28,6 +28,10 @@ export default function CookiesPage() {
         <strong>Google Analytics</strong> (Google Ireland Limited): a látogatottság és a használat mérése.
         Sütik: _ga, _ga_*, legfeljebb 2 évig.
       </p>
+      <p>
+        <strong>Hirdetés forrása</strong> (saját): ha hirdetésből vagy megjelölt linkről érkezel, a forrást és a
+        kampány nevét a böngésződben tároljuk (eduup-forras), 30 napig. Vásárláskor a rendeléshez kerül.
+      </p>
       <h2>Marketing (hozzájárulással)</h2>
       <p>
         <strong>Meta Pixel</strong> (Meta Platforms Ireland Limited): a Facebook- és Instagram-hirdetések

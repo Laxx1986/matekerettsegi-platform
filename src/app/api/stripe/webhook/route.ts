@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { invoiceSubscriptionId, must, syncOneTimePurchase, syncSubscription } from "@/lib/server/stripe-sync";
+import { invoiceSubscriptionId, must, recordPayment, syncOneTimePurchase, syncSubscription } from "@/lib/server/stripe-sync";
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
         const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
         if (session.mode === "payment") {
           await syncOneTimePurchase(db, session);
+          if (session.payment_status === "paid") await recordPayment(db, { ref: session.id, userId: session.client_reference_id ?? session.metadata?.userId, amount: session.amount_total, metadata: session.metadata, first: true });
         } else if (subscriptionId) {
           await syncSubscription(db, await stripe.subscriptions.retrieve(subscriptionId), {
             userId: session.client_reference_id ?? session.metadata?.userId,
@@ -47,8 +48,14 @@ export async function POST(request: Request) {
       }
       case "invoice.payment_failed":
       case "invoice.payment_succeeded": {
-        const id = invoiceSubscriptionId(event.data.object as Stripe.Invoice);
-        if (id) await syncSubscription(db, await stripe.subscriptions.retrieve(id));
+        const invoice = event.data.object as Stripe.Invoice;
+        const id = invoiceSubscriptionId(invoice);
+        if (!id) break;
+        const subscription = await stripe.subscriptions.retrieve(id);
+        await syncSubscription(db, subscription);
+        if (event.type === "invoice.payment_succeeded" && invoice.id) {
+          await recordPayment(db, { ref: invoice.id, userId: subscription.metadata?.userId, amount: invoice.amount_paid, metadata: subscription.metadata, first: invoice.billing_reason === "subscription_create" });
+        }
         break;
       }
     }

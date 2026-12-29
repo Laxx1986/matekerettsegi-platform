@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { AdminTabs } from "@/components/admin-tabs";
 
 type Stats = {
   users: number;
@@ -16,6 +17,18 @@ type Stats = {
 };
 
 const adminSections = [
+  {
+    href: "/admin/dashboard",
+    icon: "▦",
+    title: "Dashboard",
+    description: "Előfizetések, napi értékesítés, rendelések forrása és tagi aktivitás."
+  },
+  {
+    href: "/admin/crm",
+    icon: "☷",
+    title: "CRM: ügyfelek",
+    description: "Ki milyen csomagban van, mikor regisztrált és mikor járt itt utoljára. Szűrés és export."
+  },
   {
     href: "/admin/felhasznalok",
     icon: "♙",
@@ -81,6 +94,7 @@ export default function AdminPage() {
     <div className="shell">
       <SiteHeader />
       <main className="container" style={{ paddingTop: 38, paddingBottom: 48 }}>
+        <AdminTabs />
         <section className="page-heading">
           <div className="eyebrow">Adminisztráció · tulajdonosi hozzáférés</div>
           <h1>Platformkezelés.</h1>
@@ -110,7 +124,7 @@ export default function AdminPage() {
             <Link href={section.href} className="card topic-card" key={section.href}>
               <div className="row" style={{ alignItems: "flex-start" }}>
                 <div className="topic-icon">{section.icon}</div>
-                <span className="pill">0{index + 1}</span>
+                <span className="pill">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <h3>{section.title}</h3>
               <p className="topic-desc">{section.description}</p>

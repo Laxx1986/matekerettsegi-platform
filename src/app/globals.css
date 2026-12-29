@@ -377,3 +377,20 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
 .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .cookie-actions .btn { flex: 1 1 140px; }
 .link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+
+/* Admin: fülek, dashboard, CRM */
+.admin-tabs { display:flex; flex-wrap:wrap; gap:4px; padding:6px; margin-bottom:24px; border:1px solid rgba(163,173,255,.22); border-radius:16px; }
+.admin-tabs a { padding:8px 14px; border-radius:11px; font-size:14px; font-weight:700; color:#c3cee4; }
+.admin-tabs a[aria-current="page"] { background:var(--brand-dark); color:#fff; }
+.admin-filters { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+.admin-filters .field-wrap { min-width:170px; flex:1 1 170px; max-width:260px; }
+.admin-block { margin-top:22px; }
+.admin-block h2 { font-size:21px; margin-bottom:12px; }
+.admin-table-wrap { overflow-x:auto; margin-top:12px; }
+.admin-table { width:100%; border-collapse:collapse; font-size:14px; }
+.admin-table th, .admin-table td { text-align:left; padding:10px 12px; border-bottom:1px solid rgba(163,173,255,.16); vertical-align:top; white-space:nowrap; }
+.admin-table th { color:#c3cee4; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+.admin-bars { display:flex; align-items:flex-end; gap:4px; height:170px; margin-top:8px; }
+.admin-bar { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:6px; }
+.admin-bar i { display:block; width:100%; max-width:44px; border-radius:6px 6px 0 0; background:var(--brand-dark); }
+.admin-bar span { font-size:11px; color:#b7c3dc; white-space:nowrap; min-height:14px; }

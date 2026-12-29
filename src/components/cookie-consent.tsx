@@ -74,6 +74,30 @@ function deleteTrackingCookies() {
   }
 }
 
+const UTM_KEY = "eduup-forras";
+
+/** A hirdetés forrása (utm) csak statisztikai hozzájárulással tárolódik, 30 napig. */
+function rememberSource() {
+  const query = new URLSearchParams(window.location.search);
+  const source = query.get("utm_source");
+  if (!source) return;
+  try {
+    window.localStorage.setItem(UTM_KEY, JSON.stringify({ source, campaign: query.get("utm_campaign") ?? "", savedAt: Date.now() }));
+  } catch {
+    // tárolás nélkül a forrás nem kerül a rendeléshez
+  }
+}
+
+export function readSource(): { utm_source?: string; utm_campaign?: string } {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(UTM_KEY) ?? "null") as { source: string; campaign: string; savedAt: number } | null;
+    if (!value || !read()?.statistics || Date.now() - value.savedAt > 30 * 24 * 60 * 60 * 1000) return {};
+    return { utm_source: value.source, utm_campaign: value.campaign };
+  } catch {
+    return {};
+  }
+}
+
 export function CookieConsent() {
   const pathname = usePathname();
   const [consent, setConsent] = useState<Consent | null>(null);
@@ -96,7 +120,7 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (!consent || NO_TRACKING.some(prefix => pathname.startsWith(prefix))) return;
-    if (consent.statistics) loadStatistics();
+    if (consent.statistics) { rememberSource(); loadStatistics(); }
     if (consent.marketing) loadMarketing();
   }, [consent, pathname]);
 
@@ -113,6 +137,7 @@ export function CookieConsent() {
     setView("hidden");
     if (withdrawn) {
       deleteTrackingCookies();
+      if (!next.statistics) window.localStorage.removeItem(UTM_KEY);
       window.location.reload();
     }
   }
@@ -134,7 +159,7 @@ export function CookieConsent() {
           </label>
           <label>
             <input type="checkbox" checked={draft.statistics} onChange={e => setDraft({ ...draft, statistics: e.target.checked })} />
-            <span><strong>Statisztikai.</strong> Látogatottság mérése (Google Analytics).</span>
+            <span><strong>Statisztikai.</strong> Látogatottság mérése (Google Analytics) és a hirdetés forrásának megjegyzése.</span>
           </label>
           <label>
             <input type="checkbox" checked={draft.marketing} onChange={e => setDraft({ ...draft, marketing: e.target.checked })} />

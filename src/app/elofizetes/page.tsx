@@ -1,5 +1,6 @@
 "use client";
 
+import { readSource } from "@/components/cookie-consent";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -154,7 +155,7 @@ export default function SubscriptionPage() {
       const response = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ price_id: priceId })
+        body: JSON.stringify({ price_id: priceId, ...readSource() })
       });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error ?? "A fizetés nem indítható el.");
