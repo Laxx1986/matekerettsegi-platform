@@ -68,7 +68,7 @@ export default async function HomePage() {
             </p>
             <div className="hero-actions">
               <Link href="/elofizetes" className="btn btn-primary">Csomagok megtekintése <span>→</span></Link>
-              <Link href="/vizsgak" className="btn btn-outline">Mintafeladatsor kipróbálása</Link>
+              <Link href="/mintafeladatok" className="btn btn-outline">Ingyenes mintafeladatok</Link>
             </div>
             <div className="task-meta" style={{ marginTop: 20 }}>
               <span>✓ Saját tempójú gyakorlás</span><span>·</span>

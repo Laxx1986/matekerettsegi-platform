@@ -120,6 +120,7 @@ export function SiteHeader() {
         {menuOpen ? "Bezárás" : "Menü"}
       </button>
       <nav className="nav" id="fo-navigacio" data-open={menuOpen} aria-label="Fő navigáció" onClick={event => { if ((event.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+        <Link href="/mintafeladatok" aria-current={current("/mintafeladatok")}>Mintafeladatok</Link>
         <Link href="/napi-feladvany" aria-current={current("/napi-feladvany")}>Napi feladvány</Link>
         <Link href="/temakorok" aria-current={current("/temakorok")}>Témakörök</Link>
         <Link href="/feladatok" aria-current={current("/feladatok")}>Feladatbank</Link>

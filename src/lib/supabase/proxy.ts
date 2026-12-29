@@ -6,9 +6,9 @@ import { appOrigin } from "@/lib/server/app-origin";
 const PUBLIC_PAGE_PATHS = new Set([
   "/", "/szuloknek", "/belepes", "/elfelejtett-jelszo", "/jelszo-beallitas", "/auth/callback", "/auth/confirm",
   "/elofizetes", "/feladatok", "/vizsgak", "/temakorok", "/napi-feladvany",
-  "/aszf", "/adatkezeles", "/sutik", "/impresszum", "/szuloknek/rendeles", "/szuloknek/koszonjuk"
+  "/aszf", "/adatkezeles", "/sutik", "/impresszum", "/szuloknek/rendeles", "/szuloknek/koszonjuk", "/mintafeladatok"
 ]);
-const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans", "/api/password-check", "/api/checkout/parent"]);
+const PUBLIC_API_PATHS = new Set(["/api/stripe/webhook", "/api/newsletter/brevo-webhook", "/api/billing/plans", "/api/password-check", "/api/checkout/parent", "/api/samples/check"]);
 // Kezdő jelszóval belépve csak ezek érhetők el, amíg a felhasználó nem állít be sajátot.
 const BEFORE_PASSWORD_CHANGE = new Set([
   "/jelszo-beallitas", "/api/account/password", "/api/password-check", "/auth/callback", "/auth/confirm",

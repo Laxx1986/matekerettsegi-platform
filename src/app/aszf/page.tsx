@@ -28,7 +28,7 @@ export default function TermsPage() {
 
       <h2>3. Regisztráció, fiók, életkor</h2>
       <p>
-        A feladatok eléréséhez regisztráció szükséges e-mail címmel és jelszóval. A felhasználó felel a
+        Az ingyenes mintafeladatok belépés nélkül is megoldhatók. A többi feladat eléréséhez fiók szükséges e-mail címmel és jelszóval. A felhasználó felel a
         megadott adatok pontosságáért és a jelszava titokban tartásáért. A fiók személyes, nem adható át.
       </p>
       <p>
