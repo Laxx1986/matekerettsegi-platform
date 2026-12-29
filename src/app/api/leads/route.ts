@@ -4,6 +4,7 @@ import { LEAD_CONSENT, parseLead, type LeadLevel } from "@/lib/lead";
 import { appOrigin } from "@/lib/server/app-origin";
 import { leadToken } from "@/lib/server/lead-token";
 import { mailConfigured, sendMail } from "@/lib/server/mail";
+import { allowRequest, clientIp } from "@/lib/server/rate-limit";
 
 const RESEND_AFTER_MS = 10 * 60 * 1000;
 const FAILED = "Most nem sikerült, próbáld újra később.";
@@ -20,12 +21,10 @@ function mailText(level: LeadLevel, link: string) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null) as { hp_x7?: unknown } | null;
-  // Rejtett mező: ember nem látja, a kitöltő robot viszont igen.
-  if (body?.hp_x7) {
-    console.warn("Feliratkozás: a rejtett mező ki volt töltve, nem küldtünk levelet.");
-    return NextResponse.json({ ok: true });
+  if (!allowRequest(`lead:${clientIp(request)}`, 5, RESEND_AFTER_MS)) {
+    return NextResponse.json({ error: "Túl sok kérés érkezett. Próbáld újra pár perc múlva." }, { status: 429 });
   }
+  const body = await request.json().catch(() => null);
   const lead = parseLead(body);
   if (typeof lead === "string") return NextResponse.json({ error: lead }, { status: 400 });
   if (!mailConfigured()) return NextResponse.json({ error: FAILED }, { status: 503 });
