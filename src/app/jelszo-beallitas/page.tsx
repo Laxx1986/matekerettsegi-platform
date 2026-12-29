@@ -35,8 +35,19 @@ export default function SetPasswordPage() {
       if (userError || !user) {
         throw new Error("A hivatkozás már nem érvényes, vagy lejárt. Kérj új levelet az Elfelejtett jelszó oldalon, vagy új meghívót az adminisztrátortól.");
       }
-      const { error } = await supabase.auth.updateUser({ password });
-      if (error) throw new Error(authErrorMessage(error, "A jelszó mentése nem sikerült."));
+      if (user.app_metadata?.must_change_password === true) {
+        const response = await fetch("/api/account/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.error ?? "A jelszó mentése nem sikerült.");
+        // Friss munkamenet az új jelszóval.
+        const signedIn = await supabase.auth.signInWithPassword({ email: user.email!, password });
+        // Teljes betöltés, mert az útválasztó még a jelszócsere előtti átirányítást tárolhatja.
+        window.location.assign(signedIn.error ? "/belepes" : "/");
+        return;
+      } else {
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw new Error(authErrorMessage(error, "A jelszó mentése nem sikerült."));
+      }
       router.replace("/");
       router.refresh();
     } catch (error) {
@@ -54,7 +65,7 @@ export default function SetPasswordPage() {
           <div className="eyebrow">Fiók</div>
           <h1 style={{ fontSize: 36, marginTop: 10 }}>Állítsd be az új jelszavadat</h1>
           <p className="muted" style={{ lineHeight: 1.75, fontSize: 14 }}>
-            Adj meg egy új jelszót. Meghívó esetén ezután be tudsz jelentkezni, és eléred az adminisztrátor által biztosított hozzáférést.
+            Adj meg egy saját jelszót. Első belépéskor ez kötelező, utána már ezzel tudsz bejelentkezni.
           </p>
           <form onSubmit={savePassword} className="field-wrap" style={{ marginTop: 24 }}>
             <label className="label" htmlFor="password">Új jelszó</label>

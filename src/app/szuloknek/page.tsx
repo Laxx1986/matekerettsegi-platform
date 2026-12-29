@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const REGISTER = "/belepes?mod=regisztracio";
+const ORDER = "/szuloknek/rendeles";
 
 type Price = {
   amount_huf: number;
@@ -141,7 +141,7 @@ const notFits = [
 const faq = [
   {
     q: "Tényleg használni fogja, vagy kifizetem, és rá se néz?",
-    a: "Ezt helyette nem tudom megígérni. Azt javaslom, előbb oldjátok meg együtt az ingyenes mintát. Ha azt szívesen végigcsinálja, akkor érdemes fizetni."
+    a: "Ezt helyette nem tudom megígérni. Azt javaslom, fizetés előtt nézzétek meg együtt ezt az oldalt, és kérdezd meg, szánna-e rá heti pár estét."
   },
   {
     q: "Akkor is megéri, ha gyengébb matekból?",
@@ -180,8 +180,8 @@ export default async function ParentLandingPage() {
       <section className={styles.hero}>
         <div className={styles.wrap}>
           <header className={styles.top}>
-            <Link href="/" className="brand" aria-label="EduUp kezdőlap"><BrandLogo /></Link>
-            <a href="#arak" className={styles.join}>Elkezdjük</a>
+            <div className="brand"><BrandLogo /></div>
+            <a href={ORDER} className={styles.join}>Elkezdjük</a>
           </header>
 
           <div className={styles.heroGrid}>
@@ -192,11 +192,8 @@ export default async function ParentLandingPage() {
                 Feladatok témakörönként, teljes feladatsorok, azonnali javítás és lépésről lépésre megoldás, hogy
                 januártól ő is lássa, mi megy már neki, és mivel érdemes még foglalkoznia.
               </p>
-              <a href="#arak" className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
-              <p className={styles.under}>
-                {lowest !== null && <>Már {forint(lowest)}-tól. </>}
-                <Link href={REGISTER}>Előbb ingyen is kipróbálhatjátok</Link>, bankkártya nélkül.
-              </p>
+              <a href={ORDER} className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+              {lowest !== null && <p className={styles.under}>Már {forint(lowest)}-tól.</p>}
             </div>
 
             <figure className={styles.preview}>
@@ -218,7 +215,7 @@ export default async function ParentLandingPage() {
                   <div>Elért pont: <strong>4 / 4</strong></div>
                 </div>
               </div>
-              <figcaption>Egy feladat az ingyenes mintából</figcaption>
+              <figcaption>Így néz ki egy feladat</figcaption>
             </figure>
           </div>
 
@@ -253,10 +250,6 @@ export default async function ParentLandingPage() {
             matekérettségire. Kiválasztjátok a szintet, és a gyereked annyit gyakorol, amennyi ideje van: egy
             feladatot, egy témakört vagy egy egész feladatsort.
           </p>
-          <div className={styles.stat}>
-            <strong>0 Ft</strong>
-            <span>a kipróbálás: mindhárom szinten vár egy 3 feladatos mintasor, időkorlát nélkül</span>
-          </div>
           <figure className={styles.solution}>
             <SolutionView
               open
@@ -270,7 +263,7 @@ export default async function ParentLandingPage() {
       <section className={`${styles.wrap} ${styles.narrow}`}>
         <p className={styles.kicker}>Amit kaptok</p>
         <h2 className={styles.h2}>Egy helyen minden, ami a gyakorláshoz kell.</h2>
-        <a href="#arak" className={`${styles.pill} ${styles.pillNavy}`}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+        <a href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
         <ol className={styles.features}>
           {features.map(({ icon: Icon, name, text }, index) => (
             <li key={name}>
@@ -322,7 +315,7 @@ export default async function ParentLandingPage() {
             Minél korábban kezdi, annál több ideje marad a nehezebb témakörökre. Érettségizőnek januárban még
             hónapjai vannak. Aki felvételire készül, annak már kevesebb az ideje, neki érdemes rögtön belevágni.
           </p>
-          <a href="#arak" className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href={ORDER} className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -348,12 +341,12 @@ export default async function ParentLandingPage() {
                   <li><Check size={17} aria-hidden="true" />Napi feladvány</li>
                   {plan.code === "emelt" && <li><Check size={17} aria-hidden="true" />Kvíz a szóbeli tételekhez</li>}
                 </ul>
-                <Link href={`/elofizetes#${plan.code}`} className={styles.pill}>Ezt választom <ArrowRight size={18} aria-hidden="true" /></Link>
+                <Link href={`${ORDER}?csomag=${plan.code}`} className={styles.pill}>Ezt választom <ArrowRight size={18} aria-hidden="true" /></Link>
               </article>
             ))}
           </div>
         ) : (
-          <p>Az aktuális árakat a <Link href="/elofizetes">Csomagok oldalon</Link> találod.</p>
+          <p>Az árak most nem tölthetők be. Írj a {LEGAL.email} címre.</p>
         )}
         <p className={styles.reassure}>
           <ShieldCheck size={20} aria-hidden="true" />
@@ -377,8 +370,8 @@ export default async function ParentLandingPage() {
 
       <section className={styles.closing}>
         <div className={`${styles.wrap} ${styles.narrow} ${styles.center}`}>
-          <h2 className={styles.h2}>Nézzétek meg együtt az ingyenes mintát, és utána döntsetek.</h2>
-          <Link href={REGISTER} className={`${styles.pill} ${styles.pillNavy}`}>Kipróbáljuk ingyen <ArrowRight size={18} aria-hidden="true" /></Link>
+          <h2 className={styles.h2}>Válasszátok ki együtt a szintet, és kezdhet is gyakorolni.</h2>
+          <Link href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></Link>
           <p>Kérdésed van? Írj a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> címre.</p>
         </div>
       </section>

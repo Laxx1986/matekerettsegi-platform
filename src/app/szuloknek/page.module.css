@@ -108,3 +108,5 @@
   .fitGrid { grid-template-columns: 1fr 1fr; }
   .prices { grid-template-columns: repeat(3, 1fr); }
 }
+
+.orderBack { text-align:center; margin-top:16px; font-size:14px; text-decoration:underline; }

@@ -32,6 +32,11 @@ export default function TermsPage() {
         megadott adatok pontosságáért és a jelszava titokban tartásáért. A fiók személyes, nem adható át.
       </p>
       <p>
+        A megrendelés előzetes regisztráció nélkül is leadható. Ilyenkor a fiók a sikeres fizetés után jön
+        létre a megadott e-mail címmel, a kezdő jelszót e-mailben küldjük, és azt az első belépéskor meg kell
+        változtatni.
+      </p>
+      <p>
         Regisztrálni és vásárolni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője
         jogosult. A szülő, gondviselő által létrehozott fiókot a kiskorú az ő felügyeletével és felelősségére
         használhatja. A Szolgáltató kérheti a jogosultság igazolását.
