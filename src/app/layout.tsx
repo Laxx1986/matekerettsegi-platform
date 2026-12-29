@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CookieNotice } from "@/components/cookie-notice";
 
 function appUrl() {
   try { return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"); }
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="hu"><body>{children}</body></html>;
+  return <html lang="hu"><body>{children}<CookieNotice /></body></html>;
 }

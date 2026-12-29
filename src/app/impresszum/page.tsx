@@ -15,7 +15,6 @@ export default function ImprintPage() {
       <p>Adószám: {LEGAL.taxNumber}</p>
       <p>Nyilvántartási szám: {LEGAL.registrationNumber}</p>
       <p>E-mail: {LEGAL.email}</p>
-      <p>Telefon: {LEGAL.phone}</p>
       <p>Weboldal: {LEGAL.site}</p>
       <h2>Tárhelyszolgáltató</h2>
       <p>{LEGAL.hosting}</p>

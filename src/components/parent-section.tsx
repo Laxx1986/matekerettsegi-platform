@@ -38,7 +38,7 @@ const questions = [
   },
   {
     question: "Regisztrálhat egyedül a gyerekem?",
-    answer: "16 éves kortól igen. Ha még fiatalabb, a te hozzájárulásod kell hozzá."
+    answer: "18 éves kortól igen. Ha még nem múlt el 18, a fiókot te hozod létre szülőként."
   }
 ];
 

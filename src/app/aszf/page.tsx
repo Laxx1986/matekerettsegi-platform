@@ -8,11 +8,6 @@ export const metadata: Metadata = { title: "ÁSZF | EduUp" };
 export default function TermsPage() {
   return (
     <LegalPage title="Általános szerződési feltételek">
-      <p className="callout small">
-        Tervezet. Publikálás előtt jogász vagy könyvelő hagyja jóvá. A [KITÖLTENDŐ] mezőket a
-        <code> src/lib/legal-config.ts</code> fájlban és az érintett pontokban kell kitölteni.
-      </p>
-
       <h2>1. A szolgáltató és a szabályzat hatálya</h2>
       <p>
         Az {LEGAL.brand} ({LEGAL.site}) szolgáltatója: {LEGAL.companyName}, székhely: {LEGAL.seat},
@@ -37,9 +32,9 @@ export default function TermsPage() {
         megadott adatok pontosságáért és a jelszava titokban tartásáért. A fiók személyes, nem adható át.
       </p>
       <p>
-        A regisztrációhoz a felhasználónak legalább 16 évesnek kell lennie, vagy a szülő, gondviselő
-        hozzájárulása szükséges. Fizetni csak nagykorú személy vagy a szülő, gondviselő jóváhagyásával
-        jogosult. A Szolgáltató kérheti a hozzájárulás igazolását.
+        Regisztrálni és vásárolni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője
+        jogosult. A szülő, gondviselő által létrehozott fiókot a kiskorú az ő felügyeletével és felelősségére
+        használhatja. A Szolgáltató kérheti a jogosultság igazolását.
       </p>
 
       <h2>4. Csomagok, árak, fizetés</h2>
@@ -47,7 +42,8 @@ export default function TermsPage() {
         A kategóriánként (felvételi, középszint, emelt szint) elérhető csomagok és azok aktuális árai a{" "}
         <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok a következő típusúak
         lehetnek: havi előfizetés, háromhavi, automatikusan megújuló előfizetés, valamint egyszeri fizetésű,
-        meghatározott ideig érvényes hozzáférés. Az árak {"[KITÖLTENDŐ: ÁFÁ-val együtt / ÁFA-mentes, a Szolgáltató adózási státusza szerint]"}.
+        meghatározott ideig érvényes hozzáférés. Az árak forintban megadott végösszegek. A Szolgáltató alanyi
+        adómentes (AAM), ezért az árak ÁFÁ-t nem tartalmaznak.
       </p>
       <p>
         A fizetés bankkártyával a Stripe rendszerén keresztül történik. A kártyaadatokat a Szolgáltató nem
@@ -64,22 +60,38 @@ export default function TermsPage() {
       </p>
       <p>
         Az automatikusan megújuló előfizetés a fizetési időszak végén a megadott fizetési móddal megújul,
-        amíg a felhasználó le nem mondja. Lemondás menete: {"[KITÖLTENDŐ: lemondás módja, például a Stripe ügyfélportálon keresztül, és mikorra szól a hatálya]"}.
-        Sikertelen fizetés esetén a hozzáférés a fizetés rendezéséig szünetelhet.
+        amíg a felhasználó le nem mondja. Sikertelen fizetés esetén a hozzáférés a fizetés rendezéséig szünetelhet.
+      </p>
+      <p>
+        Az előfizetést a <Link href="/elofizetes">Csomagok</Link> menüpontban, bejelentkezés után, az
+        „Előfizetés kezelése” gombbal lehet lemondani. A gomb a Stripe ügyfélfelületét nyitja meg. A
+        lemondást a rendszer azonnal rögzíti, a hozzáférés pedig a már kifizetett időszak végéig megmarad.
+        Ezután az előfizetés nem újul meg, és további díjat nem vonunk le. Például ha a háromhavi előfizetést a
+        második hónapban mondják le, a hozzáférés a harmadik hónap végéig tart. A megkezdett időszak díjából
+        a lemondás miatt nem jár időarányos visszatérítés. Ha a gomb nem működik, a lemondás a{" "}
+        {LEGAL.email} címre küldött e-mailben is jelezhető.
+      </p>
+      <p>
+        A Szolgáltató önkéntes pénzvisszafizetési garanciát nem vállal. Ilyen garanciát jogszabály nem ír
+        elő, az a vállalkozás saját, önkéntes vállalása lenne. Ez nem érinti a fogyasztót jogszabály alapján
+        megillető jogokat, így a 6. pont szerinti elállási jogot és a digitális tartalomra, illetve digitális
+        szolgáltatásra vonatkozó kellékszavatossági jogokat (373/2021. (VI. 30.) Korm. rendelet), amelyek
+        alapján a díj arányos leszállítása vagy visszatérítése is járhat.
       </p>
 
-      <h2>6. Elállási jog és a digitális tartalom</h2>
+      <h2>6. Elállási jog</h2>
       <p>
-        A fogyasztót főszabály szerint 14 napos indokolás nélküli elállási jog illeti meg. A nem tárgyi
-        adathordozón nyújtott digitális tartalom esetében azonban a fogyasztó a teljesítés megkezdése
-        előtt kifejezetten hozzájárul a teljesítés megkezdéséhez, és tudomásul veszi, hogy ezzel
-        elveszíti az elállási jogát (a fogyasztó és a vállalkozás közötti szerződések részletes
-        szabályairól szóló 45/2014. (II. 26.) Korm. rendelet vonatkozó rendelkezése).
+        Az elállás nem azonos az 5. pont szerinti lemondással. A fogyasztó a szerződés megkötésétől számított
+        14 napon belül indokolás nélkül elállhat (45/2014. (II. 26.) Korm. rendelet). Az elállási jog a
+        hozzáférés megnyitásával nem szűnik meg. Az elállási nyilatkozatot a {LEGAL.email} címre lehet
+        elküldeni.
       </p>
       <p>
-        A fizetés előtt a vásárló nyilatkozik arról, hogy kéri a digitális tartalom azonnali elérhetővé
-        tételét, és tudomásul veszi az elállási jog elvesztését. A nyilatkozat elmaradása esetén a vásárlás
-        nem indítható. {"[KITÖLTENDŐ: jogász ellenőrzi, hogy a nyilatkozat megfogalmazása és a visszaigazoló e-mail megfelel-e a rendeletnek.]"}
+        Ha a vásárló kifejezetten kérte, hogy a szolgáltatás már a 14 napos határidőn belül megkezdődjön, és
+        ezután eláll, az elállás közléséig nyújtott szolgáltatással arányos díjat kell megfizetnie. A fennmaradó
+        összeget a Szolgáltató az elállás közlésétől számított 14 napon belül visszatéríti, a vásárláskor
+        használt fizetési móddal. Ha a szolgáltatást a Szolgáltató a 14 napon belül már teljes egészében
+        teljesítette, elállásnak nincs helye.
       </p>
 
       <h2>7. A tartalom jellege és a felelősség</h2>
@@ -117,7 +129,7 @@ export default function TermsPage() {
         számított 30 napon belül érdemben válaszol. Ha a fogyasztó a panasz kezelésével nem ért egyet, a
         lakóhelye vagy tartózkodási helye szerint illetékes megyei (fővárosi) kereskedelmi és iparkamara mellett
         működő békéltető testülethez, a fogyasztóvédelmi hatósághoz, vagy bírósághoz fordulhat. A
-        Szolgáltató székhelye szerint illetékes békéltető testület: {"[KITÖLTENDŐ: név és elérhetőség]"}.
+        Szolgáltató székhelye szerint illetékes békéltető testület: Pest Vármegyei Békéltető Testület, 1055 Budapest, Balassi Bálint utca 25. IV/2., pmbekelteto@pmkik.hu.
       </p>
 
       <h2>11. Módosítás, záró rendelkezések</h2>

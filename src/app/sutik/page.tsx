@@ -22,13 +22,15 @@ export default function CookiesPage() {
         sütiket használhat a csalásmegelőzéshez és a fizetés lebonyolításához, ezekre a Stripe tájékoztatója
         vonatkozik.
       </p>
+      <p>
+        <strong>Sütitájékoztató sáv.</strong> A „Rendben” gomb megnyomását a böngésződ helyi tárolójában
+        jegyezzük meg, hogy a sáv ne jelenjen meg újra.
+      </p>
       <h2>Sütik kezelése</h2>
       <p>
         A sütiket a böngésző beállításaiban törölheted vagy tilthatod. A működéshez szükséges sütik
         tiltása esetén a belépés és a vásárlás nem lesz elérhető.
       </p>
-      <h2>Ellenőrzendő</h2>
-      <p>[KITÖLTENDŐ: élesítés előtt ellenőrizni kell, hogy a hosting vagy más beépülő nem állít be további sütit.]</p>
     </LegalPage>
   );
 }

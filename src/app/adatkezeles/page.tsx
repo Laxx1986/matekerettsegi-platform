@@ -8,10 +8,6 @@ export const metadata: Metadata = { title: "Adatkezelési tájékoztató | EduUp
 export default function PrivacyPage() {
   return (
     <LegalPage title="Adatkezelési tájékoztató">
-      <p className="callout small">
-        Tervezet. Publikálás előtt jogász vagy adatvédelmi szakember hagyja jóvá. A [KITÖLTENDŐ] mezőket ki kell tölteni.
-      </p>
-
       <h2>1. Az adatkezelő</h2>
       <p>
         Adatkezelő: {LEGAL.companyName}, székhely: {LEGAL.seat}, e-mail: {LEGAL.email}. Az adatkezelő
@@ -46,35 +42,37 @@ export default function PrivacyPage() {
       </p>
       <p>
         Hírlevelet vagy marketing célú megkeresést csak külön, önkéntes hozzájárulás alapján küldünk.
-        {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. A leveleket a Brevo (Sendinblue SAS) küldi adatfeldolgozóként.{" "}{"[KITÖLTENDŐ: megőrzési idő, a Brevo adatfeldolgozói szerződése és székhelye, jogász jóváhagyása.]"}
+        {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. A leveleket a Brevo (Sendinblue SAS, 9-17 rue Salneuve, 75017 Párizs) küldi adatfeldolgozóként.
       </p>
 
       <h2>3. Megőrzési idők</h2>
       <p>
-        A fiók és a tanulási adatok a fiók fennállásáig, törlés kérésére annak teljesítéséig maradnak meg,
-        kivéve, ha jogszabály további megőrzést ír elő. A számviteli bizonylatokat a jogszabály szerinti
-        ideig őrizzük meg {"[KITÖLTENDŐ: megőrzési idő a számviteli törvény szerint, könyvelővel egyeztetve]"}.
-        A többi adat megőrzési ideje: {"[KITÖLTENDŐ]"}.
+        A fiók és a tanulási adatok a fiók fennállásáig, a fiók megszűnése vagy törlési kérelem után legfeljebb
+        1 évig maradnak meg. A törlést a jogszabályban előírt határidőn belül, kérésre hamarabb elvégezzük.
+        A hírlevél-hozzájárulás adatait a leiratkozás után legfeljebb 1 évig őrizzük. A levelezést és a
+        technikai naplókat legfeljebb 1 évig tároljuk. A számlákat és az adózáshoz szükséges adatokat 5 évig,
+        a fogyasztói panaszokat és a rájuk adott válaszokat 3 évig kell megőrizni.
       </p>
 
       <h2>4. Adatfeldolgozók és adattovábbítás</h2>
       <p>A szolgáltatás működéséhez az alábbi adatfeldolgozókat vesszük igénybe:</p>
       <p>
-        Supabase (adatbázis, hitelesítés): {"[KITÖLTENDŐ: szolgáltató cég és az adatok tárolásának régiója]"}.
+        Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Szingapúr 049513 (adatbázis, hitelesítés).
+        Az adatbázis az Európai Unióban, Frankfurtban található. Támogatási és üzemeltetési célból a Supabase,
+        Inc. (USA) is hozzáférhet. Google (az ügyfélszolgálati e-mail fiók szolgáltatója).
         Stripe Payments Europe, Ltd. (fizetés). Tárhely: {LEGAL.hosting}. Rendszerlevelek küldése: {LEGAL.mailProvider}.
       </p>
       <p>
         Ha egy szolgáltató az adatokat az Európai Gazdasági Térségen kívülre továbbítja, azt megfelelő
         garanciák mellett, például az Európai Bizottság általános szerződési feltételei alapján teszi.
-        {" "}{"[KITÖLTENDŐ: ellenőrizni az egyes szolgáltatók aktuális adatfeldolgozási megállapodását.]"}
       </p>
 
       <h2>5. Kiskorúak</h2>
       <p>
-        A regisztrációhoz a felhasználónak legalább 16 évesnek kell lennie, ennél fiatalabb felhasználó
-        adatait csak a szülő vagy gondviselő hozzájárulásával kezeljük. A fizetést nagykorú vagy a szülő,
-        gondviselő jóváhagyásával lehet teljesíteni. Ha azt észleljük, hogy hozzájárulás nélkül regisztrált
-        fiatalabb felhasználó, a fiókot töröljük.
+        Regisztrálni a 18. életévét betöltött személy, vagy a kiskorú szülője, gondviselője jogosult. A
+        kiskorú adatait a szülő, gondviselő hozzájárulásával kezeljük, fizetni is csak nagykorú vagy a szülő,
+        gondviselő tud. Ha azt észleljük, hogy kiskorú a szülő, gondviselő nélkül regisztrált, a fiókot
+        töröljük.
       </p>
 
       <h2>6. Az érintett jogai</h2>

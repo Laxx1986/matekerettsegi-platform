@@ -367,3 +367,7 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
 .parent-faq details { border:1px solid var(--line); border-radius:14px; background:#18243f; padding:14px 18px; margin-top:10px; }
 .parent-faq summary { cursor:pointer; font-weight:800; color:#f0f3ff; }
 .parent-faq p { color:#c3cee4; font-size:14.5px; line-height:1.65; margin:10px 0 0; }
+
+.cookie-notice { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #111a36; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.cookie-notice p { margin: 0; flex: 1 1 220px; font-size: 13px; line-height: 1.6; }
+.cookie-notice a { text-decoration: underline; }
