@@ -20,7 +20,9 @@ const securityHeaders = [
       // A Next.js beágyazott szkriptjei miatt kell az 'unsafe-inline' (nonce nélkül).
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com",
-      "form-action 'self' https://checkout.stripe.com https://billing.stripe.com"
+      // A Meta Pixel űrlappal és rejtett kerettel is küld adatot.
+      "form-action 'self' https://checkout.stripe.com https://billing.stripe.com https://www.facebook.com",
+      "frame-src 'self' https://www.facebook.com"
     ].join("; ")
   }
 ];

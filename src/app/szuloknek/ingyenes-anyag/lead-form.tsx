@@ -8,7 +8,7 @@ export function LeadForm({ initialLevel }: { initialLevel: LeadLevel | "" }) {
   const [level, setLevel] = useState<string>(initialLevel);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState("");
+  const [trap, setTrap] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -18,7 +18,7 @@ export function LeadForm({ initialLevel }: { initialLevel: LeadLevel | "" }) {
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, level, consent, website }) });
+      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, level, consent, hp_x7: trap }) });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error ?? "Most nem sikerült.");
       // A Meta Pixel csak marketing süti hozzájárulás után létezik.
@@ -54,7 +54,7 @@ export function LeadForm({ initialLevel }: { initialLevel: LeadLevel | "" }) {
         <label className="label" htmlFor="lead-email">A te e-mail címed</label>
         <input id="lead-email" className="field" type="email" required autoComplete="email" maxLength={200} value={email} onChange={e => setEmail(e.target.value)} />
       </div>
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={e => setWebsite(e.target.value)} style={{ position: "absolute", left: -9999, width: 1, height: 1 }} />
+      <input type="text" name="hp_x7" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true" value={trap} onChange={e => setTrap(e.target.value)} style={{ position: "absolute", left: -9999, width: 1, height: 1 }} />
       <label style={{ display: "flex", gap: 10, fontSize: 13.5, lineHeight: 1.6, margin: "6px 0 16px" }}>
         <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 4, flex: "0 0 auto" }} />
         <span>{LEAD_CONSENT} <Link href="/adatkezeles" style={{ textDecoration: "underline" }}>Adatkezelés</Link></span>
