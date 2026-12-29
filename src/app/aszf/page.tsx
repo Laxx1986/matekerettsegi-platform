@@ -8,11 +8,6 @@ export const metadata: Metadata = { title: "ÁSZF | EduUp" };
 export default function TermsPage() {
   return (
     <LegalPage title="Általános szerződési feltételek">
-      <p className="callout small">
-        Tervezet. Publikálás előtt jogász vagy könyvelő hagyja jóvá. A [KITÖLTENDŐ] mezőket a
-        <code> src/lib/legal-config.ts</code> fájlban és az érintett pontokban kell kitölteni.
-      </p>
-
       <h2>1. A szolgáltató és a szabályzat hatálya</h2>
       <p>
         Az {LEGAL.brand} ({LEGAL.site}) szolgáltatója: {LEGAL.companyName}, székhely: {LEGAL.seat},
@@ -47,7 +42,8 @@ export default function TermsPage() {
         A kategóriánként (felvételi, középszint, emelt szint) elérhető csomagok és azok aktuális árai a{" "}
         <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok a következő típusúak
         lehetnek: havi előfizetés, háromhavi, automatikusan megújuló előfizetés, valamint egyszeri fizetésű,
-        meghatározott ideig érvényes hozzáférés. Az árak {"[KITÖLTENDŐ: ÁFÁ-val együtt / ÁFA-mentes, a Szolgáltató adózási státusza szerint]"}.
+        meghatározott ideig érvényes hozzáférés. Az árak forintban megadott végösszegek. A Szolgáltató alanyi
+        adómentes (AAM), ezért az árak ÁFÁ-t nem tartalmaznak.
       </p>
       <p>
         A fizetés bankkártyával a Stripe rendszerén keresztül történik. A kártyaadatokat a Szolgáltató nem
@@ -70,7 +66,8 @@ export default function TermsPage() {
         Az előfizetést a <Link href="/elofizetes">Csomagok</Link> menüpontban, bejelentkezés után, az
         „Előfizetés kezelése” gombbal lehet lemondani. A gomb a Stripe ügyfélfelületét nyitja meg. A
         lemondást a rendszer azonnal rögzíti, a hozzáférés pedig a már kifizetett időszak végéig megmarad.
-        Ezután az előfizetés nem újul meg, és további díjat nem vonunk le. A megkezdett időszak díjából
+        Ezután az előfizetés nem újul meg, és további díjat nem vonunk le. Például ha a háromhavi előfizetést a
+        második hónapban mondják le, a hozzáférés a harmadik hónap végéig tart. A megkezdett időszak díjából
         a lemondás miatt nem jár időarányos visszatérítés. Ha a gomb nem működik, a lemondás a{" "}
         {LEGAL.email} címre küldött e-mailben is jelezhető.
       </p>
@@ -82,18 +79,19 @@ export default function TermsPage() {
         alapján a díj arányos leszállítása vagy visszatérítése is járhat.
       </p>
 
-      <h2>6. Elállási jog és a digitális tartalom</h2>
+      <h2>6. Elállási jog</h2>
       <p>
-        A fogyasztót főszabály szerint 14 napos indokolás nélküli elállási jog illeti meg. A nem tárgyi
-        adathordozón nyújtott digitális tartalom esetében azonban a fogyasztó a teljesítés megkezdése
-        előtt kifejezetten hozzájárul a teljesítés megkezdéséhez, és tudomásul veszi, hogy ezzel
-        elveszíti az elállási jogát (a fogyasztó és a vállalkozás közötti szerződések részletes
-        szabályairól szóló 45/2014. (II. 26.) Korm. rendelet vonatkozó rendelkezése).
+        Az elállás nem azonos az 5. pont szerinti lemondással. A fogyasztó a szerződés megkötésétől számított
+        14 napon belül indokolás nélkül elállhat (45/2014. (II. 26.) Korm. rendelet). Az elállási jog a
+        hozzáférés megnyitásával nem szűnik meg. Az elállási nyilatkozatot a {LEGAL.email} címre lehet
+        elküldeni.
       </p>
       <p>
-        A fizetés előtt a vásárló nyilatkozik arról, hogy kéri a digitális tartalom azonnali elérhetővé
-        tételét, és tudomásul veszi az elállási jog elvesztését. A nyilatkozat elmaradása esetén a vásárlás
-        nem indítható. {"[KITÖLTENDŐ: jogász ellenőrzi, hogy a nyilatkozat megfogalmazása és a visszaigazoló e-mail megfelel-e a rendeletnek.]"}
+        Ha a vásárló kifejezetten kérte, hogy a szolgáltatás már a 14 napos határidőn belül megkezdődjön, és
+        ezután eláll, az elállás közléséig nyújtott szolgáltatással arányos díjat kell megfizetnie. A fennmaradó
+        összeget a Szolgáltató az elállás közlésétől számított 14 napon belül visszatéríti, a vásárláskor
+        használt fizetési móddal. Ha a szolgáltatást a Szolgáltató a 14 napon belül már teljes egészében
+        teljesítette, elállásnak nincs helye.
       </p>
 
       <h2>7. A tartalom jellege és a felelősség</h2>

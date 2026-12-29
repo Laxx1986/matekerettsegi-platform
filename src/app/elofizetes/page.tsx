@@ -342,7 +342,7 @@ export default function SubscriptionPage() {
           <label className="callout small" style={{ marginTop: 24, display: "flex", gap: 10, alignItems: "flex-start", lineHeight: 1.7 }}>
             <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} style={{ marginTop: 4 }} />
             <span>
-              Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et. Tudomásul veszem, hogy a digitális tartalom teljesítése a fizetés után azonnal megkezdődik, és ezzel elveszítem az elállási jogomat, ahogy az ÁSZF 6. pontja részletezi. Elmúltam 18 éves, vagy szülő, gondviselő vagyok.
+              Elfogadom az <Link href="/aszf" target="_blank" style={{ color: "var(--brand)" }}>ÁSZF</Link>-et. Kérem, hogy a hozzáférés a fizetés után azonnal induljon. Tudomásul veszem, hogy ha 14 napon belül elállok, az addig eltelt időre arányos díjat fizetek, ahogy az ÁSZF 6. pontja részletezi. Elmúltam 18 éves, vagy szülő, gondviselő vagyok.
             </span>
           </label>
         )}
