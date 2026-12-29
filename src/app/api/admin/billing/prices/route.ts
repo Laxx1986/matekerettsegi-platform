@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   if (auth.status !== 200) return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) return NextResponse.json({ error: "A Stripe titkos kulcs még nincs konfigurálva." }, { status: 503 });
-  const body = await request.json().catch(() => null) as { plan_id?: string; amount_huf?: number; interval?: "month"|"three_month"|"one_time"; access_until?: string | null } | null;
+  const body = await request.json().catch(() => null) as { plan_id?: string; amount_huf?: number; interval?: "month"|"three_month"|"one_time"; access_until?: string | null; replace_price_id?: string | null } | null;
   const validInterval = !!body && ["month","three_month","one_time"].includes(body.interval ?? "");
   const fixedExpiry = body?.interval === "one_time" ? body.access_until : null;
   if (!body?.plan_id || !Number.isSafeInteger(body.amount_huf) || (body.amount_huf ?? -1) < MIN_AMOUNT_HUF || body.amount_huf! > 999_999 || !validInterval || (body.interval === "one_time" && !fixedExpiry)) {
@@ -29,6 +29,13 @@ export async function POST(request: Request) {
   const { data: plan, error: planError } = await db.from("billing_plans").select("*").eq("id", body.plan_id).single();
   if (planError || !plan || !["felveteli", "kozep", "emelt"].includes(plan.code) || plan.status === "archived") {
     return NextResponse.json({ error: "A kiválasztott hozzáférési kategória nem található vagy archivált." }, { status: 404 });
+  }
+  // Módosításkor a lecserélt ár akkor is lekerül, ha közben a fizetési időszak megváltozott.
+  let replaced: { id: string; stripe_price_id: string | null } | null = null;
+  if (body.replace_price_id) {
+    const { data } = await db.from("billing_prices").select("id,stripe_price_id").eq("id", body.replace_price_id).eq("plan_id", plan.id).eq("active", true).maybeSingle();
+    if (!data) return NextResponse.json({ error: "A módosítandó ár már nem aktív. Töltsd újra az oldalt." }, { status: 409 });
+    replaced = data;
   }
   const stripe = new Stripe(secret);
   let productId = plan.stripe_product_id as string | null;
@@ -47,7 +54,8 @@ export async function POST(request: Request) {
     metadata: { billingPlanId: plan.id, interval: body.interval!, ...(accessUntilIso ? { accessUntil: accessUntilIso } : {}) }
   });
   const { data: allPrices } = await db.from("billing_prices").select("id,version,stripe_price_id,active").eq("plan_id", plan.id).eq("interval", body.interval);
-  const oldPrices = (allPrices ?? []).filter(p => p.active);
+  const oldPrices: { id: string; stripe_price_id: string | null }[] = (allPrices ?? []).filter(p => p.active);
+  if (replaced && !oldPrices.some(p => p.id === replaced.id)) oldPrices.push(replaced);
   const nextVersion = Math.max(0, ...(allPrices ?? []).map(p => Number(p.version))) + 1;
   const { data: saved, error: saveError } = await db.from("billing_prices").insert({
     plan_id: plan.id, stripe_price_id: stripePrice.id, amount_huf: body.amount_huf, currency: "huf",
