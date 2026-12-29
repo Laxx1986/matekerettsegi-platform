@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         <strong>Látogatottság mérése és hirdetés.</strong> Sütiazonosító, IP-cím, eszköz- és böngészőadatok, a
         megnyitott oldalak. Cél: statisztika, illetve a hirdetések mérése és célzása. Jogalap: hozzájárulás
         (GDPR 6. cikk (1) a)), amely a „Süti beállítások” gombbal bármikor visszavonható. Az adatokat a Google
-        Ireland Limited, a Meta Platforms Ireland Limited és a TikTok Technology Limited kaphatja meg, a
+        Ireland Limited és a Meta Platforms Ireland Limited kaphatja meg, a
         részletek a <Link href="/sutik">Sütitájékoztatóban</Link> olvashatók.
       </p>
 

@@ -33,10 +33,6 @@ export default function CookiesPage() {
         <strong>Meta Pixel</strong> (Meta Platforms Ireland Limited): a Facebook- és Instagram-hirdetések
         mérése és célzása. Sütik: _fbp, _fbc, legfeljebb 3 hónapig.
       </p>
-      <p>
-        <strong>TikTok Pixel</strong> (TikTok Technology Limited): a TikTok-hirdetések mérése és célzása.
-        Sütik: _ttp és kapcsolódó _tt_ sütik, legfeljebb 13 hónapig.
-      </p>
       <h2>Hozzájárulás módosítása</h2>
       <p>
         A döntésedet bármikor megváltoztathatod vagy visszavonhatod az oldal alján a „Süti beállítások”

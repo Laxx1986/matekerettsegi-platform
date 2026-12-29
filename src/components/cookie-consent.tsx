@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 // A követők csak hozzájárulás után, és csak akkor töltődnek be, ha az azonosítójuk be van állítva.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 const META_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
-const TIKTOK_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID ?? "";
 
 const KEY = "eduup-suti-hozzajarulas";
 const VERSION = 1;
@@ -62,26 +61,13 @@ function loadMarketing() {
     fbq("track", "PageView");
     addScript("eduup-meta", "https://connect.facebook.net/en_US/fbevents.js");
   }
-  if (TIKTOK_ID && !w.ttq) {
-    const ttq: any = [];
-    for (const method of ["page", "track", "identify"]) {
-      ttq[method] = (...args: unknown[]) => ttq.push([method, ...args]);
-    }
-    w.TiktokAnalyticsObject = "ttq";
-    w.ttq = ttq;
-    ttq._i = { [TIKTOK_ID]: [] };
-    ttq._t = { [TIKTOK_ID]: Date.now() };
-    ttq._o = { [TIKTOK_ID]: {} };
-    ttq.page();
-    addScript("eduup-tiktok", `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${encodeURIComponent(TIKTOK_ID)}&lib=ttq`);
-  }
 }
 
 function deleteTrackingCookies() {
   const host = window.location.hostname.replace(/^www\./, "");
   for (const part of document.cookie.split(";")) {
     const name = part.split("=")[0].trim();
-    if (!/^(_ga|_gid|_gat|_fbp|_fbc|_ttp|_tt_)/.test(name)) continue;
+    if (!/^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)) continue;
     for (const domain of ["", `; domain=${host}`, `; domain=.${host}`]) {
       document.cookie = `${name}=; max-age=0; path=/${domain}`;
     }
@@ -152,7 +138,7 @@ export function CookieConsent() {
           </label>
           <label>
             <input type="checkbox" checked={draft.marketing} onChange={e => setDraft({ ...draft, marketing: e.target.checked })} />
-            <span><strong>Marketing.</strong> Hirdetések mérése és célzása (Meta, TikTok).</span>
+            <span><strong>Marketing.</strong> Hirdetések mérése és célzása (Meta).</span>
           </label>
           <Link href="/sutik">Részletek</Link>
         </div>
