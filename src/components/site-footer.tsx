@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 export function SiteFooter() {
   return (
@@ -25,6 +26,7 @@ export function SiteFooter() {
             <Link href="/aszf">ÁSZF</Link>
             <Link href="/adatkezeles">Adatkezelés</Link>
             <Link href="/sutik">Sütik</Link>
+            <CookieSettingsButton />
             <Link href="/impresszum">Impresszum</Link>
           </nav>
         </div>
