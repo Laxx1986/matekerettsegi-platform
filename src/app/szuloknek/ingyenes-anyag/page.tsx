@@ -42,7 +42,7 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
                 emelt szinten 4 összetett feladat lépésenkénti pontozással.
               </p>
             </div>
-            <LeadForm initialLevel={initialLevel} />
+            <div id="urlap"><LeadForm initialLevel={initialLevel} /></div>
           </div>
         </div>
       </section>
@@ -65,14 +65,23 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
 
       <section className={styles.soft}>
         <div className={`${styles.wrap} ${styles.narrow}`}>
-          <p className={styles.kicker}>Kik küldik?</p>
-          <h2 className={styles.h2}>Az EduUp egy online matekgyakorló oldal.</h2>
+          <p className={styles.kicker}>És utána?</p>
+          <h2 className={styles.h2}>Gyakorolhat tovább, és rögtön látja, mi megy már.</h2>
           <p className={styles.text}>
-            Feladatok témakörönként és teljes feladatsorok a 8. osztályos központi felvételire, a közép- és az
-            emelt szintű matekérettségire. A beküldött válasz után rögtön jön a visszajelzés és a megoldás.
+            Ismerős, amikor rákérdezel a matekra, és annyi a válasz, hogy „megy”? Az EduUp online
+            gyakorlóoldalán ez hamar kiderül. Kiválasztja a témakört, beküldi a választ, és rögtön látja, jó
+            lett-e. A feladatok nagy részénél lépésről lépésre végig is nézheti a megoldást, így nem kell
+            napokig várnia, hogy valaki megmutassa, hol csúszott el.
+          </p>
+          <p className={styles.text}>
+            Ha jöhet a nagyobb kör, teljes feladatsort is megírhat időre, középszinten és emelt szinten is.
+            Az eredményeit témakörönként meg tudjátok nézni együtt, és ehhez neked nem kell matektanárnak lenned.
+          </p>
+          <p className={styles.sub} style={{ fontSize: 14 }}>
             A feladatok saját mintafeladatok, mesterséges intelligencia segítségével készülnek, folyamatos
             ellenőrzés mellett.
           </p>
+          <a href="#urlap" className={styles.pill}>Kérem az ingyenes anyagot</a>
         </div>
       </section>
 
