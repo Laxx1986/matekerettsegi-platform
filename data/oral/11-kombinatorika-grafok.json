@@ -1004,6 +1004,94 @@
     "210"
    ],
    "why": "Az 5 fős csapat kiválasztása C(10, 5) = 252, de minden felosztást kétszer számoltunk (a két csapat felcserélésével), így 252/2 = 126."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen írható fel az n pozitív egész szám k pozitív egész szám összegeként, ha a sorrend számít (1 ≤ k ≤ n)?",
+   "correct": "C(n − 1; k − 1)",
+   "wrong": [
+    "C(n; k)",
+    "C(n + k − 1; k − 1)",
+    "C(n − 1; k)"
+   ],
+   "why": "Az n darab 1-es közötti n − 1 helyből k − 1-et választunk elválasztónak. Például n = 4, k = 2: 1 + 3, 2 + 2, 3 + 1, ez C(3; 1) = 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő C(n; 0) − C(n; 1) + C(n; 2) − … + (−1)ⁿ · C(n; n), ha n ≥ 1?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "2ⁿ",
+    "(−1)ⁿ"
+   ],
+   "why": "A binomiális tételből (1 − 1)ⁿ = 0. Következmény: a páros és a páratlan elemszámú részhalmazok száma egyenlő, mindkettő 2ⁿ⁻¹."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő C(k; k) + C(k + 1; k) + C(k + 2; k) + … + C(n; k), ha n ≥ k?",
+   "correct": "C(n + 1; k + 1)",
+   "wrong": [
+    "C(n + 1; k)",
+    "C(n; k + 1)",
+    "C(n + 1; k + 1) − 1"
+   ],
+   "why": "A Pascal-háromszög szabályával C(i + 1; k + 1) − C(i; k + 1) = C(i; k), és az összeg teleszkopikus. Egy lépést kiszámolva: C(2; 1) + C(1; 1) = 2 + 1 = 3 = C(3; 2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n ≥ 1 esetén C(n; 0) − C(n; 1) + C(n; 2) − … + (−1)ⁿ · C(n; n) = 0?",
+   "correct": "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = −1 helyettesítéssel 0 = (1 − 1)ⁿ = Σ C(n; k) (−1)ᵏ, mert n ≥ 1",
+   "wrong": [
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = 1 helyettesítéssel 2ⁿ = (1 + 1)ⁿ = Σ C(n; k), ezért az alternáló összeg is 2ⁿ",
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = −1, b = −1 helyettesítéssel (−2)ⁿ = Σ C(n; k) (−1)ⁿ, ezért az alternáló összeg (−2)ⁿ",
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = −1 helyettesítéssel 1 = (1 − 1)ⁿ = Σ C(n; k) (−1)ᵏ, ezért az alternáló összeg 1"
+   ],
+   "why": "Az 1 − 1 = 0, és 0ⁿ = 0 minden n ≥ 1-re (nem 1). Az a = b = 1 helyettesítés a nem alternáló összeget adja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a (0; 0) pontból az (a; b) pontba (a, b nemnegatív egészek) jobbra és felfelé tett egységnyi lépésekkel C(a + b; a) legrövidebb út vezet?",
+   "correct": "Minden legrövidebb út pontosan a + b lépésből áll, ezek közül a lépés jobbra, b felfelé. Az utat egyértelműen megadja, hogy az a + b lépés közül melyik a darab a jobbra lépés, ezeket C(a + b; a)-féleképpen lehet kiválasztani",
+   "wrong": [
+    "Minden legrövidebb út pontosan a + b lépésből áll. Az utat a lépések sorrendje adja meg, ezért (a + b)! út van",
+    "Minden legrövidebb út pontosan a · b lépésből áll, ezek közül a lépés jobbra, b felfelé. Az utat egyértelműen megadja, hogy melyik a darab a jobbra lépés, ezeket C(a · b; a)-féleképpen lehet kiválasztani",
+    "Minden legrövidebb út pontosan a + b lépésből áll, ezek közül a lépés jobbra, b felfelé. A jobbra lépések helyét a-féleképpen, a felfelé lépések helyét b-féleképpen választhatjuk, ezért a · b út van"
+   ],
+   "why": "A jobbra és a felfelé lépések egyforma lépések, ezért a sorrendjüket nem kell megkülönböztetni: ismétléses permutáció, (a + b)! / (a! b!) = C(a + b; a). Például (4; 3)-ra C(7; 3) = 35."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p prím és 0 < k < p, akkor p osztója C(p; k)-nak?",
+   "correct": "k · C(p; k) = p · C(p − 1; k − 1), ezért p | k · C(p; k). Mivel p prím és 0 < k < p, p nem osztja k-t, így p | C(p; k)",
+   "wrong": [
+    "k · C(p; k) = p · C(p − 1; k), ezért p | k · C(p; k). Mivel p prím és 0 < k < p, p nem osztja k-t, így p | C(p; k)",
+    "k · C(p; k) = p · C(p − 1; k − 1), ezért p | C(p − 1; k − 1), és így p | C(p; k)",
+    "C(p; k) = p! / (k! (p − k)!) és p! osztható p-vel, ezért p | C(p; k), prímség nélkül is minden p-re"
+   ],
+   "why": "A prímség azért kell, hogy a p | k · C(p; k)-ból p | C(p; k) következzen (Euklidész lemmája). Például C(4; 2) = 6 nem osztható 4-gyel, ezért prímség nélkül nem igaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy konvex hatszög minden átlóját behúzzuk. Ha semelyik három átló nem megy át egy ponton, hány metszéspontjuk van a hatszög belsejében?",
+   "correct": "15",
+   "wrong": [
+    "9",
+    "20",
+    "30"
+   ],
+   "why": "Minden belső metszéspontot egy négyes határoz meg a hat csúcsból (a négy csúcs konvex négyszögének két átlója metszi egymást), és minden négyes pontosan egy metszéspontot ad: C(6; 4) = 15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan négyjegyű szám van, amelynek számjegyei szigorúan növekvők?",
+   "correct": "126",
+   "wrong": [
+    "84",
+    "210",
+    "3024"
+   ],
+   "why": "A számjegyek csak az 1, …, 9 közül kerülhetnek ki (a 0 a szigorúan növekvő sorban az első helyen állna). Négy különböző számjegy egyetlen növekvő sorrendbe rendezhető, így C(9; 4) = 126."
   }
  ]
 }

@@ -1015,6 +1015,94 @@
     "36"
    ],
    "why": "Szitaformulával: 120 − (60 + 40 + 24) + (20 + 12 + 8) − 4 = 32."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz minden kétváltozós P(x; y) állításra a kvantorok sorrendjéről?",
+   "correct": "Ha van olyan x, hogy minden y-ra P(x; y) igaz, akkor minden y-hoz van olyan x, amelyre P(x; y) igaz, de ez fordítva nem mindig igaz",
+   "wrong": [
+    "Ha minden y-hoz van olyan x, amelyre P(x; y) igaz, akkor van olyan x, hogy minden y-ra P(x; y) igaz, de ez fordítva nem mindig igaz",
+    "A két állítás mindig ekvivalens: a „van olyan x, hogy minden y” és a „minden y-hoz van olyan x” sorrend felcserélhető",
+    "Ha van olyan x, hogy minden y-ra P(x; y) igaz, akkor minden x-hez van olyan y, amelyre P(x; y) igaz, de ez fordítva nem mindig igaz"
+   ],
+   "why": "Az x + y = 0 állításra a „minden y-hoz van x” igaz (x = −y), a „van olyan x, hogy minden y-ra” hamis. A P(x; y): x = 0 állításra viszont van olyan x (a 0), hogy minden y-ra igaz, de x = 1-hez nincs olyan y, amelyre P(1; y) igaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor teljesül az A × B = B × A egyenlőség?",
+   "correct": "Pontosan akkor, ha A = B, vagy az egyik halmaz üres",
+   "wrong": [
+    "Mindig teljesül, a Descartes-szorzat kommutatív",
+    "Pontosan akkor, ha A ∩ B = ∅",
+    "Pontosan akkor, ha A ⊆ B vagy B ⊆ A"
+   ],
+   "why": "Ha A ≠ B és mindkettő nem üres, akkor van olyan elem, amely csak az egyikben van benne, mondjuk a ∈ A \\ B. Egy b ∈ B-vel az (a; b) ∈ A × B, de (a; b) ∉ B × A. Ha valamelyik üres, mindkét szorzat üres."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szitaformula n véges halmazra?",
+   "correct": "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| − … + (−1)ⁿ⁺¹ · |A₁ ∩ … ∩ Aₙ|, ahol az összegek az összes 1, 2, 3, … tagú metszetre mennek",
+   "wrong": [
+    "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| − … + (−1)ⁿ · |A₁ ∩ … ∩ Aₙ|, ahol az összegek az összes 1, 2, 3, … tagú metszetre mennek",
+    "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| + Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| + … + |A₁ ∩ … ∩ Aₙ|, ahol az összegek az összes 1, 2, 3, … tagú metszetre mennek",
+    "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| − Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| − … − |A₁ ∩ … ∩ Aₙ|, ahol az összegek az összes 1, 2, 3, … tagú metszetre mennek"
+   ],
+   "why": "Az az elem, amely pontosan m halmazban van benne, a jobb oldalon C(m; 1) − C(m; 2) + C(m; 3) − … = 1-szer számít, mert 0 = (1 − 1)ᵐ = 1 − C(m; 1) + C(m; 2) − …."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a (A ∩ B)′ = A′ ∪ B′ azonosság?",
+   "correct": "x ∈ (A ∩ B)′ ⇔ x ∉ A ∩ B ⇔ nem igaz, hogy (x ∈ A és x ∈ B) ⇔ x ∉ A vagy x ∉ B ⇔ x ∈ A′ vagy x ∈ B′ ⇔ x ∈ A′ ∪ B′",
+   "wrong": [
+    "x ∈ (A ∩ B)′ ⇔ x ∉ A ∩ B ⇔ x ∉ A és x ∉ B ⇔ x ∈ A′ és x ∈ B′ ⇔ x ∈ A′ ∩ B′",
+    "x ∈ (A ∩ B)′ ⇔ x ∉ A ∩ B ⇔ nem igaz, hogy (x ∈ A és x ∈ B) ⇔ x ∉ A vagy x ∉ B ⇔ x ∈ A′ vagy x ∈ B′ ⇔ x ∈ A′ ∩ B′",
+    "x ∈ (A ∩ B)′ ⇔ x ∉ A ∩ B ⇔ nem igaz, hogy (x ∈ A és x ∈ B) ⇔ x ∉ A és x ∉ B ⇔ x ∈ A′ ∩ B′ ⇔ x ∈ (A ∪ B)′"
+   ],
+   "why": "Az „és” tagadása „vagy”: ¬(p ∧ q) ≡ ¬p ∨ ¬q. A „vagy” az uniót jelenti, nem a metszetet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy A \\ (A \\ B) = A ∩ B?",
+   "correct": "x ∈ A \\ (A \\ B) ⇔ x ∈ A és x ∉ A \\ B ⇔ x ∈ A és nem igaz, hogy (x ∈ A és x ∉ B) ⇔ x ∈ A és (x ∉ A vagy x ∈ B) ⇔ x ∈ A és x ∈ B ⇔ x ∈ A ∩ B",
+   "wrong": [
+    "x ∈ A \\ (A \\ B) ⇔ x ∈ A és x ∉ A \\ B ⇔ x ∈ A és nem igaz, hogy (x ∈ A és x ∉ B) ⇔ x ∈ A és (x ∉ A vagy x ∈ B) ⇔ x ∈ A vagy x ∈ B ⇔ x ∈ A ∪ B",
+    "x ∈ A \\ (A \\ B) ⇔ x ∈ A és x ∉ A \\ B ⇔ x ∈ A és (x ∈ A és x ∉ B) ⇔ x ∈ A és x ∉ B ⇔ x ∈ A \\ B",
+    "x ∈ A \\ (A \\ B) ⇔ x ∈ A és x ∉ A \\ B ⇔ x ∈ A és nem igaz, hogy (x ∈ A és x ∉ B) ⇔ x ∈ A és (x ∉ A vagy x ∈ B) ⇔ x ∈ A és x ∉ B ⇔ x ∈ A \\ B"
+   ],
+   "why": "¬(p ∧ ¬q) ≡ ¬p ∨ q, és p ∧ (¬p ∨ q) ≡ p ∧ q, mert a p ∧ ¬p tag hamis."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy A △ B = ∅ pontosan akkor teljesül, ha A = B? (A △ B = (A \\ B) ∪ (B \\ A))",
+   "correct": "Ha A = B, akkor A \\ B = ∅ és B \\ A = ∅, így A △ B = ∅. Ha A △ B = ∅, akkor A \\ B = ∅ és B \\ A = ∅, vagyis A ⊆ B és B ⊆ A, tehát A = B",
+   "wrong": [
+    "Ha A △ B = ∅, akkor A \\ B = ∅ vagy B \\ A = ∅, vagyis A ⊆ B vagy B ⊆ A, tehát A = B",
+    "Ha A = B, akkor A \\ B = ∅ és B \\ A = ∅, így A △ B = ∅. Ha A △ B = ∅, akkor A \\ B = ∅ és B \\ A = ∅, vagyis A ⊆ B és B ⊆ A, tehát A ∩ B = ∅",
+    "Ha A \\ B = ∅, akkor A △ B = ∅, mert a másik tag is üres lesz; így A △ B = ∅ pontosan akkor, ha A ⊆ B"
+   ],
+   "why": "Két halmaz uniója pontosan akkor üres, ha mindkettő üres. A \\ B = ∅ az A ⊆ B-t, B \\ A = ∅ a B ⊆ A-t jelenti."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a skatulyaelvvel, hogy az {1; 2; …; 2n} halmazból kiválasztott bármely n + 1 szám között van két szomszédos egész?",
+   "correct": "Az {1; 2}, {3; 4}, …, {2n − 1; 2n} párok n skatulyát alkotnak. A kiválasztott n + 1 szám közül kettő ugyanabba a párba esik, ezek egymást követő egészek",
+   "wrong": [
+    "Az {1; 2}, {3; 4}, …, {2n − 1; 2n} párok n skatulyát alkotnak. A kiválasztott n + 1 szám közül kettő ugyanabba a párba esik, ezek különbsége 2",
+    "Az {1; 2}, {3; 4}, …, {2n − 1; 2n} párok n + 1 skatulyát alkotnak. A kiválasztott n + 1 szám közül kettő ugyanabba a párba esik, ezek egymást követő egészek",
+    "Az {1; 2}, {2; 3}, …, {2n − 1; 2n} párok n skatulyát alkotnak. A kiválasztott n + 1 szám közül kettő ugyanabba a párba esik, ezek egymást követő egészek"
+   ],
+   "why": "n skatulyába n + 1 számot téve van olyan skatulya, amelyben legalább két szám van. A pár két eleme szomszédos. A három rossz változat a skatulyák számát, a párosítást vagy a különbséget rontja el. Már n szám kiválasztásakor sem biztos a szomszédosság (például csupa páratlan szám)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy A halmaznak 5 eleme van. Hány olyan (X; Y) rendezett pár van, amelyre X ⊆ Y ⊆ A?",
+   "correct": "243",
+   "wrong": [
+    "1024",
+    "125",
+    "120"
+   ],
+   "why": "Minden elemre három lehetőség van: nincs Y-ban, Y-ban van de X-ben nincs, X-ben (és így Y-ban is) benne van. Ez 3⁵ = 243."
   }
  ]
 }

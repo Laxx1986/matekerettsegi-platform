@@ -1081,6 +1081,61 @@
     "1/6"
    ],
    "why": "A L'Hospital-szabályt kétszer alkalmazva: (eˣ − 1 − x)/x² → (eˣ − 1)/(2x) → eˣ/2 → 1/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a differenciálható konvex függvény grafikonjának és érintőinek helyzetéről a tétel?",
+   "correct": "A grafikon az érintők fölött halad: f(x) ≥ f(a) + f′(a)(x − a) minden x-re",
+   "wrong": [
+    "A grafikon az érintők alatt halad: f(x) ≤ f(a) + f′(a)(x − a) minden x-re",
+    "Az érintő a grafikont az érintési pontban kívül minden esetben egy másik pontban is metszi",
+    "A grafikon az érintők fölött halad, de csak az érintési pont egy kis környezetében"
+   ],
+   "why": "A konvexitás miatt f′ növekvő, és az f(x) − f(a) − f′(a)(x − a) különbség deriváltja f′(x) − f′(a), ami a-ban vált előjelet (− ról + ra), tehát a különbségnek a-ban minimuma van, és az értéke ott 0. Például eˣ ≥ 1 + x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az inverz függvény deriválási szabályából, hogy (arctg x)′ = 1 / (1 + x²)?",
+   "correct": "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / cos² y) = cos² y = 1 / (1 + tg² y) = 1 / (1 + x²)",
+   "wrong": [
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / cos² y) = cos² y = 1 / (1 − tg² y) = 1 / (1 − x²)",
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = (tg y)′ = 1 / cos² y = 1 + tg² y = 1 + x²",
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / sin² y) = sin² y = tg² y / (1 + tg² y) = x² / (1 + x²)"
+   ],
+   "why": "Az inverz függvény deriváltja (f⁻¹)′(x) = 1 / f′(f⁻¹(x)). A cos² y = 1 / (1 + tg² y) azonosság a sin² y + cos² y = 1 egyenlőség cos² y-nal osztásából adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy x > 0 esetén x / (1 + x) < ln(1 + x) < x?",
+   "correct": "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = x / (1 + x)² > 0, így h(x) > 0, azaz ln(1 + x) > x / (1 + x)",
+   "wrong": [
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 + 1 / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = x / (1 + x)² > 0, így h(x) > 0, azaz ln(1 + x) > x / (1 + x)",
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x) = 0, így h állandó, h(x) = 0",
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = −x / (1 + x)² < 0, így h(x) < 0, azaz ln(1 + x) < x / (1 + x)"
+   ],
+   "why": "Az (x / (1 + x))′ = ((1 + x) − x) / (1 + x)² = 1 / (1 + x)². Az h′ = (1 + x − 1) / (1 + x)² = x / (1 + x)². Mindkét függvény 0-ban 0, és x > 0-ra szigorúan növekvő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a határértéke az (1 + x)^(1/x) kifejezésnek, ha x → 0?",
+   "correct": "e",
+   "wrong": [
+    "1",
+    "0",
+    "1/e"
+   ],
+   "why": "Az x = 1/n helyettesítéssel a kifejezés (1 + 1/n)ⁿ, amelynek határértéke e. Az 1^∞ típusú határérték ezért nem 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 3 sugarú gömbbe írható legnagyobb térfogatú egyenes körkúp térfogata?",
+   "correct": "32π / 3",
+   "wrong": [
+    "16π",
+    "64π / 3",
+    "9π"
+   ],
+   "why": "Ha a kúp magassága m, az alapkör sugárnégyzete m(6 − m), a térfogat V(m) = (π/3) m²(6 − m). V′(m) = (π/3)(12m − 3m²) = 0, m = 4. Ekkor V = (π/3) · 16 · 2 = 32π/3, ami a gömb térfogatának 8/27-e."
   }
  ]
 }

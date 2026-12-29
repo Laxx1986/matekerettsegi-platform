@@ -1026,6 +1026,94 @@
     "√3/2"
    ],
    "why": "Az előző azonosság szerint cos 36° − cos 72° = 2 sin 54° · sin 18° = 2 cos 36° · sin 18°. Itt cos 36° = (√5 + 1)/4 és sin 18° = (√5 − 1)/4, szorzatuk 1/4, így az érték 1/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a sin x, az x és a tg x nagyságrendjére, ha 0 < x < π/2 (x radiánban)?",
+   "correct": "sin x < x < tg x",
+   "wrong": [
+    "sin x < tg x < x",
+    "x < sin x < tg x",
+    "tg x < x < sin x"
+   ],
+   "why": "Az egységkörben az OAB háromszög része az OAB körcikknek, az pedig része az érintő által levágott OAC háromszögnek. A területek ½ sin x, ½ x és ½ tg x."
+  },
+  {
+   "kind": "tetel",
+   "q": "Ha t = tg(x/2), mivel egyenlő sin x és cos x?",
+   "correct": "sin x = 2t / (1 + t²), cos x = (1 − t²) / (1 + t²)",
+   "wrong": [
+    "sin x = 2t / (1 − t²), cos x = (1 + t²) / (1 − t²)",
+    "sin x = (1 − t²) / (1 + t²), cos x = 2t / (1 + t²)",
+    "sin x = t / (1 + t²), cos x = (1 − t²) / (1 + t²)"
+   ],
+   "why": "sin x = 2 sin(x/2) cos(x/2) = 2t · cos²(x/2), és cos²(x/2) = 1 / (1 + t²). Hasonlóan cos x = cos²(x/2) − sin²(x/2) = (1 − t²) cos²(x/2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy cos 36° = (1 + √5) / 4?",
+   "correct": "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² − 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c − 1 = 0, ami (c + 1)(4c² − 2c − 1) = 0. Mivel c > 0, 4c² − 2c − 1 = 0, így c = (1 + √5) / 4",
+   "wrong": [
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = cos 3α, azaz 2c² − 1 = 4c³ − 3c. Ebből 4c³ − 2c² − 3c + 1 = 0, ami (c − 1)(4c² + 2c − 1) = 0. Mivel c < 1, 4c² + 2c − 1 = 0, így c = (√5 − 1) / 4",
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² − 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c − 1 = 0, ami (c + 1)(4c² − 2c − 1) = 0. Mivel c > 0, 4c² − 2c − 1 = 0, így c = (1 + √5) / 2",
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² + 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c + 1 = 0, ami (c + 1)(4c² − 2c + 1) = 0. Mivel c > 0, 4c² − 2c + 1 = 0, így c = (1 + √5) / 8"
+   ],
+   "why": "cos(180° − 2α) = −cos 2α, ezért cos 3α = −cos 2α. Számszerű ellenőrzés: (1 + √5) / 4 ≈ 0,809 = cos 36°. A 4c² − 2c − 1 = 0 gyöke (2 ± √20) / 8. A cos 2α = cos 3α kiindulás cos 72°-ot adna."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a sin α · sin β = ½ [cos(α − β) − cos(α + β)] azonosság?",
+   "correct": "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α − β) − cos(α + β) = 2 sin α sin β, ebből az állítás",
+   "wrong": [
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt összeadva cos(α − β) + cos(α + β) = 2 cos α cos β, ebből sin α sin β = ½ [cos(α − β) − cos(α + β)]",
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α − β) − cos(α + β) = sin α sin β, ebből sin α sin β = cos(α − β) − cos(α + β)",
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α + β) − cos(α − β) = 2 sin α sin β, ebből az állítás"
+   ],
+   "why": "A két addíciós képlet különbségében a cos α cos β tag kiesik, a sin α sin β tag kétszer marad. A fordított sorrendű különbség előjelet váltana."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 0 < x < π/2 esetén sin x < x < tg x?",
+   "correct": "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x és ½ tg x, ezért sin x < x < tg x",
+   "wrong": [
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAC háromszög része az OAB körcikknek, az része az OAB háromszögnek. Területük ½ tg x, ½ x és ½ sin x, ezért tg x < x < sin x",
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x² és ½ tg x, ezért sin x < x² < tg x",
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x és ½ ctg x, ezért sin x < x < ctg x"
+   ],
+   "why": "Az OAC derékszögű háromszög AC befogója tg x, OA = 1, területe ½ tg x. A körcikk területe ½ r² x = ½ x, az OAB háromszögé ½ · 1 · 1 · sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 18° pontos értéke?",
+   "correct": "(√5 − 1) / 4",
+   "wrong": [
+    "(√5 + 1) / 4",
+    "(√5 − 1) / 2",
+    "(3 − √5) / 4"
+   ],
+   "why": "sin 18° = cos 72° = 2cos² 36° − 1 = 2 · ((1 + √5) / 4)² − 1 = (6 + 2√5) / 8 − 1 = (√5 − 1) / 4 ≈ 0,309."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 20° · cos 40° · cos 80° értéke?",
+   "correct": "1/8",
+   "wrong": [
+    "1/4",
+    "√3/8",
+    "1/16"
+   ],
+   "why": "Szorozzuk be sin 20°-gal és ismételten a sin 2α = 2 sin α cos α képletet használjuk: 8 sin 20° cos 20° cos 40° cos 80° = sin 160° = sin 20°, ezért a szorzat 1/8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π[ intervallumon: sin x + cos x = 1.",
+   "correct": "x = 0 vagy x = π/2",
+   "wrong": [
+    "Csak x = π/2",
+    "x = π/4",
+    "x = π/2 vagy x = π"
+   ],
+   "why": "sin x + cos x = √2 · sin(x + π/4) = 1, így sin(x + π/4) = √2/2, vagyis x + π/4 = π/4 vagy 3π/4 (a [0; 2π[-en). Innen x = 0 vagy x = π/2."
   }
  ]
 }

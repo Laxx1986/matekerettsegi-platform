@@ -1015,6 +1015,94 @@
     "√13 / 4"
    ],
    "why": "T = 84, R = abc/(4T) = 2730/336 = 65/8, r = T/s = 84/21 = 4. Euler tétele szerint OI² = R² − 2Rr = 4225/64 − 65 = 65/64, tehát OI = √65/8."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög külső szögfelezőjére vonatkozó tétel, ha AB ≠ AC, és az A-nál levő külső szög felezője a BC egyenest a D pontban metszi?",
+   "correct": "A D pont a BC szakaszt külsőleg osztja a szomszédos oldalak arányában: DB : DC = AB : AC",
+   "wrong": [
+    "A D pont a BC szakaszt belsőleg osztja a szomszédos oldalak arányában: DB : DC = AB : AC",
+    "A D pont a BC szakaszt külsőleg osztja, de DB : DC = AC : AB",
+    "A külső szögfelező mindig párhuzamos a BC oldallal"
+   ],
+   "why": "Ha AB = AC, a külső szögfelező párhuzamos BC-vel, különben metszi. A belső szögfelező ugyanilyen arányban osztja a szakaszt, de belülről, a külső szögfelező a szakaszon kívül metszi az egyenest."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az a oldalhoz tartozó súlyvonal hossza (sₐ), ha a háromszög oldalai a, b, c?",
+   "correct": "sₐ² = (2b² + 2c² − a²) / 4",
+   "wrong": [
+    "sₐ² = (2b² + 2c² + a²) / 4",
+    "sₐ² = (b² + c² − a²) / 4",
+    "sₐ² = (2b² + 2c² − a²) / 2"
+   ],
+   "why": "Ez az Apollóniusz-tétel: a háromszöget paralelogrammává kiegészítve a paralelogramma tétele szerint 4sₐ² + a² = 2b² + 2c²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az A csúcsból a háromszög beírt köréhez húzott érintőszakasz hossza, ha BC = a, CA = b, AB = c és s a félkerület?",
+   "correct": "s − a",
+   "wrong": [
+    "s − b",
+    "s − c",
+    "s − a/2"
+   ],
+   "why": "Ha az érintőszakaszok az A, B, C csúcsból x, y, z, akkor x + y = c, y + z = a, z + x = b. Összeadva x + y + z = s, így x = s − a = (b + c − a) / 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szög felezőjének minden pontja egyenlő távol van a szög két szárától?",
+   "correct": "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP derékszögű háromszögekben OP közös átfogó és ∠EOP = ∠FOP, ezért (szög-szög-oldal) egybevágók, így PE = PF",
+   "wrong": [
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP háromszögekben OP közös és ∠EOP = ∠FOP, ezért két oldal és a közbezárt szög egyezése alapján egybevágók (OE = OF feltevésével), így PE = PF",
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Mivel OP a szögfelező, OE = OF, a háromszögek derékszögűek, ezért PE = PF",
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP háromszögekben OP közös és PE = PF, ezért ∠EOP = ∠FOP, így OP a szögfelező"
+   ],
+   "why": "Az OEP és OFP háromszögben a derékszög, a megegyező szög és a közös átfogó szög-szög-oldal egybevágóságot ad. A rossz változatok az OE = OF-et eleve feltételezik, vagy a fordított irányt bizonyítják."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a deltoid átlói merőlegesek egymásra? (Az ABCD deltoidban AB = AD és CB = CD.)",
+   "correct": "Az A és a C pont is egyenlő távol van B-től és D-től, ezért mindkettő a BD szakasz felezőmerőlegesén van. Két pont meghatározza az egyenest, így az AC egyenes a BD felezőmerőlegese, tehát AC ⊥ BD (és AC felezi BD-t)",
+   "wrong": [
+    "Az A és a C pont is egyenlő távol van B-től és D-től, ezért az AC átló felezi a BD átlót, és a BD átló felezi az AC átlót, ezért az átlók merőlegesek",
+    "A B és a D pont is egyenlő távol van A-tól és C-től, ezért mindkettő az AC szakasz felezőmerőlegesén van, így a BD egyenes az AC felezőmerőlegese, tehát BD ⊥ AC (és BD felezi AC-t)",
+    "Az A és a C pont is egyenlő távol van B-től és D-től, ezért az AC egyenes áthalad a BD felezőpontján, de ebből még nem következik, hogy merőleges rá"
+   ],
+   "why": "A szakasz felezőmerőlegese pontosan azoknak a pontoknak a halmaza, amelyek a két végponttól egyenlő távol vannak. A deltoidban csak a BD átló feleződik, az AC általában nem (a rombusz speciális eset)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy konvex négyszög területe T = ½ · e · f · sin φ, ahol e és f az átlók, φ pedig a hajlásszögük?",
+   "correct": "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ sin φ, ½ f₁e₂ sin(180° − φ), ½ e₂f₂ sin φ, ½ f₂e₁ sin(180° − φ). Mivel sin(180° − φ) = sin φ, az összeg ½ sin φ · (e₁ + e₂)(f₁ + f₂) = ½ e f sin φ",
+   "wrong": [
+    "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ cos φ, ½ f₁e₂ cos(180° − φ), ½ e₂f₂ cos φ, ½ f₂e₁ cos(180° − φ). Az összeg ½ cos φ · (e₁ + e₂)(f₁ + f₂) = ½ e f cos φ",
+    "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ sin φ, ½ f₁e₂ sin(180° − φ), ½ e₂f₂ sin φ, ½ f₂e₁ sin(180° − φ). Mivel sin(180° − φ) = −sin φ, az összeg ½ sin φ · (e₁ − e₂)(f₁ − f₂)",
+    "Az átlók metszéspontja P. A négyszög két háromszögre bomlik az AC átló mentén, mindkettő területe ½ e f sin φ, ezért T = ½ e f sin φ + ½ e f sin φ = e f sin φ"
+   ],
+   "why": "A négy háromszög két-két szomszédja kiegészítő szöget zár be, de sin(180° − φ) = sin φ. A négy tag összege ½ sin φ · (e₁f₁ + f₁e₂ + e₂f₂ + f₂e₁) = ½ sin φ · (e₁ + e₂)(f₁ + f₂)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög oldalai 7, 8 és 9 egység. Mekkora a 8 egység hosszú oldalhoz tartozó súlyvonal?",
+   "correct": "7",
+   "wrong": [
+    "9",
+    "8",
+    "√(33 / 2)"
+   ],
+   "why": "sₐ² = (2 · 7² + 2 · 9² − 8²) / 4 = (98 + 162 − 64) / 4 = 196 / 4 = 49, sₐ = 7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két kör sugara 5 és 3, a középpontjaik távolsága 10. Mekkora a közös belső érintőszakasz hossza (az érintési pontok távolsága)?",
+   "correct": "6",
+   "wrong": [
+    "4√6",
+    "8",
+    "2√21"
+   ],
+   "why": "A belső érintőszakasz hossza √(d² − (r₁ + r₂)²) = √(100 − 64) = 6. A külső érintőszakaszé √(d² − (r₁ − r₂)²) = √96 = 4√6."
   }
  ]
 }

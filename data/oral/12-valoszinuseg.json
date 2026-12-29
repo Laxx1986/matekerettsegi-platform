@@ -1026,6 +1026,94 @@
     "46"
    ],
    "why": "Annak valószínűsége, hogy nincs egyezés: 365 · 364 · … · (365 − n + 1)/365ⁿ. Ez n = 22-nél ≈ 0,524, n = 23-nál ≈ 0,493, ezért 23 főnél már több mint 1/2 az egyezés valószínűsége."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz a valószínűségi változó F(x) eloszlásfüggvényére?",
+   "correct": "F monoton növekvő (nem csökkenő), a −∞-ben a határértéke 0, a +∞-ben a határértéke 1",
+   "wrong": [
+    "F szigorúan monoton növekvő, értékei a 0 és az 1 között vannak",
+    "F monoton csökkenő, a −∞-ben a határértéke 1, a +∞-ben a határértéke 0",
+    "F monoton növekvő, de a határértékei az eloszlástól függnek"
+   ],
+   "why": "Egy diszkrét eloszlás eloszlásfüggvénye lépcsős, tehát nem szigorúan monoton. Az F(x) valószínűség, ezért 0 és 1 között van, és a két szélső határérték minden eloszlásnál 0 és 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Boole-egyenlőtlenség az A₁, A₂, …, Aₙ eseményekről?",
+   "correct": "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≤ P(A₁) + P(A₂) + … + P(Aₙ)",
+   "wrong": [
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≥ P(A₁) + P(A₂) + … + P(Aₙ)",
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≤ min{P(A₁); P(A₂); …; P(Aₙ)}",
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) = P(A₁) + P(A₂) + … + P(Aₙ) − 1"
+   ],
+   "why": "Egyenlőség akkor áll, ha az események páronként kizárják egymást. Az átfedések miatt az egyes valószínűségek összege általában túlbecsüli az unió valószínűségét, akár 1 fölé is mehet."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a feltételes valószínűségekre vonatkozó láncszabály három eseményre (P(A₁ ∩ A₂) > 0)?",
+   "correct": "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂)",
+   "wrong": [
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₂)",
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂) · P(A₃ | A₁ ∩ A₂)",
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) + P(A₂ | A₁) + P(A₃ | A₁ ∩ A₂)"
+   ],
+   "why": "Mindegyik tényező a korábbi események együttes bekövetkezésére feltételezett valószínűség. Ez használható például visszatevés nélküli húzásnál: két piros golyó húzása 3 piros és 7 kék közül 3/10 · 2/9."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a láncszabály, P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂)?",
+   "correct": "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Szorozva P(A₁)-gyel: P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃), mert a közbülső tagok egyszerűsödnek (P(A₁ ∩ A₂) > 0 esetén)",
+   "wrong": [
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₃) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₂). Szorozva P(A₁)-gyel a tagok egyszerűsödnek, és az állítás adódik",
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Összeadva P(A₁)-gyel: P(A₁) + P(A₂ | A₁) + P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃)",
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Mivel A₁, A₂, A₃ függetlenek, a feltételes valószínűségek elhagyhatók, így a képlet csak független eseményekre igaz"
+   ],
+   "why": "A számlálók és nevezők láncszerűen kiesnek: P(A₁) · (P(A₁ ∩ A₂) / P(A₁)) · (P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂)). A feltételes valószínűség nevezője mindig a feltétel valószínűsége."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható indukcióval a Boole-egyenlőtlenség, P(A₁ ∪ … ∪ Aₙ) ≤ P(A₁) + … + P(Aₙ)?",
+   "correct": "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) − P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a kivont valószínűség nemnegatív. Az indukciós feltevés szerint ez legfeljebb P(A₁) + … + P(Aₙ)",
+   "wrong": [
+    "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) + P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a hozzáadott valószínűség nemnegatív",
+    "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) − P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a kivont valószínűség nempozitív",
+    "n = 2-nél kezdjük az indukciót, ahol P(A₁ ∪ A₂) = P(A₁) + P(A₂) minden A₁, A₂ eseményre, a lépés pedig ugyanígy működik"
+   ],
+   "why": "A kétesemény-formula P(A ∪ B) = P(A) + P(B) − P(A ∩ B), és P(A ∩ B) ≥ 0. Az egyenlőség csak kizáró eseményekre igaz, nem általában."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a nemnegatív egész értékű X valószínűségi változóra E(X) = Σₖ₌₁^∞ P(X ≥ k)?",
+   "correct": "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan j-szer szerepel (k = 1, …, j), ezért az összeg Σⱼ≥₁ j · P(X = j) = E(X)",
+   "wrong": [
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan (j + 1)-szer szerepel, ezért az összeg Σⱼ≥₁ (j + 1) · P(X = j) = E(X) + 1 − P(X = 0)",
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ P(X = k) = 1, ezért E(X) = 1",
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan egyszer szerepel, ezért az összeg Σⱼ≥₁ P(X = j) = 1 − P(X = 0)"
+   ],
+   "why": "A kettős összegben az (k; j) párok 1 ≤ k ≤ j tartományon futnak, ezért a j érték j-szer fordul elő. Ellenőrzés: ha P(X = 0, 1, 2, 3, 4) = 0,1; 0,2; 0,3; 0,25; 0,15, akkor E(X) = 0,2 + 0,6 + 0,75 + 0,6 = 2,15, és a farokösszeg 0,9 + 0,7 + 0,4 + 0,15 = 2,15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy családnak két gyereke van, és tudjuk, hogy legalább az egyik fiú. Mi a valószínűsége, hogy mindkettő fiú? (A nemek egyenlő valószínűségűek és függetlenek.)",
+   "correct": "1/3",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "2/3"
+   ],
+   "why": "Az eseménytér {FF, FL, LF, LL}, a feltétel három elemet hagy meg (FF, FL, LF), ezek közül egy kedvező: 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legalább hány kockadobás szükséges ahhoz, hogy legalább 0,9 valószínűséggel dobjunk legalább egy hatost?",
+   "correct": "13",
+   "wrong": [
+    "12",
+    "14",
+    "11"
+   ],
+   "why": "A valószínűség 1 − (5/6)ⁿ ≥ 0,9, azaz (5/6)ⁿ ≤ 0,1. (5/6)¹² ≈ 0,112 > 0,1, de (5/6)¹³ ≈ 0,093 < 0,1, ezért n = 13."
   }
  ]
 }

@@ -1081,6 +1081,61 @@
     "75"
    ],
    "why": "25^(log₅ 3) = (5²)^(log₅ 3) = (5^(log₅ 3))² = 3² = 9."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az aⁿ − bⁿ különbség szorzattá alakításáról a tétel (n pozitív egész)?",
+   "correct": "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹)",
+   "wrong": [
+    "aⁿ − bⁿ = (a + b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹)",
+    "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ − aⁿ⁻²b + … − abⁿ⁻² + bⁿ⁻¹)",
+    "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹ + bⁿ)"
+   ],
+   "why": "n = 2 és n = 3 esetén ez a² − b² = (a − b)(a + b) és a³ − b³ = (a − b)(a² + ab + b²). Ebből következik, hogy aⁿ − bⁿ osztható a − b-vel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹) = aⁿ − bⁿ?",
+   "correct": "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ⁺¹ = −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 0 tag (aⁿ) és a j = n tag (−bⁿ) marad: aⁿ − bⁿ",
+   "wrong": [
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 0 tag (aⁿ) és a j = n tag (+bⁿ) marad: aⁿ + bⁿ",
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 1 tag marad: aⁿ⁻¹ − bⁿ⁻¹",
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ. A két összeg azonos, ezért a különbségük 0"
+   ],
+   "why": "A (−b)-vel szorzott összegben a j = k + 1 indexváltással az összeg 1-től n-ig fut, így a közös tagok kiesnek. Csak az aⁿ (j = 0 az elsőben) és a −bⁿ (j = n a másodikban) marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ³√2 irracionális szám?",
+   "correct": "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p³ páros, ezért p páros, p = 2r. Ekkor 8r³ = 2q³, azaz q³ = 4r³, tehát q is páros. Ez ellentmond lnko(p; q) = 1-nek",
+   "wrong": [
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p³ páros, ezért p páros, p = 2r. Ekkor 8r³ = 2q³, azaz q³ = 4r³, tehát q = 4r. Ebből ³√2 = p / q = 2r / 4r = 1/2, ami nem igaz, ezért ³√2 irracionális",
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³. Ebből p páratlan, hiszen 2q³ páros, p³-nek is párosnak kell lennie, ez ellentmondás",
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p páros és q páratlan. Ez nem ellentmondás, ezért ³√2 racionális is lehet"
+   ],
+   "why": "A bizonyítás ugyanaz, mint a √2-nél, csak köbökkel: p³ páros ⇒ p páros ⇒ 8 | p³ = 2q³ ⇒ 4 | q³ ⇒ q páros. A q³ = 4r³-ből q = 4r nem következik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ³√(7 + 5√2) értéke?",
+   "correct": "1 + √2",
+   "wrong": [
+    "1 + 2√2",
+    "√2 + 5",
+    "2 + √2"
+   ],
+   "why": "(1 + √2)³ = 1 + 3√2 + 3 · 2 + 2√2 = 7 + 5√2. Az (1 + 2√2)³ = 25 + 22√2, a (2 + √2)³ = 20 + 14√2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lg(tg 1°) + lg(tg 2°) + … + lg(tg 89°) értéke?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "lg 45",
+    "−1"
+   ],
+   "why": "tg k° · tg(90° − k°) = 1, így a 89 tényezőből 44 pár szorzata 1, a középső tg 45° = 1. A szorzat 1, a logaritmusuk összege lg 1 = 0."
   }
  ]
 }

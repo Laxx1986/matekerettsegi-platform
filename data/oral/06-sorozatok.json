@@ -1015,6 +1015,94 @@
     "−1"
    ],
    "why": "Osztunk 3ⁿ-nel: (1 − (2/3)ⁿ)/(1 + (2/3)ⁿ) → (1 − 0)/(1 + 0) = 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a számtani sorozat tagjainak indexei és értékei között a tétel?",
+   "correct": "Ha k + l = m + n, akkor aₖ + aₗ = aₘ + aₙ",
+   "wrong": [
+    "Ha k + l = m + n, akkor aₖ · aₗ = aₘ · aₙ",
+    "Ha k · l = m · n, akkor aₖ + aₗ = aₘ + aₙ",
+    "Ha k + l = m + n, akkor aₖ − aₗ = aₘ − aₙ"
+   ],
+   "why": "aₖ + aₗ = 2a₁ + (k + l − 2)d, ami csak k + l-től függ. A szorzatos változat a mértani sorozatra igaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a monoton növekvő, felülről nem korlátos sorozat határértékéről a tétel?",
+   "correct": "Határértéke +∞",
+   "wrong": [
+    "Konvergens, mert monoton",
+    "Határértéke 0",
+    "Nincs határértéke, oszcillál"
+   ],
+   "why": "Bármely K-ra nem felső korlát, így van aₙ > K, és a monotonitás miatt innentől minden tag nagyobb K-nál. Ez éppen aₙ → +∞."
+  },
+  {
+   "kind": "tetel",
+   "q": "Ha (aₙ) számtani sorozat d differenciával, és c > 0, c ≠ 1, mit mondhatunk a (c^(aₙ)) sorozatról?",
+   "correct": "Mértani sorozat, hányadosa cᵈ",
+   "wrong": [
+    "Számtani sorozat, differenciája cᵈ",
+    "Mértani sorozat, hányadosa d · c",
+    "Mértani sorozat, hányadosa dᶜ"
+   ],
+   "why": "c^(aₙ₊₁) / c^(aₙ) = c^(aₙ₊₁ − aₙ) = cᵈ, ez nem függ n-től."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 2ⁿ ≥ n² minden n ≥ 4 egész számra?",
+   "correct": "n = 4-re 2⁴ = 16 = 4². Ha 2ⁿ ≥ n² (n ≥ 4), akkor 2ⁿ⁺¹ = 2 · 2ⁿ ≥ 2n² = n² + n² ≥ n² + 2n + 1 = (n + 1)², mert n² ≥ 2n + 1 minden n ≥ 3-ra",
+   "wrong": [
+    "n = 1-re 2¹ = 2 ≥ 1². Ha 2ⁿ ≥ n², akkor 2ⁿ⁺¹ = 2 · 2ⁿ ≥ 2n² = n² + n² ≥ n² + 2n + 1 = (n + 1)², mert n² ≥ 2n + 1 minden n ≥ 1-re",
+    "n = 4-re 2⁴ = 16 = 4². Ha 2ⁿ ≥ n² (n ≥ 4), akkor 2ⁿ⁺¹ = 2ⁿ + 2 ≥ n² + 2 ≥ (n + 1)², mert n² + 2 ≥ n² + 2n + 1",
+    "n = 4-re 2⁴ = 16 = 4². Ha 2ⁿ ≥ n² (n ≥ 4), akkor 2ⁿ⁺¹ = 2 · 2ⁿ ≥ 2n² = n² + n² ≥ n² + 2n + 1 = (n + 1)², mert n² ≥ 2n + 1 minden n ≥ 0-ra"
+   ],
+   "why": "Az n² ≥ 2n + 1 egyenlőtlenség n² − 2n − 1 = (n − 1)² − 2 ≥ 0 alakban n ≥ 3-ra igaz (n = 1-re és 2-re hamis). Az n = 3 esetben az állítás hamis (8 < 9), ezért kell n ≥ 4 az indukció kezdetéhez."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy a Fibonacci-sorozatra (F₁ = F₂ = 1, Fₙ₊₂ = Fₙ₊₁ + Fₙ) F₁² + F₂² + … + Fₙ² = Fₙ · Fₙ₊₁?",
+   "correct": "n = 1-re F₁² = 1 = F₁ · F₂. Ha F₁² + … + Fₙ² = Fₙ · Fₙ₊₁, akkor F₁² + … + Fₙ² + Fₙ₊₁² = Fₙ · Fₙ₊₁ + Fₙ₊₁² = Fₙ₊₁ · (Fₙ + Fₙ₊₁) = Fₙ₊₁ · Fₙ₊₂",
+   "wrong": [
+    "n = 1-re F₁² = 1 = F₁ · F₂. Ha F₁² + … + Fₙ² = Fₙ · Fₙ₊₁, akkor F₁² + … + Fₙ² + Fₙ₊₁² = Fₙ · Fₙ₊₁ + Fₙ₊₁² = Fₙ₊₁ · (Fₙ + Fₙ₊₁) = Fₙ₊₁ · Fₙ₊₃",
+    "n = 1-re F₁² = 1 = F₁ · F₃ = 2. Ha F₁² + … + Fₙ² = Fₙ · Fₙ₊₁, akkor F₁² + … + Fₙ² + Fₙ₊₁² = Fₙ · Fₙ₊₁ + Fₙ₊₁² = Fₙ₊₁ · (Fₙ + Fₙ₊₁) = Fₙ₊₁ · Fₙ₊₂",
+    "n = 1-re F₁² = 1 = F₁ · F₂. Ha F₁² + … + Fₙ² = Fₙ · Fₙ₊₁, akkor F₁² + … + Fₙ² + Fₙ₊₁² = Fₙ · Fₙ₊₁ + Fₙ₊₁² = (Fₙ + Fₙ₊₁)² = Fₙ₊₂²"
+   ],
+   "why": "A közös Fₙ₊₁ tényező kiemelése után a zárójelben Fₙ + Fₙ₊₁ = Fₙ₊₂. Ellenőrzés n = 4-re: 1 + 1 + 4 + 9 = 15 = F₄ · F₅ = 3 · 5."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a₁ = √2, aₙ₊₁ = √(2 + aₙ) sorozat konvergens, és határértéke 2?",
+   "correct": "Indukcióval aₙ < 2: a₁ = √2 < 2, és ha aₙ < 2, akkor aₙ₊₁ = √(2 + aₙ) < √4 = 2. Továbbá aₙ₊₁² − aₙ² = 2 + aₙ − aₙ² = (2 − aₙ)(1 + aₙ) > 0, tehát monoton növekvő. Monoton és korlátos, ezért konvergens, határértéke L = √(2 + L), L ≥ 0, vagyis L² − L − 2 = 0, L = 2",
+   "wrong": [
+    "Indukcióval aₙ < 2: a₁ = √2 < 2, és ha aₙ < 2, akkor aₙ₊₁ = √(2 + aₙ) < √4 = 2. Továbbá aₙ₊₁² − aₙ² = 2 + aₙ − aₙ² = (aₙ − 2)(1 + aₙ) < 0, tehát monoton csökkenő. Monoton és korlátos, ezért konvergens, határértéke L = √(2 + L), L ≥ 0, vagyis L² − L − 2 = 0, L = 2",
+    "Indukcióval aₙ < 2: a₁ = √2 < 2, és ha aₙ < 2, akkor aₙ₊₁ = √(2 + aₙ) < √4 = 2. Továbbá aₙ₊₁² − aₙ² = 2 + aₙ − aₙ² = (2 − aₙ)(1 + aₙ) > 0, tehát monoton növekvő. Monoton és korlátos, ezért konvergens, határértéke L = √(2 + L), L ≥ 0, vagyis L² + L − 2 = 0, L = 1",
+    "Indukcióval aₙ < 2: a₁ = √2 < 2, és ha aₙ < 2, akkor aₙ₊₁ = √(2 + aₙ) < √2 · 2. Továbbá aₙ₊₁² − aₙ² = 2 + aₙ − aₙ² = (2 − aₙ)(1 + aₙ) > 0, tehát monoton növekvő. Monoton és korlátos, ezért konvergens, határértéke L = √(2 + L), L ≥ 0, vagyis L² − L − 2 = 0, L = 2"
+   ],
+   "why": "A határérték a négyzetre emelt L² = 2 + L egyenletből adódik, aminek nemnegatív gyöke 2. Az 2 − aₙ > 0 és 1 + aₙ > 0 miatt a szorzat pozitív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/(√1 + √2) + 1/(√2 + √3) + … + 1/(√99 + √100) összeg értéke?",
+   "correct": "9",
+   "wrong": [
+    "10",
+    "8",
+    "99"
+   ],
+   "why": "1/(√k + √(k + 1)) = √(k + 1) − √k, ezért az összeg teleszkopikus: √100 − √1 = 10 − 1 = 9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy végtelen mértani sor összege 12, az első tagja 4. Mekkora a sor hányadosa?",
+   "correct": "2/3",
+   "wrong": [
+    "1/3",
+    "3/2",
+    "−2/3"
+   ],
+   "why": "A sor összege a₁ / (1 − q) = 12, ebből 1 − q = 4/12 = 1/3, q = 2/3. A |q| < 1 feltétel teljesül."
   }
  ]
 }

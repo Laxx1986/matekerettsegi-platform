@@ -1026,6 +1026,94 @@
     "−14"
    ],
    "why": "Viète-formulákkal: x₁ + x₂ + x₃ = 0, x₁x₂ + x₁x₃ + x₂x₃ = −7, ezért x₁² + x₂² + x₃² = 0² − 2 · (−7) = 14. (A gyökök 1, 2 és −3.)"
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van az ax² + bx + c = 0 (a ≠ 0) egyenletnek két különböző előjelű valós gyöke?",
+   "correct": "Pontosan akkor, ha c / a < 0",
+   "wrong": [
+    "Pontosan akkor, ha b / a < 0",
+    "Pontosan akkor, ha b² − 4ac > 0",
+    "Pontosan akkor, ha c / a > 0 és b² − 4ac > 0"
+   ],
+   "why": "A Viète-formula szerint x₁ · x₂ = c / a. A szorzat pontosan akkor negatív, ha a két gyök előjele különböző. Ekkor ac < 0, így a diszkrimináns b² − 4ac > 0 automatikusan teljesül."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a páratlan fokú, valós együtthatós polinom valós gyökeiről a tétel?",
+   "correct": "Legalább egy valós gyöke van",
+   "wrong": [
+    "Pontosan egy valós gyöke van",
+    "Páros számú valós gyöke van",
+    "Nem feltétlenül van valós gyöke"
+   ],
+   "why": "A polinom folytonos, és a végtelenben ellentétes előjelű értékeket vesz fel, így a Bolzano-tétel szerint van zérushelye. Ugyanez adódik abból is, hogy a nem valós gyökök párban lépnek fel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden valós a, b, x esetén |x − a| + |x − b| ≥ |a − b|?",
+   "correct": "|a − b| = |(a − x) + (x − b)| ≤ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+   "wrong": [
+    "|a − b| = |(a − x) − (x − b)| ≤ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+    "|a − b| = |(a − x) + (x − b)| ≥ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+    "|a − b| = |(a − x) + (x − b)| = |a − x| + |x − b| = |x − a| + |x − b|, mert az abszolút érték additív"
+   ],
+   "why": "A háromszög-egyenlőtlenség |u + v| ≤ |u| + |v|, itt u = a − x és v = x − b, így u + v = a − b. A (a − x) − (x − b) viszont nem a − b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a, b, c > 0 és a · b · c = 1, akkor a + b + c ≥ 3?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≥ ∛(abc) = ∛1 = 1, ezért a + b + c ≥ 3. Egyenlőség pontosan a = b = c = 1 esetén áll",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≤ ∛(abc) = ∛1 = 1, ezért a + b + c ≤ 3",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≥ ∛(abc) = ∛1 = 1, ezért a + b + c ≥ 1",
+    "Mivel az összeg legalább a szorzat háromszorosa, a + b + c ≥ 3 · abc = 3, egyenlőség minden pozitív a, b, c esetén áll"
+   ],
+   "why": "Három nemnegatív szám számtani közepe nem kisebb a mértani közepüknél, egyenlőség csak egyenlő számoknál van. Az összeg legalább a szorzat háromszorosa állítás hamis, például a = b = c = 2 esetén 6 < 24."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ax² + bx + c = 0 (a ≠ 0, D = b² − 4ac ≥ 0) egyenlet gyökeire |x₁ − x₂| = √D / |a|?",
+   "correct": "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / a, ezért |x₁ − x₂| = √D / |a|",
+   "wrong": [
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / (2a), ezért |x₁ − x₂| = √D / |2a|",
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = −2b / (2a) = −b / a, ezért |x₁ − x₂| = |b| / |a|",
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / a, ezért |x₁ − x₂| = D / |a|"
+   ],
+   "why": "A két gyök különbségében a −b tagok kiesnek, a √D tagok összeadódnak. Ellenőrzés: x² − 5x + 6-ra D = 1, a gyökök 2 és 3, különbségük 1 = √1 / 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: x + y = 7 és x² + y² = 25.",
+   "correct": "(3; 4) és (4; 3)",
+   "wrong": [
+    "Csak a (3; 4)",
+    "(−3; −4) és (−4; −3)",
+    "(1; 6) és (6; 1)"
+   ],
+   "why": "xy = ((x + y)² − (x² + y²)) / 2 = (49 − 25) / 2 = 12, így x és y a t² − 7t + 12 = 0 egyenlet gyökei: 3 és 4. A két változó szerepe felcserélhető."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: log₂ (x² − 3x) = 2.",
+   "correct": "x = −1 vagy x = 4",
+   "wrong": [
+    "Csak x = 4",
+    "x = 1 vagy x = −4",
+    "x = −1 vagy x = 4 vagy x = 0"
+   ],
+   "why": "x² − 3x = 4, azaz (x − 4)(x + 1) = 0. Mindkét gyöknél x² − 3x = 4 > 0, így az értelmezési feltétel teljesül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az |x − 2| + |x + 1| < 5 egyenlőtlenség megoldáshalmaza a valós számokon?",
+   "correct": "]−2; 3[",
+   "wrong": [
+    "[−2; 3]",
+    "]−1; 2[",
+    "]−3; 2["
+   ],
+   "why": "Ha x ≥ 2: 2x − 1 < 5, x < 3. Ha −1 ≤ x < 2: 3 < 5, mindig igaz. Ha x < −1: −2x + 1 < 5, x > −2. A határokon az összeg pontosan 5, ezért nyílt intervallum a megoldás."
   }
  ]
 }

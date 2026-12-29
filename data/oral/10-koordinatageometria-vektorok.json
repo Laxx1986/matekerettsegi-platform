@@ -1048,6 +1048,61 @@
     "A K(−9/2; 0) középpontú, 3/2 sugarú kör"
    ],
    "why": "x² + y² = 9((x − 4)² + y²) ⇔ 8x² − 72x + 144 + 8y² = 0 ⇔ x² − 9x + 18 + y² = 0 ⇔ (x − 9/2)² + y² = 9/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az x²/a² − y²/b² = 1 hiperbola érintőjének egyenlete a hiperbola P(x₀; y₀) pontjában?",
+   "correct": "x₀x / a² − y₀y / b² = 1",
+   "wrong": [
+    "x₀x / a² + y₀y / b² = 1",
+    "x₀x / b² − y₀y / a² = 1",
+    "x₀x / a² − y₀y / b² = 0"
+   ],
+   "why": "Az érintő normálvektora (x₀ / a²; −y₀ / b²), ezért az egyenlete x₀x / a² − y₀y / b² = x₀² / a² − y₀² / b² = 1. Az ellipszis megfelelő képletében a második tag előjele +."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az x²/a² + y²/b² = 1 ellipszis érintőjének egyenlete az ellipszis P(x₀; y₀) pontjában?",
+   "correct": "x₀x / a² + y₀y / b² = 1",
+   "wrong": [
+    "x₀x / a² − y₀y / b² = 1",
+    "x₀x / b² + y₀y / a² = 1",
+    "x₀x / a² + y₀y / b² = 0"
+   ],
+   "why": "Az érintő normálvektora (x₀ / a²; y₀ / b²). Az egyenlet x₀x / a² + y₀y / b² = x₀² / a² + y₀² / b² = 1. Kör esetén (a = b = r) x₀x + y₀y = r²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az a(a₁; a₂) és b(b₁; b₂) vektorokra, hogy |a|² · |b|² = (a · b)² + (a₁b₂ − a₂b₁)²?",
+   "correct": "(a₁b₁ + a₂b₂)² + (a₁b₂ − a₂b₁)² = a₁²b₁² + 2a₁a₂b₁b₂ + a₂²b₂² + a₁²b₂² − 2a₁a₂b₁b₂ + a₂²b₁² = a₁²b₁² + a₂²b₂² + a₁²b₂² + a₂²b₁² = (a₁² + a₂²)(b₁² + b₂²)",
+   "wrong": [
+    "(a₁b₁ + a₂b₂)² + (a₁b₂ − a₂b₁)² = a₁²b₁² + 2a₁a₂b₁b₂ + a₂²b₂² + a₁²b₂² − 2a₁a₂b₁b₂ + a₂²b₁² = a₁²b₁² + a₂²b₂² + 2a₁a₂b₁b₂ = (a₁² + a₂²)(b₁² + b₂²)",
+    "(a₁b₁ + a₂b₂)² − (a₁b₂ − a₂b₁)² = a₁²b₁² + 2a₁a₂b₁b₂ + a₂²b₂² − a₁²b₂² + 2a₁a₂b₁b₂ − a₂²b₁² = (a₁² + a₂²)(b₁² + b₂²)",
+    "(a₁b₁ + a₂b₂)² + (a₁b₂ + a₂b₁)² = a₁²b₁² + a₂²b₂² + a₁²b₂² + a₂²b₁² = (a₁² + a₂²)(b₁² + b₂²)"
+   ],
+   "why": "A vegyes tagok (±2a₁a₂b₁b₂) kiesnek, és a négy megmaradt tag a (a₁² + a₂²)(b₁² + b₂²) kifejtése. Ebből (a · b)² ≤ |a|² |b|², azaz a Cauchy–Schwarz-egyenlőtlenség adódik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a P(3; 4) pontból az x² + y² = 4 körhöz húzott érintőszakasz hossza?",
+   "correct": "√21",
+   "wrong": [
+    "√29",
+    "3",
+    "√23"
+   ],
+   "why": "A P távolsága az origótól 5, a kör sugara 2. Az érintési pontba húzott sugár merőleges az érintőre, így az érintőszakasz √(5² − 2²) = √21."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az A(0; 0), B(6; 0), C(0; 8) csúcsú háromszög beírt körének egyenlete?",
+   "correct": "(x − 2)² + (y − 2)² = 4",
+   "wrong": [
+    "(x − 3)² + (y − 4)² = 25",
+    "(x − 2)² + (y − 2)² = 2",
+    "(x − 1)² + (y − 1)² = 1"
+   ],
+   "why": "A háromszög derékszögű, az átfogó 10. A beírt kör sugara (6 + 8 − 10) / 2 = 2, a középpontja mindkét tengelytől 2 távolságra van: (2; 2). A (3; 4) középpontú, 5 sugarú kör a körülírt kör."
   }
  ]
 }

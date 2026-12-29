@@ -1114,6 +1114,61 @@
     "72"
    ],
    "why": "360 = 2³ · 3² · 5, ezért 360 · (1 − 1/2)(1 − 1/3)(1 − 1/5) = 360 · 1/2 · 2/3 · 4/5 = 96."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az Euler–Fermat-tétel?",
+   "correct": "Ha lnko(a; m) = 1, akkor a^φ(m) ≡ 1 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma",
+   "wrong": [
+    "Minden a egész számra a^φ(m) ≡ 1 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma",
+    "Ha lnko(a; m) = 1, akkor aᵐ ≡ 1 (mod m)",
+    "Ha lnko(a; m) = 1, akkor a^φ(m) ≡ 0 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma"
+   ],
+   "why": "Prím m = p esetén φ(p) = p − 1, ez a kis Fermat-tétel. Az lnko(a; m) = 1 feltétel nélkül nem igaz: például a = 2, m = 4 esetén 2² = 4 ≡ 0 (mod 4)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p > 3 prímszám, akkor p² − 1 osztható 24-gyel?",
+   "correct": "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p (p > 3 prím), tehát 3 | (p − 1)(p + 1). Mivel lnko(8; 3) = 1, 24 | p² − 1",
+   "wrong": [
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 4-gyel. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p, tehát 3 | (p − 1)(p + 1). Így 12 | p² − 1, ezért 24 | p² − 1",
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez lehet p is, ezért 3 nem feltétlenül osztja a szorzatot, így csak 8 | p² − 1 biztos",
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, ezért az egyik osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p, tehát 24 | p² − 1"
+   ],
+   "why": "Két egymást követő páros szám egyike 4-gyel osztható, a másik legalább 2-vel, így a szorzat 8-cal. A 3-mal osztható szám a p prímség miatt p − 1 vagy p + 1. Ellenőrzés: 5² − 1 = 24, 7² − 1 = 48, 11² − 1 = 120."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két egymást követő Fibonacci-szám relatív prím?",
+   "correct": "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ + Fₙ₋₁; Fₙ) = lnko(Fₙ₋₁; Fₙ), tehát a legnagyobb közös osztó n csökkentésével nem változik, és lnko(F₂; F₁) = lnko(1; 1) = 1",
+   "wrong": [
+    "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ + Fₙ₋₁; Fₙ) = Fₙ, mert Fₙ osztója mindkét számnak, tehát a legnagyobb közös osztó Fₙ",
+    "lnko(F₂; F₁) = lnko(1; 1) = 1, és a sorozat minden tagja 1, ezért bármely két egymást követő tag relatív prím",
+    "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ₊₁ + Fₙ; Fₙ) = lnko(Fₙ₊₂; Fₙ), tehát a legnagyobb közös osztó n növelésével nem változik, és ezért mindig 1"
+   ],
+   "why": "Az euklideszi algoritmus alapja: lnko(a; b) = lnko(a − b; b). Itt Fₙ₊₁ − Fₙ = Fₙ₋₁. A lépéseket ismételve lnko(F₂; F₁) = 1-re jutunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van, amely nem nagyobb 36-nál, és relatív prím 36-hoz?",
+   "correct": "12",
+   "wrong": [
+    "18",
+    "24",
+    "10"
+   ],
+   "why": "36 = 2² · 3². Az Euler-függvény φ(36) = 36 · (1 − 1/2) · (1 − 1/3) = 12. A 18 csak a páros számokat zárja ki, a 24 csak a 3-mal oszthatókat."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 3²⁰²⁶ szám utolsó két számjegye?",
+   "correct": "29",
+   "wrong": [
+    "69",
+    "09",
+    "49"
+   ],
+   "why": "3²⁰ = 3486784401 ≡ 1 (mod 100). 2026 = 20 · 101 + 6, ezért 3²⁰²⁶ ≡ 3⁶ = 729 ≡ 29 (mod 100)."
   }
  ]
 }

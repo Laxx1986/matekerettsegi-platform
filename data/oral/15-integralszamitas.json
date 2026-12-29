@@ -1004,6 +1004,94 @@
     "e − 1/e − 2"
    ],
    "why": "A [0; 1] intervallumon eˣ ≥ e⁻ˣ, ezért T = ∫₀¹ (eˣ − e⁻ˣ) dx = [eˣ + e⁻ˣ]₀¹ = (e + 1/e) − 2 ≈ 1,086."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az f′/f alakú függvények integráljáról a tétel (azon az intervallumon, ahol f ≠ 0 és f differenciálható)?",
+   "correct": "∫ f′(x) / f(x) dx = ln|f(x)| + C",
+   "wrong": [
+    "∫ f′(x) / f(x) dx = f′(x) · ln|f(x)| + C",
+    "∫ f′(x) / f(x) dx = 1 / f(x) + C",
+    "∫ f′(x) / f(x) dx = ln|f′(x)| + C"
+   ],
+   "why": "Az összetett függvény deriválási szabálya szerint (ln|f(x)|)′ = f′(x) / f(x). Például ∫ 2x / (x² + 1) dx = ln(x² + 1) + C."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a korlátos [a; b]-n integrálható f függvény F(x) = ∫ₐˣ f(t) dt integrálfüggvényéről a tétel?",
+   "correct": "F folytonos az [a; b] intervallumon, és ha f folytonos a c pontban, akkor F deriválható c-ben, F′(c) = f(c)",
+   "wrong": [
+    "F mindig deriválható, és F′ = f az egész intervallumon",
+    "F csak akkor folytonos, ha f is folytonos",
+    "F′(c) = f(c) minden c pontban, de F nem feltétlenül folytonos"
+   ],
+   "why": "Az f korlátossága miatt |F(x) − F(y)| ≤ M · |x − y|, tehát F folytonos. A deriválhatóság csak azokban a pontokban áll, ahol f folytonos: például az előjelfüggvényre (f(0) = 0) a [−1; 1]-en F(x) = |x| − 1, ami a 0-ban nem deriválható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az alsó és felső összegekkel, hogy ∫₀¹ x² dx = 1/3?",
+   "correct": "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n³). Mindkettő 1/3-hoz tart, ezért ∫₀¹ x² dx = 1/3",
+   "wrong": [
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n²), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n²). Mindkettő a végtelenhez tart",
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n³). Mindkettő 1/6-hoz tart, ezért ∫₀¹ x² dx = 1/6",
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = n(n − 1) / (2n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1) / (2n³). Mindkettő 0-hoz tart, ezért ∫₀¹ x² dx = 0"
+   ],
+   "why": "A négyzetösszeg képlete 1² + … + m² = m(m + 1)(2m + 1) / 6. A felső összegben m = n, az alsóban m = n − 1, a nevező n · n² = n³. A határérték 2/6 = 1/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható integrálszámítással, hogy az x²/a² + y²/b² = 1 ellipszis területe πab?",
+   "correct": "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör negyedének területe, π/4, így T = πab",
+   "wrong": [
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör félkörének területe, π/2, így T = 2πab",
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 2 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 2ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör negyedének területe, π/4, így T = πab/2",
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4b ∫₀¹ √(1 − t²) dt (a dx = a dt tényezőt elhagyva). Az integrál π/4, így T = πb"
+   ],
+   "why": "Az x = a·t helyettesítésnél dx = a dt, ezért az a tényező a kifejezés elé kerül. A ∫₀¹ √(1 − t²) dt az egységkör első síknegyedbeli részének területe. Kör esetén (a = b = r) ez πr²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható integrállal, hogy minden n pozitív egészre 1 / (n + 1) < ln(1 + 1/n) < 1 / n?",
+   "correct": "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1 / (n + 1) < 1/x < 1/n, az intervallum hossza 1, ezért az integrál 1 / (n + 1) és 1 / n közé esik",
+   "wrong": [
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1/n < 1/x < 1 / (n + 1), az intervallum hossza 1, ezért az integrál 1/n és 1 / (n + 1) közé esik",
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x²) dx. Az [n; n + 1] intervallumon 1 / (n + 1)² < 1/x² < 1/n², az intervallum hossza 1, ezért az integrál 1 / (n + 1)² és 1/n² közé esik",
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1 / (n + 1) < 1/x < 1/n, az intervallum hossza 1, ezért az integrál 1 / (n + 1)² és 1/n² közé esik"
+   ],
+   "why": "A logaritmus az 1/x primitív függvénye, ln(n + 1) − ln n = ∫ₙⁿ⁺¹ dx/x. Az integrandus az intervallumon szigorúan csökkenő, így a bal oldali és jobb oldali értéke szigorú korlát. n = 1-re: 1/2 < ln 2 ≈ 0,693 < 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ x / (x² + 1) dx?",
+   "correct": "(ln 2) / 2",
+   "wrong": [
+    "ln 2",
+    "π/4",
+    "1/2"
+   ],
+   "why": "A (x² + 1)′ = 2x, ezért ∫ x/(x² + 1) dx = ½ ln(x² + 1) + C. A határok: ½ ln 2 − ½ ln 1 = (ln 2) / 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/2) sin³ x dx?",
+   "correct": "2/3",
+   "wrong": [
+    "1/3",
+    "3π/16",
+    "1"
+   ],
+   "why": "sin³ x = (1 − cos² x) · sin x, egy primitív függvénye −cos x + cos³ x / 3. Behelyettesítve: (0) − (−1 + 1/3) = 2/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x és az y = 1/x görbék, valamint az x = 1 és x = 2 egyenesek által közrefogott terület?",
+   "correct": "3/2 − ln 2",
+   "wrong": [
+    "ln 2 − 1/2",
+    "3/2 + ln 2",
+    "2 − ln 2"
+   ],
+   "why": "Az [1; 2] intervallumon x ≥ 1/x, így a terület ∫₁² (x − 1/x) dx = [x²/2 − ln x]₁² = (2 − ln 2) − 1/2 = 3/2 − ln 2 ≈ 0,807."
   }
  ]
 }

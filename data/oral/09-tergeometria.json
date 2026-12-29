@@ -1015,6 +1015,94 @@
     "16√2"
    ],
    "why": "Két szomszédos lapközéppont távolsága 4/√2 = 2√2, ez az oktaéder éle. A szabályos oktaéder felszíne 2√3 · e² = 2√3 · 8 = 16√3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Ha egy konvex poliédernek van beírt gömbje (sugara r, a test felszíne A), mivel egyenlő a térfogata?",
+   "correct": "V = (1/3) · r · A",
+   "wrong": [
+    "V = r · A",
+    "V = (1/2) · r · A",
+    "V = (1/3) · r² · A"
+   ],
+   "why": "A gömb középpontját a lapok csúcsaival összekötve a testet gúlákra bontjuk, amelyek magassága r. A térfogat Σ (1/3) · Tᵢ · r = (1/3) · r · A. Kockára: a³ = (1/3) · (a/2) · 6a²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a konvex poliéder csúcsaiban találkozó élek számáról és az élek számáról a tétel?",
+   "correct": "A csúcsokban találkozó élek számának összege az élek számának kétszerese",
+   "wrong": [
+    "A csúcsokban találkozó élek számának összege egyenlő az élek számával",
+    "A csúcsokban találkozó élek számának összege az élek számának háromszorosa",
+    "A csúcsokban találkozó élek számának összege az élek számának fele"
+   ],
+   "why": "Minden élnek két végpontja van, ezért az összegben minden él kétszer szerepel (kézfogási lemma). Kockára: 8 · 3 = 2 · 12."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kocka négy csúcsa által meghatározott szabályos tetraéder térfogata a kocka térfogatának harmada?",
+   "correct": "A kockából négy sarokgúlát vágunk le, mindegyik három, a csúcsból induló élen derékszögű. Egy ilyen gúla térfogata (1/3) · (a²/2) · a = a³/6, a tetraéderé a³ − 4 · a³/6 = a³/3",
+   "wrong": [
+    "A kockából négy sarokgúlát vágunk le, mindegyik három, a csúcsból induló élen derékszögű. Egy ilyen gúla térfogata (1/3) · (a²/2) · a = a³/6, a tetraéderé a³ − 2 · a³/6 = 2a³/3",
+    "A kockából négy sarokgúlát vágunk le, mindegyik három, a csúcsból induló élen derékszögű. Egy ilyen gúla térfogata (1/3) · (a²/2) · (a/2) = a³/12, a tetraéderé a³ − 4 · a³/12 = 2a³/3",
+    "A kockából három sarokgúlát vágunk le, mindegyik három, a csúcsból induló élen derékszögű. Egy ilyen gúla térfogata (1/3) · (a²/2) · a = a³/6, a tetraéderé a³ − 3 · a³/6 = a³/2"
+   ],
+   "why": "A kocka nyolc csúcsa közül négy (egy-egy szomszédos pár egyik tagja) alkotja a tetraédert, a maradék négy csúcs körül négy egybevágó sarokgúla marad. A sarokgúla alapja derékszögű háromszög, befogói a, magassága a."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a téglatest négy testátlója egyenlő hosszú és felezi egymást?",
+   "correct": "A téglatest csúcsai (0; 0; 0), (a; 0; 0), (0; b; 0), (a; b; 0), (0; 0; c), (a; 0; c), (0; b; c), (a; b; c). A testátlók például (0; 0; 0)–(a; b; c), (a; 0; 0)–(0; b; c), (0; b; 0)–(a; 0; c), (a; b; 0)–(0; 0; c). Mindegyik felezőpontja (a/2; b/2; c/2), hossza √(a² + b² + c²)",
+   "wrong": [
+    "A téglatest csúcsai (0; 0; 0), (a; 0; 0), (0; b; 0), (a; b; 0), (0; 0; c), (a; 0; c), (0; b; c), (a; b; c). A testátlók például (0; 0; 0)–(a; b; c), (a; 0; 0)–(0; b; c), (0; b; 0)–(a; 0; c), (a; b; 0)–(0; 0; c). Mindegyik felezőpontja (a/2; b/2; c/2), hossza a + b + c",
+    "A téglatest csúcsai (0; 0; 0), (a; 0; 0), (0; b; 0), (a; b; 0), (0; 0; c), (a; 0; c), (0; b; c), (a; b; c). A testátlók például (0; 0; 0)–(a; b; c), (a; 0; 0)–(0; b; c), (0; b; 0)–(a; 0; c), (a; b; 0)–(0; 0; c). Mindegyik felezőpontja (a; b; c), hossza √(a² + b² + c²)",
+    "A téglatest csúcsai (0; 0; 0), (a; 0; 0), (0; b; 0), (a; b; 0), (0; 0; c), (a; 0; c), (0; b; c), (a; b; c). A testátlók például (0; 0; 0)–(a; b; c), (a; 0; 0)–(0; b; c), (0; b; 0)–(a; 0; c), (a; b; 0)–(0; 0; c). A felezőpontjuk különböző, hosszuk √(a² + b² + c²)"
+   ],
+   "why": "A (0; 0; 0)–(a; b; c) szakasz felezőpontja (a/2; b/2; c/2), hossza √(a² + b² + c²). A másik három átló végpontjainak koordinátaátlaga ugyanez, a koordinátakülönbségek abszolút értéke pedig a, b, c."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le az R sugarú gömb m magasságú gömbsüvegének térfogata integrálással?",
+   "correct": "A süveg forgástest, V = π ∫ₙᴿ (R² − x²) dx, ahol n = R − m. Az integrál π [R²x − x³/3] az R − m-től R-ig = π (2R³/3 − R²(R − m) + (R − m)³/3) = π m² (3R − m) / 3",
+   "wrong": [
+    "A süveg forgástest, V = π ∫ₙᴿ (R − x)² dx, ahol n = R − m. Az integrál π [−(R − x)³/3] az R − m-től R-ig = π m³ / 3",
+    "A süveg forgástest, V = π ∫ₙᴿ (R² + x²) dx, ahol n = R − m. Az integrál π [R²x + x³/3] az R − m-től R-ig = π m (6R² − 3Rm + m²) / 3",
+    "A süveg forgástest, V = π ∫₀ᵐ (R² − x²) dx. Az integrál π [R²x − x³/3] a 0-tól m-ig = π m (3R² − m²) / 3"
+   ],
+   "why": "A gömb x tengely körüli forgatásából adódó keresztmetszet sugara √(R² − x²), a süveg az x = R − m és x = R között van. Ellenőrzés: m = R esetén a félgömb térfogata 2πR³/3, és a képlet π R² · 2R / 3 = 2πR³/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a szabályos tetraéder két lapja hajlásszögének koszinusza?",
+   "correct": "1/3",
+   "wrong": [
+    "1/2",
+    "√3/3",
+    "−1/3"
+   ],
+   "why": "A közös élhez tartozó két lapmagasság √3a/2 hosszú, a két lap szemközti csúcsainak távolsága a. A koszinusztétel szerint a² = 2 · (3a²/4) − 2 · (3a²/4) cos φ, ebből cos φ = 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyenes körkúp alapkörének sugara 3, magassága 4. Mekkora a kúpba írt gömb sugara?",
+   "correct": "3/2",
+   "wrong": [
+    "2",
+    "12/7",
+    "1"
+   ],
+   "why": "A tengelymetszet egyenlő szárú háromszög, alapja 6, szárai 5, területe 12, félkerülete 8. A beírt gömb sugara a beírt kör sugara: 12 / 8 = 3/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az 1 sugarú gömbbe írható legnagyobb térfogatú egyenes körhenger térfogata?",
+   "correct": "4π√3 / 9",
+   "wrong": [
+    "2π√3 / 9",
+    "4π / 3",
+    "π√3 / 3"
+   ],
+   "why": "Ha a henger magassága h, alapkörének sugárnégyzete 1 − h²/4, így V(h) = π (h − h³/4). A deriválás V′ = π (1 − 3h²/4) = 0, h = 2/√3. Ekkor V = π · 4/(3√3) = 4π√3 / 9 ≈ 2,418."
   }
  ]
 }
