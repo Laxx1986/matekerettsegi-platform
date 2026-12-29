@@ -685,6 +685,413 @@
     "A = 2 ∫₀ʳ √(r² − x²) dx, az x = r sin t helyettesítéssel 2r² ∫₀^(π/2) cos² t dt = 2r² · π/4 = πr²/2"
    ],
    "why": "A negyedkör területét integráljuk és megnégyszerezzük, a ∫₀^(π/2) cos² t dt = π/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az integrálszámítás első alaptétele? (F(x) = ∫ₐˣ f(t) dt, f folytonos)",
+   "correct": "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f(x)",
+   "wrong": [
+    "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f′(x)",
+    "(F(x + h) − F(x)) / h = h · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [x; x + h] intervallumban van. h → 0 esetén ξ → x, így a folytonosság miatt F′(x) = f(x)",
+    "(F(x + h) − F(x)) / h = (1/h) · ∫ₓ^(x+h) f(t) dt, ami az integrál középértéktétele miatt f(ξ) alakú, ahol ξ az [a; x] intervallumban van. h → 0 esetén ξ → a, így F′(x) = f(a)"
+   ],
+   "why": "Az F(x + h) − F(x) éppen az f integrálja az [x; x + h] intervallumon. A h-val osztott integrál az f átlagértéke ezen a rövid szakaszon, ez pedig f(x)-hez tart."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a helyettesítéses integrálás szabálya: ∫ f(g(x)) · g′(x) dx = F(g(x)) + C, ahol F az f primitív függvénye?",
+   "correct": "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) · g′(x) = f(g(x)) · g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+   "wrong": [
+    "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) + g′(x) = f(g(x)) + g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+    "A szorzat deriválási szabálya szerint (F(g(x)))′ = F′(x) · g′(x) = f(x) · g′(x), tehát F(g(x)) primitív függvénye az f(g(x)) · g′(x) függvénynek",
+    "Az összetett függvény deriválási szabálya szerint (F(g(x)))′ = F′(g(x)) · g′(x) = f(g(x)) · g′(x), tehát F(g(x)) a derivált függvénye az f(g(x)) · g′(x) függvénynek"
+   ],
+   "why": "A jobb oldal deriváltja a lánc-szabállyal éppen az integrandus, így a jobb oldal valóban primitív függvény."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha f páratlan függvény, akkor ∫₋ₐᵃ f(x) dx = 0?",
+   "correct": "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = −∫₀ᵃ f(t) dt, így az összeg 0",
+   "wrong": [
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = ∫₀ᵃ f(t) dt, így az összeg 2 · ∫₀ᵃ f",
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = −∫₀ᵃ f(−t) dt = ∫₀ᵃ f(t) dt, így az összeg ∫₀ᵃ f",
+    "∫₋ₐᵃ f = ∫₋ₐ⁰ f + ∫₀ᵃ f. Az első tagban az x = −t helyettesítéssel ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt = −∫₀ᵃ f(t) dt, így az összeg −2 · ∫₀ᵃ f"
+   ],
+   "why": "A helyettesítésnél a határok felcserélődnek, és dx = −dt, ezért ∫₋ₐ⁰ f(x) dx = ∫₀ᵃ f(−t) dt. Páratlan f-re f(−t) = −f(t), így a két tag kioltja egymást."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az integrál monotonitásáról szóló tétel? (f és g integrálható [a; b]-n)",
+   "correct": "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ g(x) dx",
+   "wrong": [
+    "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor ∫ₐᵇ f(x) dx ≥ ∫ₐᵇ g(x) dx",
+    "Ha f(x) ≤ g(x) minden x ∈ [a; b]-re, akkor f′(x) ≤ g′(x) minden x ∈ [a; b]-re",
+    "Ha ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ g(x) dx, akkor f(x) ≤ g(x) minden x ∈ [a; b]-re"
+   ],
+   "why": "Az integrál a függvény alatti előjeles területet adja, nagyobb függvényhez nem tartozhat kisebb integrál. A fordított irány nem igaz: az integrálok viszonya nem ad pontonkénti egyenlőtlenséget."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^π sin² x dx?",
+   "correct": "π/2",
+   "wrong": [
+    "π",
+    "1",
+    "0"
+   ],
+   "why": "sin² x = (1 − cos 2x)/2, így az integrál [x/2 − sin 2x / 4] a 0 és π között: π/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x² parabola és az y = 2 − x egyenes által közrefogott síkidom területe?",
+   "correct": "9/2",
+   "wrong": [
+    "9/4",
+    "3",
+    "27/2"
+   ],
+   "why": "A metszéspontok x² = 2 − x miatt x = −2 és x = 1. A terület ∫₋₂¹ (2 − x − x²) dx = [2x − x²/2 − x³/3] a −2 és 1 között = 7/6 + 10/3 = 9/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀² |x − 1| dx?",
+   "correct": "1",
+   "wrong": [
+    "0",
+    "2",
+    "1/2"
+   ],
+   "why": "Az integrandus két darabból áll: ∫₀¹ (1 − x) dx = 1/2 és ∫₁² (x − 1) dx = 1/2. Az összeg 1, ami két egységnyi befogójú derékszögű háromszög területe (2 · 1/2)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit ad a ∫ₐᵇ f(x) dx határozott integrál, ha f(x) ≤ 0 az [a; b] intervallumon?",
+   "correct": "A görbe és az x tengely közötti terület ellentettjét (nempozitív számot)",
+   "wrong": [
+    "A görbe és az x tengely közötti terület pontos értékét",
+    "A görbe és az x tengely közötti terület kétszeresét",
+    "Mindig 0-t"
+   ],
+   "why": "Az integrálközelítő összegek tagjai f(xᵢ)Δxᵢ ≤ 0, ezért az integrál nempozitív. A terület az integrál abszolút értéke, például ∫₀² (−x) dx = −2, a terület 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a ∫ₐᵇ f(x) dx és a ∫ᵇₐ f(x) dx kapcsolata?",
+   "correct": "∫ₐᵇ f(x) dx = −∫ᵇₐ f(x) dx",
+   "wrong": [
+    "∫ₐᵇ f(x) dx = ∫ᵇₐ f(x) dx",
+    "∫ₐᵇ f(x) dx = 1 / ∫ᵇₐ f(x) dx",
+    "∫ₐᵇ f(x) dx = −∫ₐᵇ f(−x) dx"
+   ],
+   "why": "A Newton–Leibniz-tétel szerint F(b) − F(a) = −(F(a) − F(b)). A felcserélt határokat a konvenció teszi egyértelművé."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor konvergens a ∫₁^∞ 1/xᵅ dx improprius integrál, és mekkora az értéke?",
+   "correct": "Ha α > 1, értéke 1/(α − 1)",
+   "wrong": [
+    "Ha α > 0, értéke 1/α",
+    "Ha α < 1, értéke 1/(1 − α)",
+    "Ha α > 1, értéke α − 1"
+   ],
+   "why": "α ≠ 1 esetén ∫₁ᴿ x⁻ᵅ dx = (R¹⁻ᵅ − 1)/(1 − α). R → ∞ esetén ez α > 1-re 1/(α − 1)-hez tart. Az α = 1 esetben az ln R divergál."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a parciális integrálással, hogy ∫ ln x dx = x · ln x − x + C (x > 0)?",
+   "correct": "Legyen u = ln x, v′ = 1. Ekkor u′ = 1/x, v = x, így ∫ ln x dx = x · ln x − ∫ x · (1/x) dx = x · ln x − x + C",
+   "wrong": [
+    "Legyen u = ln x, v′ = 1. Ekkor u′ = 1/x, v = x, így ∫ ln x dx = x · ln x − ∫ (1/x) dx = x · ln x − ln x + C",
+    "Legyen u = ln x, v′ = 1. Ekkor u′ = 1/x, v = x, így ∫ ln x dx = x · ln x + ∫ x · (1/x) dx = x · ln x + x + C",
+    "Legyen u = 1, v′ = ln x. Ekkor u′ = 0, v = 1/x, így ∫ ln x dx = ln x / x + C"
+   ],
+   "why": "Az 1-et tekintjük a v′ tényezőnek. Deriválással ellenőrizhető: (x ln x − x)′ = ln x + 1 − 1 = ln x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a helyettesítéses integrálással, hogy ∫ tg x dx = −ln|cos x| + C?",
+   "correct": "tg x = sin x / cos x. A t = cos x helyettesítéssel dt = −sin x dx, így ∫ −(1/t) dt = −ln|t| + C = −ln|cos x| + C",
+   "wrong": [
+    "tg x = sin x / cos x. A t = cos x helyettesítéssel dt = −sin x dx, így ∫ (1/t) dt = ln|t| + C = ln|cos x| + C",
+    "tg x = sin x / cos x. A t = sin x helyettesítéssel dt = cos x dx, így ∫ (1/t) dt = ln|t| + C = ln|sin x| + C",
+    "tg x = sin x / cos x. A t = cos x helyettesítéssel dt = −sin x dx, így ∫ −t dt = −t²/2 + C = −cos² x / 2 + C"
+   ],
+   "why": "A tg x akkor integrálható így, ha cos x ≠ 0. Deriválással ellenőrizhető: (−ln|cos x|)′ = −(−sin x)/cos x = tg x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha f folytonos és nemnegatív az [a; b] intervallumon, és ∫ₐᵇ f(x) dx = 0, akkor f azonosan 0?",
+   "correct": "Indirekt: ha f(x₀) > 0 lenne, akkor a folytonosság miatt van olyan δ > 0 hosszúságú részintervallum, ahol f > f(x₀)/2. Ekkor ∫ₐᵇ f ≥ δ · f(x₀)/2 > 0, ami ellentmondás",
+   "wrong": [
+    "Indirekt: ha f(x₀) > 0 lenne, akkor a folytonosság miatt van olyan δ > 0 hosszúságú részintervallum, ahol f > f(x₀)/2. Ekkor ∫ₐᵇ f ≥ δ · f(x₀)/2 > 0, de ez nem ellentmondás, mert f nemnegatív",
+    "Indirekt: ha f(x₀) > 0 lenne, akkor van olyan x₀ körüli pont, ahol f = 0. Ekkor ∫ₐᵇ f > 0, ami ellentmondás",
+    "Indirekt: ha f(x₀) > 0 lenne, akkor a folytonosság miatt van olyan δ > 0 hosszúságú részintervallum, ahol f > f(x₀)/2. Ekkor ∫ₐᵇ f ≤ δ · f(x₀)/2, ami nem mond ellent a feltételnek"
+   ],
+   "why": "A nemnegativitás miatt a részintervallumon kívül az integrandus nem járul negatívan az integrálhoz. A folytonosság nélkül az állítás hamis: egyetlen pontban eltérő érték nem változtat az integrálon."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/2) x · sin x dx?",
+   "correct": "1",
+   "wrong": [
+    "π/2",
+    "−1",
+    "π/2 − 1"
+   ],
+   "why": "Parciális integrálással u = x, v′ = sin x, így ∫ x sin x dx = −x cos x + sin x. A határokat behelyettesítve (0 + 1) − (0 + 0) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∫ (1/x) dx = ln|x| + C az x < 0 tartományban is?",
+   "correct": "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = (1/(−x)) · (−1) = 1/x",
+   "wrong": [
+    "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = (1/(−x)) · (−1) = −1/x",
+    "Ha x < 0, akkor ln|x| = ln(−x), és az összetett függvény deriválási szabálya szerint (ln(−x))′ = 1/(−x) = −1/x",
+    "Ha x < 0, akkor ln|x| = ln x, és ezért (ln x)′ = 1/x"
+   ],
+   "why": "A belső függvény −x deriváltja −1, ez a mínuszjelet kioltja. Az ln x negatív x-re nem is értelmezett."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha m ≤ f(x) ≤ M az [a; b] intervallumon, akkor m(b − a) ≤ ∫ₐᵇ f(x) dx ≤ M(b − a)?",
+   "correct": "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c(b − a)",
+   "wrong": [
+    "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c · b",
+    "Az integrál monotonitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c/(b − a)",
+    "Az integrál additivitása miatt ∫ₐᵇ m dx ≤ ∫ₐᵇ f(x) dx ≤ ∫ₐᵇ M dx, és az állandó függvény integrálja ∫ₐᵇ c dx = c(b − a)"
+   ],
+   "why": "Az m és M állandó függvény, amelyek integrálja a téglalap területe. A sorrendet az integrál monotonitása adja át."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |∫ₐᵇ f(x) dx| ≤ ∫ₐᵇ |f(x)| dx (a < b, f és |f| integrálható)?",
+   "correct": "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≤ ∫ₐᵇ f ≤ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+   "wrong": [
+    "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≥ ∫ₐᵇ f ≥ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+    "Minden x-re f(x) ≤ |f(x)|. Az integrál monotonitása miatt ∫ₐᵇ f ≤ ∫ₐᵇ |f|, ezért |∫ₐᵇ f| ≤ ∫ₐᵇ |f|",
+    "Minden x-re −|f(x)| ≤ f(x) ≤ |f(x)|. Az integrál monotonitása és linearitása miatt −∫ₐᵇ |f| ≤ ∫ₐᵇ f ≤ ∫ₐᵇ |f|, vagyis |∫ₐᵇ f| = ∫ₐᵇ |f|"
+   ],
+   "why": "A kétoldali egyenlőtlenség integrálásával kapjuk az abszolút értékes alakot. Egyenlőség csak állandó előjelű f-nél van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha F és G is primitív függvénye f-nek egy intervallumon, akkor különbségük állandó?",
+   "correct": "(F − G)′ = f − f = 0. A Lagrange-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, így F − G = C",
+   "wrong": [
+    "(F − G)′ = f + f = 2f. A Lagrange-tétel szerint az intervallumon deriválható, 2f deriváltú függvény állandó, így F − G = C",
+    "(F − G)′ = f − f = 0. A Lagrange-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, és ez az állandó 0, így F = G",
+    "(F − G)′ = f − f = 0. A Bolzano-tétel szerint az intervallumon deriválható, nulla deriváltú függvény állandó, így F − G = C"
+   ],
+   "why": "Ezért adja a primitív függvények halmazát az F + C alakú függvények összessége egy intervallumon."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a folytonos függvények integrálhatóságáról a tétel?",
+   "correct": "Zárt [a; b] intervallumon folytonos függvény integrálható",
+   "wrong": [
+    "Csak az [a; b]-n monoton és folytonos függvény integrálható",
+    "Minden [a; b]-n korlátos függvény integrálható",
+    "Az [a; b]-n folytonos függvény csak akkor integrálható, ha deriválható is"
+   ],
+   "why": "A folytonosság elégséges, de nem szükséges feltétel: például a monoton függvények is integrálhatók."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a T szerint periodikus, folytonos f függvény integráljáról?",
+   "correct": "∫ₐᵃ⁺ᵀ f(x) dx = ∫₀ᵀ f(x) dx minden a-ra",
+   "wrong": [
+    "∫ₐᵃ⁺ᵀ f(x) dx = 0 minden a-ra",
+    "∫ₐᵃ⁺ᵀ f(x) dx = a · ∫₀ᵀ f(x) dx",
+    "∫ₐᵃ⁺ᵀ f(x) dx = ∫₀ᵀ f(x) dx csak a = 0 esetén"
+   ],
+   "why": "Egy teljes periódusnyi hosszon az integrál ugyanannyi, bárhol kezdjük. Például a sin x függvény bármely 2π hosszú intervallumon vett integrálja 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a sin x függvény határozott integrálja a [0; π] intervallumon?",
+   "correct": "2",
+   "wrong": [
+    "0",
+    "1",
+    "−2"
+   ],
+   "why": "A primitív függvény −cos x, így az integrál (−cos π) − (−cos 0) = 1 + 1 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₁ᵉ x · ln x dx?",
+   "correct": "(e² + 1)/4",
+   "wrong": [
+    "(e² − 1)/4",
+    "e²/4",
+    "(e² + 1)/2"
+   ],
+   "why": "Parciális integrálással ∫ x ln x dx = (x²/2) ln x − x²/4, így az integrál e²/2 − e²/4 + 1/4 = (e² + 1)/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan számítható ki egy test térfogata, ha az x tengelyre merőleges síkmetszetének területe T(x) (a ≤ x ≤ b)?",
+   "correct": "V = ∫ₐᵇ T(x) dx",
+   "wrong": [
+    "V = ∫ₐᵇ T′(x) dx",
+    "V = π · ∫ₐᵇ T(x)² dx",
+    "V = (b − a) · T(b)"
+   ],
+   "why": "A forgástestnél T(x) = π · f(x)², innen V = π ∫ f². A gúla esetén T(x) = T · (x/m)², és V = ∫₀ᵐ T · (x/m)² dx = T · m/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a monoton függvények integrálhatóságáról a tétel?",
+   "correct": "Minden zárt, korlátos intervallumon monoton függvény Riemann-integrálható, akkor is, ha nem folytonos",
+   "wrong": [
+    "Egy monoton függvény csak akkor integrálható, ha folytonos",
+    "Egy monoton függvény nem integrálható, ha van szakadási helye",
+    "Csak a szigorúan monoton függvények integrálhatók"
+   ],
+   "why": "Például az egészrész-függvény monoton, szakadásos, mégis integrálható: ∫₀³ ⌊x⌋ dx = 0 + 1 + 2 = 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az ∫ₐᵇ f(x) dx és az ∫ₐᵇ f(a + b − x) dx kapcsolatáról a tétel (f folytonos)?",
+   "correct": "Egyenlők: ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx",
+   "wrong": [
+    "Egymás ellentettjei: ∫ₐᵇ f(x) dx = −∫ₐᵇ f(a + b − x) dx",
+    "Egyenlők, ha f páros",
+    "A második a (b − a)-szorosa az elsőnek"
+   ],
+   "why": "Az x → a + b − x helyettesítés az intervallum felezőpontjára való tükrözés, a határozott integrál értéke nem változik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b − x) dx azonosság?",
+   "correct": "Legyen t = a + b − x, ekkor dt = −dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = −∫_b^a f(t) dt = ∫ₐᵇ f(t) dt",
+   "wrong": [
+    "Legyen t = a + b − x, ekkor dt = dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = ∫_b^a f(t) dt = −∫ₐᵇ f(t) dt",
+    "Legyen t = a − b − x, ekkor dt = −dx, és x = a-nál t = −b, x = b-nél t = −a. Így ∫ₐᵇ f(a + b − x) dx = −∫_{−b}^{−a} f(t) dt",
+    "Legyen t = a + b − x, ekkor dt = −dx, és x = a-nál t = b, x = b-nél t = a. Így ∫ₐᵇ f(a + b − x) dx = −∫_b^a f(t) dt = −∫ₐᵇ f(t) dt"
+   ],
+   "why": "A határok felcserélése és a dt = −dx előjele kiegyenlíti egymást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a monoton növekvő f függvény integrálható az [a; b] intervallumon?",
+   "correct": "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége Σ(f(xᵢ) − f(xᵢ₋₁)) · (b − a)/n = (f(b) − f(a)) · (b − a)/n, ami n → ∞ esetén 0-hoz tart, így az alsó és a felső integrál egyenlő",
+   "wrong": [
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) − f(a)) · (b − a) · n, ami n → ∞ esetén ∞-hez tart, így az alsó és a felső integrál nem egyenlő",
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) + f(a)) · (b − a)/n, ami n → ∞ esetén 0-hoz tart, így az alsó és a felső integrál egyenlő",
+    "Osszuk az intervallumot n egyenlő részre. Mivel f növekvő, a felső és az alsó közelítő összeg különbsége (f(b) − f(a)) · (b − a)/n, ami n → ∞ esetén (b − a)-hoz tart, így az alsó és a felső integrál egyenlő"
+   ],
+   "why": "A tagok teleszkopikusan összegződnek: Σ(f(xᵢ) − f(xᵢ₋₁)) = f(b) − f(a). A folytonosság nem kellett."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∫₀^(π/2) sin x/(sin x + cos x) dx = π/4?",
+   "correct": "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) 1 dx = π/2, I = π/4",
+   "wrong": [
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = −J. Mivel I − J = ∫₀^(π/2) 1 dx = π/2, I = π/4",
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) (sin x + cos x) dx = 2, I = 1",
+    "Legyen I az integrál, J = ∫₀^(π/2) cos x/(sin x + cos x) dx. Az x → π/2 − x helyettesítéssel I = J. Mivel I + J = ∫₀^(π/2) 1 dx = π/2, I = π/2"
+   ],
+   "why": "Ez az előző tétel alkalmazása az [0; π/2] intervallumra: a + b − x = π/2 − x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = eˣ és y = e⁻ˣ görbék, valamint az x = 1 egyenes és az y tengely által közrefogott terület?",
+   "correct": "e + 1/e − 2",
+   "wrong": [
+    "e − 1/e",
+    "e + 1/e",
+    "e − 1/e − 2"
+   ],
+   "why": "A [0; 1] intervallumon eˣ ≥ e⁻ˣ, ezért T = ∫₀¹ (eˣ − e⁻ˣ) dx = [eˣ + e⁻ˣ]₀¹ = (e + 1/e) − 2 ≈ 1,086."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az f′/f alakú függvények integráljáról a tétel (azon az intervallumon, ahol f ≠ 0 és f differenciálható)?",
+   "correct": "∫ f′(x) / f(x) dx = ln|f(x)| + C",
+   "wrong": [
+    "∫ f′(x) / f(x) dx = f′(x) · ln|f(x)| + C",
+    "∫ f′(x) / f(x) dx = 1 / f(x) + C",
+    "∫ f′(x) / f(x) dx = ln|f′(x)| + C"
+   ],
+   "why": "Az összetett függvény deriválási szabálya szerint (ln|f(x)|)′ = f′(x) / f(x). Például ∫ 2x / (x² + 1) dx = ln(x² + 1) + C."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a korlátos [a; b]-n integrálható f függvény F(x) = ∫ₐˣ f(t) dt integrálfüggvényéről a tétel?",
+   "correct": "F folytonos az [a; b] intervallumon, és ha f folytonos a c pontban, akkor F deriválható c-ben, F′(c) = f(c)",
+   "wrong": [
+    "F mindig deriválható, és F′ = f az egész intervallumon",
+    "F csak akkor folytonos, ha f is folytonos",
+    "F′(c) = f(c) minden c pontban, de F nem feltétlenül folytonos"
+   ],
+   "why": "Az f korlátossága miatt |F(x) − F(y)| ≤ M · |x − y|, tehát F folytonos. A deriválhatóság csak azokban a pontokban áll, ahol f folytonos: például az előjelfüggvényre (f(0) = 0) a [−1; 1]-en F(x) = |x| − 1, ami a 0-ban nem deriválható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az alsó és felső összegekkel, hogy ∫₀¹ x² dx = 1/3?",
+   "correct": "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n³). Mindkettő 1/3-hoz tart, ezért ∫₀¹ x² dx = 1/3",
+   "wrong": [
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n²), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n²). Mindkettő a végtelenhez tart",
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = (n − 1)n(2n − 1) / (6n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1)(2n + 1) / (6n³). Mindkettő 1/6-hoz tart, ezért ∫₀¹ x² dx = 1/6",
+    "Osszuk [0; 1]-et n egyenlő részre. Az alsó összeg sₙ = Σₖ₌₀ⁿ⁻¹ (1/n)(k/n)² = n(n − 1) / (2n³), a felső összeg Sₙ = Σₖ₌₁ⁿ (1/n)(k/n)² = n(n + 1) / (2n³). Mindkettő 0-hoz tart, ezért ∫₀¹ x² dx = 0"
+   ],
+   "why": "A négyzetösszeg képlete 1² + … + m² = m(m + 1)(2m + 1) / 6. A felső összegben m = n, az alsóban m = n − 1, a nevező n · n² = n³. A határérték 2/6 = 1/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható integrálszámítással, hogy az x²/a² + y²/b² = 1 ellipszis területe πab?",
+   "correct": "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör negyedének területe, π/4, így T = πab",
+   "wrong": [
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör félkörének területe, π/2, így T = 2πab",
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 2 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 2ab ∫₀¹ √(1 − t²) dt. Az integrál az egységkör negyedének területe, π/4, így T = πab/2",
+    "Az első síknegyedbeli ív y = b√(1 − x²/a²), ezért T = 4 ∫₀ᵃ b√(1 − x²/a²) dx. Az x = a·t helyettesítéssel T = 4b ∫₀¹ √(1 − t²) dt (a dx = a dt tényezőt elhagyva). Az integrál π/4, így T = πb"
+   ],
+   "why": "Az x = a·t helyettesítésnél dx = a dt, ezért az a tényező a kifejezés elé kerül. A ∫₀¹ √(1 − t²) dt az egységkör első síknegyedbeli részének területe. Kör esetén (a = b = r) ez πr²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható integrállal, hogy minden n pozitív egészre 1 / (n + 1) < ln(1 + 1/n) < 1 / n?",
+   "correct": "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1 / (n + 1) < 1/x < 1/n, az intervallum hossza 1, ezért az integrál 1 / (n + 1) és 1 / n közé esik",
+   "wrong": [
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1/n < 1/x < 1 / (n + 1), az intervallum hossza 1, ezért az integrál 1/n és 1 / (n + 1) közé esik",
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x²) dx. Az [n; n + 1] intervallumon 1 / (n + 1)² < 1/x² < 1/n², az intervallum hossza 1, ezért az integrál 1 / (n + 1)² és 1/n² közé esik",
+    "ln(1 + 1/n) = ln((n + 1) / n) = ∫ₙⁿ⁺¹ (1/x) dx. Az [n; n + 1] intervallumon 1 / (n + 1) < 1/x < 1/n, az intervallum hossza 1, ezért az integrál 1 / (n + 1)² és 1/n² közé esik"
+   ],
+   "why": "A logaritmus az 1/x primitív függvénye, ln(n + 1) − ln n = ∫ₙⁿ⁺¹ dx/x. Az integrandus az intervallumon szigorúan csökkenő, így a bal oldali és jobb oldali értéke szigorú korlát. n = 1-re: 1/2 < ln 2 ≈ 0,693 < 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀¹ x / (x² + 1) dx?",
+   "correct": "(ln 2) / 2",
+   "wrong": [
+    "ln 2",
+    "π/4",
+    "1/2"
+   ],
+   "why": "A (x² + 1)′ = 2x, ezért ∫ x/(x² + 1) dx = ½ ln(x² + 1) + C. A határok: ½ ln 2 − ½ ln 1 = (ln 2) / 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ∫₀^(π/2) sin³ x dx?",
+   "correct": "2/3",
+   "wrong": [
+    "1/3",
+    "3π/16",
+    "1"
+   ],
+   "why": "sin³ x = (1 − cos² x) · sin x, egy primitív függvénye −cos x + cos³ x / 3. Behelyettesítve: (0) − (−1 + 1/3) = 2/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x és az y = 1/x görbék, valamint az x = 1 és x = 2 egyenesek által közrefogott terület?",
+   "correct": "3/2 − ln 2",
+   "wrong": [
+    "ln 2 − 1/2",
+    "3/2 + ln 2",
+    "2 − ln 2"
+   ],
+   "why": "Az [1; 2] intervallumon x ≥ 1/x, így a terület ∫₁² (x − 1/x) dx = [x²/2 − ln x]₁² = (2 − ln 2) − 1/2 = 3/2 − ln 2 ≈ 0,807."
   }
  ]
 }

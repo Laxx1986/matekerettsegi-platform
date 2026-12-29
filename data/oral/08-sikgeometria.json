@@ -707,6 +707,402 @@
     "Az oldalfelező merőleges pontjai egyenlő távol vannak az oldal két végpontjától. Két oldalfelező merőleges metszéspontja így mindhárom csúcstól egyenlő távol van, tehát a harmadik oldalra is merőleges"
    ],
    "why": "A metszéspont a három csúcstól egyenlő távol van, ezért ő a körülírt kör középpontja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a befogótétel? (ABC derékszögű háromszög, γ = 90°, D a C-ből húzott magasság talppontja az AB átfogón)",
+   "correct": "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / AC, azaz b² = c · AD",
+   "wrong": [
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / AC, azaz b = c · AD",
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = CD / AC, azaz b² = c · CD",
+    "Az ABC és az ACD háromszög hasonló (közös α szög, derékszög), ezért AC / AB = AD / BC, azaz a · b = c · AD"
+   ],
+   "why": "A hasonló háromszögekben a megfelelő oldalak aránya egyenlő. A befogó (AC) mértani közepe az átfogónak és a befogó átfogóra eső merőleges vetületének."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az érintőnégyszög szemközti oldalainak összege egyenlő?",
+   "correct": "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w) = BC + DA",
+   "wrong": [
+    "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w), de BC + DA = (y + z) + (w + x) csak a szimmetria esetén egyenlő",
+    "A csúcsokból a körülírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y) + (z + w) = BC + DA",
+    "A csúcsokból a beírt körhöz húzott két érintőszakasz egyenlő hosszú. Ha ezek hossza rendre x, y, z, w, akkor AB + CD = (x + y)(z + w) = BC · DA"
+   ],
+   "why": "Az A, B, C, D csúcsból húzott érintőszakaszok hossza x, y, z, w, így AB = x + y, BC = y + z, CD = z + w, DA = w + x. Az összegek mindkét esetben x + y + z + w."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Ptolemaiosz tétele húrnégyszögre? (a, b, c, d a négyszög egymás után következő oldalai, e és f az átlói)",
+   "correct": "e · f = a · c + b · d",
+   "wrong": [
+    "e · f = a · b + c · d",
+    "e + f = a + c",
+    "e² + f² = a² + b² + c² + d²"
+   ],
+   "why": "A húrnégyszög átlóinak szorzata egyenlő a két szemközti oldalpár szorzatának összegével. Például a 3 és 4 oldalú téglalapban 5 · 5 = 3 · 3 + 4 · 4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy háromszög oldalai a, b, c, félkerülete s. Milyen messze van az A csúcs a beírt kör AB oldalon lévő érintési pontjától?",
+   "correct": "s − a",
+   "wrong": [
+    "s − b",
+    "s − c",
+    "s / 2"
+   ],
+   "why": "Az A csúcsból a beírt körhöz húzott két érintőszakasz egyenlő, hosszuk x. Hasonlóan y és z a B és C csúcsnál, ekkor x + y = c, y + z = a, x + z = b, ezek összegéből s = x + y + z, tehát x = s − a."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy derékszögű háromszög befogói 6 és 8 egység. Mekkora a beírt kör sugara?",
+   "correct": "2",
+   "wrong": [
+    "3",
+    "2,4",
+    "4"
+   ],
+   "why": "Az átfogó 10, a félkerület s = 12, a terület T = 24, így r = T / s = 2. Derékszögű háromszögben r = (a + b − c)/2 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyenlő szárú trapéz alapjai 6 és 10, szárai 5 egység hosszúak. Mekkora a magassága?",
+   "correct": "√21",
+   "wrong": [
+    "4",
+    "3",
+    "√29"
+   ],
+   "why": "A hosszabb alap két végén (10 − 6)/2 = 2 hosszú szakaszok maradnak, így a magasság m = √(5² − 2²) = √21."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a paralelogramma átlói felezik egymást?",
+   "correct": "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek egybevágók, ezért AM = CM és BM = DM",
+   "wrong": [
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek egybevágók, ezért AM = BM és CM = DM",
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, és a váltószögek miatt ∠BAM = ∠DCM, ∠ABM = ∠CDM, így a háromszögek hasonlók, ezért AM = CM és BM = DM",
+    "Az átlók metszéspontja M. Az ABM és CDM háromszögben AB = CD, de szögeikről semmit sem tudunk, ezért a háromszögek nem feltétlenül egybevágók, így AM = CM nem bizonyítható"
+   ],
+   "why": "Szög–oldal–szög alapján a két háromszög egybevágó, ezért a megfelelő oldalaik egyenlők: AM = CM és BM = DM."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Heron tétele a háromszög területéről (a, b, c oldalak, s a fél kerület)?",
+   "correct": "T = √(s(s − a)(s − b)(s − c))",
+   "wrong": [
+    "T = s(s − a)(s − b)(s − c)",
+    "T = √(s(s − a) + (s − b)(s − c))",
+    "T = √((s − a)(s − b)(s − c))"
+   ],
+   "why": "A képlet a koszinusztételből és a T = ½ab sin γ összefüggésből vezethető le. Például az 5, 5, 6 oldalú háromszögben s = 8, T = √(8 · 3 · 3 · 2) = 12."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a párhuzamos szelők tétele?",
+   "correct": "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok aránya megegyezik a másik száron keletkező megfelelő szakaszok arányával",
+   "wrong": [
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok különbsége megegyezik a másik száron keletkező szakaszok különbségével",
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor az egyik száron keletkező szakaszok összege megegyezik a másik száron keletkező szakaszok összegével",
+    "Ha két szög szárát párhuzamos egyenesek metszik, akkor a keletkező szakaszok mindegyike egyenlő hosszú"
+   ],
+   "why": "Ha az O csúcsú szög száraira az A, A′ és B, B′ pontok kerülnek, és AB ∥ A′B′, akkor OA : OA′ = OB : OB′. Ez a hasonlóság arányából adódik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szimmetrikus trapéz (húrtrapéz) átlóiról a tétel?",
+   "correct": "Az átlók egyenlő hosszúak",
+   "wrong": [
+    "Az átlók merőlegesek egymásra",
+    "Az átlók felezik egymást",
+    "Az átlók az alapokkal párhuzamosak"
+   ],
+   "why": "Az ABD és BAC háromszögek egybevágók (AB közös, AD = BC, és az alapon fekvő szögek egyenlők), így AC = BD. Az átlók nem felezik egymást, ha a trapéz nem paralelogramma."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög belső szögfelezői egy pontban metszik egymást?",
+   "correct": "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így mindhárom oldaltól egyenlő távolságra van, ezért rajta van a harmadik szögfelezőn is",
+   "wrong": [
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két csúcsától. Két szögfelező metszéspontja így mindhárom csúcstól egyenlő távolságra van, ezért rajta van a harmadik szögfelezőn is",
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így két oldaltól egyenlő távolságra van, ezért a harmadik szögfelezőn is rajta van",
+    "A szögfelező pontjai egyenlő távolságra vannak a szög két szárától. Két szögfelező metszéspontja így mindhárom oldaltól egyenlő távolságra van, ezért rajta van a harmadik oldal felezőmerőlegesén is"
+   ],
+   "why": "A metszéspont a beírt kör középpontja. A harmadik szögfelezőn lévő pontok éppen azok, amelyek a két oldaltól egyenlő távolságra vannak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a kör érintője merőleges az érintési pontba húzott sugárra?",
+   "correct": "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ = OP miatt a körön is, így e-nek két közös pontja lenne a körrel, ami ellentmondás",
+   "wrong": [
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ = OP miatt a körön is. Ez nem ellentmondás, mert az érintőnek lehet két közös pontja a körrel",
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. A P pont Q-ra vett tükörképe is e-n van, és OP′ ≠ OP miatt kívül esik a körön, így e-nek két közös pontja lenne a körrel",
+    "Tegyük fel, hogy az e érintő nem merőleges az OP sugárra. Legyen az O-ból e-re bocsátott merőleges talppontja Q ≠ P. Ekkor OQ > OP, ezért a Q pont a körön kívül van, így e-nek nincs közös pontja a körrel, ami ellentmondás"
+   ],
+   "why": "Az OQ merőleges az e egyenesre, ezért OP′ = OP, ahol P′ a P tükörképe Q-ra. Az érintőnek csak egy közös pontja lehet a körrel, így Q = P, azaz OP ⊥ e."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a rombusz átlói merőlegesek egymásra?",
+   "correct": "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, a BD felezőpontja is, ezért az AC egyenes a BD felezőmerőlegese",
+   "wrong": [
+    "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, ezért az AC egyenes a BD felezőmerőlegese, bármely paralelogrammában",
+    "A rombusz trapéz, így az átlók a metszéspontban aránylag osztják egymást. Az AB = AD miatt A rajta van a BD szakasz felezőmerőlegesén, a BD felezőpontja is, ezért az AC egyenes a BD felezőmerőlegese",
+    "A rombusz paralelogramma, így az átlók a metszéspontban felezik egymást. Az AB = BC miatt B rajta van az AC szakasz felezőmerőlegesén, ezért az átlók egyenlő hosszúak"
+   ],
+   "why": "Az egyenlő oldalak adják, hogy A és C is egyenlő távolságra van B-től és D-től, ezért az AC egyenes a BD felezőmerőlegese. A téglalap átlói felezik egymást, de nem merőlegesek."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szimmetrikus trapéz alapjai 10 és 16, szárai 5-5 hosszúak. Mekkora a területe?",
+   "correct": "52",
+   "wrong": [
+    "65",
+    "48",
+    "104"
+   ],
+   "why": "A magasság Pitagorasz-tétellel √(5² − 3²) = 4, mert az alapok különbségének fele 3. A terület (10 + 16)/2 · 4 = 52."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható Ceva tételével, hogy a háromszög súlyvonalai egy pontban metszik egymást?",
+   "correct": "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek egy ponton mennek át",
+   "wrong": [
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek párhuzamosak",
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 2, így a szorzatuk 8, és Ceva tétele szerint az AD, BE, CF egyenesek egy ponton mennek át",
+    "Legyenek a felezőpontok D (BC), E (CA), F (AB). Ekkor AF/FB = BD/DC = CE/EA = 1, így a szorzatuk 1, és Ceva tétele szerint az AD, BE, CF egyenesek csak szabályos háromszögben mennek át egy ponton"
+   ],
+   "why": "Ceva tétele szerint az AD, BE, CF pontosan akkor megy át egy ponton, ha AF/FB · BD/DC · CE/EA = 1. Felezőpontoknál mindhárom arány 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy külső pontból a körhöz húzott két érintőszakasz egyenlő hosszú?",
+   "correct": "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (A-nál és B-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² − OA² = OP² − OB² = PB²",
+   "wrong": [
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (P-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² − OA² = OP² − OB² = PB²",
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OAP és OBP háromszögek derékszögűek (A-nál és B-nél), OA = OB és az OP közös, így a Pitagorasz-tétel szerint PA² = OP² + OA² = OP² + OB² = PB²",
+    "Legyen O a kör középpontja, P a külső pont, A és B az érintési pontok. Az OA = OB miatt PA = PB, mert egyenlő sugarakhoz egyenlő érintőszakaszok tartoznak"
+   ],
+   "why": "Az érintő merőleges az érintési pontba húzott sugárra, ezért a két háromszög derékszöge A-nál és B-nél van, az átfogójuk közös."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a és c alapú, m magasságú trapéz területe (a + c)/2 · m?",
+   "correct": "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = a · m/2 + c · m/2 = (a + c)/2 · m",
+   "wrong": [
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = a · m + c · m = (a + c) · m",
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, magasságuk a két szár hossza, így T = a · b/2 + c · d/2",
+    "Az AC átló a trapézt két háromszögre bontja. Az ABC háromszög alapja a, az ACD háromszög alapja c, mindkettő magassága a trapéz m magassága, így T = (a · m/2) · (c · m/2)"
+   ],
+   "why": "A két háromszög magassága megegyezik a trapéz magasságával, mert a két alap párhuzamos. A területek összeadódnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a konvex n-szög belső szögeinek összege (n − 2) · 180°?",
+   "correct": "Egy csúcsból húzott átlók a konvex n-szöget n − 2 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 2) · 180°",
+   "wrong": [
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 1 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 1) · 180°",
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 3 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 3) · 180°",
+    "Egy csúcsból húzott átlók a konvex n-szöget n − 2 háromszögre bontják. A háromszögek szögeinek összege az n-szög szögeit adja ki, így az összeg (n − 2) · 360°"
+   ],
+   "why": "Egy csúcsból n − 3 átló indul, ezek n − 2 háromszögre osztják a sokszöget. Minden háromszög szögösszege 180°."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltétel elégséges két háromszög hasonlóságához?",
+   "correct": "Két szögük páronként egyenlő",
+   "wrong": [
+    "Két oldaluk páronként arányos",
+    "Egy-egy szögük és egy-egy oldaluk egyenlő",
+    "Kerületük egyenlő"
+   ],
+   "why": "Ha két szög páronként egyenlő, akkor a harmadik is, így a háromszögek szögei megegyeznek, ami hasonlóságot jelent."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a trapéz középvonalának tétele?",
+   "correct": "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok számtani közepe",
+   "wrong": [
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok mértani közepe",
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok különbségének fele",
+    "A szárak felezőpontjait összekötő szakasz párhuzamos az alapokkal, hossza az alapok összege"
+   ],
+   "why": "A középvonal hossza (a + c)/2. Például a 10 és 16 hosszú alapú trapéz középvonala 13."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a területe a 4 egység oldalú szabályos hatszögnek?",
+   "correct": "24√3",
+   "wrong": [
+    "16√3",
+    "12√3",
+    "48√3"
+   ],
+   "why": "A szabályos hatszög 6 darab szabályos háromszögre bontható: 6 · (√3/4) · 4² = 24√3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít Euler tétele a háromszög körülírt és beírt körének középpontja (O és I) közti távolságról (R és r a két kör sugara)?",
+   "correct": "OI² = R² − 2Rr",
+   "wrong": [
+    "OI² = R² − Rr",
+    "OI² = R² + 2Rr",
+    "OI = R − 2r"
+   ],
+   "why": "Következmény: mivel OI² ≥ 0, R ≥ 2r. Szabályos háromszögben R = 2r, ekkor O = I."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Stewart tétele? (Az ABC háromszög BC = a oldalán D pont, BD = m, DC = n, AD = d, b = CA, c = AB.)",
+   "correct": "b²m + c²n = a(d² + mn)",
+   "wrong": [
+    "b²n + c²m = a(d² + mn)",
+    "b²m + c²n = a(d² − mn)",
+    "b²m + c²n = d²(a + mn)"
+   ],
+   "why": "Súlyvonalra (m = n = a/2): b² + c² = 2d² + a²/2, azaz d² = (2b² + 2c² − a²)/4. A D = B és D = C esetben a tétel azonosság."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít Varignon tétele egy tetszőleges konvex négyszög oldalfelező pontjairól?",
+   "correct": "Az oldalfelező pontok paralelogrammát alkotnak, amelynek területe a négyszög területének fele",
+   "wrong": [
+    "Az oldalfelező pontok paralelogrammát alkotnak, amelynek területe a négyszög területének negyede",
+    "Az oldalfelező pontok rombuszt alkotnak, amelynek területe a négyszög területének fele",
+    "Az oldalfelező pontok téglalapot alkotnak, amelynek területe a négyszög területének fele"
+   ],
+   "why": "A paralelogramma oldalai az átlókkal párhuzamosak, hosszuk az átlók fele. Rombusz akkor lesz, ha az átlók egyenlők, téglalap akkor, ha az átlók merőlegesek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ABCD négyszög oldalfelező pontjai (P, Q, R, S az AB, BC, CD, DA oldalon) paralelogrammát alkotnak?",
+   "correct": "A PS az ABD háromszög középvonala, ezért PS ∥ BD és PS = BD/2. A QR a CBD háromszög középvonala, ezért QR ∥ BD és QR = BD/2. Így PS ∥ QR és PS = QR, tehát PQRS paralelogramma",
+   "wrong": [
+    "A PS az ABD háromszög középvonala, ezért PS ∥ AB és PS = AB/2. A QR a CBD háromszög középvonala, ezért QR ∥ CB és QR = CB/2. Így PQRS paralelogramma",
+    "A PS az ABD háromszög középvonala, ezért PS ∥ BD és PS = BD/2. A QR a CBD háromszög középvonala, ezért QR ∥ BD és QR = BD. Így PS ∥ QR, de PS ≠ QR, tehát PQRS trapéz",
+    "A PS az ABD háromszög középvonala, ezért PS ∥ BD. A QR a CBA háromszög középvonala, ezért QR ∥ AC. Így PS és QR párhuzamos, tehát PQRS paralelogramma"
+   ],
+   "why": "A középvonal-tétel kétszeri használata: két szemközti oldal párhuzamos és egyenlő hosszú."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható Stewart tétele a koszinusztétellel?",
+   "correct": "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m + n) = a(d² + mn)",
+   "wrong": [
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² − 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m + n) = a(d² + mn)",
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt m-mel, a másodikat n-nel szorozva és összeadva a cos θ tagok kiesnek: c²m + b²n = d²(m + n) + mn(m + n) = a(d² + mn)",
+    "Legyen az ADB szög θ, ekkor az ADC szög 180° − θ. Az ABD háromszögben c² = d² + m² − 2dm cos θ, az ADC háromszögben b² = d² + n² + 2dn cos θ. Az elsőt n-nel, a másodikat m-mel szorozva és összeadva a cos θ tagok kiesnek: c²n + b²m = d²(m + n) + mn(m − n) = a(d² + mn)"
+   ],
+   "why": "A cos(180° − θ) = −cos θ tulajdonság miatt a két koszinusztételben a cos θ tag ellentétes előjelű, és az n, illetve m szorzók éppen kiejtik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a metsző szelők tétele? (A P pontból húzott két szelő a kört A, B, illetve C, D pontban metszi, PA < PB, PC < PD.)",
+   "correct": "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó kerületi szögek). Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD",
+   "wrong": [
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó kerületi szögek). Ezért PA/PC = PB/PD, azaz PA · PD = PB · PC",
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és PA = PC. Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD",
+    "A PAD és PCB háromszögek hasonlók: közös a P-nél levő szögük, és ∠PDA = ∠PBC (azonos ívhez tartozó középponti szögek). Ezért PA/PC = PD/PB, azaz PA · PB = PC · PD"
+   ],
+   "why": "A kerületi szögek azért egyenlők, mert ugyanazt az AC ívet látják. Az arányokat keresztbe szorozva kapjuk a szelőszakaszok szorzatát."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög oldalai 13, 14, 15. Mekkora a körülírt és a beírt kör középpontjának távolsága?",
+   "correct": "√65 / 8",
+   "wrong": [
+    "√65 / 4",
+    "65 / 64",
+    "√13 / 4"
+   ],
+   "why": "T = 84, R = abc/(4T) = 2730/336 = 65/8, r = T/s = 84/21 = 4. Euler tétele szerint OI² = R² − 2Rr = 4225/64 − 65 = 65/64, tehát OI = √65/8."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög külső szögfelezőjére vonatkozó tétel, ha AB ≠ AC, és az A-nál levő külső szög felezője a BC egyenest a D pontban metszi?",
+   "correct": "A D pont a BC szakaszt külsőleg osztja a szomszédos oldalak arányában: DB : DC = AB : AC",
+   "wrong": [
+    "A D pont a BC szakaszt belsőleg osztja a szomszédos oldalak arányában: DB : DC = AB : AC",
+    "A D pont a BC szakaszt külsőleg osztja, de DB : DC = AC : AB",
+    "A külső szögfelező mindig párhuzamos a BC oldallal"
+   ],
+   "why": "Ha AB = AC, a külső szögfelező párhuzamos BC-vel, különben metszi. A belső szögfelező ugyanilyen arányban osztja a szakaszt, de belülről, a külső szögfelező a szakaszon kívül metszi az egyenest."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az a oldalhoz tartozó súlyvonal hossza (sₐ), ha a háromszög oldalai a, b, c?",
+   "correct": "sₐ² = (2b² + 2c² − a²) / 4",
+   "wrong": [
+    "sₐ² = (2b² + 2c² + a²) / 4",
+    "sₐ² = (b² + c² − a²) / 4",
+    "sₐ² = (2b² + 2c² − a²) / 2"
+   ],
+   "why": "Ez az Apollóniusz-tétel: a háromszöget paralelogrammává kiegészítve a paralelogramma tétele szerint 4sₐ² + a² = 2b² + 2c²."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az A csúcsból a háromszög beírt köréhez húzott érintőszakasz hossza, ha BC = a, CA = b, AB = c és s a félkerület?",
+   "correct": "s − a",
+   "wrong": [
+    "s − b",
+    "s − c",
+    "s − a/2"
+   ],
+   "why": "Ha az érintőszakaszok az A, B, C csúcsból x, y, z, akkor x + y = c, y + z = a, z + x = b. Összeadva x + y + z = s, így x = s − a = (b + c − a) / 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szög felezőjének minden pontja egyenlő távol van a szög két szárától?",
+   "correct": "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP derékszögű háromszögekben OP közös átfogó és ∠EOP = ∠FOP, ezért (szög-szög-oldal) egybevágók, így PE = PF",
+   "wrong": [
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP háromszögekben OP közös és ∠EOP = ∠FOP, ezért két oldal és a közbezárt szög egyezése alapján egybevágók (OE = OF feltevésével), így PE = PF",
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Mivel OP a szögfelező, OE = OF, a háromszögek derékszögűek, ezért PE = PF",
+    "Legyen P a szögfelezőn, O a szög csúcsa, P merőleges vetülete a két száron E és F. Az OEP és OFP háromszögekben OP közös és PE = PF, ezért ∠EOP = ∠FOP, így OP a szögfelező"
+   ],
+   "why": "Az OEP és OFP háromszögben a derékszög, a megegyező szög és a közös átfogó szög-szög-oldal egybevágóságot ad. A rossz változatok az OE = OF-et eleve feltételezik, vagy a fordított irányt bizonyítják."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a deltoid átlói merőlegesek egymásra? (Az ABCD deltoidban AB = AD és CB = CD.)",
+   "correct": "Az A és a C pont is egyenlő távol van B-től és D-től, ezért mindkettő a BD szakasz felezőmerőlegesén van. Két pont meghatározza az egyenest, így az AC egyenes a BD felezőmerőlegese, tehát AC ⊥ BD (és AC felezi BD-t)",
+   "wrong": [
+    "Az A és a C pont is egyenlő távol van B-től és D-től, ezért az AC átló felezi a BD átlót, és a BD átló felezi az AC átlót, ezért az átlók merőlegesek",
+    "A B és a D pont is egyenlő távol van A-tól és C-től, ezért mindkettő az AC szakasz felezőmerőlegesén van, így a BD egyenes az AC felezőmerőlegese, tehát BD ⊥ AC (és BD felezi AC-t)",
+    "Az A és a C pont is egyenlő távol van B-től és D-től, ezért az AC egyenes áthalad a BD felezőpontján, de ebből még nem következik, hogy merőleges rá"
+   ],
+   "why": "A szakasz felezőmerőlegese pontosan azoknak a pontoknak a halmaza, amelyek a két végponttól egyenlő távol vannak. A deltoidban csak a BD átló feleződik, az AC általában nem (a rombusz speciális eset)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy konvex négyszög területe T = ½ · e · f · sin φ, ahol e és f az átlók, φ pedig a hajlásszögük?",
+   "correct": "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ sin φ, ½ f₁e₂ sin(180° − φ), ½ e₂f₂ sin φ, ½ f₂e₁ sin(180° − φ). Mivel sin(180° − φ) = sin φ, az összeg ½ sin φ · (e₁ + e₂)(f₁ + f₂) = ½ e f sin φ",
+   "wrong": [
+    "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ cos φ, ½ f₁e₂ cos(180° − φ), ½ e₂f₂ cos φ, ½ f₂e₁ cos(180° − φ). Az összeg ½ cos φ · (e₁ + e₂)(f₁ + f₂) = ½ e f cos φ",
+    "Az átlók metszéspontja P, AP = e₁, PC = e₂, BP = f₁, PD = f₂ (e = e₁ + e₂, f = f₁ + f₂). A négy kis háromszög területe ½ e₁f₁ sin φ, ½ f₁e₂ sin(180° − φ), ½ e₂f₂ sin φ, ½ f₂e₁ sin(180° − φ). Mivel sin(180° − φ) = −sin φ, az összeg ½ sin φ · (e₁ − e₂)(f₁ − f₂)",
+    "Az átlók metszéspontja P. A négyszög két háromszögre bomlik az AC átló mentén, mindkettő területe ½ e f sin φ, ezért T = ½ e f sin φ + ½ e f sin φ = e f sin φ"
+   ],
+   "why": "A négy háromszög két-két szomszédja kiegészítő szöget zár be, de sin(180° − φ) = sin φ. A négy tag összege ½ sin φ · (e₁f₁ + f₁e₂ + e₂f₂ + f₂e₁) = ½ sin φ · (e₁ + e₂)(f₁ + f₂)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszög oldalai 7, 8 és 9 egység. Mekkora a 8 egység hosszú oldalhoz tartozó súlyvonal?",
+   "correct": "7",
+   "wrong": [
+    "9",
+    "8",
+    "√(33 / 2)"
+   ],
+   "why": "sₐ² = (2 · 7² + 2 · 9² − 8²) / 4 = (98 + 162 − 64) / 4 = 196 / 4 = 49, sₐ = 7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két kör sugara 5 és 3, a középpontjaik távolsága 10. Mekkora a közös belső érintőszakasz hossza (az érintési pontok távolsága)?",
+   "correct": "6",
+   "wrong": [
+    "4√6",
+    "8",
+    "2√21"
+   ],
+   "why": "A belső érintőszakasz hossza √(d² − (r₁ + r₂)²) = √(100 − 64) = 6. A külső érintőszakaszé √(d² − (r₁ − r₂)²) = √96 = 4√6."
   }
  ]
 }

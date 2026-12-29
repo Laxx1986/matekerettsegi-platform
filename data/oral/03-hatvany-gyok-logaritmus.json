@@ -784,6 +784,358 @@
     "−7"
    ],
    "why": "A maradéktétel szerint P(−1) = 1 − 3 − 2 − 5 = −9. A −5 a P(1) értéke."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az áttérési képlet: log_a b = log_c b / log_c a?",
+   "correct": "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x · log_c a = log_c b, ebből x = log_c b / log_c a",
+   "wrong": [
+    "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x · log_c b = log_c a, ebből x = log_c a / log_c b",
+    "Legyen x = log_a b, azaz aˣ = b. Mindkét oldal c alapú logaritmusát véve x + log_c a = log_c b, ebből x = log_c b − log_c a",
+    "Legyen x = log_a b, azaz bˣ = a. Mindkét oldal c alapú logaritmusát véve x · log_c b = log_c a, ebből x = log_c a / log_c b"
+   ],
+   "why": "A hatvány logaritmusára vonatkozó azonosság szerint log_c (aˣ) = x · log_c a. Mivel log_c a ≠ 0 (a ≠ 1), az osztás elvégezhető."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a log₂ 3 irracionális szám?",
+   "correct": "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. A bal oldal páros, a jobb oldal páratlan, ez ellentmondás",
+   "wrong": [
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. A bal oldal páratlan, a jobb oldal páros, ez ellentmondás",
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(q/p) = 3, azaz 2ᵠ = 3ᵖ. A két oldal prímtényezős felbontása megegyezhet, ez nem vezet ellentmondásra",
+    "Ha log₂ 3 = p/q lenne (p, q pozitív egészek), akkor 2^(p/q) = 3, azaz 2ᵖ = 3ᵠ. Mindkét oldal páros, ezért ellentmondás"
+   ],
+   "why": "A 2ᵖ (p ≥ 1) páros, a 3ᵠ páratlan szám, így nem lehetnek egyenlők. Tehát nincs ilyen p és q."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a log₂ 3 · log₃ 4 · log₄ 5 · log₅ 8 szorzat értéke?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "1"
+   ],
+   "why": "Az áttérési képlettel a szorzat teleszkopikusan egyszerűsödik: (lg 3 / lg 2)(lg 4 / lg 3)(lg 5 / lg 4)(lg 8 / lg 5) = lg 8 / lg 2 = log₂ 8 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány jegyű a 2¹⁰⁰ szám (lg 2 ≈ 0,30103)?",
+   "correct": "31",
+   "wrong": [
+    "30",
+    "32",
+    "100"
+   ],
+   "why": "Egy N pozitív egész jegyeinek száma [lg N] + 1. Itt lg 2¹⁰⁰ = 100 · lg 2 ≈ 30,103, ezért a jegyek száma 30 + 1 = 31."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számtani és mértani közép közötti egyenlőtlenség három nemnegatív számra?",
+   "correct": "(a + b + c) / 3 ≥ ∛(abc), egyenlőség pontosan akkor, ha a = b = c",
+   "wrong": [
+    "(a + b + c) / 3 ≤ ∛(abc), egyenlőség pontosan akkor, ha a = b = c",
+    "(a + b + c) / 3 ≥ √(abc), egyenlőség pontosan akkor, ha a = b = c",
+    "(a + b + c) / 3 ≥ ∛(abc), egyenlőség pontosan akkor, ha a + b + c = 3"
+   ],
+   "why": "A három szám számtani közepe nem kisebb a mértani közepüknél. Például a = 1, b = 1, c = 8 esetén 10/3 > 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely valós a, b, c számra a² + b² + c² ≥ ab + bc + ca?",
+   "correct": "½ · [(a − b)² + (b − c)² + (c − a)²] ≥ 0, kifejtve a² + b² + c² − ab − bc − ca ≥ 0",
+   "wrong": [
+    "½ · [(a + b)² + (b + c)² + (c + a)²] ≥ 0, kifejtve a² + b² + c² + ab + bc + ca ≥ 0",
+    "(a − b)² + (b − c)² + (c − a)² ≥ 0, kifejtve a² + b² + c² − 2ab − 2bc − 2ca ≥ 0",
+    "½ · [(a − b)² + (b − c)² + (c − a)²] ≥ 0, kifejtve a² + b² + c² + ab + bc + ca ≥ 0"
+   ],
+   "why": "A három különbség négyzetének összege 2(a² + b² + c²) − 2(ab + bc + ca), és nemnegatív. Egyenlőség pontosan a = b = c esetén áll."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik az f(x) = log_a x függvény, ha 0 < a < 1?",
+   "correct": "Szigorúan monoton csökkenő a ]0; ∞[ intervallumon",
+   "wrong": [
+    "Szigorúan monoton növekvő a ]0; ∞[ intervallumon",
+    "Szigorúan monoton csökkenő a ℝ-en",
+    "Szigorúan monoton csökkenő a ]−∞; 0[ intervallumon"
+   ],
+   "why": "A log_a x az aˣ inverze. Az aˣ függvény 0 < a < 1 esetén szigorúan csökkenő, ezért az inverze is az, és értelmezési tartománya a pozitív számok halmaza."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő a^(log_a b), ha a > 0, a ≠ 1 és b > 0?",
+   "correct": "b",
+   "wrong": [
+    "a",
+    "log_a b",
+    "a · b"
+   ],
+   "why": "A log_a b definíció szerint az a kitevője, amelyre a-t emelve b-t kapjuk, így a^(log_a b) = b."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő √(x²) minden valós x esetén?",
+   "correct": "|x|",
+   "wrong": [
+    "x",
+    "−x",
+    "x²"
+   ],
+   "why": "A négyzetgyök nemnegatív értéket ad. Negatív x-re például √((−3)²) = 3 = |−3|, nem pedig −3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy log_a (x / y) = log_a x − log_a y (x, y > 0)?",
+   "correct": "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ⁻ᵛ, ezért log_a (x / y) = u − v",
+   "wrong": [
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ/ᵛ, ezért log_a (x / y) = u / v",
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ − aᵛ, ezért log_a (x / y) = u − v",
+    "Legyen x = aᵘ és y = aᵛ, azaz u = log_a x, v = log_a y. Ekkor x / y = aᵘ / aᵛ = aᵘ⁻ᵛ, ezért log_a (x / y) = a^(u − v)"
+   ],
+   "why": "Az azonos alapú hatványok hányadosánál a kitevők kivonódnak. A hatvány kitevője pedig éppen az x / y logaritmusa."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két pozitív szám harmonikus közepe nem nagyobb a mértani közepüknél, azaz 2ab / (a + b) ≤ √(ab)?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≤ 2ab / (2√(ab)) = √(ab)",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≥ 2ab / (2√(ab)) = √(ab)",
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≤ 2√(ab), ezért 2ab / (a + b) ≥ 2ab / (2√(ab)) = √(ab)",
+    "A számtani és mértani közép közötti egyenlőtlenségből a + b ≥ 2√(ab), ezért 2ab / (a + b) ≤ 2ab / (2√(ab)) = ab"
+   ],
+   "why": "Nagyobb nevezőnél kisebb a tört. Az egyenlőség pontosan a = b esetén áll fenn."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval a Bernoulli-egyenlőtlenség: (1 + h)ⁿ ≥ 1 + nh, ha h ≥ −1 és n pozitív egész?",
+   "correct": "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh² ≥ 1 + (k + 1)h",
+   "wrong": [
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h − kh² ≥ 1 + (k + 1)h",
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh² ≥ 1 + (k + 1)h, az 1 + h ≥ 0 feltétel felhasználása nélkül",
+    "n = 1-re egyenlőség áll. Ha (1 + h)ᵏ ≥ 1 + kh, akkor az 1 + h ≥ 0 miatt (1 + h)ᵏ⁺¹ ≥ (1 + kh)(1 + h) = 1 + (k + 1)h + kh², ami nem kisebb 1 + (k + 1)h-nál, mert h ≥ 0"
+   ],
+   "why": "Az egyenlőtlenséget csak nemnegatív számmal szabad szorozni, ezért kell az 1 + h ≥ 0 feltétel. A kh² tag nemnegatív, elhagyásával az érték nem nő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a log₃ 5 · log₅ 81 értéke?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "16"
+   ],
+   "why": "Az áttérési képlettel log₅ 81 = log₃ 81 / log₃ 5 = 4 / log₃ 5, így a szorzat 4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy log_a b · log_b a = 1 (a, b > 0, a ≠ 1, b ≠ 1)?",
+   "correct": "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így a szorzat log_a b · (1 / log_a b) = 1",
+   "wrong": [
+    "Az áttérési képlettel log_b a = log_a b / log_a a = log_a b, így a szorzat (log_a b)² = 1",
+    "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így a szorzat log_a b · (1 / log_a b) = log_a b",
+    "Az áttérési képlettel log_b a = log_a a / log_a b = 1 / log_a b, így az összeg log_a b + 1 / log_a b = 1"
+   ],
+   "why": "Az a alapra áttérve log_a a = 1, ezért a két logaritmus egymás reciproka."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely a, b valós számra (a² + b²)/2 ≥ ((a + b)/2)²?",
+   "correct": "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a − b)²/4 ≥ 0",
+   "wrong": [
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a − b)²/2 ≥ 0",
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a² − b²)/4 ≥ 0",
+    "(a² + b²)/2 − ((a + b)/2)² = (2a² + 2b² − a² − 2ab − b²)/4 = (a + b)²/4 ≥ 0"
+   ],
+   "why": "A különbség teljes négyzet osztva 4-gyel, ezért nemnegatív. Egyenlőség pontosan a = b esetén van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha két pozitív szám szorzata állandó (k), akkor az összegük akkor a legkisebb, ha a két szám egyenlő?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2√k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≤ 2√(ab) = 2√k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2k, és egyenlőség pontosan a = b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab) = 2√k, és egyenlőség pontosan a = 2b esetén áll fenn. Az a = b = √k választás megvalósítja ezt az értéket"
+   ],
+   "why": "Az a + b ≥ 2√k egyenlőtlenségben egyenlőség csak a = b esetén lehet, és az a = b = √k pár ténylegesen létezik."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viselkedik az f(x) = aˣ függvény, ha 0 < a < 1?",
+   "correct": "Szigorúan monoton csökkenő, értékkészlete ]0; ∞[",
+   "wrong": [
+    "Szigorúan monoton növekvő, értékkészlete ]0; ∞[",
+    "Szigorúan monoton csökkenő, értékkészlete ]−∞; 0[",
+    "Szigorúan monoton csökkenő, értékkészlete ℝ"
+   ],
+   "why": "Például (1/2)ˣ minden x-re pozitív, és x növekedésével csökken."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi log₂ 6 + log₂ 12 − log₂ 9?",
+   "correct": "3",
+   "wrong": [
+    "9",
+    "4",
+    "6"
+   ],
+   "why": "log₂ (6 · 12 / 9) = log₂ 8 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ³√(−27) + √16?",
+   "correct": "1",
+   "wrong": [
+    "7",
+    "−7",
+    "−1"
+   ],
+   "why": "A páratlan kitevőjű gyök negatív alapra is értelmezett: ³√(−27) = −3. Ehhez √16 = 4-et adva 1-et kapunk."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit nevezünk az a ≥ 0 szám n-edik gyökének (n ≥ 2 egész)?",
+   "correct": "Azt a nemnegatív számot, amelynek n-edik hatványa a",
+   "wrong": [
+    "Azt a számot, amelynek n-szerese a",
+    "Azt a nemnegatív számot, amelynek a-adik hatványa n",
+    "Azt a számot, amelynek négyzete a, függetlenül n-től"
+   ],
+   "why": "Az n-edik gyök jele ⁿ√a, és (ⁿ√a)ⁿ = a."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a számtani és mértani közép közötti egyenlőtlenség n darab nemnegatív számra?",
+   "correct": "(a₁ + a₂ + … + aₙ)/n ≥ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+   "wrong": [
+    "(a₁ + a₂ + … + aₙ)/n ≤ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+    "(a₁ + a₂ + … + aₙ)/n ≥ √(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha a₁ = a₂ = … = aₙ",
+    "(a₁ + a₂ + … + aₙ)/n ≥ ⁿ√(a₁ · a₂ · … · aₙ), egyenlőség pontosan akkor, ha az egyik szám 0"
+   ],
+   "why": "Például 1, 2, 4, 8-ra: (1 + 2 + 4 + 8)/4 = 3,75 ≥ ⁴√64 = 2√2 ≈ 2,83."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a polinomok maradékos osztásának tétele?",
+   "correct": "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka kisebb D fokánál",
+   "wrong": [
+    "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka legfeljebb D foka",
+    "Ha P és D polinomok, D ≠ 0, akkor egyértelműen léteznek Q és R polinomok, hogy P = Q · D + R, ahol R = 0 vagy R foka kisebb Q fokánál",
+    "Ha P és D polinomok, D ≠ 0, akkor léteznek Q és R polinomok, hogy P = Q · D + R, ahol R foka kisebb D fokánál, de Q és R nem feltétlenül egyértelmű"
+   ],
+   "why": "Például x² + 1 = (x − 1)(x + 1) + 2: a maradék konstans, a fokszáma kisebb, mint az (x − 1) osztó foka."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Cauchy–Schwarz-egyenlőtlenség két-két valós számra?",
+   "correct": "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha ad = bc",
+   "wrong": [
+    "(a² + b²)(c² + d²) ≤ (ac + bd)², egyenlőség pontosan akkor, ha ad = bc",
+    "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha ac = bd",
+    "(a² + b²)(c² + d²) ≥ (ac + bd)², egyenlőség pontosan akkor, ha a = c és b = d"
+   ],
+   "why": "Az (a² + b²)(c² + d²) − (ac + bd)² = (ad − bc)² azonosságból adódik. Például a = 1, b = 2, c = 3, d = 4: 5 · 25 = 125 ≥ 11² = 121."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az a³ + b³ + c³ − 3abc azonosságából, hogy x, y, z ≥ 0 esetén (x + y + z)/3 ≥ ³√(xyz)?",
+   "correct": "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca) = ½(a + b + c)((a − b)² + (b − c)² + (c − a)²) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+   "wrong": [
+    "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² + ab + bc + ca) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+    "Az a³ + b³ + c³ − 3abc = ½(a + b + c)((a + b)² + (b + c)² + (c + a)²) ≥ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≥ 3 · ³√(xyz)",
+    "Az a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca) ≤ 0, ha a, b, c ≥ 0. Ebbe a = ³√x, b = ³√y, c = ³√z-t helyettesítve x + y + z ≤ 3 · ³√(xyz)"
+   ],
+   "why": "Az egyenlőség akkor áll fenn, ha a = b = c, azaz x = y = z."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy √2 + √3 irracionális szám (felhasználva, hogy √3 irracionális)?",
+   "correct": "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 1. Ekkor √3 = (r + 1/r)/2 is racionális lenne, ellentmondás",
+   "wrong": [
+    "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 5. Ekkor √3 = (r + 1/r)/2 is racionális lenne, ellentmondás",
+    "Ha r = √2 + √3 racionális lenne, akkor 1/r = √3 − √2 is az volna, mert (√3 + √2)(√3 − √2) = 1. Ekkor √3 = (r − 1/r)/2 is racionális lenne, ellentmondás",
+    "√2 és √3 irracionálisak, ezért az összegük is az (két irracionális szám összege mindig irracionális)"
+   ],
+   "why": "Két irracionális szám összege lehet racionális is, például √2 + (2 − √2) = 2. Ezért kell az (r + 1/r)/2 trükk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az (a² + b²)(c² + d²) ≥ (ac + bd)² egyenlőtlenség?",
+   "correct": "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² + b²c² − 2abcd = (ad − bc)² ≥ 0",
+   "wrong": [
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² + b²c² + 2abcd = (ad + bc)² ≥ 0",
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²c² + b²d² − 2abcd = (ac − bd)² ≥ 0",
+    "A kifejtés után a különbség (a² + b²)(c² + d²) − (ac + bd)² = a²d² − b²c² = (ad − bc)(ad + bc), ami nemnegatív"
+   ],
+   "why": "A szorzat kifejtése a²c² + a²d² + b²c² + b²d², a (ac + bd)² kifejtése a²c² + 2abcd + b²d²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi 25^(log₅ 3) értéke?",
+   "correct": "9",
+   "wrong": [
+    "6",
+    "15",
+    "75"
+   ],
+   "why": "25^(log₅ 3) = (5²)^(log₅ 3) = (5^(log₅ 3))² = 3² = 9."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az aⁿ − bⁿ különbség szorzattá alakításáról a tétel (n pozitív egész)?",
+   "correct": "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹)",
+   "wrong": [
+    "aⁿ − bⁿ = (a + b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹)",
+    "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ − aⁿ⁻²b + … − abⁿ⁻² + bⁿ⁻¹)",
+    "aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹ + bⁿ)"
+   ],
+   "why": "n = 2 és n = 3 esetén ez a² − b² = (a − b)(a + b) és a³ − b³ = (a − b)(a² + ab + b²). Ebből következik, hogy aⁿ − bⁿ osztható a − b-vel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (a − b)(aⁿ⁻¹ + aⁿ⁻²b + … + abⁿ⁻² + bⁿ⁻¹) = aⁿ − bⁿ?",
+   "correct": "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ⁺¹ = −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 0 tag (aⁿ) és a j = n tag (−bⁿ) marad: aⁿ − bⁿ",
+   "wrong": [
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 0 tag (aⁿ) és a j = n tag (+bⁿ) marad: aⁿ + bⁿ",
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σⱼ₌₁ⁿ aⁿ⁻ʲ bʲ. A két összegben csak a j = 1 tag marad: aⁿ⁻¹ − bⁿ⁻¹",
+    "A zárójeles összeg Σₖ₌₀ⁿ⁻¹ aⁿ⁻¹⁻ᵏ bᵏ. Az a-val szorzás Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ, a (−b)-vel szorzás −Σₖ₌₀ⁿ⁻¹ aⁿ⁻ᵏ bᵏ. A két összeg azonos, ezért a különbségük 0"
+   ],
+   "why": "A (−b)-vel szorzott összegben a j = k + 1 indexváltással az összeg 1-től n-ig fut, így a közös tagok kiesnek. Csak az aⁿ (j = 0 az elsőben) és a −bⁿ (j = n a másodikban) marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ³√2 irracionális szám?",
+   "correct": "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p³ páros, ezért p páros, p = 2r. Ekkor 8r³ = 2q³, azaz q³ = 4r³, tehát q is páros. Ez ellentmond lnko(p; q) = 1-nek",
+   "wrong": [
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p³ páros, ezért p páros, p = 2r. Ekkor 8r³ = 2q³, azaz q³ = 4r³, tehát q = 4r. Ebből ³√2 = p / q = 2r / 4r = 1/2, ami nem igaz, ezért ³√2 irracionális",
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³. Ebből p páratlan, hiszen 2q³ páros, p³-nek is párosnak kell lennie, ez ellentmondás",
+    "Indirekt: ha ³√2 = p / q (p, q egészek, lnko(p; q) = 1), akkor p³ = 2q³, így p páros és q páratlan. Ez nem ellentmondás, ezért ³√2 racionális is lehet"
+   ],
+   "why": "A bizonyítás ugyanaz, mint a √2-nél, csak köbökkel: p³ páros ⇒ p páros ⇒ 8 | p³ = 2q³ ⇒ 4 | q³ ⇒ q páros. A q³ = 4r³-ből q = 4r nem következik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi ³√(7 + 5√2) értéke?",
+   "correct": "1 + √2",
+   "wrong": [
+    "1 + 2√2",
+    "√2 + 5",
+    "2 + √2"
+   ],
+   "why": "(1 + √2)³ = 1 + 3√2 + 3 · 2 + 2√2 = 7 + 5√2. Az (1 + 2√2)³ = 25 + 22√2, a (2 + √2)³ = 20 + 14√2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi lg(tg 1°) + lg(tg 2°) + … + lg(tg 89°) értéke?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "lg 45",
+    "−1"
+   ],
+   "why": "tg k° · tg(90° − k°) = 1, így a 89 tényezőből 44 pár szorzata 1, a középső tg 45° = 1. A szorzat 1, a logaritmusuk összege lg 1 = 0."
   }
  ]
 }

@@ -718,6 +718,402 @@
     "x = π/4 vagy x = 7π/4"
    ],
    "why": "A tangens periódusa π, és tg(3π/4) = −1, ezért a megoldások 3π/4 + kπ, vagyis 3π/4 és 7π/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a cos(α − β) = cos α cos β + sin α sin β azonosság?",
+   "correct": "Az egységkör P(cos α; sin α) és Q(cos β; sin β) pontjának távolságnégyzete koordinátákkal 2 − 2(cos α cos β + sin α sin β), az OPQ háromszögben koszinusztétellel 2 − 2cos(α − β)",
+   "wrong": [
+    "Az egységkör P(cos α; sin α) és Q(cos β; sin β) pontjának távolságnégyzete koordinátákkal 2 − 2(cos α cos β − sin α sin β), az OPQ háromszögben koszinusztétellel 2 − 2cos(α − β)",
+    "Az egységkör P(cos α; sin α) és Q(cos β; sin β) pontjának távolságnégyzete koordinátákkal 2 − 2(cos α cos β + sin α sin β), az OPQ háromszögben koszinusztétellel 2 + 2cos(α − β)",
+    "Az egységkör P(cos α; sin α) és Q(cos β; sin β) pontjának távolságnégyzete koordinátákkal 2 − 2(cos α sin β + sin α cos β), az OPQ háromszögben koszinusztétellel 2 − 2cos(α − β)"
+   ],
+   "why": "A távolságnégyzet (cos α − cos β)² + (sin α − sin β)², amely a sin² + cos² = 1 azonosság miatt 2 − 2(cos α cos β + sin α sin β). A két kifejezés egyenlőségéből adódik az összefüggés."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a sin(α + β) = sin α cos β + cos α sin β azonosság a cos(α − β) összefüggés ismeretében?",
+   "correct": "sin(α + β) = cos(π/2 − α − β) = cos((π/2 − α) − β) = cos(π/2 − α) cos β + sin(π/2 − α) sin β = sin α cos β + cos α sin β",
+   "wrong": [
+    "sin(α + β) = cos(π/2 − α − β) = cos((π/2 − α) − β) = cos(π/2 − α) cos β − sin(π/2 − α) sin β = sin α cos β − cos α sin β",
+    "sin(α + β) = cos(π − α − β) = cos((π − α) − β) = cos(π − α) cos β + sin(π − α) sin β = −cos α cos β + sin α sin β",
+    "sin(α + β) = cos(π/2 − α − β) = cos((π/2 − α) − β) = sin α cos β + cos α sin β, mert a koszinusz függvény periódusa π/2"
+   ],
+   "why": "A kofüggvény-összefüggés szerint sin x = cos(π/2 − x), és cos(π/2 − α) = sin α, sin(π/2 − α) = cos α."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ABC háromszög területe T = abc / (4R), ahol R a körülírt kör sugara?",
+   "correct": "A területképlet T = ½ · a · b · sin γ, és a szinusztétel szerint sin γ = c / (2R), ezt behelyettesítve T = abc / (4R)",
+   "wrong": [
+    "A területképlet T = ½ · a · b · sin γ, és a szinusztétel szerint sin γ = 2R / c, ezt behelyettesítve T = abc / (4R)",
+    "A területképlet T = a · b · sin γ, és a szinusztétel szerint sin γ = c / (2R), ezt behelyettesítve T = abc / (2R)",
+    "A területképlet T = ½ · a · b · sin γ, és a szinusztétel szerint sin γ = c / R, ezt behelyettesítve T = abc / (2R)"
+   ],
+   "why": "A szinusztétel szerint c / sin γ = 2R, ebből sin γ = c / (2R). Ezt a ½ab sin γ kifejezésbe írva ½ab · c/(2R) = abc/(4R)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy háromszögben adott a = 7, b = 10 és az a oldallal szemközti α = 30° szög. Hány ilyen háromszög létezik?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "0",
+    "végtelen sok"
+   ],
+   "why": "A szinusztételből sin β = b · sin α / a = 5/7. Ennek két megoldása van 0° és 180° között (β ≈ 45,6° és β ≈ 134,4°), és mindkettővel α + β < 180°, így két háromszög adódik. Ez az SSA eset kétértelmű változata (b · sin α < a < b)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi tg 15°?",
+   "correct": "2 − √3",
+   "wrong": [
+    "2 + √3",
+    "√3 − 1",
+    "1 / 2"
+   ],
+   "why": "tg 15° = tg(45° − 30°) = (1 − 1/√3) / (1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3 ≈ 0,268."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mivel egyenlő sin 3α, ha sin α = s?",
+   "correct": "3s − 4s³",
+   "wrong": [
+    "4s³ − 3s",
+    "3s − 2s³",
+    "3s³ − 4s"
+   ],
+   "why": "sin 3α = sin(2α + α) = 2 sin α cos² α + (1 − 2 sin² α) sin α = 3 sin α − 4 sin³ α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik a sin 2x = sin x egyenlet megoldásai a [0; 2π[ intervallumon?",
+   "correct": "0, π/3, π, 5π/3",
+   "wrong": [
+    "0, π/6, π, 5π/6",
+    "0, π/3, 2π/3, π",
+    "π/3, π, 5π/3"
+   ],
+   "why": "2 sin x cos x = sin x, vagyis sin x · (2 cos x − 1) = 0. Ebből sin x = 0 (x = 0 vagy π), illetve cos x = 1/2 (x = π/3 vagy 5π/3). Ha sin x-szel egyszerűsítenénk, két megoldást elveszítenénk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a tangens addíciós tétele a szinusz és koszinusz addíciós képleteiből?",
+   "correct": "tg(α + β) = sin(α + β) / cos(α + β) = (sin α cos β + cos α sin β) / (cos α cos β − sin α sin β). A számlálót és a nevezőt elosztva cos α cos β-val kapjuk (tg α + tg β) / (1 − tg α tg β)-t",
+   "wrong": [
+    "tg(α + β) = sin(α + β) / cos(α + β) = (sin α cos β + cos α sin β) / (cos α cos β + sin α sin β). A számlálót és a nevezőt elosztva cos α cos β-val kapjuk (tg α + tg β) / (1 + tg α tg β)-t",
+    "tg(α + β) = sin(α + β) / cos(α + β) = (sin α cos β + cos α sin β) / (cos α cos β − sin α sin β). A számlálót és a nevezőt elosztva sin α sin β-val kapjuk (tg α + tg β) / (1 − tg α tg β)-t",
+    "tg(α + β) = sin(α + β) / cos(α + β) = (sin α cos β − cos α sin β) / (cos α cos β − sin α sin β). A számlálót és a nevezőt elosztva cos α cos β-val kapjuk (tg α − tg β) / (1 − tg α tg β)-t"
+   ],
+   "why": "Az osztás cos α cos β ≠ 0 esetén végezhető el. Ekkor sin α cos β / (cos α cos β) = tg α és cos α sin β / (cos α cos β) = tg β."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy sin 3α = 3 sin α − 4 sin³ α?",
+   "correct": "sin 3α = sin(2α + α) = sin 2α cos α + cos 2α sin α = 2 sin α cos² α + (1 − 2 sin² α) sin α = 2 sin α (1 − sin² α) + sin α − 2 sin³ α = 3 sin α − 4 sin³ α",
+   "wrong": [
+    "sin 3α = sin(2α + α) = sin 2α cos α + cos 2α sin α = 2 sin α cos² α + (1 − 2 sin² α) sin α = 2 sin α (1 − sin² α) + sin α − 2 sin³ α = 3 sin α − 2 sin³ α",
+    "sin 3α = sin(2α + α) = sin 2α cos α − cos 2α sin α = 2 sin α cos² α − (1 − 2 sin² α) sin α = sin α − 4 sin³ α",
+    "sin 3α = 3 sin α, mert a szinusz additív: sin(2α + α) = sin 2α + sin α, és sin 2α = 2 sin α"
+   ],
+   "why": "A cos² α = 1 − sin² α és a cos 2α = 1 − 2 sin² α azonosságokat használjuk. A számolásban a 2 sin α − 2 sin³ α + sin α − 2 sin³ α összevonása adja a végeredményt."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög területe T = ½ · a · b · sin γ?",
+   "correct": "Az a oldalhoz tartozó magasság m = b · sin γ, ezért T = a · m / 2 = ½ · a · b · sin γ",
+   "wrong": [
+    "Az a oldalhoz tartozó magasság m = b · cos γ, ezért T = a · m / 2 = ½ · a · b · cos γ",
+    "Az a oldalhoz tartozó magasság m = b · sin γ, ezért T = a · m = a · b · sin γ",
+    "Az a oldalhoz tartozó magasság m = b / sin γ, ezért T = a · m / 2 = a · b / (2 sin γ)"
+   ],
+   "why": "A C csúcsból az a oldal egyenesére húzott magasság a derékszögű háromszögben a b átfogóval szemben fekvő γ szög szinuszával adódik. Tompaszögnél sin(180° − γ) = sin γ, ezért a képlet ott is igaz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden valós x-re sin x + cos x ≤ √2?",
+   "correct": "sin x + cos x = √2 · (sin x · cos 45° + cos x · sin 45°) = √2 · sin(x + 45°) ≤ √2, mert a szinusz értéke legfeljebb 1",
+   "wrong": [
+    "sin x + cos x = √2 · (sin x · cos 45° + cos x · sin 45°) = √2 · sin(x + 45°) ≤ 2, mert a szinusz értéke legfeljebb 1",
+    "sin x + cos x = 2 · (sin x · cos 45° + cos x · sin 45°) = 2 · sin(x + 45°) ≤ 2, mert a szinusz értéke legfeljebb 1",
+    "sin x + cos x = √2 · (sin x · cos 45° − cos x · sin 45°) = √2 · sin(x − 45°) ≤ √2, ezért az összeg legalább −√2"
+   ],
+   "why": "cos 45° = sin 45° = √2/2, ezért a √2 kiemelése éppen a szinusz addíciós képletét adja. Az egyenlőség x = 45° + k · 360° esetén áll fenn."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltétel ekvivalens azzal, hogy az ABC háromszög γ szöge tompaszög (c a γ-val szemközti oldal)?",
+   "correct": "c² > a² + b²",
+   "wrong": [
+    "c² < a² + b²",
+    "c² = a² + b²",
+    "c > a + b"
+   ],
+   "why": "A koszinusztétel szerint c² = a² + b² − 2ab cos γ. Tompaszögnél cos γ < 0, ezért c² > a² + b². A c > a + b a háromszög-egyenlőtlenség miatt sosem teljesül."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az y = A · sin(bx + c) függvény periódusa és értékkészlete (A, b ≠ 0)?",
+   "correct": "Periódusa 2π / |b|, értékkészlete [−|A|; |A|]",
+   "wrong": [
+    "Periódusa 2π · |b|, értékkészlete [−|A|; |A|]",
+    "Periódusa 2π / |b|, értékkészlete [−|b|; |b|]",
+    "Periódusa 2π / |A|, értékkészlete [−|b|; |b|]"
+   ],
+   "why": "A bx + c kifejezés 2π-vel változik, ha x 2π / |b|-vel változik. Az A-szoros nyújtás az értékkészletet [−|A|; |A|]-re változtatja, a c eltolás nem változtat rajta."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik a 2cos² x − cos x − 1 = 0 egyenlet megoldásai a [0; 2π[ intervallumon?",
+   "correct": "0; 2π/3; 4π/3",
+   "wrong": [
+    "0; π/3; 5π/3",
+    "π; 2π/3; 4π/3",
+    "2π/3; 4π/3"
+   ],
+   "why": "A cos x = t helyettesítéssel 2t² − t − 1 = 0, azaz t = 1 vagy t = −1/2. A cos x = 1 megoldása x = 0, a cos x = −1/2 megoldásai 2π/3 és 4π/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy tg α + ctg α = 2 / sin 2α (α ≠ k · π/2)?",
+   "correct": "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 2/sin 2α",
+   "wrong": [
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 1/sin 2α",
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α − cos² α)/(sin α cos α) = −2 ctg 2α",
+    "tg α + ctg α = sin α / cos α + cos α / sin α = (sin² α + cos² α)/(sin α cos α) = 1/(sin α cos α) = 2/cos 2α"
+   ],
+   "why": "A közös nevező sin α cos α, a számláló a trigonometrikus Pitagorasz-tétel miatt 1. A nevező sin 2α/2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy cos 3α = 4cos³ α − 3cos α?",
+   "correct": "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 4cos³ α − 3cos α",
+   "wrong": [
+    "cos 3α = cos(2α + α) = cos 2α cos α + sin 2α sin α = (2cos² α − 1) cos α + 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α + 2cos α − 2cos³ α = cos α",
+    "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 4cos³ α − cos α",
+    "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos² α − 1) cos α − 2 sin² α cos α. Itt sin² α = 1 − cos² α, így az érték 2cos³ α − cos α − 2cos α + 2cos³ α = 3cos α − 4cos³ α"
+   ],
+   "why": "Az addíciós tételt a 2α és α szögre alkalmazzuk, majd a sin² α-t cos² α-val fejezzük ki."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy sin α + sin β = 2 sin((α + β)/2) · cos((α − β)/2)?",
+   "correct": "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság",
+   "wrong": [
+    "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 cos x sin y, ami a bizonyítandó azonosság",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) − sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság",
+    "Legyen x = α + β és y = α − β, ekkor α = x + y és β = x − y. Az addíciós tételek szerint sin(x + y) + sin(x − y) = 2 sin x cos y, ami a bizonyítandó azonosság"
+   ],
+   "why": "A sin(x + y) + sin(x − y) kifejtésekor a cos x sin y tagok kiesnek, a sin x cos y tagok megkettőződnek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk az y = sin x függvény monotonitásáról a [−π/2; π/2] intervallumon?",
+   "correct": "Szigorúan monoton növekvő, ezért ezen az intervallumon invertálható",
+   "wrong": [
+    "Szigorúan monoton csökkenő, ezért ezen az intervallumon invertálható",
+    "Szigorúan monoton növekvő, de ezen az intervallumon nem invertálható",
+    "Nem monoton, ezért ezen az intervallumon nem invertálható"
+   ],
+   "why": "A [−π/2; π/2] intervallumon a szinusz −1-ről 1-re nő, ezért kölcsönösen egyértelmű. Az inverze az arkusz szinusz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az y = tg x függvény periódusa és értelmezési tartománya?",
+   "correct": "A legkisebb pozitív periódus π, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}",
+   "wrong": [
+    "A legkisebb pozitív periódus 2π, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}",
+    "A legkisebb pozitív periódus π, az értelmezési tartomány ℝ \\ {kπ | k ∈ ℤ}",
+    "A legkisebb pozitív periódus π/2, az értelmezési tartomány ℝ \\ {π/2 + kπ | k ∈ ℤ}"
+   ],
+   "why": "A tg x = sin x / cos x ott nem értelmezett, ahol cos x = 0, és tg(x + π) = tg x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van a 2 sin² x = 1 egyenletnek a [0; 2π[ intervallumon?",
+   "correct": "4",
+   "wrong": [
+    "2",
+    "3",
+    "8"
+   ],
+   "why": "A sin² x = 1/2 miatt sin x = ±√2/2, és mindkét értékhez két-két megoldás tartozik: x = π/4, 3π/4, 5π/4, 7π/4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyek a cos x = −1/2 egyenlet megoldásai a [0; 2π[ intervallumon?",
+   "correct": "x = 2π/3 és x = 4π/3",
+   "wrong": [
+    "x = π/3 és x = 5π/3",
+    "x = 5π/6 és x = 7π/6",
+    "x = 2π/3 és x = 5π/3"
+   ],
+   "why": "A koszinusz a második és harmadik negyedben negatív. A 60°-os hegyesszög pótszögei 120° és 240°, vagyis 2π/3 és 4π/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a koszinuszok különbségének szorzattá alakítása?",
+   "correct": "cos α − cos β = −2 sin((α + β)/2) · sin((α − β)/2)",
+   "wrong": [
+    "cos α − cos β = 2 sin((α + β)/2) · sin((α − β)/2)",
+    "cos α − cos β = −2 cos((α + β)/2) · cos((α − β)/2)",
+    "cos α − cos β = −2 sin((α + β)/2) · cos((α − β)/2)"
+   ],
+   "why": "Például α = 90°, β = 0°: cos 90° − cos 0° = −1, és a jobb oldal −2 sin 45° · sin 45° = −2 · ½ = −1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan fejezhető ki a háromszög területe a körülírt kör R sugarával és a szögeivel?",
+   "correct": "T = 2R² · sin α · sin β · sin γ",
+   "wrong": [
+    "T = R² · sin α · sin β · sin γ",
+    "T = 4R² · sin α · sin β · sin γ",
+    "T = 2R · sin α · sin β · sin γ"
+   ],
+   "why": "Az a = 2R sin α és b = 2R sin β összefüggést a T = ½ab sin γ képletbe írjuk. Például az 1 sugarú körbe írt szabályos háromszögre: 2 · (√3/2)³ = 3√3/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a háromszög szögeinek tangenseiről a tétel (a háromszög nem derékszögű)?",
+   "correct": "tg α + tg β + tg γ = tg α · tg β · tg γ",
+   "wrong": [
+    "tg α + tg β + tg γ = 1",
+    "tg α + tg β + tg γ = −tg α · tg β · tg γ",
+    "tg α · tg β · tg γ = 1"
+   ],
+   "why": "Mivel γ = 180° − (α + β), tg γ = −tg(α + β). Például 45°, 60°, 75°: a tangensek 1, √3, 2 + √3, összegük és szorzatuk is 3 + 2√3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy nem derékszögű háromszögben tg α + tg β + tg γ = tg α · tg β · tg γ?",
+   "correct": "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ − tg α · tg β · tg γ = −tg α − tg β, ebből tg α + tg β + tg γ = tg α · tg β · tg γ",
+   "wrong": [
+    "Mivel γ = 180° − (α + β), tg γ = tg(α + β) = (tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ − tg α · tg β · tg γ = tg α + tg β, ebből tg γ − tg α − tg β = tg α · tg β · tg γ",
+    "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α − tg β)/(1 + tg α · tg β). Átszorozva: tg γ + tg α · tg β · tg γ = −tg α + tg β, ebből tg α + tg γ = tg β · (1 − tg α · tg γ)",
+    "Mivel γ = 180° − (α + β), tg γ = −tg(α + β) = −(tg α + tg β)/(1 − tg α · tg β). Átszorozva: tg γ + tg α · tg β · tg γ = −tg α − tg β, ebből tg α + tg β + tg γ = −tg α · tg β · tg γ"
+   ],
+   "why": "A tangens addíciós tétele és a tg(180° − x) = −tg x azonosság elég. A feltétel (nem derékszög) biztosítja, hogy a tangensek értelmesek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a cos α − cos β = −2 sin((α + β)/2) · sin((α − β)/2) azonosság?",
+   "correct": "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y − sin x sin y) − (cos x cos y + sin x sin y) = −2 sin x sin y",
+   "wrong": [
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y + sin x sin y) − (cos x cos y − sin x sin y) = 2 sin x sin y",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = x − y. Az addíciós képletekből cos(x + y) − cos(x − y) = (cos x cos y − sin x sin y) − (cos x cos y + sin x sin y) = −2 cos x cos y",
+    "Legyen x = (α + β)/2 és y = (α − β)/2, így α = x + y, β = y − x. Az addíciós képletekből cos(x + y) − cos(y − x) = 0, ezért az azonosság minden α, β-ra azonosan 0"
+   ],
+   "why": "A cos x cos y tagok kiesnek, a sin x sin y tagok előjele ellentétes, ezért összeadódnak."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög területe T = 2R² · sin α · sin β · sin γ?",
+   "correct": "A szinusztételből a = 2R sin α és b = 2R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · 2R sin α · 2R sin β · sin γ = 2R² sin α sin β sin γ",
+   "wrong": [
+    "A szinusztételből a = 2R sin α és b = 2R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · 2R sin α · 2R sin β · sin γ = 4R² sin α sin β sin γ",
+    "A szinusztételből a = R sin α és b = R sin β. A T = ½ · a · b · sin γ képletbe helyettesítve T = ½ · R sin α · R sin β · sin γ = ½R² sin α sin β sin γ",
+    "A szinusztételből a = sin α/(2R) és b = sin β/(2R). A T = ½ · a · b · sin γ képletbe helyettesítve T = sin α sin β sin γ/(8R²)"
+   ],
+   "why": "A szinusztétel szerint a/sin α = 2R, így a = 2R sin α."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 36° − cos 72° értéke?",
+   "correct": "1/2",
+   "wrong": [
+    "√5/4",
+    "1/4",
+    "√3/2"
+   ],
+   "why": "Az előző azonosság szerint cos 36° − cos 72° = 2 sin 54° · sin 18° = 2 cos 36° · sin 18°. Itt cos 36° = (√5 + 1)/4 és sin 18° = (√5 − 1)/4, szorzatuk 1/4, így az érték 1/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a sin x, az x és a tg x nagyságrendjére, ha 0 < x < π/2 (x radiánban)?",
+   "correct": "sin x < x < tg x",
+   "wrong": [
+    "sin x < tg x < x",
+    "x < sin x < tg x",
+    "tg x < x < sin x"
+   ],
+   "why": "Az egységkörben az OAB háromszög része az OAB körcikknek, az pedig része az érintő által levágott OAC háromszögnek. A területek ½ sin x, ½ x és ½ tg x."
+  },
+  {
+   "kind": "tetel",
+   "q": "Ha t = tg(x/2), mivel egyenlő sin x és cos x?",
+   "correct": "sin x = 2t / (1 + t²), cos x = (1 − t²) / (1 + t²)",
+   "wrong": [
+    "sin x = 2t / (1 − t²), cos x = (1 + t²) / (1 − t²)",
+    "sin x = (1 − t²) / (1 + t²), cos x = 2t / (1 + t²)",
+    "sin x = t / (1 + t²), cos x = (1 − t²) / (1 + t²)"
+   ],
+   "why": "sin x = 2 sin(x/2) cos(x/2) = 2t · cos²(x/2), és cos²(x/2) = 1 / (1 + t²). Hasonlóan cos x = cos²(x/2) − sin²(x/2) = (1 − t²) cos²(x/2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy cos 36° = (1 + √5) / 4?",
+   "correct": "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² − 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c − 1 = 0, ami (c + 1)(4c² − 2c − 1) = 0. Mivel c > 0, 4c² − 2c − 1 = 0, így c = (1 + √5) / 4",
+   "wrong": [
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = cos 3α, azaz 2c² − 1 = 4c³ − 3c. Ebből 4c³ − 2c² − 3c + 1 = 0, ami (c − 1)(4c² + 2c − 1) = 0. Mivel c < 1, 4c² + 2c − 1 = 0, így c = (√5 − 1) / 4",
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² − 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c − 1 = 0, ami (c + 1)(4c² − 2c − 1) = 0. Mivel c > 0, 4c² − 2c − 1 = 0, így c = (1 + √5) / 2",
+    "Legyen α = 36°, c = cos α. Mivel 2α + 3α = 180°, cos 2α = −cos 3α, azaz 2c² + 1 = −(4c³ − 3c). Ebből 4c³ + 2c² − 3c + 1 = 0, ami (c + 1)(4c² − 2c + 1) = 0. Mivel c > 0, 4c² − 2c + 1 = 0, így c = (1 + √5) / 8"
+   ],
+   "why": "cos(180° − 2α) = −cos 2α, ezért cos 3α = −cos 2α. Számszerű ellenőrzés: (1 + √5) / 4 ≈ 0,809 = cos 36°. A 4c² − 2c − 1 = 0 gyöke (2 ± √20) / 8. A cos 2α = cos 3α kiindulás cos 72°-ot adna."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a sin α · sin β = ½ [cos(α − β) − cos(α + β)] azonosság?",
+   "correct": "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α − β) − cos(α + β) = 2 sin α sin β, ebből az állítás",
+   "wrong": [
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt összeadva cos(α − β) + cos(α + β) = 2 cos α cos β, ebből sin α sin β = ½ [cos(α − β) − cos(α + β)]",
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α − β) − cos(α + β) = sin α sin β, ebből sin α sin β = cos(α − β) − cos(α + β)",
+    "cos(α − β) = cos α cos β + sin α sin β és cos(α + β) = cos α cos β − sin α sin β. A kettőt kivonva cos(α + β) − cos(α − β) = 2 sin α sin β, ebből az állítás"
+   ],
+   "why": "A két addíciós képlet különbségében a cos α cos β tag kiesik, a sin α sin β tag kétszer marad. A fordított sorrendű különbség előjelet váltana."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 0 < x < π/2 esetén sin x < x < tg x?",
+   "correct": "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x és ½ tg x, ezért sin x < x < tg x",
+   "wrong": [
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAC háromszög része az OAB körcikknek, az része az OAB háromszögnek. Területük ½ tg x, ½ x és ½ sin x, ezért tg x < x < sin x",
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x² és ½ tg x, ezért sin x < x² < tg x",
+    "Az egységkörben legyen O a középpont, A = (1; 0), B a kör pontja x szögnél, C az OB egyenes és az A-beli érintő metszéspontja. Az OAB háromszög része az OAB körcikknek, az része az OAC háromszögnek. Területük ½ sin x, ½ x és ½ ctg x, ezért sin x < x < ctg x"
+   ],
+   "why": "Az OAC derékszögű háromszög AC befogója tg x, OA = 1, területe ½ tg x. A körcikk területe ½ r² x = ½ x, az OAB háromszögé ½ · 1 · 1 · sin x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi sin 18° pontos értéke?",
+   "correct": "(√5 − 1) / 4",
+   "wrong": [
+    "(√5 + 1) / 4",
+    "(√5 − 1) / 2",
+    "(3 − √5) / 4"
+   ],
+   "why": "sin 18° = cos 72° = 2cos² 36° − 1 = 2 · ((1 + √5) / 4)² − 1 = (6 + 2√5) / 8 − 1 = (√5 − 1) / 4 ≈ 0,309."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi cos 20° · cos 40° · cos 80° értéke?",
+   "correct": "1/8",
+   "wrong": [
+    "1/4",
+    "√3/8",
+    "1/16"
+   ],
+   "why": "Szorozzuk be sin 20°-gal és ismételten a sin 2α = 2 sin α cos α képletet használjuk: 8 sin 20° cos 20° cos 40° cos 80° = sin 160° = sin 20°, ezért a szorzat 1/8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a [0; 2π[ intervallumon: sin x + cos x = 1.",
+   "correct": "x = 0 vagy x = π/2",
+   "wrong": [
+    "Csak x = π/2",
+    "x = π/4",
+    "x = π/2 vagy x = π"
+   ],
+   "why": "sin x + cos x = √2 · sin(x + π/4) = 1, így sin(x + π/4) = √2/2, vagyis x + π/4 = π/4 vagy 3π/4 (a [0; 2π[-en). Innen x = 0 vagy x = π/2."
   }
  ]
 }

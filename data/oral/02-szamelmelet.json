@@ -817,6 +817,358 @@
     "A prímtényezős felbontásban minden p prímre az lnko-ban a kitevők összege, az lkkt-ben a különbsége szerepel, és min(α; β) + max(α; β) = α + β"
    ],
    "why": "Prímenként min(α; β) + max(α; β) = α + β, és ez az a · b felbontásában a p kitevője. A min(α; β) + max(α; β) = α · β egyenlőség általában nem igaz, pl. α = 1, β = 3 esetén 4 ≠ 3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p prímszám és p | a · b, akkor p | a vagy p | b?",
+   "correct": "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, a bal oldal mindkét tagja osztható p-vel, így p | b",
+   "wrong": [
+    "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, a bal oldal mindkét tagja osztható p-vel, így p | a",
+    "Ha p ∤ a, akkor lnko(p; a) = p, ezért vannak olyan x, y egészek, hogy px + ay = p. Ezt b-vel szorozva pbx + aby = pb, így p | b",
+    "Ha p ∤ a, akkor lnko(p; a) = 1, ezért vannak olyan x, y egészek, hogy px + ay = 1. Ezt b-vel szorozva pbx + aby = b, de az első tag osztható p-vel, a második nem, így p ∤ b"
+   ],
+   "why": "Az aby tag osztható p-vel, mert p | ab, a pbx tag pedig nyilvánvalóan az. Az összegük b, ezért p | b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szám pontosan akkor osztható 3-mal, ha a számjegyeinek összege osztható 3-mal?",
+   "correct": "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 1 (mod 3). Így a szám ≡ a számjegyeinek összege (mod 3)",
+   "wrong": [
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 0 (mod 3). Így a szám ≡ az utolsó számjegye (mod 3)",
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ −1 (mod 3). Így a szám ≡ a számjegyek váltakozó előjelű összege (mod 3)",
+    "10ᵏ = 99…9 + 1, ezért 10ᵏ ≡ 1 (mod 3). Így a szám ≡ az első és az utolsó számjegy összege (mod 3)"
+   ],
+   "why": "A 10 minden hatványa 1 maradékot ad 3-mal osztva, ezért a szám 3-as maradéka megegyezik a számjegyek összegének 3-as maradékával."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk négy egymást követő egész szám szorzatáról?",
+   "correct": "Mindig osztható 24-gyel",
+   "wrong": [
+    "Mindig osztható 12-vel, de 24-gyel nem feltétlenül",
+    "Mindig osztható 16-tal",
+    "Mindig osztható 30-cal"
+   ],
+   "why": "Négy egymást követő számból pontosan kettő páros, és ezek közül az egyik 4-gyel osztható, így a szorzat osztható 8-cal. Van köztük 3-mal osztható is, tehát 24-gyel osztható. Például 1 · 2 · 3 · 4 = 24, míg 2 · 3 · 4 · 5 = 120."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív osztója van a 7! számnak?",
+   "correct": "60",
+   "wrong": [
+    "48",
+    "40",
+    "36"
+   ],
+   "why": "7! = 5040 = 2⁴ · 3² · 5 · 7, így az osztók száma (4 + 1)(2 + 1)(1 + 1)(1 + 1) = 60."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van 1 és 200 között (a határokat is beleértve), amely relatív prím a 200-hoz?",
+   "correct": "80",
+   "wrong": [
+    "100",
+    "60",
+    "40"
+   ],
+   "why": "A 200 = 2³ · 5² prímosztói 2 és 5. A nem relatív prím számok a 2 vagy 5 többszörösei: 100 + 40 − 20 = 120, így 200 − 120 = 80 szám relatív prím 200-hoz."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám osztóinak száma pontosan akkor páratlan, ha a szám négyzetszám?",
+   "correct": "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d² = n. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n négyzetszám, és ekkor csak az √n párosodik önmagával",
+   "wrong": [
+    "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d² = n. Páratlan sok osztóhoz nem kell önmagával párosított osztó, tehát n tetszőleges szám lehet",
+    "Az osztók d és n/d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d = 2n. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n páros szám",
+    "Az osztók d és n − d párokba rendezhetők, a két osztó pontosan akkor egyezik meg, ha d = n/2. Páratlan sok osztóhoz kell önmagával párosított osztó, tehát n páros szám"
+   ],
+   "why": "Ha n nem négyzetszám, minden osztónak külön párja van, így az osztók száma páros. Négyzetszámnál a √n osztónak nincs külön párja, ezért páratlan az osztók száma."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány pozitív osztója van az n = p₁^α₁ · p₂^α₂ · … · p_k^α_k (p_i különböző prímek) számnak?",
+   "correct": "(α₁ + 1)(α₂ + 1) · … · (α_k + 1)",
+   "wrong": [
+    "α₁ · α₂ · … · α_k",
+    "(α₁ + α₂ + … + α_k) + 1",
+    "(α₁ + 1) + (α₂ + 1) + … + (α_k + 1)"
+   ],
+   "why": "Az osztók p_i kitevője 0 és α_i között bármi lehet, ez α_i + 1 lehetőség prímenként, az egyes választások függetlenek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a négyzetszámok 4-gyel való osztási maradékára?",
+   "correct": "Csak 0 vagy 1 lehet",
+   "wrong": [
+    "Csak 0, 1 vagy 2 lehet",
+    "Csak 1 lehet",
+    "Csak 0 vagy 3 lehet"
+   ],
+   "why": "Páros n = 2k esetén n² = 4k² ≡ 0, páratlan n = 2k + 1 esetén n² = 4k² + 4k + 1 ≡ 1 (mod 4)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám pontosan akkor osztható 11-gyel, ha jegyeinek váltakozó előjelű összege osztható 11-gyel?",
+   "correct": "Mivel 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ (−1)ᵏ (mod 11). A szám így a₀ − a₁ + a₂ − … összeggel kongruens modulo 11, tehát a két szám 11-es maradéka megegyezik",
+   "wrong": [
+    "Mivel 10 ≡ 1 (mod 11), ezért 10ᵏ ≡ 1 (mod 11). A szám így a₀ + a₁ + a₂ + … összeggel kongruens modulo 11",
+    "Mivel 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ −1 (mod 11) minden k-ra. A szám így −(a₀ + a₁ + a₂ + …) összeggel kongruens modulo 11",
+    "Mivel 100 ≡ −1 (mod 11), ezért 10ᵏ ≡ (−1)ᵏ (mod 11). A szám így a₀ − a₁ + a₂ − … összeggel kongruens modulo 11"
+   ],
+   "why": "A 10 hatványai 11-gyel osztva felváltva 1 és −1 maradékot adnak, innen a váltakozó összeg szabály."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két páratlan szám négyzetének összege nem lehet négyzetszám?",
+   "correct": "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg nem négyzetszám",
+   "wrong": [
+    "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva 0, 1 vagy 2 maradékot adhat, ezért az összeg négyzetszám is lehet",
+    "Páratlan szám négyzete 4-gyel osztva 1 maradékot ad, így két ilyen összege 1 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg négyzetszám",
+    "Páratlan szám négyzete 4-gyel osztva 3 maradékot ad, így két ilyen összege 2 maradékot ad. Négyzetszám 4-gyel osztva csak 0 vagy 1 maradékot adhat, ezért az összeg nem négyzetszám"
+   ],
+   "why": "Például 3² + 5² = 34 ≡ 2 (mod 4), és a 34 nem négyzetszám. Az általános eset ugyanígy adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha d = lnko(a; b), akkor van olyan x, y egész, amelyre ax + by = d?",
+   "correct": "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ ≤ d, ugyanakkor d | d′, tehát d′ = d",
+   "wrong": [
+    "Legyen d′ az ax + by alakú pozitív számok legnagyobbika. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ = d",
+    "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol 0 ≤ r < d′. Mivel r nem lehet ax + by alakú, r > 0 is lehet, ezért d′ | a nem következik, így d′ = d csak speciális esetben igaz",
+    "Legyen d′ az ax + by alakú pozitív számok legkisebbike. Maradékos osztással a = d′q + r, ahol r is ax + by alakú és 0 ≤ r < d′, ezért r = 0, vagyis d′ | a, és hasonlóan d′ | b. Így d′ ≥ d, ugyanakkor d′ | d, tehát d′ = d"
+   ],
+   "why": "d′ közös osztója a-nak és b-nek, így d′ ≤ d. Másrészt d osztja ax + by minden értékét, így d | d′ is, ezért d′ = d."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az lnko(84; 126) és az lkkt(84; 126)?",
+   "correct": "lnko = 42, lkkt = 252",
+   "wrong": [
+    "lnko = 21, lkkt = 504",
+    "lnko = 42, lkkt = 504",
+    "lnko = 21, lkkt = 252"
+   ],
+   "why": "84 = 2² · 3 · 7, 126 = 2 · 3² · 7, így lnko = 2 · 3 · 7 = 42, lkkt = 2² · 3² · 7 = 252. Ellenőrzés: 42 · 252 = 84 · 126."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi maradékot ad a 2¹⁰⁰ hetes osztásnál?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "4",
+    "3"
+   ],
+   "why": "A 2 hatványai 7-tel osztva 2, 4, 1 maradékot adnak, 3-as periódussal. 100 = 3 · 33 + 1, ezért 2¹⁰⁰ ≡ 2¹ = 2 (mod 7)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha lnko(a; b) = 1 és a | b · c, akkor a | c?",
+   "correct": "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és a | bcy, ezért a | c",
+   "wrong": [
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és b | bcy, ezért a | c",
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = 1. Szorozva c-vel: c = acx + bcy. Itt a | acx és a | bcy, ezért a | b",
+    "Az lnko(a; b) = 1 miatt van olyan x, y egész, hogy ax + by = c. Szorozva c-vel: c² = acx + bcy. Itt a | acx és a | bcy, ezért a | c²"
+   ],
+   "why": "A bcy tag azért osztható a-val, mert a | bc. Így a az 1-ből szorzással kapott c lineáris kombinációját is osztja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy pozitív egész szám pontosan akkor osztható 4-gyel, ha az utolsó két számjegyéből alkotott szám osztható 4-gyel?",
+   "correct": "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | m",
+   "wrong": [
+    "Az N szám N = 10 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 10k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | m",
+    "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 8-cal, ezért 4 | N pontosan akkor, ha 4 | m",
+    "Az N szám N = 100 · k + m alakú, ahol m az utolsó két számjegyből alkotott szám. A 100k osztható 4-gyel, ezért 4 | N pontosan akkor, ha 4 | k"
+   ],
+   "why": "Mivel 4 | 100, az N és az m ugyanazt a maradékot adja 4-gyel osztva."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n² + n + 1 szám minden egész n esetén páratlan?",
+   "correct": "Az n² + n + 1 = n(n + 1) + 1. Két egymást követő egész szám egyike páros, így n(n + 1) páros, tehát a szám páratlan",
+   "wrong": [
+    "Az n² + n + 1 = n(n + 1) + 1. Két egymást követő egész szám egyike páros, így n(n + 1) páratlan, tehát a szám páros",
+    "Az n² + n + 1 = n(n + 1) + 1. Ha n páros, akkor n(n + 1) páros, ha n páratlan, akkor n(n + 1) páratlan, ezért a szám nem mindig páratlan",
+    "Ha n páros, akkor n² + n páros, ha n páratlan, akkor n² + n páratlan, így az összeg minden esetben páratlan"
+   ],
+   "why": "Két szomszédos egész szám közül az egyik páros, ezért a szorzatuk is az. Ehhez 1-et adva páratlan számot kapunk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk a 3-nál nagyobb prímszámok 6-tal való osztási maradékáról?",
+   "correct": "A maradék 1 vagy 5, vagyis a prím 6k + 1 vagy 6k − 1 alakú",
+   "wrong": [
+    "A maradék csak 1 lehet",
+    "A maradék 1 vagy 3 lehet",
+    "A maradék 1, 3 vagy 5 lehet"
+   ],
+   "why": "A 0, 2, 4 maradékú számok párosak, a 3 maradékú szám osztható 3-mal. Ezek 3-nál nagyobb prímek nem lehetnek."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a kis Fermat-tétel?",
+   "correct": "Ha p prímszám és p ∤ a, akkor aᵖ⁻¹ ≡ 1 (mod p)",
+   "wrong": [
+    "Ha p prímszám, akkor aᵖ⁻¹ ≡ 1 (mod p) minden egész a-ra",
+    "Ha p prímszám és p ∤ a, akkor aᵖ ≡ 1 (mod p)",
+    "Ha p prímszám és p ∤ a, akkor aᵖ⁻¹ ≡ −1 (mod p)"
+   ],
+   "why": "Például p = 7, a = 2 esetén 2⁶ = 64 = 9 · 7 + 1. Ha p | a, akkor aᵖ⁻¹ ≡ 0 (mod p)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 7¹⁰⁰ szám 4-gyel való osztási maradéka?",
+   "correct": "1",
+   "wrong": [
+    "3",
+    "0",
+    "2"
+   ],
+   "why": "A 7 ≡ 3 ≡ −1 (mod 4), ezért 7¹⁰⁰ ≡ (−1)¹⁰⁰ = 1 (mod 4)."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mit jelent az, hogy az a és b egész szám kongruens modulo m (a ≡ b (mod m))?",
+   "correct": "Azt, hogy m | a − b",
+   "wrong": [
+    "Azt, hogy m | a + b",
+    "Azt, hogy a − b | m",
+    "Azt, hogy a és b hányadosa m"
+   ],
+   "why": "Két szám pontosan akkor kongruens modulo m, ha m-mel osztva ugyanazt a maradékot adják, azaz különbségük osztható m-mel."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Csebisev–Bertrand-tétel (Bertrand-posztulátum)?",
+   "correct": "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < 2n",
+   "wrong": [
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < n + 2",
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < n + 5",
+    "Minden n > 1 egész számhoz van olyan p prímszám, amelyre n < p < 3n/2"
+   ],
+   "why": "A tételt Csebisev bizonyította. Például n = 10 esetén a 11, 13, 17 és 19 prímek is 10 és 20 közé esnek. A gyengébb korlátok nem igazak: n = 8-nál a 8 és 10 között nincs prím, n = 23-nál a 23 és 28 között sincs, n = 2-nél pedig a 2 és 3 között."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az lnko(ka; kb) és az lnko(a; b) kapcsolatáról a tétel (k pozitív egész)?",
+   "correct": "lnko(ka; kb) = k · lnko(a; b)",
+   "wrong": [
+    "lnko(ka; kb) = lnko(a; b)",
+    "lnko(ka; kb) = k² · lnko(a; b)",
+    "lnko(ka; kb) = k + lnko(a; b)"
+   ],
+   "why": "Az ka és kb közös osztói éppen k és az a, b közös osztóinak szorzatai. Például lnko(12; 18) = 6 = 3 · lnko(4; 6)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van megoldása az ax ≡ b (mod m) lineáris kongruenciának (a, b egész, m pozitív egész)?",
+   "correct": "Pontosan akkor, ha lnko(a; m) osztója b-nek",
+   "wrong": [
+    "Pontosan akkor, ha lnko(a; m) = 1",
+    "Pontosan akkor, ha lnko(b; m) osztója a-nak",
+    "Pontosan akkor, ha lnko(a; b) osztója m-nek"
+   ],
+   "why": "Az ax − my = b egyenlet pontosan akkor oldható meg egészekben, ha lnko(a; m) | b. Például 6x ≡ 4 (mod 10) megoldható (lnko(6; 10) = 2 | 4), de 6x ≡ 3 (mod 10) nem."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy √3 irracionális szám?",
+   "correct": "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², és mivel 3 prím, 3 | p. Ekkor p = 3k, így 9k² = 3q², azaz q² = 3k², tehát 3 | q is, ami ellentmond az egyszerűsítettségnek",
+   "wrong": [
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², és mivel 3 prím, 3 | p. Ekkor p = 3k, így 9k² = 3q², azaz q² = 3k², tehát q páros, ami ellentmond az egyszerűsítettségnek",
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | q², és mivel 3 prím, 3 | q. Ekkor q = 3k, így p² = 27k², azaz 3 | p is, ami ellentmond az egyszerűsítettségnek",
+    "Tegyük fel, hogy √3 = p/q egyszerűsített tört. Akkor p² = 3q², tehát 3 | p², ezért 3 | p és p = 3k. Ekkor q² = 3k², tehát 3 | q², de 3 nem osztja q-t, ami ellentmondás"
+   ],
+   "why": "A prímtulajdonság (p | ab esetén p | a vagy p | b) miatt a 3 | p² következik 3 | p-ből, és ugyanez ismétlődik q-ra."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha lnko(a; b) = 1, akkor lnko(a + b; a · b) = 1?",
+   "correct": "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a vagy p | b. Ha p | a, akkor p | (a + b) − a = b is, tehát p közös osztója a-nak és b-nek, ami ellentmond lnko(a; b) = 1-nek. A p | b eset ugyanígy megy",
+   "wrong": [
+    "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a és p | b. Ezért p közös osztója a-nak és b-nek, ami ellentmond lnko(a; b) = 1-nek",
+    "Indirekt: ha egy p prím osztója a + b-nek és ab-nek is, akkor p | a vagy p | b. Ha p | a, akkor p | (a + b) − a = b is, tehát lnko(a; b) ≥ p, ami nem mond ellent a feltevésnek",
+    "Közvetlenül: az a + b és az ab prímtényezői megegyeznek az a és b prímtényezőivel, ezért nincs közös prímtényezőjük"
+   ],
+   "why": "Például a = 4, b = 9: a + b = 13, ab = 36, lnko(13; 36) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n > 1 és a 2ⁿ − 1 szám prím, akkor n is prím?",
+   "correct": "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ − 1-gyel, mert xᵇ − 1 = (x − 1)(xᵇ⁻¹ + … + x + 1). Itt 1 < 2ᵃ − 1 < 2ⁿ − 1, tehát 2ⁿ − 1 összetett, ellentmondás",
+   "wrong": [
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ + 1-gyel, mert xᵇ − 1 = (x + 1)(xᵇ⁻¹ + … + x + 1). Itt 1 < 2ᵃ + 1 < 2ⁿ − 1, tehát 2ⁿ − 1 összetett, ellentmondás",
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ − 1)(2ᵇ − 1), tehát 2ⁿ − 1 összetett, ellentmondás",
+    "Indirekt: ha n = a · b, ahol 1 < a, b < n, akkor 2ⁿ − 1 = (2ᵃ)ᵇ − 1 osztható 2ᵃ − 1-gyel. Itt 2ᵃ − 1 = 1 is lehet, tehát 2ⁿ − 1 összetett, ellentmondás"
+   ],
+   "why": "A megfordítás nem igaz: 11 prím, de 2¹¹ − 1 = 2047 = 23 · 89."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány pozitív egész szám van 1 és 360 között (a határokat is beleértve), amely relatív prím a 360-hoz?",
+   "correct": "96",
+   "wrong": [
+    "120",
+    "108",
+    "72"
+   ],
+   "why": "360 = 2³ · 3² · 5, ezért 360 · (1 − 1/2)(1 − 1/3)(1 − 1/5) = 360 · 1/2 · 2/3 · 4/5 = 96."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki az Euler–Fermat-tétel?",
+   "correct": "Ha lnko(a; m) = 1, akkor a^φ(m) ≡ 1 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma",
+   "wrong": [
+    "Minden a egész számra a^φ(m) ≡ 1 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma",
+    "Ha lnko(a; m) = 1, akkor aᵐ ≡ 1 (mod m)",
+    "Ha lnko(a; m) = 1, akkor a^φ(m) ≡ 0 (mod m), ahol φ(m) az m-nél nem nagyobb, m-hez relatív prím pozitív egészek száma"
+   ],
+   "why": "Prím m = p esetén φ(p) = p − 1, ez a kis Fermat-tétel. Az lnko(a; m) = 1 feltétel nélkül nem igaz: például a = 2, m = 4 esetén 2² = 4 ≡ 0 (mod 4)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p > 3 prímszám, akkor p² − 1 osztható 24-gyel?",
+   "correct": "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p (p > 3 prím), tehát 3 | (p − 1)(p + 1). Mivel lnko(8; 3) = 1, 24 | p² − 1",
+   "wrong": [
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 4-gyel. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p, tehát 3 | (p − 1)(p + 1). Így 12 | p² − 1, ezért 24 | p² − 1",
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, egyikük 4-gyel osztható, szorzatuk osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez lehet p is, ezért 3 nem feltétlenül osztja a szorzatot, így csak 8 | p² − 1 biztos",
+    "p² − 1 = (p − 1)(p + 1). p páratlan, így p − 1 és p + 1 két egymást követő páros szám, ezért az egyik osztható 8-cal. A p − 1, p, p + 1 közül az egyik osztható 3-mal, ez nem p, tehát 24 | p² − 1"
+   ],
+   "why": "Két egymást követő páros szám egyike 4-gyel osztható, a másik legalább 2-vel, így a szorzat 8-cal. A 3-mal osztható szám a p prímség miatt p − 1 vagy p + 1. Ellenőrzés: 5² − 1 = 24, 7² − 1 = 48, 11² − 1 = 120."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy két egymást követő Fibonacci-szám relatív prím?",
+   "correct": "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ + Fₙ₋₁; Fₙ) = lnko(Fₙ₋₁; Fₙ), tehát a legnagyobb közös osztó n csökkentésével nem változik, és lnko(F₂; F₁) = lnko(1; 1) = 1",
+   "wrong": [
+    "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ + Fₙ₋₁; Fₙ) = Fₙ, mert Fₙ osztója mindkét számnak, tehát a legnagyobb közös osztó Fₙ",
+    "lnko(F₂; F₁) = lnko(1; 1) = 1, és a sorozat minden tagja 1, ezért bármely két egymást követő tag relatív prím",
+    "lnko(Fₙ₊₁; Fₙ) = lnko(Fₙ₊₁ + Fₙ; Fₙ) = lnko(Fₙ₊₂; Fₙ), tehát a legnagyobb közös osztó n növelésével nem változik, és ezért mindig 1"
+   ],
+   "why": "Az euklideszi algoritmus alapja: lnko(a; b) = lnko(a − b; b). Itt Fₙ₊₁ − Fₙ = Fₙ₋₁. A lépéseket ismételve lnko(F₂; F₁) = 1-re jutunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan pozitív egész szám van, amely nem nagyobb 36-nál, és relatív prím 36-hoz?",
+   "correct": "12",
+   "wrong": [
+    "18",
+    "24",
+    "10"
+   ],
+   "why": "36 = 2² · 3². Az Euler-függvény φ(36) = 36 · (1 − 1/2) · (1 − 1/3) = 12. A 18 csak a páros számokat zárja ki, a 24 csak a 3-mal oszthatókat."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 3²⁰²⁶ szám utolsó két számjegye?",
+   "correct": "29",
+   "wrong": [
+    "69",
+    "09",
+    "49"
+   ],
+   "why": "3²⁰ = 3486784401 ≡ 1 (mod 100). 2026 = 20 · 101 + 6, ezért 3²⁰²⁶ ≡ 3⁶ = 729 ≡ 29 (mod 100)."
   }
  ]
 }

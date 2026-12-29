@@ -729,6 +729,391 @@
     "Az A ∪ B komplementere A̅ ∩ B̅, de az A̅, B̅ már nem független, ezért P(A ∪ B) = 1 − P(A̅) · P(B̅)"
    ],
    "why": "A De Morgan-azonosság szerint (A ∪ B)′ = A̅ ∩ B̅. Független események komplementerei is függetlenek."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a teljes valószínűség tétele?",
+   "correct": "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(A | Bᵢ) · P(Bᵢ)",
+   "wrong": [
+    "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΠP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(A | Bᵢ) · P(Bᵢ)",
+    "Az A esemény a diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ), és P(A ∩ Bᵢ) = P(Bᵢ | A) · P(Bᵢ)",
+    "Az A esemény a nem feltétlenül diszjunkt A ∩ B₁, …, A ∩ Bₙ események uniója, ezért P(A) = ΣP(A ∩ Bᵢ) − ΣP(A ∩ Bᵢ ∩ Bⱼ)"
+   ],
+   "why": "A Bᵢ események teljes eseményrendszert alkotnak, ezért páronként kizárják egymást és uniójuk a biztos esemény. Az A ∩ Bᵢ események így szintén kizárják egymást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n; p paraméterű binomiális eloszlás szórásnégyzete n · p · (1 − p)?",
+   "correct": "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p − p² = p(1 − p). Független változók szórásnégyzete összeadódik, így D²(X) = n · p(1 − p)",
+   "wrong": [
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p² − p = −p(1 − p). Független változók szórásnégyzete összeadódik, így D²(X) = −n · p(1 − p)",
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p − p² = p(1 − p). Független változók szórása adódik össze, így D(X) = n · p(1 − p)",
+    "X = X₁ + … + Xₙ, ahol az Xᵢ független, 0 vagy 1 értékű változók, D²(Xᵢ) = p. Független változók szórásnégyzete összeadódik, így D²(X) = n · p"
+   ],
+   "why": "Egy Bernoulli-változóra E(Xᵢ) = p és E(Xᵢ²) = p, így a szórásnégyzet p − p². A függetlenség miatt az összeg szórásnégyzete a tagok szórásnégyzeteinek összege."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk az A és B eseményekről, ha P(B) > 0 és P(A | B) = P(A)?",
+   "correct": "Az A és B esemény független",
+   "wrong": [
+    "Az A és B esemény kizárja egymást",
+    "P(A ∩ B) = P(A) + P(B)",
+    "P(A) = P(B)"
+   ],
+   "why": "P(A | B) = P(A ∩ B) / P(B) = P(A) esetén P(A ∩ B) = P(A) · P(B), ami éppen a függetlenség definíciója."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 5 piros és 3 kék golyó van. Visszatevés nélkül három golyót húzunk. Mi a valószínűsége, hogy pontosan 2 piros lesz közöttük?",
+   "correct": "15/28",
+   "wrong": [
+    "5/14",
+    "3/8",
+    "45/56"
+   ],
+   "why": "A kedvező esetek száma C(5; 2) · C(3; 1) = 30, az összes eset C(8; 3) = 56, így a valószínűség 30/56 = 15/28."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legalább hányszor kell feldobni egy szabályos érmét, hogy legalább 0,99 valószínűséggel legyen legalább egy fej?",
+   "correct": "7-szer",
+   "wrong": [
+    "6-szor",
+    "5-ször",
+    "10-szer"
+   ],
+   "why": "Annak valószínűsége, hogy n dobásból nincs fej, 2⁻ⁿ. Az 1 − 2⁻ⁿ ≥ 0,99 egyenlőtlenség n = 7-nél teljesül (1 − 1/128 ≈ 0,992), n = 6-nál nem (1 − 1/64 ≈ 0,984)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy urnában 2 piros és 3 kék golyó van. Visszatevés nélkül húzunk addig, amíg piros golyót nem kapunk. Mi a valószínűsége, hogy az első piros a 2. húzásra jön?",
+   "correct": "3/10",
+   "wrong": [
+    "3/5",
+    "6/25",
+    "2/5"
+   ],
+   "why": "Az első húzás kék (3/5), utána a 4 golyóból 2 piros: 2/4. A szorzási szabállyal 3/5 · 2/4 = 3/10."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít két független valószínűségi változó összegének szórásnégyzetéről a tétel?",
+   "correct": "D²(X + Y) = D²(X) + D²(Y)",
+   "wrong": [
+    "D²(X + Y) = D²(X) · D²(Y)",
+    "D(X + Y) = D(X) + D(Y)",
+    "D²(X + Y) = D²(X) + D²(Y) + 2 · E(X) · E(Y)"
+   ],
+   "why": "Független X és Y esetén a kovariancia 0. A szórások nem additívak, a szórásnégyzetek igen: például két független kockadobás összegére D² = 35/12 + 35/12."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő P(A \\ B) (az A esemény bekövetkezik, B nem)?",
+   "correct": "P(A) − P(A ∩ B)",
+   "wrong": [
+    "P(A) − P(B)",
+    "P(A) + P(B) − P(A ∩ B)",
+    "P(A) · (1 − P(B)), minden esetben"
+   ],
+   "why": "Az A esemény két, kizáró részre bontható: A = (A \\ B) ∪ (A ∩ B). A valószínűségek additivitásából P(A \\ B) = P(A) − P(A ∩ B). A P(A)(1 − P(B)) alak csak független A, B esetén igaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a p sikerességi valószínűségű geometriai eloszlás várható értéke (a valószínűségi változó az első sikeres kísérlet sorszáma)?",
+   "correct": "1 / p",
+   "wrong": [
+    "p",
+    "1 / (1 − p)",
+    "(1 − p) / p"
+   ],
+   "why": "P(X = k) = (1 − p)ᵏ⁻¹ · p. Szemléletesen: ha p = 1/6, akkor átlagosan 6 dobás kell az első hatosig. A várható érték 1/p = 6."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha A ⊆ B, akkor P(A) ≤ P(B)?",
+   "correct": "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) + P(B \\ A) ≥ P(A), mert P(B \\ A) ≥ 0",
+   "wrong": [
+    "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) + P(B \\ A) ≤ P(A), mert P(B \\ A) ≥ 0",
+    "B felbontható két kizáró eseményre: B = A ∪ (B ∩ A). Az additivitás miatt P(B) = P(A) + P(B ∩ A) = 2P(A) ≥ P(A)",
+    "B felbontható két kizáró eseményre: B = A ∪ (B \\ A). Az additivitás miatt P(B) = P(A) · P(B \\ A) ≥ P(A), mert P(B \\ A) ≥ 0"
+   ],
+   "why": "A valószínűség nemnegatív, ezért a felbontásból P(B) legalább P(A). Az A és a B \\ A diszjunkt, ezért az additivitás használható."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy D²(X) = E(X²) − (E(X))²?",
+   "correct": "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ² + μ² = E(X²) − μ²",
+   "wrong": [
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ² + μ² = E(X²) + μ²",
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X²) − E(μ²) = E(X²) − μ²",
+    "Legyen μ = E(X). D²(X) = E((X − μ)²) = E(X² − 2μX + μ²) = E(X²) − 2μ · E(X) + μ² = E(X²) − 2μ + μ² = E(X²) − 2μ² + μ²"
+   ],
+   "why": "A várható érték linearitását használjuk, és azt, hogy E(μ²) = μ², mert μ² konstans. A képlet a statisztikai σ² = (x²-ek átlaga) − (átlag)² megfelelője."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely A, B eseményre P(A ∩ B) ≥ P(A) + P(B) − 1?",
+   "correct": "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≥ P(A) + P(B) − 1",
+   "wrong": [
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≥ 0, ezért P(A ∩ B) ≤ P(A) + P(B)",
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) + P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≤ P(A) + P(B) + 1",
+    "A P(A ∪ B) = P(A) + P(B) − P(A ∩ B) összefüggésből P(A ∩ B) = P(A) + P(B) − P(A ∪ B). Mivel P(A ∪ B) ≤ 1, ezért P(A ∩ B) ≤ P(A) + P(B) − 1"
+   ],
+   "why": "Például P(A) = 0,7 és P(B) = 0,6 esetén a metszet valószínűsége legalább 0,3. A határ éles, ha A ∪ B a biztos esemény."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy lövő minden lövésnél 0,8 valószínűséggel talál. Háromszor lő, a lövések függetlenek. Mi a valószínűsége, hogy legalább kétszer talál?",
+   "correct": "0,896",
+   "wrong": [
+    "0,384",
+    "0,512",
+    "0,992"
+   ],
+   "why": "Pontosan két találat valószínűsége 3 · 0,8² · 0,2 = 0,384, három találaté 0,8³ = 0,512. A kettő összege 0,896."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy D²(aX + b) = a² · D²(X)?",
+   "correct": "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke a² · E((X − E(X))²) = a² · D²(X)",
+   "wrong": [
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke a · E((X − E(X))²) = a · D²(X)",
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)) + b. Ennek négyzetének várható értéke a² · D²(X) + b²",
+    "E(aX + b) = aE(X) + b, így aX + b − E(aX + b) = a(X − E(X)). Ennek négyzetének várható értéke (a · E(X − E(X)))² = 0"
+   ],
+   "why": "A b konstans az átlaggal együtt kiesik az eltérésből, az a pedig a négyzetes eltérésben a²-tel szorzódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a p sikerességi valószínűségű geometriai eloszlás (az első siker sorszáma) várható értéke 1/p?",
+   "correct": "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker (1 kísérlet), 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p)(1 + E). Ebből pE = 1, vagyis E = 1/p",
+   "wrong": [
+    "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker, 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p) · E. Ebből E = 1",
+    "Legyen E a várható érték. Az első kísérlet p valószínűséggel siker (1 kísérlet), 1 − p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = p · 1 + (1 − p)(1 + E). Ebből (1 − p)E = 1, vagyis E = 1/(1 − p)",
+    "Legyen E a várható érték. Az első kísérlet 1 − p valószínűséggel siker (1 kísérlet), p valószínűséggel kudarc, és ekkor a hátralévő várható szám ismét E: E = (1 − p) · 1 + p(1 + E). Ebből E = 1/(1 − p)"
+   ],
+   "why": "Az első lépés után kudarc esetén a folyamat ugyanúgy újraindul, csak egy kísérlettel később. Ebből E-re egy egyenletet kapunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha 0 < P(B) < 1 és P(A | B) = P(A | B̅), akkor A és B független?",
+   "correct": "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = P(A | B). Így P(A ∩ B) = P(A | B)P(B) = P(A)P(B), tehát A és B független",
+   "wrong": [
+    "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = 2P(A | B). Így P(A ∩ B) = P(A | B)P(B) = P(A)P(B), tehát A és B független",
+    "A teljes valószínűség tétele szerint P(A) = P(A | B)P(B) + P(A | B̅)P(B̅) = P(A | B)(P(B) + P(B̅)) = P(A | B). Így P(A ∩ B) = P(A | B) + P(B) = P(A) + P(B), tehát A és B független",
+    "Az A és B kizárják egymást, ezért P(A ∩ B) = 0 = P(A)P(B), tehát A és B független"
+   ],
+   "why": "P(B) + P(B̅) = 1, ezért a feltétel miatt P(A | B) megegyezik P(A)-val, ami éppen a függetlenség."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Csebisev-egyenlőtlenség?",
+   "correct": "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D²(X)/ε²",
+   "wrong": [
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D(X)/ε",
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≥ D²(X)/ε²",
+    "Ha X-nek van véges szórása, akkor minden ε > 0-ra P(|X − E(X)| ≥ ε) ≤ D²(X)/ε"
+   ],
+   "why": "Az egyenlőtlenség a szórásnégyzet segítségével felülről korlátozza, hogy X mennyire térhet el a várható értékétől."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a kizáró és a független események kapcsolatáról a tétel?",
+   "correct": "Ha két pozitív valószínűségű esemény kizárja egymást, akkor nem függetlenek",
+   "wrong": [
+    "Ha két pozitív valószínűségű esemény kizárja egymást, akkor függetlenek",
+    "Ha két pozitív valószínűségű esemény független, akkor kizárja egymást",
+    "Két pozitív valószínűségű esemény pontosan akkor független, ha kizárja egymást"
+   ],
+   "why": "Kizáró eseményekre P(A ∩ B) = 0, miközben P(A) · P(B) > 0, így a szorzási szabály nem teljesül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két szabályos dobókockával dobunk. Mi a valószínűsége, hogy a dobott számok összege 9?",
+   "correct": "1/9",
+   "wrong": [
+    "1/12",
+    "5/36",
+    "1/6"
+   ],
+   "why": "Az összeg 9: (3,6), (4,5), (5,4), (6,3), ez 4 eset a 36-ból, vagyis 4/36 = 1/9."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy urnában 5 piros és 3 kék golyó van. Visszatevés nélkül kihúzunk 2 golyót. Mi a valószínűsége, hogy mindkettő piros?",
+   "correct": "5/14",
+   "wrong": [
+    "25/64",
+    "5/28",
+    "3/14"
+   ],
+   "why": "A kedvező esetek száma C(5, 2) = 10, az összes eset C(8, 2) = 28, a valószínűség 10/28 = 5/14. A 25/64 a visszatevéses húzás eredménye."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Markov-egyenlőtlenség a nemnegatív X valószínűségi változóra (a > 0)?",
+   "correct": "P(X ≥ a) ≤ E(X)/a",
+   "wrong": [
+    "P(X ≥ a) ≥ E(X)/a",
+    "P(X ≥ a) ≤ E(X) · a",
+    "P(X ≥ a) ≤ E(X²)/a"
+   ],
+   "why": "Például ha az átlagfizetés 200 ezer Ft, legfeljebb 25% keres legalább 800 ezret: 200/800 = 0,25."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a szitaformula három eseményre?",
+   "correct": "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) + P(A ∩ B ∩ C)",
+   "wrong": [
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C) − P(A ∩ B ∩ C)",
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(A ∩ C) − P(B ∩ C)",
+    "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) + P(A ∩ B) + P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C)"
+   ],
+   "why": "Például az 1, …, 30 számok közül a 2-vel, 3-mal vagy 5-tel oszthatók aránya (15 + 10 + 6 − 5 − 3 − 2 + 1)/30 = 22/30."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít független valószínűségi változók szorzatának várható értékéről a tétel?",
+   "correct": "E(X · Y) = E(X) · E(Y)",
+   "wrong": [
+    "E(X · Y) = E(X) + E(Y)",
+    "E(X · Y) = E(X) · E(Y) függetlenség nélkül is minden X, Y-ra",
+    "E(X · Y) = E(X²) · E(Y²)"
+   ],
+   "why": "Függetlenség nélkül nem igaz. Például X = Y ∈ {0, 1} egyenlő eséllyel: E(XY) = 1/2, de E(X) · E(Y) = 1/4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Markov-egyenlőtlenség diszkrét, nemnegatív X-re?",
+   "correct": "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a), mert a tagok nemnegatívak. Osztunk a-val",
+   "wrong": [
+    "E(X) = Σ x · P(X = x) ≤ Σ_{x ≥ a} x · P(X = x) ≤ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a). Osztunk a-val",
+    "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≤ a} P(X = x) = a · P(X ≤ a), mert a tagok nemnegatívak. Osztunk a-val",
+    "E(X) = Σ x · P(X = x) ≥ Σ_{x ≥ a} x · P(X = x) ≥ a · Σ_{x ≥ a} P(X = x) = a · P(X ≥ a), mert a tagok nemnegatívak. Szorzunk a-val"
+   ],
+   "why": "A nemnegativitás miatt elhagyhatók azok a tagok, ahol x < a. A megmaradó tagokban x ≥ a."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a háromeseményes szitaformula a kételemesből?",
+   "correct": "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+   "wrong": [
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∩ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∩ (B ∩ C)) = P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) − P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) + P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás",
+    "P(A ∪ B ∪ C) = P(A ∪ B) + P(C) + P((A ∪ B) ∩ C), és (A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C). A kételemes képletet kétszer alkalmazva P((A ∩ C) ∪ (B ∩ C)) = P(A ∩ C) + P(B ∩ C) − P(A ∩ B ∩ C), amit visszahelyettesítve adódik az állítás"
+   ],
+   "why": "Az (A ∩ C) ∩ (B ∩ C) = A ∩ B ∩ C, ezért a hármas metszet jelenik meg az utolsó tagban."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható diszkrét, független X és Y esetén E(XY) = E(X) · E(Y)?",
+   "correct": "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ) · P(Y = yⱼ) = (Σᵢ xᵢ P(X = xᵢ)) · (Σⱼ yⱼ P(Y = yⱼ)) = E(X) · E(Y)",
+   "wrong": [
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · (P(X = xᵢ) + P(Y = yⱼ)) = E(X) + E(Y)",
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ) · P(Y = yⱼ) = Σᵢ xᵢ P(X = xᵢ) + Σⱼ yⱼ P(Y = yⱼ) = E(X) + E(Y)",
+    "E(XY) = Σᵢ Σⱼ xᵢyⱼ · P(X = xᵢ, Y = yⱼ) = Σᵢ xᵢyᵢ · P(X = xᵢ) · P(Y = yᵢ), mert a közös eloszlás csak az i = j esetben nem nulla"
+   ],
+   "why": "A függetlenség azt jelenti, hogy P(X = xᵢ, Y = yⱼ) = P(X = xᵢ) · P(Y = yⱼ), így a kettős összeg szorzattá bomlik."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legkevesebb hány fős társaságban nagyobb 1/2-nél annak a valószínűsége, hogy van két azonos napon születő (365 napos évvel és egyenletes eloszlással számolva)?",
+   "correct": "23",
+   "wrong": [
+    "183",
+    "30",
+    "46"
+   ],
+   "why": "Annak valószínűsége, hogy nincs egyezés: 365 · 364 · … · (365 − n + 1)/365ⁿ. Ez n = 22-nél ≈ 0,524, n = 23-nál ≈ 0,493, ezért 23 főnél már több mint 1/2 az egyezés valószínűsége."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz a valószínűségi változó F(x) eloszlásfüggvényére?",
+   "correct": "F monoton növekvő (nem csökkenő), a −∞-ben a határértéke 0, a +∞-ben a határértéke 1",
+   "wrong": [
+    "F szigorúan monoton növekvő, értékei a 0 és az 1 között vannak",
+    "F monoton csökkenő, a −∞-ben a határértéke 1, a +∞-ben a határértéke 0",
+    "F monoton növekvő, de a határértékei az eloszlástól függnek"
+   ],
+   "why": "Egy diszkrét eloszlás eloszlásfüggvénye lépcsős, tehát nem szigorúan monoton. Az F(x) valószínűség, ezért 0 és 1 között van, és a két szélső határérték minden eloszlásnál 0 és 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Boole-egyenlőtlenség az A₁, A₂, …, Aₙ eseményekről?",
+   "correct": "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≤ P(A₁) + P(A₂) + … + P(Aₙ)",
+   "wrong": [
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≥ P(A₁) + P(A₂) + … + P(Aₙ)",
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) ≤ min{P(A₁); P(A₂); …; P(Aₙ)}",
+    "P(A₁ ∪ A₂ ∪ … ∪ Aₙ) = P(A₁) + P(A₂) + … + P(Aₙ) − 1"
+   ],
+   "why": "Egyenlőség akkor áll, ha az események páronként kizárják egymást. Az átfedések miatt az egyes valószínűségek összege általában túlbecsüli az unió valószínűségét, akár 1 fölé is mehet."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a feltételes valószínűségekre vonatkozó láncszabály három eseményre (P(A₁ ∩ A₂) > 0)?",
+   "correct": "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂)",
+   "wrong": [
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₂)",
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂) · P(A₃ | A₁ ∩ A₂)",
+    "P(A₁ ∩ A₂ ∩ A₃) = P(A₁) + P(A₂ | A₁) + P(A₃ | A₁ ∩ A₂)"
+   ],
+   "why": "Mindegyik tényező a korábbi események együttes bekövetkezésére feltételezett valószínűség. Ez használható például visszatevés nélküli húzásnál: két piros golyó húzása 3 piros és 7 kék közül 3/10 · 2/9."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a láncszabály, P(A₁ ∩ A₂ ∩ A₃) = P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂)?",
+   "correct": "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Szorozva P(A₁)-gyel: P(A₁) · P(A₂ | A₁) · P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃), mert a közbülső tagok egyszerűsödnek (P(A₁ ∩ A₂) > 0 esetén)",
+   "wrong": [
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₃) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₂). Szorozva P(A₁)-gyel a tagok egyszerűsödnek, és az állítás adódik",
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Összeadva P(A₁)-gyel: P(A₁) + P(A₂ | A₁) + P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃)",
+    "A feltételes valószínűség definíciója szerint P(A₃ | A₁ ∩ A₂) = P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂) és P(A₂ | A₁) = P(A₁ ∩ A₂) / P(A₁). Mivel A₁, A₂, A₃ függetlenek, a feltételes valószínűségek elhagyhatók, így a képlet csak független eseményekre igaz"
+   ],
+   "why": "A számlálók és nevezők láncszerűen kiesnek: P(A₁) · (P(A₁ ∩ A₂) / P(A₁)) · (P(A₁ ∩ A₂ ∩ A₃) / P(A₁ ∩ A₂)). A feltételes valószínűség nevezője mindig a feltétel valószínűsége."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható indukcióval a Boole-egyenlőtlenség, P(A₁ ∪ … ∪ Aₙ) ≤ P(A₁) + … + P(Aₙ)?",
+   "correct": "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) − P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a kivont valószínűség nemnegatív. Az indukciós feltevés szerint ez legfeljebb P(A₁) + … + P(Aₙ)",
+   "wrong": [
+    "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) + P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a hozzáadott valószínűség nemnegatív",
+    "n = 1-re egyenlőség. Ha n − 1 eseményre igaz, akkor P(A₁ ∪ … ∪ Aₙ) = P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ) − P((A₁ ∪ … ∪ Aₙ₋₁) ∩ Aₙ) ≤ P(A₁ ∪ … ∪ Aₙ₋₁) + P(Aₙ), mert a kivont valószínűség nempozitív",
+    "n = 2-nél kezdjük az indukciót, ahol P(A₁ ∪ A₂) = P(A₁) + P(A₂) minden A₁, A₂ eseményre, a lépés pedig ugyanígy működik"
+   ],
+   "why": "A kétesemény-formula P(A ∪ B) = P(A) + P(B) − P(A ∩ B), és P(A ∩ B) ≥ 0. Az egyenlőség csak kizáró eseményekre igaz, nem általában."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a nemnegatív egész értékű X valószínűségi változóra E(X) = Σₖ₌₁^∞ P(X ≥ k)?",
+   "correct": "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan j-szer szerepel (k = 1, …, j), ezért az összeg Σⱼ≥₁ j · P(X = j) = E(X)",
+   "wrong": [
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan (j + 1)-szer szerepel, ezért az összeg Σⱼ≥₁ (j + 1) · P(X = j) = E(X) + 1 − P(X = 0)",
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ P(X = k) = 1, ezért E(X) = 1",
+    "P(X ≥ k) = Σⱼ≥ₖ P(X = j), így Σₖ≥₁ P(X ≥ k) = Σₖ≥₁ Σⱼ≥ₖ P(X = j). A j érték pontosan egyszer szerepel, ezért az összeg Σⱼ≥₁ P(X = j) = 1 − P(X = 0)"
+   ],
+   "why": "A kettős összegben az (k; j) párok 1 ≤ k ≤ j tartományon futnak, ezért a j érték j-szer fordul elő. Ellenőrzés: ha P(X = 0, 1, 2, 3, 4) = 0,1; 0,2; 0,3; 0,25; 0,15, akkor E(X) = 0,2 + 0,6 + 0,75 + 0,6 = 2,15, és a farokösszeg 0,9 + 0,7 + 0,4 + 0,15 = 2,15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy családnak két gyereke van, és tudjuk, hogy legalább az egyik fiú. Mi a valószínűsége, hogy mindkettő fiú? (A nemek egyenlő valószínűségűek és függetlenek.)",
+   "correct": "1/3",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "2/3"
+   ],
+   "why": "Az eseménytér {FF, FL, LF, LL}, a feltétel három elemet hagy meg (FF, FL, LF), ezek közül egy kedvező: 1/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legalább hány kockadobás szükséges ahhoz, hogy legalább 0,9 valószínűséggel dobjunk legalább egy hatost?",
+   "correct": "13",
+   "wrong": [
+    "12",
+    "14",
+    "11"
+   ],
+   "why": "A valószínűség 1 − (5/6)ⁿ ≥ 0,9, azaz (5/6)ⁿ ≤ 0,1. (5/6)¹² ≈ 0,112 > 0,1, de (5/6)¹³ ≈ 0,093 < 0,1, ezért n = 13."
   }
  ]
 }

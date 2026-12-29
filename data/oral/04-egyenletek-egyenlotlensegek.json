@@ -729,6 +729,391 @@
     "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = (−b/a)² − 2 · c/a = (b² − 2ac) / a"
    ],
    "why": "Az (x₁ + x₂)² kifejtésében 2x₁x₂ szerepel, a Viète-formulák szerint x₁ + x₂ = −b/a és x₁x₂ = c/a."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a gyöktényező-tétel: ha P(a) = 0, akkor P(x) osztható (x − a)-val?",
+   "correct": "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = r, így P(a) = 0 esetén r = 0",
+   "wrong": [
+    "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = Q(a), így P(a) = 0 esetén Q(a) = 0",
+    "A P(x) polinomot (x − a)-val osztva P(x) = (x − a) · Q(x) + r, ahol r állandó. Az x = 0 helyettesítéssel P(0) = r, így P(0) = 0 esetén r = 0",
+    "A P(x) polinomot (x + a)-val osztva P(x) = (x + a) · Q(x) + r, ahol r állandó. Az x = a helyettesítéssel P(a) = r, így P(a) = 0 esetén r = 0"
+   ],
+   "why": "A maradék foka kisebb a osztó fokánál, tehát állandó. Az x = a helyen a szorzat tag eltűnik, ezért a maradék éppen P(a)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ax² + bx + c = 0 (a ≠ 0) egyenletnek nincs valós gyöke, ha b² − 4ac < 0?",
+   "correct": "Teljes négyzetté alakítva (x + b/(2a))² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+   "wrong": [
+    "Teljes négyzetté alakítva (x + b/(2a))² = (4ac − b²) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+    "Teljes négyzetté alakítva (x + b/a)² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal negatív, a bal oldal viszont nemnegatív",
+    "Teljes négyzetté alakítva (x + b/(2a))² = (b² − 4ac) / (4a²). Ha a diszkrimináns negatív, a jobb oldal pozitív, így a bal oldal is lehet pozitív"
+   ],
+   "why": "Egy valós szám négyzete nem lehet negatív, így a négyzetre kapott egyenlőség nem teljesülhet egyetlen valós x-re sem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik feltételrendszer ekvivalens azzal, hogy az x² + px + q = 0 egyenletnek két különböző pozitív valós gyöke van?",
+   "correct": "p² − 4q > 0, p < 0 és q > 0",
+   "wrong": [
+    "p² − 4q > 0, p > 0 és q > 0",
+    "p² − 4q > 0, p < 0 és q < 0",
+    "p² − 4q ≥ 0, p > 0 és q < 0"
+   ],
+   "why": "A diszkrimináns pozitív, a gyökök összege −p > 0, a szorzatuk q > 0 (Viète-formulák). Két azonos előjelű gyök összege akkor pozitív, ha mindkettő pozitív."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az |x − 1| ≥ |x + 3| egyenlőtlenség megoldáshalmaza a valós számokon?",
+   "correct": "x ≤ −1",
+   "wrong": [
+    "x ≥ −1",
+    "x ≤ 1",
+    "−3 ≤ x ≤ 1"
+   ],
+   "why": "Mindkét oldal nemnegatív, ezért négyzetre emelhető: (x − 1)² ≥ (x + 3)², azaz −2x + 1 ≥ 6x + 9, ebből x ≤ −1. Szemléletesen az 1-hez legalább olyan messze van x, mint a −3-hoz, vagyis x a −3 és 1 felezőpontjától (−1) balra van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az √(x + 5) + √x = 5 egyenlet megoldása a valós számokon?",
+   "correct": "x = 4",
+   "wrong": [
+    "x = 20",
+    "x = 9",
+    "x = 4 és x = 20"
+   ],
+   "why": "Átrendezve √(x + 5) = 5 − √x, négyzetre emelve x + 5 = 25 − 10√x + x, ebből √x = 2, x = 4. Ellenőrzés: √9 + √4 = 5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (x² − 4) / (x − 2) = 0 egyenlet megoldása a valós számokon?",
+   "correct": "x = −2",
+   "wrong": [
+    "x = 2",
+    "x = 2 és x = −2",
+    "Nincs megoldás"
+   ],
+   "why": "A tört akkor nulla, ha a számláló nulla és a nevező nem: x² − 4 = 0 miatt x = ±2, de x = 2-nél a nevező nulla, ezért csak x = −2 megoldás."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a diszkrimináns az ax² + bx + c = 0 (a ≠ 0, valós együtthatók) egyenlet valós gyökeinek számáról?",
+   "correct": "D > 0 esetén két különböző valós gyök, D = 0 esetén egy (kétszeres) gyök, D < 0 esetén nincs valós gyök",
+   "wrong": [
+    "D > 0 esetén két különböző valós gyök, D = 0 esetén nincs gyök, D < 0 esetén egy gyök",
+    "D ≥ 0 esetén két különböző valós gyök, D < 0 esetén nincs valós gyök",
+    "D > 0 esetén egy valós gyök, D = 0 esetén két gyök, D < 0 esetén nincs valós gyök"
+   ],
+   "why": "A D = b² − 4ac a megoldóképletben a gyökjel alatt áll. Pozitív értéknél a ± előjel két különböző értéket ad, nullánál egyet, negatívnál nincs valós gyök."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor teljesül az ax² + bx + c > 0 egyenlőtlenség minden valós x-re (a, b, c valós, a ≠ 0)?",
+   "correct": "Ha a > 0 és D = b² − 4ac < 0",
+   "wrong": [
+    "Ha a > 0 és D = b² − 4ac > 0",
+    "Ha a < 0 és D = b² − 4ac < 0",
+    "Ha a > 0 és D = b² − 4ac ≤ 0"
+   ],
+   "why": "A parabola akkor van végig az x tengely felett, ha felfelé nyílik (a > 0) és nincs valós zérushelye (D < 0). D = 0 esetén az érintési pontban az érték 0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a kétismeretlenes lineáris egyenletrendszer megoldhatóságáról az a₁b₂ − a₂b₁ ≠ 0 feltétel (a₁x + b₁y = c₁, a₂x + b₂y = c₂)?",
+   "correct": "Az egyenletrendszernek pontosan egy megoldása van",
+   "wrong": [
+    "Az egyenletrendszernek nincs megoldása",
+    "Az egyenletrendszernek végtelen sok megoldása van",
+    "Az egyenletrendszernek legalább egy, de legfeljebb két megoldása van"
+   ],
+   "why": "A két egyenes irányvektora ekkor nem párhuzamos, ezért az egyenesek egy pontban metszik egymást. Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva x = (c₁b₂ − c₂b₁) / (a₁b₂ − a₂b₁) adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az x³ − 3x + 1 = 0 egyenletnek nincs egész gyöke, sőt racionális gyöke sem?",
+   "correct": "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0 és −1 + 3 + 1 = 3 ≠ 0, tehát nincs racionális gyök",
+   "wrong": [
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak a 3 osztója lehet, azaz ±1 vagy ±3. Behelyettesítve egyik sem gyök",
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0, ezért −1 sem gyök",
+    "A racionális gyökökre vonatkozó tétel szerint a gyök csak az 1 osztója lehet, azaz ±1. Behelyettesítve 1 − 3 + 1 = −1 ≠ 0 és −1 + 3 + 1 = 3 ≠ 0, tehát nincs valós gyök"
+   ],
+   "why": "Az x³ − 3x + 1 főegyütthatója 1, konstans tagja 1, a lehetséges racionális gyök p/q alakban q | 1 és p | 1. A két jelölt egyike sem gyök. A harmadfokú egyenletnek van valós gyöke, csak irracionális."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy pozitív a, b, c esetén (a + b)(b + c)(c + a) ≥ 8abc?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≥ 8√(a²b²c²) = 8abc",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≥ 8√(abc) · √(abc) = 8abc√(abc)",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≥ 2√(ab), b + c ≥ 2√(bc), c + a ≥ 2√(ca). Az egyenlőtlenségeket összeadva 2(a + b + c) ≥ 2(√(ab) + √(bc) + √(ca)), ebből a kívánt állítás következik",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint a + b ≤ 2√(ab), b + c ≤ 2√(bc), c + a ≤ 2√(ca). Mindhárom oldal pozitív, ezért összeszorozhatók: a szorzat ≤ 8abc"
+   ],
+   "why": "Pozitív számokra az egyenlőtlenségek szorzása megengedett. A szorzat gyöke √(a²b²c²) = abc, az egyenlőség a = b = c esetén áll fenn."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha c ≥ 0, akkor |x| ≤ c pontosan akkor teljesül, ha −c ≤ x ≤ c?",
+   "correct": "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c. Ha x < 0, akkor |x| = −x, és x < 0 ≤ c, így |x| ≤ c ⇔ −x ≤ c ⇔ −c ≤ x ⇔ −c ≤ x ≤ c",
+   "wrong": [
+    "Ha x ≥ 0, akkor |x| = x, így |x| ≤ c ⇔ x ≤ c. Ha x < 0, akkor |x| = −x, így |x| ≤ c ⇔ −x ≤ c ⇔ x ≤ −c, tehát −c ≥ x ≥ c",
+    "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c. Ha x < 0, akkor |x| = x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c",
+    "Ha x ≥ 0, akkor |x| = x, és −c ≤ 0 ≤ x, így |x| ≤ c ⇔ x ≤ c ⇔ −c ≤ x ≤ c. Ha x < 0, akkor |x| = −x, és |x| ≤ c ⇔ −x ≤ c ⇔ x ≤ −c ⇔ −c ≤ x ≤ c"
+   ],
+   "why": "Az abszolút érték definíciója szerint két esetet kell szétválasztani. Negatív x esetén a −x ≤ c egyenlőtlenség mindkét oldalát −1-gyel szorozva az irány megfordul: x ≥ −c."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az x² − 5x + 6 ≤ 0 egyenlőtlenség megoldáshalmaza a valós számok halmazán?",
+   "correct": "[2; 3]",
+   "wrong": [
+    "]2; 3[",
+    "]−∞; 2] ∪ [3; ∞[",
+    "[−3; −2]"
+   ],
+   "why": "Az x² − 5x + 6 = (x − 2)(x − 3), a felfelé nyíló parabola a gyökök között nempozitív, a gyököket is beleértve."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a, b > 0, akkor (a + b)(1/a + 1/b) ≥ 4?",
+   "correct": "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≥ 2 (pozitív szám és reciprokának összege), az érték legalább 4",
+   "wrong": [
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 1 + a/b + b/a. Mivel a/b + b/a ≥ 2 (pozitív szám és reciprokának összege), az érték legalább 3",
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≤ 2 (pozitív szám és reciprokának összege), az érték legfeljebb 4",
+    "A zárójeleket felbontva (a + b)(1/a + 1/b) = 2 + a/b + b/a. Mivel a/b + b/a ≥ 1 (pozitív szám és reciprokának összege), az érték legalább 3"
+   ],
+   "why": "Az a/b és b/a egymás reciproka, összegük legalább 2. Egyenlőség pontosan a = b esetén van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az ax² + bx + c = 0 (a, c ≠ 0) egyenlet gyökei x₁ és x₂, akkor 1/x₁ + 1/x₂ = −b/c?",
+   "correct": "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (−b/a)/(c/a) = −b/c",
+   "wrong": [
+    "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (c/a)/(−b/a) = −c/b",
+    "1/x₁ + 1/x₂ = 1/(x₁ + x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, így az érték −a/b",
+    "1/x₁ + 1/x₂ = (x₁ + x₂)/(x₁x₂), és a Viète-formulák szerint x₁ + x₂ = −b/a, x₁x₂ = c/a, így az érték (−b/a)/(c/a) = b/c"
+   ],
+   "why": "A c ≠ 0 miatt a gyökök nem nullák. A közös nevezőre hozás után csak a gyökök összege és szorzata kell."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy x⁴ + 1 ≥ 2x² minden valós x-re?",
+   "correct": "x⁴ + 1 − 2x² = (x² − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség x = 1 vagy x = −1 esetén áll fenn",
+   "wrong": [
+    "x⁴ + 1 − 2x² = (x² + 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség x = 1 vagy x = −1 esetén áll fenn",
+    "x⁴ + 1 − 2x² = (x − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség csak x = 1 esetén áll fenn",
+    "x⁴ + 1 − 2x² = (x² − 1)² ≥ 0, ezért x⁴ + 1 ≥ 2x², és egyenlőség csak x = 1 esetén áll fenn"
+   ],
+   "why": "A különbség (x² − 1)², ami x = 1 és x = −1 helyen nulla, máshol pozitív."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz arra, ha egy egyenlet mindkét oldalát négyzetre emeljük?",
+   "correct": "Az új egyenlet következménye az eredetinek, ezért a kapott gyököket ellenőrizni kell",
+   "wrong": [
+    "Az új egyenlet mindig ekvivalens az eredetivel",
+    "Az új egyenlet gyökei között csak az eredeti egyenlet gyökei szerepelnek",
+    "Az eredeti egyenlet gyökei közül néhány elvész"
+   ],
+   "why": "Például az x = −2 egyenletből négyzetre emeléssel x² = 4 lesz, aminek x = 2 is gyöke, de az eredetinek nem."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az |x − a| < r egyenlőtlenség megoldáshalmaza (r > 0)?",
+   "correct": "a − r < x < a + r, vagyis x ∈ ]a − r; a + r[",
+   "wrong": [
+    "x < a − r vagy x > a + r",
+    "−r < x < r",
+    "a − r ≤ x ≤ a + r"
+   ],
+   "why": "Az |x − a| az x és a távolsága, ez r-nél kisebb, ha x az a körüli r sugarú nyílt intervallumban van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az x² − 7x + 12 = 0 egyenlet gyökeinek négyzetösszege?",
+   "correct": "25",
+   "wrong": [
+    "49",
+    "24",
+    "13"
+   ],
+   "why": "A gyökök 3 és 4, négyzetösszegük 9 + 16 = 25. Viète-formulával: 7² − 2 · 12 = 25."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mely pozitív m értékre lesz az x² + mx + 9 = 0 egyenletnek pontosan egy valós gyöke?",
+   "correct": "6",
+   "wrong": [
+    "3",
+    "9",
+    "18"
+   ],
+   "why": "A diszkrimináns m² − 36 = 0, ebből m = 6 (a pozitív megoldás)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondanak ki a Viète-formulák az ax³ + bx² + cx + d = 0 (a ≠ 0) egyenlet x₁, x₂, x₃ gyökeire?",
+   "correct": "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = −d/a",
+   "wrong": [
+    "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = d/a",
+    "x₁ + x₂ + x₃ = b/a, x₁x₂ + x₁x₃ + x₂x₃ = c/a, x₁x₂x₃ = −d/a",
+    "x₁ + x₂ + x₃ = −b/a, x₁x₂ + x₁x₃ + x₂x₃ = −c/a, x₁x₂x₃ = −d/a"
+   ],
+   "why": "Az a(x − x₁)(x − x₂)(x − x₃) kifejtésének együtthatóit hasonlítjuk össze. Például x³ − 6x² + 11x − 6 gyökei 1, 2, 3: összegük 6, páronkénti szorzataik összege 11, szorzatuk 6."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az ax² + bx + c > 0 egyenlőtlenség megoldáshalmaza, ha a > 0 és a diszkrimináns pozitív (x₁ < x₂ a gyökök)?",
+   "correct": "x < x₁ vagy x > x₂",
+   "wrong": [
+    "x₁ < x < x₂",
+    "x ≤ x₁ vagy x ≥ x₂",
+    "x < x₁ és x > x₂"
+   ],
+   "why": "A parabola felfelé nyílik, ezért a két gyökön kívül pozitív. Például x² − 5x + 6 > 0 megoldása x < 2 vagy x > 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Cramer-szabály az a₁x + b₁y = c₁, a₂x + b₂y = c₂ egyenletrendszerre, ha D = a₁b₂ − a₂b₁ ≠ 0?",
+   "correct": "x = (c₁b₂ − c₂b₁)/D és y = (a₁c₂ − a₂c₁)/D",
+   "wrong": [
+    "x = (c₁b₂ − c₂b₁)/D és y = (a₂c₁ − a₁c₂)/D",
+    "x = (c₁b₂ + c₂b₁)/D és y = (a₁c₂ + a₂c₁)/D",
+    "x = (a₁c₂ − a₂c₁)/D és y = (c₁b₂ − c₂b₁)/D"
+   ],
+   "why": "Például x + y = 3, x − y = 1: D = −2, x = (3 · (−1) − 1 · 1)/(−2) = 2, y = (1 · 1 − 1 · 3)/(−2) = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az egész együtthatós aₙxⁿ + … + a₁x + a₀ polinomnak p/q (lnko(p; q) = 1) gyöke, akkor p | a₀ és q | aₙ?",
+   "correct": "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ, és lnko(p; q) = 1 miatt p | a₀. Hasonlóan q | aₙpⁿ, így q | aₙ",
+   "wrong": [
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | aₙpⁿ, ezért p | aₙ. Hasonlóan q | a₀qⁿ, így q | a₀",
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ, és mivel p | q is teljesül, p | a₀. Hasonlóan q | aₙ",
+    "A gyökbe helyettesítve és qⁿ-nel szorozva aₙpⁿ + aₙ₋₁pⁿ⁻¹q + … + a₀qⁿ = 0. Innen p | a₀qⁿ és q | aₙpⁿ, ezért p | aₙ és q | a₀"
+   ],
+   "why": "Például a 2x² − 3x − 2 = 0 gyökei 2 és −1/2: a −1/2 esetén p = −1, q = 2, és valóban −1 | −2 és 2 | 2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Cramer-szabály x-re? (a₁x + b₁y = c₁, a₂x + b₂y = c₂, D = a₁b₂ − a₂b₁ ≠ 0)",
+   "correct": "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁b₂ − c₂b₁, innen x = (c₁b₂ − c₂b₁)/D",
+   "wrong": [
+    "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁b₂ + c₂b₁, innen x = (c₁b₂ + c₂b₁)/D",
+    "Az első egyenletet a₂-vel, a másodikat a₁-gyel szorozva és kivonva: (a₁b₂ − a₂b₁)x = c₁a₂ − c₂a₁, innen x = (c₁a₂ − c₂a₁)/D",
+    "Az első egyenletet b₂-vel, a másodikat b₁-gyel szorozva és összeadva: (a₁b₂ + a₂b₁)x = c₁b₂ + c₂b₁, innen x = (c₁b₂ + c₂b₁)/(a₁b₂ + a₂b₁)"
+   ],
+   "why": "A b₂ és b₁ szorzóval az y együtthatója b₁b₂ és −b₁b₂ lesz, így kiesik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |a| − |b| ≤ |a − b| minden valós a, b-re?",
+   "correct": "A háromszög-egyenlőtlenséggel |a| = |(a − b) + b| ≤ |a − b| + |b|, innen |a| − |b| ≤ |a − b|",
+   "wrong": [
+    "A háromszög-egyenlőtlenséggel |a| = |(a − b) − b| ≤ |a − b| + |b|, innen |a| − |b| ≤ |a − b|",
+    "A háromszög-egyenlőtlenséggel |a| = |(a + b) − b| ≤ |a + b| + |b|, innen |a| − |b| ≤ |a + b|",
+    "A háromszög-egyenlőtlenséggel |a| = |(a − b) + b| ≥ |a − b| + |b|, innen |a| − |b| ≥ |a − b|"
+   ],
+   "why": "Ugyanígy |b| − |a| ≤ |a − b|, ezért ||a| − |b|| ≤ |a − b|."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az x³ − 7x + 6 = 0 egyenlet gyökeinek négyzetösszege?",
+   "correct": "14",
+   "wrong": [
+    "49",
+    "12",
+    "−14"
+   ],
+   "why": "Viète-formulákkal: x₁ + x₂ + x₃ = 0, x₁x₂ + x₁x₃ + x₂x₃ = −7, ezért x₁² + x₂² + x₃² = 0² − 2 · (−7) = 14. (A gyökök 1, 2 és −3.)"
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor van az ax² + bx + c = 0 (a ≠ 0) egyenletnek két különböző előjelű valós gyöke?",
+   "correct": "Pontosan akkor, ha c / a < 0",
+   "wrong": [
+    "Pontosan akkor, ha b / a < 0",
+    "Pontosan akkor, ha b² − 4ac > 0",
+    "Pontosan akkor, ha c / a > 0 és b² − 4ac > 0"
+   ],
+   "why": "A Viète-formula szerint x₁ · x₂ = c / a. A szorzat pontosan akkor negatív, ha a két gyök előjele különböző. Ekkor ac < 0, így a diszkrimináns b² − 4ac > 0 automatikusan teljesül."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a páratlan fokú, valós együtthatós polinom valós gyökeiről a tétel?",
+   "correct": "Legalább egy valós gyöke van",
+   "wrong": [
+    "Pontosan egy valós gyöke van",
+    "Páros számú valós gyöke van",
+    "Nem feltétlenül van valós gyöke"
+   ],
+   "why": "A polinom folytonos, és a végtelenben ellentétes előjelű értékeket vesz fel, így a Bolzano-tétel szerint van zérushelye. Ugyanez adódik abból is, hogy a nem valós gyökök párban lépnek fel."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden valós a, b, x esetén |x − a| + |x − b| ≥ |a − b|?",
+   "correct": "|a − b| = |(a − x) + (x − b)| ≤ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+   "wrong": [
+    "|a − b| = |(a − x) − (x − b)| ≤ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+    "|a − b| = |(a − x) + (x − b)| ≥ |a − x| + |x − b| = |x − a| + |x − b|, a háromszög-egyenlőtlenség miatt",
+    "|a − b| = |(a − x) + (x − b)| = |a − x| + |x − b| = |x − a| + |x − b|, mert az abszolút érték additív"
+   ],
+   "why": "A háromszög-egyenlőtlenség |u + v| ≤ |u| + |v|, itt u = a − x és v = x − b, így u + v = a − b. A (a − x) − (x − b) viszont nem a − b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a, b, c > 0 és a · b · c = 1, akkor a + b + c ≥ 3?",
+   "correct": "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≥ ∛(abc) = ∛1 = 1, ezért a + b + c ≥ 3. Egyenlőség pontosan a = b = c = 1 esetén áll",
+   "wrong": [
+    "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≤ ∛(abc) = ∛1 = 1, ezért a + b + c ≤ 3",
+    "A számtani és mértani közép közötti egyenlőtlenség szerint (a + b + c) / 3 ≥ ∛(abc) = ∛1 = 1, ezért a + b + c ≥ 1",
+    "Mivel az összeg legalább a szorzat háromszorosa, a + b + c ≥ 3 · abc = 3, egyenlőség minden pozitív a, b, c esetén áll"
+   ],
+   "why": "Három nemnegatív szám számtani közepe nem kisebb a mértani közepüknél, egyenlőség csak egyenlő számoknál van. Az összeg legalább a szorzat háromszorosa állítás hamis, például a = b = c = 2 esetén 6 < 24."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az ax² + bx + c = 0 (a ≠ 0, D = b² − 4ac ≥ 0) egyenlet gyökeire |x₁ − x₂| = √D / |a|?",
+   "correct": "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / a, ezért |x₁ − x₂| = √D / |a|",
+   "wrong": [
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / (2a), ezért |x₁ − x₂| = √D / |2a|",
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = −2b / (2a) = −b / a, ezért |x₁ − x₂| = |b| / |a|",
+    "x₁ − x₂ = ((−b + √D) − (−b − √D)) / (2a) = 2√D / (2a) = √D / a, ezért |x₁ − x₂| = D / |a|"
+   ],
+   "why": "A két gyök különbségében a −b tagok kiesnek, a √D tagok összeadódnak. Ellenőrzés: x² − 5x + 6-ra D = 1, a gyökök 2 és 3, különbségük 1 = √1 / 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: x + y = 7 és x² + y² = 25.",
+   "correct": "(3; 4) és (4; 3)",
+   "wrong": [
+    "Csak a (3; 4)",
+    "(−3; −4) és (−4; −3)",
+    "(1; 6) és (6; 1)"
+   ],
+   "why": "xy = ((x + y)² − (x² + y²)) / 2 = (49 − 25) / 2 = 12, így x és y a t² − 7t + 12 = 0 egyenlet gyökei: 3 és 4. A két változó szerepe felcserélhető."
+  },
+  {
+   "kind": "keplet",
+   "q": "Oldd meg a valós számokon: log₂ (x² − 3x) = 2.",
+   "correct": "x = −1 vagy x = 4",
+   "wrong": [
+    "Csak x = 4",
+    "x = 1 vagy x = −4",
+    "x = −1 vagy x = 4 vagy x = 0"
+   ],
+   "why": "x² − 3x = 4, azaz (x − 4)(x + 1) = 0. Mindkét gyöknél x² − 3x = 4 > 0, így az értelmezési feltétel teljesül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az |x − 2| + |x + 1| < 5 egyenlőtlenség megoldáshalmaza a valós számokon?",
+   "correct": "]−2; 3[",
+   "wrong": [
+    "[−2; 3]",
+    "]−1; 2[",
+    "]−3; 2["
+   ],
+   "why": "Ha x ≥ 2: 2x − 1 < 5, x < 3. Ha −1 ≤ x < 2: 3 < 5, mindig igaz. Ha x < −1: −2x + 1 < 5, x > −2. A határokon az összeg pontosan 5, ezért nyílt intervallum a megoldás."
   }
  ]
 }

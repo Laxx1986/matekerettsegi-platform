@@ -784,6 +784,358 @@
     "Ha x₁ < x₂, akkor van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ) · (x₂ − x₁) < 0"
    ],
    "why": "Mindkét tényező pozitív, ezért f(x₂) > f(x₁), vagyis f szigorúan növekvő."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Rolle-tétel? (f folytonos [a; b]-n, deriválható ]a; b[-n, és f(a) = f(b))",
+   "correct": "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol Fermat tétele szerint f′ = 0",
+   "wrong": [
+    "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f szigorúan monoton, így f′ ≠ 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol f′ = 0",
+    "Bolzano tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben valamelyik szélsőérték belső pontban van, ahol Fermat tétele szerint f′ = 0",
+    "Weierstrass tétele szerint f felveszi a maximumát és a minimumát. Ha mindkettő a végpontokban van, f állandó, így f′ = 0 mindenhol. Különben a szélsőérték belső pontban van, ahol f″ = 0"
+   ],
+   "why": "A végpontokban egyenlő függvényérték miatt, ha f nem állandó, legalább az egyik szélsőérték belső pontban van. A belső lokális szélsőhelyen a derivált nulla."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-féle középértéktétel a Rolle-tételből?",
+   "correct": "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = (f(b) − f(a)) / (b − a)",
+   "wrong": [
+    "A g(x) = f(x) − f(a) − (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = 1",
+    "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g(c) = 0, azaz f(c) = f(a)",
+    "A g(x) = f(x) − f(a) − [(f(b) − f(a)) / (b − a)] · (x − a) függvényre g(a) = g(b) = 0. A Rolle-tétel szerint van olyan c, hogy g′(c) = 0, azaz f′(c) = f(b) − f(a)"
+   ],
+   "why": "A g függvény az f és a végpontjait összekötő húr különbsége. Mivel g′(x) = f′(x) − (f(b) − f(a)) / (b − a), a g′(c) = 0 éppen a középértéktétel állítása."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (1/x)′ = −1/x² (x ≠ 0)?",
+   "correct": "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h) · h) = −1 / (x(x + h)), és ennek határértéke h → 0 esetén −1/x²",
+   "wrong": [
+    "A különbségi hányados (1/(x + h) − 1/x) / h = h / (x(x + h) · h) = 1 / (x(x + h)), és ennek határértéke h → 0 esetén 1/x²",
+    "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h) · h) = −1 / (x(x + h)), és ennek határértéke h → 0 esetén −1/x",
+    "A különbségi hányados (1/(x + h) − 1/x) / h = −h / (x(x + h)), és ennek határértéke h → 0 esetén 0"
+   ],
+   "why": "Közös nevezőre hozva 1/(x + h) − 1/x = −h / (x(x + h)). A h-val való osztás után a nevező x(x + h) → x²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az origóból az y = eˣ görbéhez húzott érintő egyenlete?",
+   "correct": "y = e · x",
+   "wrong": [
+    "y = x",
+    "y = eˣ",
+    "y = x / e"
+   ],
+   "why": "Az érintési pont (t; eᵗ), az érintő egyenlete y − eᵗ = eᵗ(x − t). Az origón átmenő érintőre −eᵗ = −t · eᵗ, tehát t = 1, és az egyenes y = e · x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy a oldalú négyzet alakú lemez négy sarkából egyenlő x oldalú négyzeteket vágunk ki, és az oldalakat felhajtva nyitott dobozt hajtogatunk. Mekkora lehet a doboz legnagyobb térfogata?",
+   "correct": "2a³ / 27",
+   "wrong": [
+    "a³ / 27",
+    "4a³ / 27",
+    "a³ / 8"
+   ],
+   "why": "V(x) = x(a − 2x)², V′(x) = (a − 2x)(a − 6x) = 0. A 0 < x < a/2 intervallumon x = a/6-nál maximum van, ekkor V = (a/6) · (2a/3)² = 2a³/27."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van és mekkora az f(x) = x · ln x függvény minimuma (x > 0)?",
+   "correct": "x = 1/e helyen, értéke −1/e",
+   "wrong": [
+    "x = e helyen, értéke e",
+    "x = 1/e helyen, értéke 1/e",
+    "x = 1 helyen, értéke 0"
+   ],
+   "why": "f′(x) = ln x + 1 = 0, ebből x = 1/e. A deriváltja itt negatívból pozitívba vált, ezért minimum, f(1/e) = (1/e) · (−1) = −1/e."
+  },
+  {
+   "kind": "tetel",
+   "q": "Deriválható-e az f(x) = |x| függvény a 0 pontban?",
+   "correct": "Nem, mert a bal oldali derivált −1, a jobb oldali derivált 1",
+   "wrong": [
+    "Igen, f′(0) = 0",
+    "Igen, f′(0) = 1",
+    "Nem, mert a függvény nem folytonos a 0-ban"
+   ],
+   "why": "A (|h| − 0)/h hányados h > 0 esetén 1, h < 0 esetén −1, így nincs határértéke. A függvény folytonos, tehát a folytonosságból nem következik a deriválhatóság."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állíthatunk f′-ről, ha az f függvény deriválható és monoton növekvő egy intervallumon?",
+   "correct": "f′(x) ≥ 0 az intervallum minden pontjában",
+   "wrong": [
+    "f′(x) > 0 az intervallum minden pontjában",
+    "f′(x) ≤ 0 az intervallum minden pontjában",
+    "f′(x) = 0 az intervallum legalább egy pontjában"
+   ],
+   "why": "A különbségi hányados monoton növekvő függvénynél nemnegatív, így a határértéke is. Szigorú monotonitásnál a derivált lehet 0 egyes pontokban: az x³ szigorúan növekvő, de f′(0) = 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-tétellel, hogy ha f′(x) = 0 egy intervallum minden pontjában, akkor f konstans az intervallumon?",
+   "correct": "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₁) = f(x₂)",
+   "wrong": [
+    "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₁) = 0",
+    "Legyen x₁ < x₂ az intervallum két pontja. A Rolle-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f′(ξ) = 0, tehát f(x₁) = f(x₂)",
+    "Legyen x₁ < x₂ az intervallum két pontja. A Lagrange-tétel szerint van olyan ξ ∈ ]x₁; x₂[, hogy f(x₂) − f(x₁) = f′(ξ)(x₂ − x₁) = 0, tehát f(x₂) = f(x₁) csak ξ környezetében"
+   ],
+   "why": "Az x₁, x₂ tetszőleges, ezért f minden két pontban ugyanazt az értéket veszi fel. A tétel feltétele, hogy az intervallum összefüggő: két különálló intervallumon más-más konstans is lehet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (√x)′ = 1 / (2√x), ha x > 0?",
+   "correct": "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) + √x)) = 1 / (√(x + h) + √x), és ez h → 0 esetén 1 / (2√x)-hez tart",
+   "wrong": [
+    "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) + √x)) = 1 / (√(x + h) + √x), és ez h → 0 esetén 1 / √x-hez tart",
+    "(√(x + h) − √x)/h = ((x + h) − x) / (h(√(x + h) − √x)) = 1 / (√(x + h) − √x), és ez h → 0 esetén nem létezik",
+    "(√(x + h) − √x)/h = (√h) / h = 1 / √h, és ez h → 0 esetén 1 / (2√x)-hez tart"
+   ],
+   "why": "A gyökös különbséget a konjugálttal bővítve a számláló x + h − x = h lesz, így h-val egyszerűsíthetünk. Az x > 0 feltétel kell, hogy a nevező határértéke ne legyen 0."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az összetett függvény deriválási szabályával, hogy (cos x)′ = −sin x, ha a (sin x)′ = cos x ismert?",
+   "correct": "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) · (−1) = −sin x",
+   "wrong": [
+    "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) · (−1) = −cos x",
+    "cos x = sin(π/2 − x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 − x) = sin x",
+    "cos x = sin(π/2 + x). Az összetett függvény deriválási szabálya szerint (cos x)′ = cos(π/2 + x) · (−1) = sin x"
+   ],
+   "why": "A belső függvény π/2 − x, deriváltja −1. A külső függvény szinusz, deriváltja koszinusz, és cos(π/2 − x) = sin x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a hányados deriválási szabályából, hogy (tg x)′ = 1 / cos² x?",
+   "correct": "(sin x / cos x)′ = (cos x · cos x − sin x · (−sin x)) / cos² x = (cos² x + sin² x) / cos² x = 1 / cos² x",
+   "wrong": [
+    "(sin x / cos x)′ = (cos x · cos x + sin x · (−sin x)) / cos² x = (cos² x − sin² x) / cos² x = cos 2x / cos² x",
+    "(sin x / cos x)′ = (cos x · cos x − sin x · (−sin x)) / cos x = (cos² x + sin² x) / cos x = 1 / cos x",
+    "(sin x / cos x)′ = (cos x · (−sin x) − sin x · cos x) / cos² x = −2 sin x cos x / cos² x = −2 tg x"
+   ],
+   "why": "A hányados szabálya szerint (u/v)′ = (u′v − uv′)/v². Itt u = sin x, v = cos x, és a trigonometrikus Pitagorasz-tétel adja a számlálót."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mik az f(x) = x³ − 3x² + 2 függvény lokális szélsőértékei?",
+   "correct": "Lokális maximum x = 0-nál (f(0) = 2), lokális minimum x = 2-nél (f(2) = −2)",
+   "wrong": [
+    "Lokális minimum x = 0-nál (f(0) = 2), lokális maximum x = 2-nél (f(2) = −2)",
+    "Lokális maximum x = 0-nál (f(0) = 2), lokális minimum x = 2-nél (f(2) = 2)",
+    "Lokális maximum x = 1-nél (f(1) = 0), lokális minimum x = 2-nél (f(2) = −2)"
+   ],
+   "why": "Az f′(x) = 3x² − 6x = 3x(x − 2). Az f′ pozitív x < 0 és x > 2 esetén, negatív 0 < x < 2 esetén, így 0-ban maximum, 2-ben minimum van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (aˣ)′ = aˣ · ln a (a > 0)?",
+   "correct": "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · ln a",
+   "wrong": [
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · (1/a)",
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ · x",
+    "aˣ = e^(x · ln a). Az összetett függvény deriválási szabálya szerint (e^(x · ln a))′ = e^(x · ln a) · (x · ln a)′ = aˣ / ln a"
+   ],
+   "why": "A külső függvény deriváltja ismét e^(x · ln a), a belső (x · ln a)′ = ln a, mert ln a konstans."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (x⁻ᵐ)′ = −m · x⁻ᵐ⁻¹ pozitív egész m-re és x ≠ 0 esetén?",
+   "correct": "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/x²ᵐ = −m · xᵐ⁻¹/x²ᵐ = −m · x⁻ᵐ⁻¹",
+   "wrong": [
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (1 · xᵐ − 0 · m · xᵐ⁻¹)/x²ᵐ = 1/xᵐ",
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/xᵐ = −m · x⁻¹",
+    "x⁻ᵐ = 1/xᵐ, a hányados deriválási szabálya szerint (1/xᵐ)′ = (0 · xᵐ − 1 · m · xᵐ⁻¹)/x²ᵐ = m · x⁻ᵐ⁻¹"
+   ],
+   "why": "A nevező négyzete x²ᵐ, a számláló −m · xᵐ⁻¹, a hatványokat összevonva x^(m − 1 − 2m) = x⁻ᵐ⁻¹ adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy eˣ ≥ 1 + x minden valós x-re?",
+   "correct": "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 0, ezért eˣ ≥ 1 + x",
+   "wrong": [
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra pozitív, x > 0-ra negatív. Így f-nek x = 0-ban abszolút maximuma van, és f(0) = 0, ezért eˣ ≤ 1 + x",
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − x, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 0, ezért eˣ ≥ 1 + x",
+    "Az f(x) = eˣ − 1 − x deriváltja eˣ − 1, ami x < 0-ra negatív, x > 0-ra pozitív. Így f-nek x = 0-ban abszolút minimuma van, és f(0) = 1, ezért eˣ ≥ 2 + x"
+   ],
+   "why": "A derivált előjele x = 0-nál negatívból pozitívba vált, az f(0) = e⁰ − 1 − 0 = 0 érték tehát a legkisebb."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Lagrange-tétellel, hogy |sin x − sin y| ≤ |x − y| minden valós x, y-ra?",
+   "correct": "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x − y). Mivel |cos ξ| ≤ 1, ezért |sin x − sin y| ≤ |x − y|",
+   "wrong": [
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x − y). Mivel |cos ξ| ≥ 1, ezért |sin x − sin y| ≥ |x − y|",
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = sin ξ · (x − y). Mivel |sin ξ| ≤ 1, ezért |sin x − sin y| ≤ |x − y|",
+    "A Lagrange-tétel szerint van olyan ξ az x és y között, amelyre sin x − sin y = cos ξ · (x + y). Mivel |cos ξ| ≤ 1, ezért |sin x − sin y| ≤ |x + y|"
+   ],
+   "why": "A sin deriváltja cos, és a koszinusz abszolút értéke legfeljebb 1, ezért a függvény meredeksége minden szakaszon legfeljebb 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az inflexiós pontról a szükséges feltétel (az f függvény kétszer folytonosan deriválható)?",
+   "correct": "Ha az a pont inflexiós pont, akkor f″(a) = 0",
+   "wrong": [
+    "Ha f″(a) = 0, akkor az a pont inflexiós pont",
+    "Ha az a pont inflexiós pont, akkor f′(a) = 0",
+    "Ha az a pont inflexiós pont, akkor f″(a) > 0"
+   ],
+   "why": "A feltétel nem elégséges: az x⁴ függvény második deriváltja 0-ban nulla, de ott nincs inflexió. Az x³-nél van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a lokális szélsőérték első deriváltas feltétele (f folytonos, a-ban f′(a) = 0)?",
+   "correct": "Ha f′ az a pontban negatívból pozitívba vált, akkor f-nek a-ban lokális minimuma van",
+   "wrong": [
+    "Ha f′ az a pontban pozitívból negatívba vált, akkor f-nek a-ban lokális minimuma van",
+    "Ha f′ az a pontban nem vált előjelet, akkor f-nek a-ban lokális minimuma van",
+    "Ha f′ az a pontban negatívból pozitívba vált, akkor f-nek a-ban lokális maximuma van"
+   ],
+   "why": "Ha az f csökken az a előtt és nő az a után, akkor az a-beli érték a közeli értékek közül a legkisebb."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van az f(x) = x³ − 3x² + 2 függvény lokális minimumhelye?",
+   "correct": "x = 2",
+   "wrong": [
+    "x = 0",
+    "x = 1",
+    "x = −2"
+   ],
+   "why": "f′(x) = 3x² − 6x = 3x(x − 2), a gyökök 0 és 2. A második derivált f″(x) = 6x − 6, ez x = 2-nél pozitív, tehát ott minimum van."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki a Cauchy-féle középértéktétel?",
+   "correct": "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = f′(ξ)/g′(ξ)",
+   "wrong": [
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = f′(ξ) · g′(ξ)",
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ ]a; b[, amelyre (f(b) − f(a))/(g(b) − g(a)) = g′(ξ)/f′(ξ)",
+    "Ha f és g folytonos [a; b]-n, deriválható ]a; b[-n és g′ ≠ 0 ]a; b[-n, akkor van olyan ξ ∈ [a; b], amelyre f′(ξ) = g′(ξ)"
+   ],
+   "why": "A g(x) = x esetben a Lagrange-féle középértéktételt kapjuk. A L'Hospital-szabály bizonyítása is erre épül."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az eˣ és a hatványfüggvények növekedéséről szóló tétel (n pozitív egész)?",
+   "correct": "Az eˣ / xⁿ hányados ∞-hez tart, ha x → ∞",
+   "wrong": [
+    "Az eˣ / xⁿ hányados 0-hoz tart, ha x → ∞",
+    "Az eˣ / xⁿ hányados n!-hoz tart, ha x → ∞",
+    "Az eˣ / xⁿ hányados n értékétől függően tart 0-hoz vagy ∞-hez, ha x → ∞"
+   ],
+   "why": "A L'Hospital-szabályt n-szer alkalmazva eˣ/xⁿ → eˣ/n! → ∞. Például e²⁰/20² ≈ 1,2 · 10⁶."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = xᵅ (x > 0, α tetszőleges valós szám) függvény deriváltja?",
+   "correct": "α · xᵅ⁻¹",
+   "wrong": [
+    "xᵅ⁻¹ / α",
+    "α · xᵅ",
+    "(α − 1) · xᵅ⁻¹"
+   ],
+   "why": "Az xᵅ = e^(α ln x) alakból az összetett függvény deriválási szabályával: e^(α ln x) · α/x = α · xᵅ⁻¹. Például (√x)′ = ½ · x^(−1/2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy (xᵅ)′ = α · xᵅ⁻¹ (x > 0, α valós)?",
+   "correct": "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α/x = α · xᵅ⁻¹",
+   "wrong": [
+    "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α ln x",
+    "Írjuk xᵅ = α ln x alakba. A derivált (α ln x)′ = α/x",
+    "Írjuk xᵅ = e^(α ln x) alakba. Az összetett függvény deriválási szabálya szerint a derivált e^(α ln x) · (α ln x)′ = xᵅ · α · x = α · xᵅ⁺¹"
+   ],
+   "why": "Az exponenciális és a logaritmus függvény deriváltját használjuk: (eᵘ)′ = eᵘ · u′ és (ln x)′ = 1/x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Cauchy-féle középértéktétel a Rolle-tételből?",
+   "correct": "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = f(a)g(b) − g(a)f(b) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) − g(a)) = g′(ξ)(f(b) − f(a)). Mivel g′ ≠ 0, g(b) ≠ g(a), osztással kapjuk az állítást",
+   "wrong": [
+    "Legyen h(x) = f(x)(g(b) + g(a)) − g(x)(f(b) + f(a)). Ekkor h(a) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) + g(a)) = g′(ξ)(f(b) + f(a)), és osztással kapjuk az állítást",
+    "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = h(b), így a Rolle-tétel szerint van olyan ξ, hogy h′(ξ) = 0, azaz f′(ξ)(g(b) − g(a)) = g′(ξ)(f(b) − f(a)). Osztással (f(b) − f(a))/(g(b) − g(a)) = g′(ξ)/f′(ξ)",
+    "Legyen h(x) = f(x)(g(b) − g(a)) − g(x)(f(b) − f(a)). Ekkor h(a) = 0 és h(b) ≠ 0, így a Bolzano-tétel szerint van olyan ξ, hogy h(ξ) = 0, azaz f(ξ)(g(b) − g(a)) = g(ξ)(f(b) − f(a))"
+   ],
+   "why": "A h(a) = h(b) egyenlőség egyszerű kifejtéssel ellenőrizhető. A g(b) ≠ g(a) abból következik, hogy különben a Rolle-tétel szerint g′ valahol nulla lenne."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy ln x ≤ x − 1 minden x > 0 esetén?",
+   "correct": "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél negatív, x > 1-nél pozitív, ezért g-nek x = 1-ben abszolút minimuma van, és g(1) = 0. Tehát g(x) ≥ 0",
+   "wrong": [
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél pozitív, x > 1-nél negatív, ezért g-nek x = 1-ben abszolút maximuma van, és g(1) = 0. Tehát g(x) ≤ 0",
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 + 1/x, ami mindenütt pozitív, ezért g szigorúan növekvő, és g(1) = 0. Tehát g(x) ≥ 0",
+    "Legyen g(x) = x − 1 − ln x. Ekkor g′(x) = 1 − 1/x, ami x < 1-nél negatív, x > 1-nél pozitív, ezért g-nek x = 1-ben abszolút minimuma van, és g(1) = 1. Tehát g(x) ≥ 1"
+   ],
+   "why": "Egyenlőség csak x = 1-ben van. Következmény: ln x ≤ x − 1, innen például ln 2 ≤ 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az (eˣ − 1 − x)/x² kifejezés határértéke, ha x → 0?",
+   "correct": "1/2",
+   "wrong": [
+    "1",
+    "0",
+    "1/6"
+   ],
+   "why": "A L'Hospital-szabályt kétszer alkalmazva: (eˣ − 1 − x)/x² → (eˣ − 1)/(2x) → eˣ/2 → 1/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a differenciálható konvex függvény grafikonjának és érintőinek helyzetéről a tétel?",
+   "correct": "A grafikon az érintők fölött halad: f(x) ≥ f(a) + f′(a)(x − a) minden x-re",
+   "wrong": [
+    "A grafikon az érintők alatt halad: f(x) ≤ f(a) + f′(a)(x − a) minden x-re",
+    "Az érintő a grafikont az érintési pontban kívül minden esetben egy másik pontban is metszi",
+    "A grafikon az érintők fölött halad, de csak az érintési pont egy kis környezetében"
+   ],
+   "why": "A konvexitás miatt f′ növekvő, és az f(x) − f(a) − f′(a)(x − a) különbség deriváltja f′(x) − f′(a), ami a-ban vált előjelet (− ról + ra), tehát a különbségnek a-ban minimuma van, és az értéke ott 0. Például eˣ ≥ 1 + x."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az inverz függvény deriválási szabályából, hogy (arctg x)′ = 1 / (1 + x²)?",
+   "correct": "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / cos² y) = cos² y = 1 / (1 + tg² y) = 1 / (1 + x²)",
+   "wrong": [
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / cos² y) = cos² y = 1 / (1 − tg² y) = 1 / (1 − x²)",
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = (tg y)′ = 1 / cos² y = 1 + tg² y = 1 + x²",
+    "Legyen y = arctg x, azaz x = tg y. Az inverz függvény deriválási szabálya szerint (arctg x)′ = 1 / (tg y)′ = 1 / (1 / sin² y) = sin² y = tg² y / (1 + tg² y) = x² / (1 + x²)"
+   ],
+   "why": "Az inverz függvény deriváltja (f⁻¹)′(x) = 1 / f′(f⁻¹(x)). A cos² y = 1 / (1 + tg² y) azonosság a sin² y + cos² y = 1 egyenlőség cos² y-nal osztásából adódik."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható deriválással, hogy x > 0 esetén x / (1 + x) < ln(1 + x) < x?",
+   "correct": "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = x / (1 + x)² > 0, így h(x) > 0, azaz ln(1 + x) > x / (1 + x)",
+   "wrong": [
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 + 1 / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = x / (1 + x)² > 0, így h(x) > 0, azaz ln(1 + x) > x / (1 + x)",
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x) = 0, így h állandó, h(x) = 0",
+    "g(x) = x − ln(1 + x): g(0) = 0, g′(x) = 1 − 1 / (1 + x) = x / (1 + x) > 0, így g szigorúan növekvő, g(x) > 0, azaz ln(1 + x) < x. h(x) = ln(1 + x) − x / (1 + x): h(0) = 0, h′(x) = 1 / (1 + x) − 1 / (1 + x)² = −x / (1 + x)² < 0, így h(x) < 0, azaz ln(1 + x) < x / (1 + x)"
+   ],
+   "why": "Az (x / (1 + x))′ = ((1 + x) − x) / (1 + x)² = 1 / (1 + x)². Az h′ = (1 + x − 1) / (1 + x)² = x / (1 + x)². Mindkét függvény 0-ban 0, és x > 0-ra szigorúan növekvő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a határértéke az (1 + x)^(1/x) kifejezésnek, ha x → 0?",
+   "correct": "e",
+   "wrong": [
+    "1",
+    "0",
+    "1/e"
+   ],
+   "why": "Az x = 1/n helyettesítéssel a kifejezés (1 + 1/n)ⁿ, amelynek határértéke e. Az 1^∞ típusú határérték ezért nem 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 3 sugarú gömbbe írható legnagyobb térfogatú egyenes körkúp térfogata?",
+   "correct": "32π / 3",
+   "wrong": [
+    "16π",
+    "64π / 3",
+    "9π"
+   ],
+   "why": "Ha a kúp magassága m, az alapkör sugárnégyzete m(6 − m), a térfogat V(m) = (π/3) m²(6 − m). V′(m) = (π/3)(12m − 3m²) = 0, m = 4. Ekkor V = (π/3) · 16 · 2 = 32π/3, ami a gömb térfogatának 8/27-e."
   }
  ]
 }

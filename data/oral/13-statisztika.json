@@ -674,6 +674,424 @@
     "Az adott értéknél nem nagyobb adatok számát"
    ],
    "why": "A kumulált relatív gyakoriság a relatív gyakoriságok összege az adott értékig, ezért legfeljebb 1."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik jellemző minimalizálja az adatok és egy szám közötti abszolút eltérések összegét?",
+   "correct": "A medián",
+   "wrong": [
+    "A számtani közép",
+    "A módusz",
+    "A terjedelem közepe"
+   ],
+   "why": "Az Σ|xᵢ − c| összeg a medián helyén a legkisebb. A számtani közép az eltérések négyzetösszegét minimalizálja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk a korrelációs együtthatóról, ha az y = a · x + b összefüggés pontosan teljesül minden adatpárra (a ≠ 0)?",
+   "correct": "r = 1, ha a > 0, és r = −1, ha a < 0",
+   "wrong": [
+    "r = 1 minden a ≠ 0 esetén",
+    "r = 0",
+    "r = a, ha |a| ≤ 1"
+   ],
+   "why": "Tökéletes lineáris kapcsolatnál az együttható abszolút értéke 1, az előjelét az egyenes meredekségének előjele adja."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor egyenlő két pozitív szám számtani és mértani közepe?",
+   "correct": "Pontosan akkor, ha a két szám egyenlő",
+   "wrong": [
+    "Pontosan akkor, ha az egyik szám a másik kétszerese",
+    "Pontosan akkor, ha a számok szorzata 1",
+    "Soha"
+   ],
+   "why": "(a + b)/2 − √(ab) = (√a − √b)² / 2 ≥ 0, és ez pontosan akkor nulla, ha √a = √b, azaz a = b."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy adatsor szórása pontosan akkor 0, ha minden adat egyenlő?",
+   "correct": "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha minden tag 0, vagyis minden xᵢ = x̄",
+   "wrong": [
+    "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha az átlag 0, vagyis x̄ = 0",
+    "A szórásnégyzet az (xᵢ − x̄)² tagok összege, amelyek előjele váltakozhat, ezért 0 lehet úgy is, hogy az adatok különbözőek",
+    "A szórásnégyzet az (xᵢ − x̄)² nemnegatív tagok átlaga, ezért pontosan akkor 0, ha a tagok többsége 0"
+   ],
+   "why": "Nemnegatív számok összege csak akkor nulla, ha mindegyik nulla. Ekkor minden adat az átlaggal egyenlő, tehát az adatok mind ugyanazok."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha yᵢ = a · xᵢ + b minden i-re, akkor az átlagokra ȳ = a · x̄ + b?",
+   "correct": "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + n · b) / n = a · x̄ + b",
+   "wrong": [
+    "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + b) / n = a · x̄ + b / n",
+    "ȳ = (Σ(a · xᵢ + b)) / n = (a · Σxᵢ + n · b) / n = a · x̄ + n · b",
+    "ȳ = (Σ(a · xᵢ + b)) / n = a · (Σxᵢ + b) / n = a · x̄ + a · b / n"
+   ],
+   "why": "A b konstans n-szer szerepel az összegben, ezért az n-nel való osztás után éppen b marad."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1, 2, …, n adatsor szórásnégyzete?",
+   "correct": "(n² − 1) / 12",
+   "wrong": [
+    "(n² + 1) / 12",
+    "(n² − 1) / 6",
+    "n² / 12"
+   ],
+   "why": "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6, a szórásnégyzet a kettő különbsége: (n² − 1)/12. Ellenőrzés: n = 5-re 24/12 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "A 3, 3, 4, 6, x adatok mediánja 4, átlaga 4,4. Mennyi x?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "5",
+    "8"
+   ],
+   "why": "Az átlagból az összeg 5 · 4,4 = 22, ezért 3 + 3 + 4 + 6 + x = 22 és x = 6. Rendezve 3, 3, 4, 6, 6, a medián valóban 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy adatsor átlaga 50, szórása 5. Minden adatot 2%-kal megnövelünk. Mennyi lesz az új átlag és szórás?",
+   "correct": "Átlag: 51, szórás: 5,1",
+   "wrong": [
+    "Átlag: 51, szórás: 5",
+    "Átlag: 52, szórás: 5,1",
+    "Átlag: 51, szórás: 5,2"
+   ],
+   "why": "A 2%-os növelés az adatok 1,02-szeres szorzását jelenti. Az átlag és a szórás is 1,02-szeresére változik: 50 · 1,02 = 51 és 5 · 1,02 = 5,1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 10, 20, 30, 40 adatsor szórása?",
+   "correct": "5√5",
+   "wrong": [
+    "25",
+    "√125 / 2",
+    "10√5"
+   ],
+   "why": "Az átlag 25, az eltérések négyzetei 225, 25, 25, 225, a szórásnégyzet 500 / 4 = 125, a szórás √125 = 5√5 ≈ 11,18."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az átlag és a medián érzékenységéről a kiugró értékekre?",
+   "correct": "Az átlag érzékeny a kiugró értékre, a medián lényegében nem",
+   "wrong": [
+    "A medián érzékeny a kiugró értékre, az átlag nem",
+    "Mindkettő egyformán érzékeny a kiugró értékre",
+    "Mindkettő teljesen érzéketlen a kiugró értékre"
+   ],
+   "why": "Az 1, 2, 3, 4, 100 adatsor átlaga 22, mediánja 3. A nagy érték az átlagot sokkal jobban eltolja, mint a mediánt."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik ponton halad át mindig az y = ax + b legkisebb négyzetek módszerével illesztett regressziós egyenes?",
+   "correct": "Az (x̄; ȳ) ponton, azaz az átlagok pontján",
+   "wrong": [
+    "Az (0; 0) ponton",
+    "Az (x̄; 0) ponton",
+    "Az (m_x; m_y) ponton, ahol m_x és m_y a mediánok"
+   ],
+   "why": "A legkisebb négyzetek módszere szerint a b = ȳ − a · x̄, ezért ȳ = a · x̄ + b. A mediánok pontja csak speciális esetben van az egyenesen."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan változik a medián, ha minden adatot a-val (a > 0) szorzunk és b-t hozzáadunk?",
+   "correct": "A medián a · m + b lesz",
+   "wrong": [
+    "A medián a · m lesz",
+    "A medián m + b lesz",
+    "A medián változatlan marad"
+   ],
+   "why": "Az x → ax + b leképezés (a > 0) monoton növekvő, ezért nem változtatja meg az adatok sorrendjét, és a középső adat képe a középső adat marad."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a szórás legalább akkora, mint az átlagos abszolút eltérés?",
+   "correct": "A (∑|xᵢ − x̄|/n)² ≤ ∑(xᵢ − x̄)²/n állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik a |xᵢ − x̄| számokra. Gyököt vonva az átlagos abszolút eltérés ≤ σ",
+   "wrong": [
+    "A (∑|xᵢ − x̄|/n)² ≥ ∑(xᵢ − x̄)²/n állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik a |xᵢ − x̄| számokra. Gyököt vonva az átlagos abszolút eltérés ≥ σ",
+    "A (∑|xᵢ − x̄|/n)² ≤ ∑(xᵢ − x̄)²/n állítás a számtani és mértani közép közötti egyenlőtlenségből következik az xᵢ számokra. Gyököt vonva az átlagos abszolút eltérés ≤ σ",
+    "A (∑|xᵢ − x̄|)² ≤ ∑(xᵢ − x̄)² állítás a számtani és négyzetes közép közötti egyenlőtlenségből következik. Gyököt vonva az abszolút eltérések összege ≤ σ"
+   ],
+   "why": "A négyzetes közép legalább akkora, mint a számtani közép. Egyenlőség akkor áll, ha minden |xᵢ − x̄| egyenlő. Például a 0 és 10 adatnál mindkettő 5."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely c számra ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + n · (x̄ − c)²?",
+   "correct": "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + 2(x̄ − c) ∑(xᵢ − x̄) + n(x̄ − c)². A középső tag 0, mert ∑(xᵢ − x̄) = 0",
+   "wrong": [
+    "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + 2(x̄ − c) ∑(xᵢ − x̄) + n(x̄ − c)². A középső tag n-nel egyenlő, mert ∑(xᵢ − x̄) = n",
+    "xᵢ − c = (xᵢ − x̄) − (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² − 2(x̄ − c) ∑(xᵢ − x̄) − n(x̄ − c)². A középső tag 0, mert ∑(xᵢ − x̄) = 0",
+    "xᵢ − c = (xᵢ − x̄) + (x̄ − c), négyzetre emelve ∑(xᵢ − c)² = ∑(xᵢ − x̄)² + (x̄ − c)². A többi tag kiesik, mert ∑(xᵢ − x̄) = 0"
+   ],
+   "why": "Az azonosságból látszik, hogy az ∑(xᵢ − c)² értéke c = x̄ esetén a legkisebb. A különbség n · (x̄ − c)²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n adat átlaga x̄, akkor egy új x adat hozzávételével az átlag x̄ + (x − x̄)/(n + 1) lesz?",
+   "correct": "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x − x̄) / (n + 1)",
+   "wrong": [
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x − x̄) / n",
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / n = x̄ + x / n",
+    "Az eredeti adatok összege n · x̄. Az új átlag (n · x̄ + x) / (n + 1) = ((n + 1) · x̄ + x − x̄) / (n + 1) = x̄ + (x + x̄) / (n + 1)"
+   ],
+   "why": "Az új adat átlag fölötti többlete (x − x̄) az új elemszámon oszlik el. Például 4 adat átlaga 10, az ötödik adat 20: az új átlag 10 + 10/5 = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Öt adat átlaga 8, szórása 2. Hozzáveszünk egy hatodik adatot, amely 8. Mennyi lesz az új szórás?",
+   "correct": "√(10/3)",
+   "wrong": [
+    "2",
+    "√(20/7)",
+    "√(12/5)"
+   ],
+   "why": "Az eredeti négyzetes eltérések összege 5 · 2² = 20. Az új adat 8, így az átlag marad 8, és az eltérésnégyzetek összege is 20. Az új szórásnégyzet 20/6 = 10/3."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a korrelációs együttható abszolút értéke legfeljebb 1?",
+   "correct": "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≤ √(∑uᵢ² · ∑vᵢ²), ezért |r| ≤ 1",
+   "wrong": [
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≥ √(∑uᵢ² · ∑vᵢ²), ezért |r| ≥ 1",
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) számlálójára a Cauchy–Schwarz-egyenlőtlenség szerint |∑uᵢvᵢ| ≤ ∑uᵢ² + ∑vᵢ², ezért |r| ≤ 1",
+    "Legyen uᵢ = xᵢ − x̄ és vᵢ = yᵢ − ȳ. Az r = ∑uᵢvᵢ / √(∑uᵢ² · ∑vᵢ²) nevezője mindig kisebb a számlálónál, ezért |r| ≤ 1"
+   ],
+   "why": "A Cauchy–Schwarz-egyenlőtlenség pontosan azt mondja ki, hogy a számláló abszolút értéke nem nagyobb a nevezőnél."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha n adathoz hozzáveszünk egy, az átlaggal egyenlő új adatot, akkor az átlag nem változik, a szórás pedig (σ > 0 esetén) csökken?",
+   "correct": "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = n · σ²/(n + 1) < σ²",
+   "wrong": [
+    "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = (n + 1) · σ²/n > σ²",
+    "Az új átlag (n · x̄ + x̄)/n = 2x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = n · σ²/(n + 1) < σ²",
+    "Az új átlag (n · x̄ + x̄)/(n + 1) = x̄. A négyzetes eltérések összege nem változik, mert az új adat eltérése 0, de n + 1 adattal osztunk, így σ′² = σ²/(n + 1)"
+   ],
+   "why": "Az eltérésnégyzetek összege n · σ² marad, és most (n + 1)-gyel osztunk, ezért a szórásnégyzet n/(n + 1)-szeresére csökken."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az 1, 2, …, n adatok szórásnégyzete (n² − 1)/12?",
+   "correct": "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² − 1)/12",
+   "wrong": [
+    "Az átlag n/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − (n/2)² = (n² + 6n + 2)/12",
+    "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² − 1)/6",
+    "Az átlag (n + 1)/2, a négyzetek átlaga (n + 1)(2n + 1)/6. Így σ² = (n + 1)(2n + 1)/6 − ((n + 1)/2)² = (n + 1)(4n + 2 − 3n − 3)/12 = (n² + 1)/12"
+   ],
+   "why": "A σ² = (négyzetek átlaga) − (átlag)² képletbe az 1² + … + n² = n(n + 1)(2n + 1)/6 összeget kell behelyettesíteni."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a korrelációról és az okságról a tétel?",
+   "correct": "A nagy korreláció önmagában nem bizonyít ok-okozati kapcsolatot a két mennyiség között",
+   "wrong": [
+    "A nagy korreláció mindig azt jelenti, hogy az egyik mennyiség okozza a másikat",
+    "A nagy korreláció azt jelenti, hogy a két mennyiség között nincs kapcsolat",
+    "A korrelációs együttható abszolút értéke 1-nél nagyobb is lehet"
+   ],
+   "why": "Két mennyiség együtt mozoghat közös háttértényező miatt is, ezért a korreláció csak statisztikai együttjárást jelez."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mondhatunk az átlagról, a mediánról és a módusz szimmetrikus, egycsúcsú eloszlás esetén?",
+   "correct": "Mindhárom egybeesik",
+   "wrong": [
+    "Az átlag mindig nagyobb a mediánnál",
+    "A módusz mindig nagyobb az átlagnál",
+    "A medián mindig különbözik az átlagtól"
+   ],
+   "why": "A szimmetria miatt az átlag és a medián a szimmetriaközéppontban van, az egy csúcs pedig ugyanott a módusz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 3, 5, 5, 6, 8, 9, 9, 9, 12 adatok mediánja?",
+   "correct": "8",
+   "wrong": [
+    "9",
+    "7",
+    "6"
+   ],
+   "why": "A 9 adat közül az 5. a medián, ez a 8. A 9 a módusz, az átlag pedig 66/9 ≈ 7,3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az (1; 2), (2; 3), (3; 5) pontokra a legkisebb négyzetek módszerével illesztett regressziós egyenes meredeksége?",
+   "correct": "3/2",
+   "wrong": [
+    "1",
+    "2",
+    "5/3"
+   ],
+   "why": "x̄ = 2, ȳ = 10/3. ∑(x − x̄)(y − ȳ) = 4/3 + 0 + 5/3 = 3, ∑(x − x̄)² = 2, a meredekség 3/2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Csebisev-egyenlőtlenség adatsorra (átlag x̄, szórás σ > 0, k > 1)?",
+   "correct": "Az adatok legalább 1 − 1/k² része esik az x̄ − kσ és x̄ + kσ közé",
+   "wrong": [
+    "Az adatok legalább 1/k² része esik az x̄ − kσ és x̄ + kσ közé",
+    "Az adatok legalább 1 − 1/k része esik az x̄ − kσ és x̄ + kσ közé",
+    "Az adatok legfeljebb 1 − 1/k² része esik az x̄ − kσ és x̄ + kσ közé"
+   ],
+   "why": "k = 2 esetén legalább 75%, k = 3 esetén legalább 8/9 ≈ 88,9% esik az átlag körüli kétszeres, illetve háromszoros szórásnyi sávba."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az átlag és a medián távolságáról a tétel?",
+   "correct": "Az átlag és a medián különbségének abszolút értéke legfeljebb a szórás",
+   "wrong": [
+    "Az átlag és a medián különbségének abszolút értéke legalább a szórás",
+    "Az átlag és a medián különbségének abszolút értéke legfeljebb a szórásnégyzet",
+    "Az átlag és a medián különbségének abszolút értéke mindig pontosan a szórás fele"
+   ],
+   "why": "Az 1, 2, 3, 4, 100 adatsor átlaga 22, mediánja 3, a különbség 19, a szórás ≈ 39,0, így 19 ≤ 39,0."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan számítható két csoport (n₁ és n₂ elemű, átlagok x̄₁ és x̄₂, szórásnégyzetek s₁² és s₂²) összevont szórásnégyzete (x̄ az összevont átlag, n = n₁ + n₂)?",
+   "correct": "s² = (n₁s₁² + n₂s₂²)/n + (n₁(x̄₁ − x̄)² + n₂(x̄₂ − x̄)²)/n",
+   "wrong": [
+    "s² = (n₁s₁² + n₂s₂²)/n",
+    "s² = (n₁s₁² + n₂s₂²)/n − (n₁(x̄₁ − x̄)² + n₂(x̄₂ − x̄)²)/n",
+    "s² = (s₁² + s₂²)/2 + (x̄₁ − x̄₂)²"
+   ],
+   "why": "A csoporton belüli és a csoportok közötti ingadozás összege adja a teljes szórásnégyzetet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy |x̄ − M| ≤ σ (M a medián, x̄ az átlag, σ a szórás)?",
+   "correct": "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ √((1/n)Σ(xᵢ − x̄)²) = σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét, az utolsóban a négyzetes közép legalább akkora, mint a számtani közép",
+   "wrong": [
+    "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≥ σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét",
+    "|x̄ − M| = |(1/n)Σ(xᵢ − M)| ≤ (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ σ. A második becslésben az átlag minimalizálja az abszolút eltérések összegét, az utolsóban a négyzetes közép legalább akkora, mint a számtani közép",
+    "|x̄ − M| = (1/n)Σ|xᵢ − M| ≤ (1/n)Σ|xᵢ − x̄| ≤ σ. A második becslésben a medián minimalizálja az abszolút eltérések összegét"
+   ],
+   "why": "Az első becslés az abszolút érték és az összegzés felcserélése (háromszög-egyenlőtlenség). Az utolsó a négyzetes és a számtani közép viszonya."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a Csebisev-egyenlőtlenség adatsorra?",
+   "correct": "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · k²σ², így m/n ≤ 1/k², tehát az adatok legalább 1 − 1/k² része a sávon belül van",
+   "wrong": [
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · kσ, így m/n ≤ 1/k, tehát az adatok legalább 1 − 1/k része a sávon belül van",
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≤ m · k²σ², így m/n ≥ 1/k², tehát az adatok legfeljebb 1 − 1/k² része van a sávon belül",
+    "Legyen m azon adatok száma, amelyek legalább kσ távolságra vannak az átlagtól. Ekkor nσ² = Σ(xᵢ − x̄)² ≥ m · k²σ², így m/n ≥ 1/k², tehát az adatok legalább 1 − 1/k² része a sávon belül van"
+   ],
+   "why": "Az összegből elhagyjuk a közeli adatok tagjait, a távoliakra pedig legalább k²σ-t írunk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a legkisebb négyzetek módszerével illesztett y = ax + b egyenes átmegy az (x̄; ȳ) ponton?",
+   "correct": "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². A b szerinti derivált a minimumhelyen 0: −2Σ(yᵢ − axᵢ − b) = 0, innen nȳ − a · nx̄ − nb = 0, azaz ȳ = ax̄ + b",
+   "wrong": [
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². A b szerinti derivált a minimumhelyen 0: −2Σ(yᵢ − axᵢ − b) = 0, innen nȳ − a · nx̄ − nb = 0, azaz ȳ = ax̄ − b",
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b)². Az a szerinti derivált a minimumhelyen 0: −2Σxᵢ(yᵢ − axᵢ − b) = 0, innen ȳ = ax̄ + b",
+    "A hibanégyzetösszeg S(a, b) = Σ(yᵢ − axᵢ − b). A b szerinti derivált a minimumhelyen 0: −nb = 0, azaz b = 0, tehát az egyenes az origón megy át"
+   ],
+   "why": "Az egyenlet azt jelenti, hogy a hibák összege 0, vagyis az egyenes az átlagponton halad."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 10 fős csoport átlaga 4, szórása 1, egy 30 fős csoporté átlaga 6, szórása 2. Mekkora az összevont 40 fős adatsor szórásnégyzete?",
+   "correct": "4",
+   "wrong": [
+    "3,25",
+    "4,5",
+    "2"
+   ],
+   "why": "Az összevont átlag (40 + 180)/40 = 5,5. A csoporton belüli rész (10 · 1 + 30 · 4)/40 = 3,25, a csoportok közötti rész (10 · 1,5² + 30 · 0,5²)/40 = 0,75, az összeg 4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az y-nak az x-re vonatkozó lineáris regressziós egyenesének meredeksége, ha a korrelációs együttható r, az x adatok szórása σₓ, az y adatoké σᵧ?",
+   "correct": "r · σᵧ / σₓ",
+   "wrong": [
+    "r · σₓ / σᵧ",
+    "r · σₓ · σᵧ",
+    "r / (σₓ · σᵧ)"
+   ],
+   "why": "A meredekség a kovariancia és az x szórásnégyzetének hányadosa: r σₓ σᵧ / σₓ² = r σᵧ / σₓ. Az egyenes átmegy az (x̄; ȳ) ponton."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hogyan viszonyul egymáshoz az adatok négyzetes közepe és számtani közepe?",
+   "correct": "A négyzetes közép legalább akkora, mint a számtani közép, egyenlőség pontosan akkor van, ha az összes adat egyenlő",
+   "wrong": [
+    "A négyzetes közép legfeljebb akkora, mint a számtani közép, egyenlőség pontosan akkor van, ha az összes adat egyenlő",
+    "A két közép mindig egyenlő",
+    "A négyzetes közép legalább akkora, mint a számtani közép, egyenlőség különböző adatoknál is előfordulhat"
+   ],
+   "why": "A négyzetes közép √((x₁² + … + xₙ²) / n). Az (x₁² + … + xₙ²) / n − x̄² éppen a szórásnégyzet, ami nemnegatív és csak egyenlő adatoknál nulla."
+  },
+  {
+   "kind": "tetel",
+   "q": "Legfeljebb mekkora lehet egy adatsor szórása, ha minden adat az [a; b] intervallumba esik?",
+   "correct": "(b − a) / 2",
+   "wrong": [
+    "b − a",
+    "(b − a) / 4",
+    "(b − a) / √2"
+   ],
+   "why": "A maximumot az az adatsor adja, amelyben az adatok fele a, fele b: ekkor az átlag (a + b)/2, minden eltérés (b − a)/2, így a szórás is (b − a)/2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az adatok négyzetes közepe nem kisebb a számtani középnél?",
+   "correct": "A szórásnégyzet σ² = (x₁² + … + xₙ²) / n − x̄² ≥ 0, ezért (x₁² + … + xₙ²) / n ≥ x̄², és gyököt vonva √((x₁² + … + xₙ²) / n) ≥ |x̄| ≥ x̄. Egyenlőség pontosan σ = 0, azaz egyenlő adatok esetén",
+   "wrong": [
+    "A szórásnégyzet σ² = (x₁² + … + xₙ²) / n − x̄² ≤ 0, ezért (x₁² + … + xₙ²) / n ≤ x̄², és gyököt vonva a négyzetes közép legfeljebb x̄",
+    "A szórásnégyzet σ² = (x₁² + … + xₙ²) / n + x̄² ≥ 0, ezért (x₁² + … + xₙ²) / n ≥ −x̄², ami minden adatsorra teljesül, így a négyzetes közép tetszőleges lehet",
+    "A szórásnégyzet σ² = (x₁² + … + xₙ²) / n − x̄² ≥ 0, ezért (x₁² + … + xₙ²) / n ≥ x̄², és gyököt vonva √((x₁² + … + xₙ²) / n) ≤ x̄"
+   ],
+   "why": "A szórásnégyzet kiszámítási alakja az x-ek négyzetének átlaga mínusz az átlag négyzete. Mivel a szórásnégyzet nemnegatív, a négyzetes közép négyzete legalább x̄²."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az x₁, …, xₙ adatok szórásnégyzetére σ² = (1 / (2n²)) · Σᵢ Σⱼ (xᵢ − xⱼ)² (az összegek i, j = 1, …, n-re mennek)?",
+   "correct": "Σᵢ Σⱼ (xᵢ − xⱼ)² = Σᵢ Σⱼ (xᵢ² − 2xᵢxⱼ + xⱼ²) = 2n · Σ xᵢ² − 2 · (Σ xᵢ)² = 2n² · ((Σ xᵢ²) / n − x̄²) = 2n² σ²",
+   "wrong": [
+    "Σᵢ Σⱼ (xᵢ − xⱼ)² = Σᵢ Σⱼ (xᵢ² − 2xᵢxⱼ + xⱼ²) = n · Σ xᵢ² − (Σ xᵢ)² = n² · ((Σ xᵢ²) / n − x̄²) = n² σ²",
+    "Σᵢ Σⱼ (xᵢ − xⱼ)² = Σᵢ Σⱼ (xᵢ² + 2xᵢxⱼ + xⱼ²) = 2n · Σ xᵢ² + 2 · (Σ xᵢ)² = 2n² · ((Σ xᵢ²) / n + x̄²) = 2n² σ²",
+    "Σᵢ Σⱼ (xᵢ − xⱼ)² = Σᵢ (xᵢ − x̄)² = n σ², ezért az összeg elosztva 2n²-tel σ² / (2n)"
+   ],
+   "why": "A kettős összegben Σᵢ Σⱼ xᵢ² = n · Σ xᵢ², ugyanez xⱼ²-re, a vegyes tag −2 (Σ xᵢ)(Σ xⱼ) = −2n² x̄². Az eredmény 2n² · (az x-ek négyzetének átlaga − x̄²)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha minden adat az [a; b] intervallumban van, akkor a szórásuk legfeljebb (b − a) / 2?",
+   "correct": "Legyen m = (a + b) / 2. Mivel az átlag minimalizálja az eltérések négyzetösszegét, σ² = (1/n) Σ (xᵢ − x̄)² ≤ (1/n) Σ (xᵢ − m)². Mivel a ≤ xᵢ ≤ b, |xᵢ − m| ≤ (b − a) / 2, így σ² ≤ ((b − a) / 2)²",
+   "wrong": [
+    "Legyen m = (a + b) / 2. Mivel az átlag minimalizálja az eltérések négyzetösszegét, σ² = (1/n) Σ (xᵢ − x̄)² ≥ (1/n) Σ (xᵢ − m)². Mivel a ≤ xᵢ ≤ b, |xᵢ − m| ≤ (b − a) / 2, így σ² ≥ ((b − a) / 2)²",
+    "Legyen m = (a + b) / 2. Mivel az átlag minimalizálja az eltérések négyzetösszegét, σ² = (1/n) Σ (xᵢ − x̄)² ≤ (1/n) Σ (xᵢ − m)². Mivel a ≤ xᵢ ≤ b, |xᵢ − m| ≤ b − a, így σ² ≤ (b − a)²",
+    "Legyen m = (a + b) / 2. Mivel az átlag maximalizálja az eltérések négyzetösszegét, σ² = (1/n) Σ (xᵢ − x̄)² ≥ (1/n) Σ (xᵢ − m)². Mivel a ≤ xᵢ ≤ b, |xᵢ − m| ≤ (b − a) / 2, így σ ≤ (b − a) / 2"
+   ],
+   "why": "Az Σ (xᵢ − c)² kifejezés c = x̄-nál minimális, ezért c = m-mel nagyobb vagy egyenlő. Az m az intervallum felezőpontja, így minden adat legfeljebb (b − a) / 2-re van tőle."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 2, 4, 4, 4, 5, 5, 7, 9 adatsor átlagos abszolút eltérése az átlagtól?",
+   "correct": "1,5",
+   "wrong": [
+    "1",
+    "2",
+    "12"
+   ],
+   "why": "Az átlag 5, az eltérések abszolút értéke 3, 1, 1, 1, 0, 0, 2, 4, ezek összege 12, az átlaguk 12 / 8 = 1,5."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy mennyiség három egymást követő évben rendre 2-, 4- és 8-szorosára nő az előző évihez képest. Mekkora az éves átlagos növekedési tényező?",
+   "correct": "4",
+   "wrong": [
+    "14/3",
+    "24/7",
+    "6"
+   ],
+   "why": "A három év alatti teljes növekedés 2 · 4 · 8 = 64-szeres, az évi átlagos tényező a mértani közép: ∛64 = 4. A számtani közép 14/3, a harmonikus 24/7, de ezek a szorzatos növekedést nem adják vissza."
   }
  ]
 }

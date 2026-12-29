@@ -663,6 +663,435 @@
     "Vegyünk egy leghosszabb utat. Végpontjának minden szomszédja az úton van, és legalább 2 szomszédja van, ezért mindkettő az út előző csúcsa, így kör keletkezik"
    ],
    "why": "A leghosszabb út végpontjának nincs az úton kívüli szomszédja, a második szomszéd pedig az úttal együtt kört zár."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy n elemű (n ≥ 1) halmaznak ugyanannyi páros elemszámú részhalmaza van, mint páratlan elemszámú?",
+   "correct": "Az (1 − 1)ⁿ = 0 binomiális kifejtése: C(n,0) − C(n,1) + C(n,2) − … = 0, tehát a páros indexű együtthatók összege egyenlő a páratlan indexűekével",
+   "wrong": [
+    "Az (1 + 1)ⁿ = 2ⁿ binomiális kifejtése: C(n,0) + C(n,1) + C(n,2) + … = 2ⁿ, tehát a páros indexű együtthatók összege egyenlő a páratlan indexűekével",
+    "Az (1 − 1)ⁿ = 1 binomiális kifejtése: C(n,0) − C(n,1) + C(n,2) − … = 1, tehát a páros indexű együtthatók összege eggyel nagyobb a páratlan indexűekénél",
+    "Az (1 − 1)ⁿ = 0 binomiális kifejtése: C(n,0) + C(n,1) + C(n,2) + … = 0, tehát az együtthatók összege 0"
+   ],
+   "why": "A kifejtésben a páros indexű tagok pozitív, a páratlan indexűek negatív előjellel szerepelnek, és az összeg 0. A (1 + 1)ⁿ csak az összes részhalmaz számát adja meg."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy minden legalább két csúcsú fának van legalább két elsőfokú csúcsa (levele)?",
+   "correct": "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb nem lehet (különben kör lenne), ezért mindkét végpont foka 1",
+   "wrong": [
+    "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), de az úton lévő szomszédok számára nincs megkötés, ezért a végpontok foka tetszőleges",
+    "Vegyük a fa egy legrövidebb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb nem lehet (különben kör lenne), ezért mindkét végpont foka 1",
+    "Vegyük a fa egy leghosszabb útját. Ennek végpontjának nincs az úton kívüli szomszédja (különben hosszabb út lenne), és az úton lévő másik szomszédja mellett újabb is lehet, ezért mindkét végpont foka 2"
+   ],
+   "why": "Ha a végpontnak lenne az úton kívüli szomszédja, az út meghosszabbítható lenne. Ha az úton belül még egy szomszédja lenne, kör keletkezne, de a fában nincs kör."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a gráfok fokszámairól szóló tétel egy legalább két csúcsú egyszerű gráfra?",
+   "correct": "Van két olyan csúcs, amelynek fokszáma azonos",
+   "wrong": [
+    "Minden csúcs fokszáma különböző",
+    "Van legalább egy páros fokú csúcs",
+    "Van olyan csúcs, amelynek fokszáma n − 1"
+   ],
+   "why": "Ez a skatulyaelv egy alkalmazása. Az n csúcsú gráfban a fokszámok 0 és n − 1 közötti értékeket vehetnek fel, de a 0 és az n − 1 nem fordulhat elő egyszerre."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy legalább két csúcsú egyszerű gráfban van két azonos fokszámú csúcs?",
+   "correct": "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs nem lehet egyszerre jelen, így legfeljebb n − 1 különböző érték van n csúcsra, és a skatulyaelv szerint kettő megegyezik",
+   "wrong": [
+    "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs egyszerre is jelen lehet, így n különböző érték is előfordulhat, tehát nincs két azonos",
+    "A fokszámok a 0, 1, …, n értékek közül kerülnek ki. A 0 és az n fokú csúcs nem lehet egyszerre jelen, így legfeljebb n különböző érték van n csúcsra, és a skatulyaelv szerint kettő megegyezik",
+    "A fokszámok a 0, 1, …, n − 1 értékek közül kerülnek ki. A 0 és az n − 1 fokú csúcs nem lehet egyszerre jelen, így legfeljebb n − 2 különböző érték van, ezért legalább három csúcs fokszáma megegyezik"
+   ],
+   "why": "Az n − 1 fokú csúcs minden más csúccsal össze van kötve, így nincs 0 fokú csúcs. A lehetséges értékek tehát n − 1 féle szám közül kerülnek ki, n csúcs esetén ez skatulyaelvvel kettős előfordulást jelent."
+  },
+  {
+   "kind": "tetel",
+   "q": "Legfeljebb hány éle lehet egy n csúcsú, nem összefüggő egyszerű gráfnak?",
+   "correct": "C(n − 1; 2) = (n − 1)(n − 2) / 2",
+   "wrong": [
+    "C(n; 2) − 1",
+    "C(n − 1; 2) + 1",
+    "C(n − 2; 2)"
+   ],
+   "why": "A maximumot az az eset adja, amikor egy csúcs izolált, a többi n − 1 csúcs teljes gráfot alkot. Például n = 4-re legfeljebb 3 él lehet, K₄ elhagyva egy élét viszont még összefüggő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan 4 elemű részhalmaza van az {1, 2, …, 10} halmaznak, amelyben nincs két szomszédos szám?",
+   "correct": "35",
+   "wrong": [
+    "210",
+    "70",
+    "84"
+   ],
+   "why": "Ha a kiválasztott a₁ < a₂ < a₃ < a₄ számok között legalább 2 a különbség, a bᵢ = aᵢ − (i − 1) szám négy különböző elem az {1, …, 7} halmazból. Ezek száma C(7; 4) = 35."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 8 egyforma golyót 3 különböző dobozba úgy, hogy mindegyikbe jusson legalább egy golyó?",
+   "correct": "21",
+   "wrong": [
+    "45",
+    "56",
+    "28"
+   ],
+   "why": "Minden dobozba előre teszünk egy golyót, majd a maradék 5 golyót osztjuk szét 3 dobozba ismétléses kombinációval: C(5 + 3 − 1; 2) = C(7; 2) = 21."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan ötjegyű szám van, amelyben pontosan egy 7-es számjegy szerepel?",
+   "correct": "29 889",
+   "wrong": [
+    "32 805",
+    "26 244",
+    "36 000"
+   ],
+   "why": "Ha a 7-es az első helyen áll, a többi négy helyen 9 számjegy közül választhatunk: 9⁴ = 6561. Ha a 7-es a négy másik hely valamelyikén áll, az első helyre 8, a többi három helyre 9 számjegy jön szóba: 4 · 8 · 9³ = 23 328. Összesen 29 889."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféle legrövidebb úton juthatunk el a rácson a (0; 0) pontból a (4; 3) pontba, ha csak jobbra és felfelé léphetünk egységnyit?",
+   "correct": "35",
+   "wrong": [
+    "12",
+    "28",
+    "70"
+   ],
+   "why": "Az úton 4 lépés jobbra és 3 lépés felfelé van, összesen 7 lépés. A sorrendek száma C(7; 3) = 35."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen rendezhető sorba n elem, ha közöttük k₁, k₂, …, k_r darab egymással megegyező elem van (k₁ + k₂ + … + k_r = n)?",
+   "correct": "n! / (k₁! · k₂! · … · k_r!)",
+   "wrong": [
+    "n! / (k₁ + k₂ + … + k_r)!",
+    "n! · k₁! · k₂! · … · k_r!",
+    "n! / (k₁ · k₂ · … · k_r)"
+   ],
+   "why": "Az n! sorrendben az egyforma elemek felcserélése nem ad új sorrendet. Az i-edik csoportban k_i! felcserélés ugyanazt a sorrendet adja, ezért osztunk k_i!-sal. Például az ANNA szó betűit 4!/(2! · 2!) = 6 féleképpen rendezhetjük."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen ültethetünk le n különböző embert egy kör alakú asztal köré, ha két ülésrend azonos, ha forgatással egymásba vihető?",
+   "correct": "(n − 1)!",
+   "wrong": [
+    "n!",
+    "(n − 1)! / 2",
+    "n! / 2"
+   ],
+   "why": "Az egyik embert rögzítve a többi n − 1 ember (n − 1)! féleképpen ülhet körülötte. Összesen n forgatás vihető egymásba, n!/n = (n − 1)!."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány éle van egy n csúcsú, k komponensből álló erdőnek (körmentes gráfnak)?",
+   "correct": "n − k",
+   "wrong": [
+    "n − k + 1",
+    "n − 1",
+    "n + k"
+   ],
+   "why": "Mindegyik komponens fa, az i-edik komponens n_i csúcsú és n_i − 1 élű. Az élek száma ∑(n_i − 1) = n − k."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy C(n, k) = C(n, n − k)?",
+   "correct": "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+   "wrong": [
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért a két számlálás ugyanazt a halmazt adja. Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! (k + 1)!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott n − k elem kiválasztása, ezért C(n, k) = 2 · C(n, n − k). Képlettel: n! / (k! (n − k)!) = n! / ((n − k)! k!)",
+    "A k elemű részhalmaz kiválasztása ugyanaz, mint a ki nem választott k elem kiválasztása, ezért C(n, k) = C(n, k). Képlettel: n! / (k! (n − k)!) = n! / (k! k!)"
+   ],
+   "why": "A képletben a nevezőben a k! és (n − k)! tényezők felcserélhetők. A szimmetria miatt például C(10; 3) = C(10; 7) = 120."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha egy összefüggő gráfban van Euler-kör, akkor minden csúcs foka páros?",
+   "correct": "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépést az utolsó belépés zárja",
+   "wrong": [
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, és minden élt pontosan egyszer használunk. Így a csúcsra illeszkedő élek páros számú (be-ki) párt alkotnak. A kiindulópontban az első kilépésnek nincs párja, ezért ott a fokszám páratlan",
+    "Az Euler-kört bejárva minden csúcsba ugyanannyiszor lépünk be, ahányszor kilépünk belőle, de egy élt többször is használhatunk. Így a csúcsra illeszkedő élek páros számú párt alkotnak",
+    "Az Euler-kört bejárva minden csúcsba pontosan egyszer lépünk be. Így a csúcsra illeszkedő élek száma 2, tehát minden csúcs foka 2"
+   ],
+   "why": "Az Euler-kör zárt út, ezért a kiindulócsúcs is páros fokú. Ez a feltétel szükséges, az összefüggőséggel együtt elégséges is (Euler tétele)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a fa bármely két csúcsa között pontosan egy út van?",
+   "correct": "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes",
+   "wrong": [
+    "A fa összefüggő, ezért két csúcs között van út. Ha két különböző út lenne, a két út közös pontjai között hurokél lenne, de a fában nincs hurokél, ezért az út egyértelmű, és minden csúcs foka 1",
+    "A fa körmentes, ezért két csúcs között van út. Ha két különböző út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa összefüggő",
+    "A fa összefüggő, ezért két csúcs között van út. Ha csak egy út lenne, az első olyan pontnál, ahol az útvonalak szétválnak, majd újra találkoznak, kör keletkezne, de a fa körmentes"
+   ],
+   "why": "Két különböző út szétválásától az újbóli találkozásig tartó szakaszok együtt kört alkotnának. Ez ellentmond annak, hogy a fa körmentes."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ∑ k · C(n, k) = n · 2ⁿ⁻¹ (k = 0, 1, …, n)?",
+   "correct": "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ⁻¹, mert egy (n − 1) elemű halmaz részhalmazainak száma 2ⁿ⁻¹",
+   "wrong": [
+    "A k · C(n, k) = n · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k − 1) = n · 2ⁿ, mert egy n elemű halmaz részhalmazainak száma 2ⁿ",
+    "A k · C(n, k) = (n − 1) · C(n − 1, k − 1) azonosságból ∑ k · C(n, k) = (n − 1) · ∑ C(n − 1, k − 1) = (n − 1) · 2ⁿ⁻¹",
+    "A k · C(n, k) = n · C(n − 1, k) azonosságból ∑ k · C(n, k) = n · ∑ C(n − 1, k) = n · 2ⁿ⁻¹, mert k = 0 és k = n eseteket nem kell figyelembe venni"
+   ],
+   "why": "k · n! / (k! (n − k)!) = n · (n − 1)! / ((k − 1)! (n − k)!) = n · C(n − 1, k − 1). Az összegzésnél k − 1 végigfut 0-tól (n − 1)-ig."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 5 különböző könyvet 3 gyerek között úgy, hogy mindegyikük kapjon legalább egyet?",
+   "correct": "150",
+   "wrong": [
+    "147",
+    "243",
+    "90"
+   ],
+   "why": "Az összes szétosztás 3⁵ = 243. Ebből levonjuk azokat, amikor valaki kimarad: 3 · 2⁵ = 96, de a két gyerek is kimaradt eseteket (3 db, mindent egy gyerek kap) kétszer vontuk le, ezért vissza kell adni 3-at: 243 − 96 + 3 = 150."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható kombinatorikusan, hogy ∑ C(n, k)² = C(2n, n) (k = 0, 1, …, n)?",
+   "correct": "Egy 2n elemű halmazt két n elemű részre osztunk, és n elemet választunk ki. Ha az első részből k elemet választunk, akkor a másodikból n − k elemet, ez C(n, k) · C(n, n − k) = C(n, k)² lehetőség. Az összes k-ra összegezve C(2n, n)-et kapunk",
+   "wrong": [
+    "Egy 2n elemű halmazt két n elemű részre osztunk, és n elemet választunk ki. Ha az első részből k elemet választunk, akkor a másodikból n − k elemet, ez C(n, k) + C(n, n − k) lehetőség. Az összes k-ra összegezve C(2n, n)-et kapunk",
+    "Egy 2n elemű halmazt két n elemű részre osztunk, és n elemet választunk ki. Ha az első részből k elemet választunk, akkor a másodikból n − k elemet, ez C(n, k) · C(n, n − k) = C(n, k)² lehetőség. Az összes k-ra összegezve 2ⁿ-et kapunk",
+    "Egy 2n elemű halmazt két n elemű részre osztunk, és n elemet választunk ki. Ha az első részből k elemet választunk, akkor a másodikból is k elemet, ez C(n, k)² lehetőség. Az összes k-ra összegezve C(2n, n)-et kapunk"
+   ],
+   "why": "Minden n elemű részhalmazt pontosan egyszer számolunk meg aszerint, hány eleme esik az első részre. A C(n, n − k) = C(n, k) szimmetria adja a négyzetet."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n féle elemből k elemet ismétléses kombinációval C(n + k − 1, k) féleképpen választhatunk ki?",
+   "correct": "A választást k csillag és n − 1 elválasztójel sorozatával kódoljuk: az i-edik rekeszben lévő csillagok száma az i-edik elem kiválasztott darabszáma. Az n + k − 1 helyből a k csillag helyét kell kiválasztani, ez C(n + k − 1, k)",
+   "wrong": [
+    "A választást k csillag és n elválasztójel sorozatával kódoljuk: az i-edik rekeszben lévő csillagok száma az i-edik elem kiválasztott darabszáma. Az n + k helyből a k csillag helyét kell kiválasztani, ez C(n + k, k)",
+    "A választást k csillag és n − 1 elválasztójel sorozatával kódoljuk: az i-edik rekeszben lévő csillagok száma az i-edik elem kiválasztott darabszáma. Az n + k − 1 helyből a k csillag helyét sorrenddel kell kiválasztani, ez (n + k − 1)! / (n − 1)!",
+    "A választást k csillag és n − 1 elválasztójel sorozatával kódoljuk: az i-edik rekeszben lévő csillagok száma az i-edik elem kiválasztott darabszáma. Az n + k − 1 helyből a k csillag helyét kell kiválasztani, ez C(n + k − 1, n)"
+   ],
+   "why": "n rekesz létrehozásához n − 1 elválasztó kell. A csillagok és elválasztók összesen n + k − 1 pozíciót foglalnak el."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy k · C(n, k) = n · C(n − 1, k − 1) (1 ≤ k ≤ n)?",
+   "correct": "Megszámoljuk, hányféleképpen választható egy n fős csoportból k fős bizottság és annak egy elnöke. Előbb a bizottságot, majd az elnököt választva k · C(n, k), előbb az elnököt, majd a többi k − 1 tagot választva n · C(n − 1, k − 1) lehetőség van",
+   "wrong": [
+    "Megszámoljuk, hányféleképpen választható egy n fős csoportból k fős bizottság és annak egy elnöke. Előbb a bizottságot, majd az elnököt választva k · C(n, k), előbb az elnököt, majd a többi k tagot választva n · C(n − 1, k) lehetőség van",
+    "Megszámoljuk, hányféleképpen választható egy n fős csoportból k fős bizottság és annak egy elnöke. Előbb a bizottságot, majd az elnököt választva k · C(n, k), előbb az elnököt, majd a többi k − 1 tagot az n emberből választva n · C(n, k − 1) lehetőség van",
+    "Megszámoljuk, hányféleképpen választható egy n fős csoportból k fős bizottság és annak egy elnöke. Előbb a bizottságot, majd az elnököt választva C(n, k) + k, előbb az elnököt, majd a többi k − 1 tagot választva n + C(n − 1, k − 1) lehetőség van"
+   ],
+   "why": "Ugyanazt a (bizottság, elnök) párt kétféleképpen számoltuk meg, ezért a két mennyiség egyenlő."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a páros gráfokról szóló tétel?",
+   "correct": "Egy gráf pontosan akkor páros (csúcsai két osztályba oszthatók úgy, hogy minden él két osztály között megy), ha nincs benne páratlan hosszú kör",
+   "wrong": [
+    "Egy gráf pontosan akkor páros, ha nincs benne páros hosszú kör",
+    "Egy gráf pontosan akkor páros, ha minden csúcsának foka páros",
+    "Egy gráf pontosan akkor páros, ha minden körének hossza páratlan"
+   ],
+   "why": "A páratlan hosszú kör csúcsai nem színezhetők két színnel, és a tétel szerint ez az egyetlen akadály."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az összefüggő gráfok feszítőfájáról a tétel?",
+   "correct": "Minden n csúcsú összefüggő gráfnak van feszítőfája, és ez n − 1 élből áll",
+   "wrong": [
+    "Csak a fáknak van feszítőfájuk",
+    "Minden összefüggő gráfnak pontosan egy feszítőfája van",
+    "Minden n csúcsú összefüggő gráf feszítőfájának n éle van"
+   ],
+   "why": "Ha a gráfban van kör, a kör egy élét elhagyva az összefüggőség megmarad. Ezt addig ismételjük, amíg fát nem kapunk."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány különböző sorrendben írható le az ABRAKADABRA szó betűinek összes permutációja?",
+   "correct": "83160",
+   "wrong": [
+    "166320",
+    "41580",
+    "332640"
+   ],
+   "why": "11 betű van: 5 A, 2 B, 2 R, 1 K, 1 D. Az ismétléses permutációk száma 11! / (5! · 2! · 2!) = 83160."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen húzható ki 5 szám a 90-ből (az ötös lottó, sorrend nélkül)?",
+   "correct": "43949268",
+   "wrong": [
+    "5273912160",
+    "2555190",
+    "41507642"
+   ],
+   "why": "C(90, 5) = 90 · 89 · 88 · 87 · 86 / 120 = 43 949 268."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Cayley tétele?",
+   "correct": "Az n címkézett (megkülönböztetett) csúcsú fák száma nⁿ⁻²",
+   "wrong": [
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma nⁿ⁻¹",
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma n!/2",
+    "Az n címkézett (megkülönböztetett) csúcsú fák száma 2ⁿ⁻²"
+   ],
+   "why": "Például n = 4: 4² = 16 fa van a 4 számozott csúcson (12 út és 4 csillag)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit mond ki Dirac tétele a Hamilton-körről?",
+   "correct": "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legalább n/2, akkor van Hamilton-kör",
+   "wrong": [
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legalább n/3, akkor van Hamilton-kör",
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka legfeljebb n/2, akkor van Hamilton-kör",
+    "Ha az n ≥ 3 csúcsú egyszerű gráfban minden csúcs foka páros, akkor van Hamilton-kör"
+   ],
+   "why": "A feltétel elégséges, de nem szükséges: a 6 csúcsú kör minden csúcsának foka 2 < 3, mégis van benne Hamilton-kör."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Vandermonde-azonosság (m, n, k nemnegatív egészek)?",
+   "correct": "C(m + n, k) = Σ C(m, i) · C(n, k − i), ahol i = 0, 1, …, k",
+   "wrong": [
+    "C(m + n, k) = Σ (C(m, i) + C(n, k − i)), ahol i = 0, 1, …, k",
+    "C(m · n, k) = Σ C(m, i) · C(n, k − i), ahol i = 0, 1, …, k",
+    "C(m + n, k) = Σ C(m, i) · C(n, i), ahol i = 0, 1, …, k"
+   ],
+   "why": "Például m = n = 2, k = 2: C(4, 2) = 6 = 1 · 1 + 2 · 2 + 1 · 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható kombinatorikusan a Vandermonde-azonosság?",
+   "correct": "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+   "wrong": [
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) + C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m + n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg",
+    "Egy m fiúból és n lányból álló társaságból k fős csoportot választunk. Összesen C(m, k) · C(n, k) csoport van. Ha i fiú van benne, akkor C(m, i) · C(n, k − i) a lehetőségek száma, és i szerint összegezve ugyanazt számoljuk meg"
+   ],
+   "why": "Mindkét oldal a k fős csoportok számát adja, a jobb oldalon a fiúk száma szerint szétbontva."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az n ≥ 3 csúcsú egyszerű síkgráfnak legfeljebb 3n − 6 éle van?",
+   "correct": "Összefüggő gráfra (az általános eset ebből adódik) minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≤ n − E + 2E/3, innen E ≤ 3n − 6",
+   "wrong": [
+    "Összefüggő gráfra minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≥ n − E + 2E/3, innen E ≥ 3n − 6",
+    "Összefüggő gráfra minden lapot legalább 2 él határol, és minden él legfeljebb két lapot határol, ezért 2F ≤ 2E. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≤ n, innen E ≤ 2n − 4",
+    "Összefüggő gráfra minden lapot legalább 3 él határol, és minden él legfeljebb két lapot határol, ezért 3E ≤ 2F. Az Euler-formulába (n − E + F = 2) helyettesítve 2 = n − E + F ≥ n − E + 3E/2, innen E ≤ 3n − 6"
+   ],
+   "why": "Például a K₄ gráfra n = 4, E = 6 = 3 · 4 − 6, a korlát éles."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy páros gráf nem tartalmaz páratlan hosszú kört?",
+   "correct": "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, és a kör visszaér a kiindulóponthoz, ezért a lépések száma páros",
+   "wrong": [
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, és a kör visszaér a kiindulóponthoz, ezért a lépések száma páratlan",
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva az élek mind A-n belül futnak, ezért a kör hossza páros",
+    "A csúcsokat két részre (A, B) osztottuk úgy, hogy minden él A és B között fut. Egy körön végighaladva a csúcsok felváltva A-ban és B-ben vannak, ezért a csúcsok száma páros, így a kör hossza páratlan"
+   ],
+   "why": "Visszaérni csak úgy lehet, hogy ugyanabban a részben végzünk, ahol kezdtünk, ez páros számú lépést igényel."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen oszthatunk szét 10 különböző diákot két egyforma, 5 fős csapatba (a csapatok nem különböztethetők meg)?",
+   "correct": "126",
+   "wrong": [
+    "252",
+    "63",
+    "210"
+   ],
+   "why": "Az 5 fős csapat kiválasztása C(10, 5) = 252, de minden felosztást kétszer számoltunk (a két csapat felcserélésével), így 252/2 = 126."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hányféleképpen írható fel az n pozitív egész szám k pozitív egész szám összegeként, ha a sorrend számít (1 ≤ k ≤ n)?",
+   "correct": "C(n − 1; k − 1)",
+   "wrong": [
+    "C(n; k)",
+    "C(n + k − 1; k − 1)",
+    "C(n − 1; k)"
+   ],
+   "why": "Az n darab 1-es közötti n − 1 helyből k − 1-et választunk elválasztónak. Például n = 4, k = 2: 1 + 3, 2 + 2, 3 + 1, ez C(3; 1) = 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő C(n; 0) − C(n; 1) + C(n; 2) − … + (−1)ⁿ · C(n; n), ha n ≥ 1?",
+   "correct": "0",
+   "wrong": [
+    "1",
+    "2ⁿ",
+    "(−1)ⁿ"
+   ],
+   "why": "A binomiális tételből (1 − 1)ⁿ = 0. Következmény: a páros és a páratlan elemszámú részhalmazok száma egyenlő, mindkettő 2ⁿ⁻¹."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mivel egyenlő C(k; k) + C(k + 1; k) + C(k + 2; k) + … + C(n; k), ha n ≥ k?",
+   "correct": "C(n + 1; k + 1)",
+   "wrong": [
+    "C(n + 1; k)",
+    "C(n; k + 1)",
+    "C(n + 1; k + 1) − 1"
+   ],
+   "why": "A Pascal-háromszög szabályával C(i + 1; k + 1) − C(i; k + 1) = C(i; k), és az összeg teleszkopikus. Egy lépést kiszámolva: C(2; 1) + C(1; 1) = 2 + 1 = 3 = C(3; 2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n ≥ 1 esetén C(n; 0) − C(n; 1) + C(n; 2) − … + (−1)ⁿ · C(n; n) = 0?",
+   "correct": "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = −1 helyettesítéssel 0 = (1 − 1)ⁿ = Σ C(n; k) (−1)ᵏ, mert n ≥ 1",
+   "wrong": [
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = 1 helyettesítéssel 2ⁿ = (1 + 1)ⁿ = Σ C(n; k), ezért az alternáló összeg is 2ⁿ",
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = −1, b = −1 helyettesítéssel (−2)ⁿ = Σ C(n; k) (−1)ⁿ, ezért az alternáló összeg (−2)ⁿ",
+    "A binomiális tétel szerint (a + b)ⁿ = Σ C(n; k) aⁿ⁻ᵏ bᵏ. Az a = 1, b = −1 helyettesítéssel 1 = (1 − 1)ⁿ = Σ C(n; k) (−1)ᵏ, ezért az alternáló összeg 1"
+   ],
+   "why": "Az 1 − 1 = 0, és 0ⁿ = 0 minden n ≥ 1-re (nem 1). Az a = b = 1 helyettesítés a nem alternáló összeget adja."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a (0; 0) pontból az (a; b) pontba (a, b nemnegatív egészek) jobbra és felfelé tett egységnyi lépésekkel C(a + b; a) legrövidebb út vezet?",
+   "correct": "Minden legrövidebb út pontosan a + b lépésből áll, ezek közül a lépés jobbra, b felfelé. Az utat egyértelműen megadja, hogy az a + b lépés közül melyik a darab a jobbra lépés, ezeket C(a + b; a)-féleképpen lehet kiválasztani",
+   "wrong": [
+    "Minden legrövidebb út pontosan a + b lépésből áll. Az utat a lépések sorrendje adja meg, ezért (a + b)! út van",
+    "Minden legrövidebb út pontosan a · b lépésből áll, ezek közül a lépés jobbra, b felfelé. Az utat egyértelműen megadja, hogy melyik a darab a jobbra lépés, ezeket C(a · b; a)-féleképpen lehet kiválasztani",
+    "Minden legrövidebb út pontosan a + b lépésből áll, ezek közül a lépés jobbra, b felfelé. A jobbra lépések helyét a-féleképpen, a felfelé lépések helyét b-féleképpen választhatjuk, ezért a · b út van"
+   ],
+   "why": "A jobbra és a felfelé lépések egyforma lépések, ezért a sorrendjüket nem kell megkülönböztetni: ismétléses permutáció, (a + b)! / (a! b!) = C(a + b; a). Például (4; 3)-ra C(7; 3) = 35."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha p prím és 0 < k < p, akkor p osztója C(p; k)-nak?",
+   "correct": "k · C(p; k) = p · C(p − 1; k − 1), ezért p | k · C(p; k). Mivel p prím és 0 < k < p, p nem osztja k-t, így p | C(p; k)",
+   "wrong": [
+    "k · C(p; k) = p · C(p − 1; k), ezért p | k · C(p; k). Mivel p prím és 0 < k < p, p nem osztja k-t, így p | C(p; k)",
+    "k · C(p; k) = p · C(p − 1; k − 1), ezért p | C(p − 1; k − 1), és így p | C(p; k)",
+    "C(p; k) = p! / (k! (p − k)!) és p! osztható p-vel, ezért p | C(p; k), prímség nélkül is minden p-re"
+   ],
+   "why": "A prímség azért kell, hogy a p | k · C(p; k)-ból p | C(p; k) következzen (Euklidész lemmája). Például C(4; 2) = 6 nem osztható 4-gyel, ezért prímség nélkül nem igaz."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy konvex hatszög minden átlóját behúzzuk. Ha semelyik három átló nem megy át egy ponton, hány metszéspontjuk van a hatszög belsejében?",
+   "correct": "15",
+   "wrong": [
+    "9",
+    "20",
+    "30"
+   ],
+   "why": "Minden belső metszéspontot egy négyes határoz meg a hat csúcsból (a négy csúcs konvex négyszögének két átlója metszi egymást), és minden négyes pontosan egy metszéspontot ad: C(6; 4) = 15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan négyjegyű szám van, amelynek számjegyei szigorúan növekvők?",
+   "correct": "126",
+   "wrong": [
+    "84",
+    "210",
+    "3024"
+   ],
+   "why": "A számjegyek csak az 1, …, 9 közül kerülhetnek ki (a 0 a szigorúan növekvő sorban az első helyen állna). Négy különböző számjegy egyetlen növekvő sorrendbe rendezhető, így C(9; 4) = 126."
   }
  ]
 }
