@@ -10,13 +10,13 @@ import { LeadForm } from "./lead-form";
 
 export const metadata: Metadata = {
   title: "Ingyenes matekos anyag szülőknek | EduUp",
-  description: "Ingyenes gyakorlóanyag e-mailben, felvételire és matekérettségire készülő gyerekek szüleinek.",
+  description: "Ingyenes feladatsor megoldásokkal e-mailben, matekérettségire készülő gyerekek szüleinek.",
   // Csak hirdetésből érkezőknek készült, a keresőkben nem kell megjelennie.
   robots: { index: false, follow: true }
 };
 
 const steps = [
-  { icon: BookOpen, name: "Kiválasztod a szintet", text: "Középszint, emelt szint vagy központi felvételi." },
+  { icon: BookOpen, name: "Kiválasztod a szintet", text: "Középszint vagy emelt szint." },
   { icon: MailCheck, name: "Megadod az e-mail címed", text: "Ide küldjük az anyagot, és később pár levelet a felkészülésről." },
   { icon: ListOrdered, name: "Leültök vele", text: "Megnézitek együtt, mi megy már, és mivel kell még foglalkozni." }
 ];
@@ -37,8 +37,9 @@ export default async function LeadPage({ searchParams }: { searchParams: Promise
               <p className={styles.kickerLight}>Szülőknek · ingyenes</p>
               <h1 className={styles.h1}>Nézzétek meg együtt, hol tart matekból.</h1>
               <p className={styles.lead}>
-                Ha felvételire vagy érettségire készül a gyereked, küldünk hozzá egy ingyenes anyagot a te
-                e-mail címedre. [Az anyag rövid leírása]
+                Ha érettségire készül a gyereked, küldünk a te e-mail címedre egy ingyenes feladatsort
+                megoldásokkal. Középszinten ez 12 rövid feladat, amiből látszik, melyik témakörrel érdemes kezdeni,
+                emelt szinten 4 összetett feladat lépésenkénti pontozással.
               </p>
             </div>
             <LeadForm initialLevel={initialLevel} />

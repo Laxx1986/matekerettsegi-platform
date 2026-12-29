@@ -7,5 +7,6 @@ test("feliratkozás ellenőrzése", () => {
   assert.equal(typeof parseLead({ email: "anya@pelda", level: "emelt", consent: true }), "string");
   assert.equal(typeof parseLead({ email: "anya@pelda.hu", level: "egyeb", consent: true }), "string");
   assert.equal(typeof parseLead({ email: "anya@pelda.hu", level: "kozep" }), "string");
+  assert.equal(typeof parseLead({ email: "anya@pelda.hu", level: "felveteli", consent: true }), "string");
   assert.equal(typeof parseLead(null), "string");
 });

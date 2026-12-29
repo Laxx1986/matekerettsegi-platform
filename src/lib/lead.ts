@@ -1,9 +1,9 @@
 // Az ingyenes anyagot kérő szülők feliratkozása (hirdetés B ág). A szint a forrás mezőben marad meg,
 // ebből dől majd el, melyik levélsorozatot kapja.
+// Felvételihez még nincs ingyenes anyag, ezért az nem választható.
 export const LEAD_LEVELS = [
   { id: "kozep", label: "Középszintű érettségi" },
-  { id: "emelt", label: "Emelt szintű érettségi" },
-  { id: "felveteli", label: "Központi felvételi" }
+  { id: "emelt", label: "Emelt szintű érettségi" }
 ] as const;
 
 export type LeadLevel = (typeof LEAD_LEVELS)[number]["id"];
