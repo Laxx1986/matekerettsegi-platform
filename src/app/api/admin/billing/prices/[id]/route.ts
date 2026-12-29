@@ -1,0 +1,39 @@
+import Stripe from "stripe";
+import { NextResponse } from "next/server";
+import { requireRole } from "@/lib/server/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+// Az ár nem törlődik fizikailag, mert a korábbi vásárlások hivatkozhatnak rá: inaktív lesz.
+// A csomag státusza szándékosan nem változik, a meglévő hozzáférés attól függ.
+export async function DELETE(_request: Request, context: { params: Promise<{ id: string }> }) {
+  const auth = await requireRole(["admin"]);
+  if (auth.status !== 200) return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
+  const { id } = await context.params;
+
+  const db = createAdminClient();
+  const { data: price, error } = await db.from("billing_prices")
+    .select("id,plan_id,amount_huf,interval,stripe_price_id,active")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (!price || !price.active) return NextResponse.json({ error: "Ez az ár már nem aktív." }, { status: 404 });
+
+  if (price.stripe_price_id) {
+    const secret = process.env.STRIPE_SECRET_KEY;
+    if (!secret) return NextResponse.json({ error: "A Stripe titkos kulcs még nincs konfigurálva." }, { status: 503 });
+    try {
+      await new Stripe(secret).prices.update(price.stripe_price_id, { active: false });
+    } catch (stripeError) {
+      // Ha a Stripe-ban már nem létezik, az appban akkor is levehető.
+      if ((stripeError as { code?: string }).code !== "resource_missing") {
+        console.error("Stripe ár archiválása:", stripeError);
+        return NextResponse.json({ error: "A Stripe nem fogadta el az ár archiválását, ezért semmi nem változott." }, { status: 502 });
+      }
+    }
+  }
+
+  const { error: updateError } = await db.from("billing_prices").update({ active: false }).eq("id", price.id);
+  if (updateError) return NextResponse.json({ error: updateError.message }, { status: 500 });
+  await db.from("admin_audit_log").insert({ admin_id: auth.user!.id, action: "billing_price_deactivated", entity_type: "billing_price", entity_id: price.id, details: { plan_id: price.plan_id, amount_huf: price.amount_huf, interval: price.interval, stripe_price_id: price.stripe_price_id } });
+  return NextResponse.json({ ok: true });
+}
