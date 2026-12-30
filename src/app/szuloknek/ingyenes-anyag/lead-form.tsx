@@ -8,6 +8,8 @@ import { Turnstile } from "./turnstile";
 export function LeadForm({ initialLevel, siteKey }: { initialLevel: LeadLevel | ""; siteKey: string }) {
   const [level, setLevel] = useState<string>(initialLevel);
   const [email, setEmail] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [firstName, setFirstName] = useState("");
   const [consent, setConsent] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export function LeadForm({ initialLevel, siteKey }: { initialLevel: LeadLevel | 
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, level, consent, token }) });
+      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, lastName, firstName, level, consent, token }) });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error ?? "Most nem sikerült.");
       // A Meta Pixel csak marketing süti hozzájárulás után létezik.
@@ -54,6 +56,16 @@ export function LeadForm({ initialLevel, siteKey }: { initialLevel: LeadLevel | 
           <option value="" disabled>Válassz</option>
           {LEAD_LEVELS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
         </select>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+        <div className="field-wrap">
+          <label className="label" htmlFor="lead-last-name">Vezetékneved</label>
+          <input id="lead-last-name" className="field" required autoComplete="family-name" maxLength={50} value={lastName} onChange={e => setLastName(e.target.value)} />
+        </div>
+        <div className="field-wrap">
+          <label className="label" htmlFor="lead-first-name">Keresztneved</label>
+          <input id="lead-first-name" className="field" required autoComplete="given-name" maxLength={50} value={firstName} onChange={e => setFirstName(e.target.value)} />
+        </div>
       </div>
       <div className="field-wrap">
         <label className="label" htmlFor="lead-email">A te e-mail címed</label>

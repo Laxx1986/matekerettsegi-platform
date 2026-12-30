@@ -19,3 +19,20 @@ export function readLeadToken(token: string, secret: string, now = Date.now()): 
   const [email, level, expires] = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
   return expires > now && (level === "kozep" || level === "emelt") ? { email, level } : null;
 }
+
+// A leiratkozó link nem jár le: egy régi levélből is működnie kell. Külön kulccsal, hogy a két token ne cserélhető fel.
+const signUnsubscribe = (payload: string, secret: string) => createHmac("sha256", `unsub:${secret}`).update(payload).digest("base64url");
+
+export function unsubscribeToken(email: string, secret: string) {
+  const payload = Buffer.from(email).toString("base64url");
+  return `${payload}.${signUnsubscribe(payload, secret)}`;
+}
+
+export function readUnsubscribeToken(token: string, secret: string): string | null {
+  const [payload, signature] = token.split(".");
+  if (!payload || !signature) return null;
+  const expected = Buffer.from(signUnsubscribe(payload, secret));
+  const given = Buffer.from(signature);
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+  return Buffer.from(payload, "base64url").toString("utf8");
+}
