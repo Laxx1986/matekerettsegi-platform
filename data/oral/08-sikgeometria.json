@@ -1103,6 +1103,83 @@
     "2√21"
    ],
    "why": "A belső érintőszakasz hossza √(d² − (r₁ + r₂)²) = √(100 − 64) = 6. A külső érintőszakaszé √(d² − (r₁ − r₂)²) = √96 = 4√6."
+  },
+  {
+   "kind": "tetel",
+   "q": "Az ABC háromszögben AC = 6, BC = 9, AB = 10. A C-nél levő szög felezője az AB oldalt a D pontban metszi. Mekkora az AD szakasz?",
+   "correct": "4",
+   "wrong": [
+    "5",
+    "6",
+    "3,6"
+   ],
+   "why": "A szögfelező-tétel szerint AD : DB = AC : BC = 6 : 9 = 2 : 3. Az AB = 10 szakaszból AD = 10 · 2/5 = 4 és DB = 6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 13, 14 és 15 egység oldalú háromszög köré írt körének sugara?",
+   "correct": "8,125",
+   "wrong": [
+    "4",
+    "7,5",
+    "6,5"
+   ],
+   "why": "R = abc / (4T) = 13 · 14 · 15 / (4 · 84) = 2730 / 336 = 8,125. A beírt kör sugara r = T / s = 4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a háromszög két súlyvonala a csúcstól számítva 2 : 1 arányban osztja egymást?",
+   "correct": "A súlyvonalak metszéspontját S-sel jelölve a két oldalfelező pontot összekötő középvonal párhuzamos a harmadik oldallal és annak fele, az így kapott hasonló háromszögek miatt a csúcstól a metszéspontig tartó szakasz kétszerese a metszéspont és az oldalfelező pont távolságának",
+   "wrong": [
+    "A súlyvonalak metszéspontját S-sel jelölve a két oldalfelező pontot összekötő középvonal párhuzamos a harmadik oldallal és annak fele, az így kapott hasonló háromszögek miatt a csúcstól a metszéspontig tartó szakasz háromszorosa a metszéspont és az oldalfelező pont távolságának",
+    "A súlyvonalak metszéspontját S-sel jelölve a két oldalfelező pontot összekötő középvonal merőleges a harmadik oldalra és annak fele, az így kapott háromszögek miatt a csúcstól a metszéspontig tartó szakasz kétszerese a metszéspont és az oldalfelező pont távolságának",
+    "A súlyvonalak metszéspontját S-sel jelölve a két oldalfelező pontot összekötő középvonal párhuzamos a harmadik oldallal és annak harmada, az így kapott hasonló háromszögek miatt a csúcstól a metszéspontig tartó szakasz másfélszerese a metszéspont és az oldalfelező pont távolságának"
+   ],
+   "why": "A középvonal fele a harmadik oldalnak, ezért a metszéspont a súlyvonalat a csúcstól számítva 2 : 1 arányban osztja. A harmadik súlyvonalra ugyanez érvényes, így mindhárom egy pontban metszi egymást."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy konvex n szög átlóinak száma n(n − 3) / 2?",
+   "correct": "Minden csúcsból n − 3 átló indul (önmagával és két szomszédjával nem köthető össze), ez n(n − 3) átlóvég, és mindegyik átlót kétszer számoltuk",
+   "wrong": [
+    "Minden csúcsból n − 2 átló indul (önmagával nem köthető össze, de a szomszédaival igen), így n(n − 2) / 2 átló van",
+    "Minden csúcsból n − 3 átló indul, és mindegyik átlót csak egyszer számoltuk, így n(n − 3) átló van",
+    "Bármely két csúcsot egy átló köt össze, ez n(n − 1) / 2 átló, és a szomszédos csúcspárokat nem vontuk ki"
+   ],
+   "why": "A 12 szögben 12 · 9 / 2 = 54 átló van. Az összes csúcspárból (n(n − 1) / 2) levonva az n oldalt is ugyanezt kapjuk."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a derékszögű háromszög beírt körének sugara r = (a + b − c) / 2 (a, b befogók, c átfogó)?",
+   "correct": "A beírt kör sugara és a derékszögű csúcs két érintőszakasza négyzetet alkot, így az érintőszakaszok r hosszúak. Az átfogót az érintési pont a − r és b − r hosszú részekre bontja, ezért c = (a − r) + (b − r), és r = (a + b − c) / 2",
+   "wrong": [
+    "A beírt kör sugara és a derékszögű csúcs két érintőszakasza négyzetet alkot, így az érintőszakaszok r hosszúak. Az átfogót az érintési pont a − r és b − r hosszú részekre bontja, ezért c = (a − r) + (b − r), és r = (c − a − b) / 2",
+    "A beírt kör sugara és a derékszögű csúcs két érintőszakasza négyzetet alkot, így az érintőszakaszok r hosszúak. Az átfogót az érintési pont a + r és b + r hosszú részekre bontja, ezért c = (a + r) + (b + r), és r = (c − a − b) / 2",
+    "A beírt kör sugara és a derékszögű csúcs két érintőszakasza négyzetet alkot, így az érintőszakaszok r hosszúak. Az átfogó két része a − r és b − r, de ezek összege c / 2, így r = a + b − c / 2"
+   ],
+   "why": "A 3, 4, 5 oldalú háromszögben r = (3 + 4 − 5) / 2 = 1. Ez megegyezik az r = T / s = 6 / 6 = 1 értékkel."
+  },
+  {
+   "kind": "tetel",
+   "q": "Két hasonló sokszög hasonlóságának aránya 2 : 3. A kisebb sokszög területe 20 cm². Mekkora a nagyobb területe?",
+   "correct": "45 cm²",
+   "wrong": [
+    "30 cm²",
+    "40 cm²",
+    "90 cm²"
+   ],
+   "why": "A területek aránya a hasonlóság arányának négyzete: 4 : 9, így a nagyobb terület 20 · 9 / 4 = 45 cm²."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyenlő szárú trapéz alapjai 12 és 6 egység, szárai 5 egység hosszúak. Mekkora a területe?",
+   "correct": "36",
+   "wrong": [
+    "72",
+    "30",
+    "18√6"
+   ],
+   "why": "Az alapok különbségének fele 3, ezért a magasság m = √(5² − 3²) = 4. A terület (12 + 6) / 2 · 4 = 36."
   }
  ]
 }

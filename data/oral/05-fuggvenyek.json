@@ -1103,6 +1103,83 @@
     "0"
    ],
    "why": "A számtani és mértani közép közötti egyenlőtlenség szerint 3ˣ + 3⁻ˣ ≥ 2√(3ˣ · 3⁻ˣ) = 2, egyenlőség x = 0-nál."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az f(x) = x³ − x függvényre?",
+   "correct": "Páratlan, mert f(−x) = −f(x)",
+   "wrong": [
+    "Páros, mert f(−x) = f(x)",
+    "Sem páros, sem páratlan",
+    "Páratlan, mert f(−x) = 1 / f(x)"
+   ],
+   "why": "f(−x) = (−x)³ − (−x) = −x³ + x = −(x³ − x) = −f(x), a grafikon az origóra szimmetrikus."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szigorúan monoton függvény kölcsönösen egyértelmű (injektív)?",
+   "correct": "Ha x₁ ≠ x₂, például x₁ < x₂, akkor szigorúan növekvő f-re f(x₁) < f(x₂), szigorúan csökkenőre f(x₁) > f(x₂). Mindkét esetben f(x₁) ≠ f(x₂)",
+   "wrong": [
+    "Ha x₁ < x₂, akkor szigorúan növekvő f-re f(x₁) ≤ f(x₂), ezért az értékek különbözhetnek, de egyenlők is lehetnek",
+    "Ha x₁ ≠ x₂, akkor f(x₁) − f(x₂) = x₁ − x₂, ezért az értékek különbözők",
+    "Ha f(x₁) = f(x₂), akkor a monotonitás miatt x₁ < x₂ vagy x₁ > x₂ is teljesülhet, ezért az injektivitás nem következik"
+   ],
+   "why": "A szigorú monotonitás kizárja, hogy két különböző helyen ugyanazt az értéket vegye fel a függvény, ezért van inverze az értékkészletén."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x² − 6x + 5 függvény grafikonjának csúcspontja?",
+   "correct": "(3; −4)",
+   "wrong": [
+    "(−3; −4)",
+    "(3; 4)",
+    "(6; 5)"
+   ],
+   "why": "f(x) = (x − 3)² − 4, ezért a minimum helye x = 3, értéke −4."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az f(x) = (2x + 1) / (x − 3) függvény értékkészlete a legbővebb értelmezési tartományon?",
+   "correct": "ℝ \\ {2}",
+   "wrong": [
+    "ℝ \\ {3}",
+    "ℝ",
+    "ℝ \\ {−1/2}"
+   ],
+   "why": "f(x) = 2 + 7 / (x − 3), és a 7 / (x − 3) tört nem vehet fel 0 értéket, ezért f sosem lehet 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = sin 3x függvény legkisebb pozitív periódusa?",
+   "correct": "2π/3",
+   "wrong": [
+    "2π",
+    "π/3",
+    "6π"
+   ],
+   "why": "A sin(3(x + T)) = sin(3x + 3T) pontosan akkor egyezik sin 3x-szel minden x-re, ha 3T = 2π, azaz T = 2π/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az f(x) = |x − 2| + |x + 1| függvény legkisebb értéke?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "0"
+   ],
+   "why": "Az x és a −1, illetve a 2 pont távolságainak összege legalább a két pont távolsága, azaz 3. Ez a −1 ≤ x ≤ 2 intervallum minden pontjában fennáll."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = x² − 4x + 3 függvény inverze az x ≥ 2 értelmezési tartományon?",
+   "correct": "f⁻¹(x) = 2 + √(x + 1), x ≥ −1",
+   "wrong": [
+    "f⁻¹(x) = 2 − √(x + 1), x ≥ −1",
+    "f⁻¹(x) = 2 + √(x − 1), x ≥ 1",
+    "f⁻¹(x) = √(x + 1) − 2, x ≥ −1"
+   ],
+   "why": "f(x) = (x − 2)² − 1. Az y = (x − 2)² − 1 egyenletből x − 2 = √(y + 1) (mert x ≥ 2), tehát x = 2 + √(y + 1). Az értékkészlet [−1; ∞) lesz az inverz értelmezési tartománya."
   }
  ]
 }

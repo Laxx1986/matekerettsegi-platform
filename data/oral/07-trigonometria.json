@@ -1114,6 +1114,83 @@
     "x = π/2 vagy x = π"
    ],
    "why": "sin x + cos x = √2 · sin(x + π/4) = 1, így sin(x + π/4) = √2/2, vagyis x + π/4 = π/4 vagy 3π/4 (a [0; 2π[-en). Innen x = 0 vagy x = π/2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a sin 2α = 2 sin α cos α képlet?",
+   "correct": "A sin(α + β) = sin α cos β + cos α sin β összefüggésben β = α helyettesítéssel sin 2α = sin α cos α + cos α sin α = 2 sin α cos α",
+   "wrong": [
+    "A sin(α + β) = sin α cos β + cos α sin β összefüggésben β = α helyettesítéssel sin 2α = sin α cos α − cos α sin α = 0",
+    "A cos(α + β) = cos α cos β − sin α sin β összefüggésben β = α helyettesítéssel sin 2α = cos²α − sin²α",
+    "A sin(α + β) = sin α cos β + cos α sin β összefüggésben β = α helyettesítéssel sin 2α = sin²α + cos²α = 1"
+   ],
+   "why": "Az addíciós tétel speciális esete. Ellenőrzés: α = 30°-ra sin 60° = √3/2 = 2 · (1/2) · (√3/2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a cos 2α = 2cos²α − 1 képlet?",
+   "correct": "A cos 2α = cos²α − sin²α összefüggésbe sin²α = 1 − cos²α-t írva cos 2α = cos²α − (1 − cos²α) = 2cos²α − 1",
+   "wrong": [
+    "A cos 2α = cos²α − sin²α összefüggésbe sin²α = 1 − cos²α-t írva cos 2α = cos²α + (1 − cos²α) = 1",
+    "A cos 2α = cos²α − sin²α összefüggésbe sin²α = 1 − cos²α-t írva cos 2α = cos²α − (1 − cos²α) = 2cos²α + 1",
+    "A cos 2α = cos²α + sin²α összefüggésbe sin²α = 1 − cos²α-t írva cos 2α = 2cos²α − 1"
+   ],
+   "why": "Innen a félszög-képlet cos²α = (1 + cos 2α) / 2, amit integráláskor is használunk."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mik a cos x = 1/2 egyenlet megoldásai a valós számok halmazán?",
+   "correct": "x = ±π/3 + 2kπ (k ∈ ℤ)",
+   "wrong": [
+    "x = π/3 + 2kπ (k ∈ ℤ)",
+    "x = π/3 + kπ (k ∈ ℤ)",
+    "x = ±π/6 + 2kπ (k ∈ ℤ)"
+   ],
+   "why": "A koszinusz páros, ezért a π/3 mellett a −π/3 is megoldás, és a periódus 2π."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy hegyesszögű háromszögben a szinusztétel szerint a / sin α = 2R?",
+   "correct": "A C csúcs átmérős átellenes pontját D-vel jelölve a BDC háromszög derékszögű (Thalész), a D szög α, ezért a = 2R · sin α",
+   "wrong": [
+    "A C csúcs átmérős átellenes pontját D-vel jelölve a BDC háromszög derékszögű (Thalész), a D szög α, ezért a = R · sin α",
+    "A C csúcs átmérős átellenes pontját D-vel jelölve a BDC háromszög derékszögű (Thalész), a D szög 90° − α, ezért a = 2R · cos α",
+    "A C csúcs átmérős átellenes pontját D-vel jelölve a BDC háromszög derékszögű (Thalész), a D szög α, ezért a = 2R / sin α"
+   ],
+   "why": "A BD átmérő 2R, az α kerületi szög ugyanazon az ívén áll, ezért sin α = a / (2R)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik képlet adja a tg(α + β) értékét?",
+   "correct": "(tg α + tg β) / (1 − tg α · tg β)",
+   "wrong": [
+    "(tg α + tg β) / (1 + tg α · tg β)",
+    "tg α + tg β",
+    "(tg α − tg β) / (1 − tg α · tg β)"
+   ],
+   "why": "A sin(α + β) / cos(α + β) törtet cos α cos β-val osztva kapjuk. Ellenőrzés: tg 40° és tg 5° esetén az eredmény tg 45° = 1."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy sin x + cos x = √2 · sin(x + π/4)?",
+   "correct": "sin(x + π/4) = sin x · cos(π/4) + cos x · sin(π/4) = (√2/2)(sin x + cos x), ezért √2 · sin(x + π/4) = sin x + cos x",
+   "wrong": [
+    "sin(x + π/4) = sin x · cos(π/4) + cos x · sin(π/4) = (√2/2)(sin x + cos x), ezért √2 · sin(x + π/4) = 2(sin x + cos x)",
+    "sin(x + π/4) = sin x · cos(π/4) − cos x · sin(π/4) = (√2/2)(sin x − cos x), ezért √2 · sin(x + π/4) = sin x − cos x",
+    "sin(x + π/4) = sin x + sin(π/4) = sin x + √2/2, ezért √2 · sin(x + π/4) = √2 · sin x + 1"
+   ],
+   "why": "Innen az összeg legnagyobb értéke √2 (x = π/4-nél), legkisebb értéke −√2. Ellenőrzés: x = π/4 esetén sin x + cos x = √2."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy cos 3α = 4cos³α − 3cos α?",
+   "correct": "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos²α − 1) cos α − 2 sin²α cos α = 2cos³α − cos α − 2(1 − cos²α) cos α = 4cos³α − 3cos α",
+   "wrong": [
+    "cos 3α = cos(2α + α) = cos 2α cos α + sin 2α sin α = (2cos²α − 1) cos α + 2 sin²α cos α = 2cos³α − cos α + 2(1 − cos²α) cos α = cos α",
+    "cos 3α = cos(2α + α) = cos 2α cos α − sin 2α sin α = (2cos²α − 1) cos α − 2 sin²α cos α = 2cos³α − cos α − 2(1 − cos²α) cos α = 4cos³α − cos α",
+    "cos 3α = 3 cos α, mert a koszinusz a szög többszörösére lineárisan viselkedik"
+   ],
+   "why": "Az addíciós tételt a 2α + α felbontásra alkalmaztuk. Ellenőrzés: α = 60°-ra cos 180° = −1 = 4 · 1/8 − 3 · 1/2 = −1."
   }
  ]
 }

@@ -1103,6 +1103,83 @@
     "(x − 1)² + (y − 1)² = 1"
    ],
    "why": "A háromszög derékszögű, az átfogó 10. A beírt kör sugara (6 + 8 − 10) / 2 = 2, a középpontja mindkét tengelytől 2 távolságra van: (2; 2). A (3; 4) középpontú, 5 sugarú kör a körülírt kör."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a P(1; 2) pont távolsága a 3x + 4y − 5 = 0 egyenletű egyenestől?",
+   "correct": "6/5",
+   "wrong": [
+    "6",
+    "2",
+    "1/5"
+   ],
+   "why": "A távolság |3 · 1 + 4 · 2 − 5| / √(3² + 4²) = 6 / 5."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a koszinusz-tételből, hogy a · b = |a| · |b| · cos φ és a · b = a₁b₁ + a₂b₂ ugyanazt jelenti?",
+   "correct": "A b − a vektor hossza a háromszög harmadik oldala: |b − a|² = |a|² + |b|² − 2|a||b| cos φ. Koordinátákkal (b₁ − a₁)² + (b₂ − a₂)² = |a|² + |b|² − 2(a₁b₁ + a₂b₂), ezért |a||b| cos φ = a₁b₁ + a₂b₂",
+   "wrong": [
+    "A b − a vektor hossza a háromszög harmadik oldala: |b − a|² = |a|² + |b|² + 2|a||b| cos φ. Koordinátákkal (b₁ − a₁)² + (b₂ − a₂)² = |a|² + |b|² − 2(a₁b₁ + a₂b₂), ezért |a||b| cos φ = −(a₁b₁ + a₂b₂)",
+    "A b − a vektor hossza a háromszög harmadik oldala: |b − a| = |a| + |b| − 2|a||b| cos φ. Koordinátákkal b₁ − a₁ + b₂ − a₂ = |a| + |b| − 2(a₁b₁ + a₂b₂)",
+    "A b − a vektor hossza a háromszög harmadik oldala: |b − a|² = |a|² + |b|² − |a||b| cos φ. Koordinátákkal (b₁ − a₁)² + (b₂ − a₂)² = |a|² + |b|² − (a₁b₁ + a₂b₂), ezért 2|a||b| cos φ = a₁b₁ + a₂b₂"
+   ],
+   "why": "A két vektor skaláris szorzata tehát nulla pontosan akkor, ha merőlegesek. Például (3; 4) · (−4; 3) = 0."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az A(1; 1), B(5; 2), C(3; 6) csúcsú háromszög területe?",
+   "correct": "9",
+   "wrong": [
+    "18",
+    "10",
+    "8,5"
+   ],
+   "why": "T = |(x_B − x_A)(y_C − y_A) − (x_C − x_A)(y_B − y_A)| / 2 = |4 · 5 − 2 · 1| / 2 = 9."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható vektorokkal, hogy az A, B, C csúcsú háromszög súlypontjának helyvektora s = (a + b + c) / 3?",
+   "correct": "Az AB felezőpontjának vektora (a + b) / 2, a C-ből induló súlyvonal pontjai c + t · ((a + b) / 2 − c). A t = 2/3 értékre s = (a + b + c) / 3, ami a csúcsok szimmetriája miatt mindhárom súlyvonalon rajta van",
+   "wrong": [
+    "Az AB felezőpontjának vektora (a + b) / 2, a C-ből induló súlyvonal pontjai c + t · ((a + b) / 2 − c). A t = 1/3 értékre s = (a + b + 4c) / 6, ami nem szimmetrikus",
+    "Az AB felezőpontjának vektora (a + b) / 2, a C-ből induló súlyvonal pontjai c + t · ((a + b) / 2 − c). A t = 2/3 értékre s = (a + b + c) / 2, ami a csúcsok szimmetriája miatt mindhárom súlyvonalon rajta van",
+    "Az AB felezőpontjának vektora (a + b) / 2, a C-ből induló súlyvonal pontjai c + t · ((a + b) / 2 − c). A t = 2 értékre s = a + b − c, ami a csúcsok szimmetriája miatt mindhárom súlyvonalon rajta van"
+   ],
+   "why": "A t = 2/3 pont a C csúcstól kétszer olyan messze van, mint az oldalfelező pontól. Például A(0; 0), B(6; 0), C(0; 3) esetén S(2; 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az A(−2; 3) és B(10; −3) pontokat összekötő szakasz AP : PB = 1 : 2 arányú osztópontja P. Mik a P koordinátái?",
+   "correct": "P(2; 1)",
+   "wrong": [
+    "P(6; −1)",
+    "P(4; 0)",
+    "P(2; −1)"
+   ],
+   "why": "P = A + (1/3) · (B − A) = (−2 + 12/3; 3 + (−6)/3) = (2; 1)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hol van az y = x² / 8 egyenletű parabola fókusza?",
+   "correct": "F(0; 2)",
+   "wrong": [
+    "F(0; 1/2)",
+    "F(2; 0)",
+    "F(0; 8)"
+   ],
+   "why": "Az x² = 4py alakból 4p = 8, p = 2, és a fókusz a tengelyponttól p távolságra van: F(0; 2). A vezéregyenes y = −2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora szöget zár be az y = 2x és az y = x/3 egyenletű egyenes?",
+   "correct": "45°",
+   "wrong": [
+    "30°",
+    "60°",
+    "arctg 5"
+   ],
+   "why": "A hajlásszögre tg φ = |(m₁ − m₂) / (1 + m₁m₂)| = |(2 − 1/3) / (1 + 2/3)| = (5/3) / (5/3) = 1, ezért φ = 45°."
   }
  ]
 }

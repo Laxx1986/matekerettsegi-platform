@@ -1103,6 +1103,83 @@
     "120"
    ],
    "why": "Minden elemre három lehetőség van: nincs Y-ban, Y-ban van de X-ben nincs, X-ben (és így Y-ban is) benne van. Ez 3⁵ = 243."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik azonosság igaz tetszőleges A, B, C halmazra?",
+   "correct": "A \\ (B ∪ C) = (A \\ B) ∩ (A \\ C)",
+   "wrong": [
+    "A \\ (B ∪ C) = (A \\ B) ∪ (A \\ C)",
+    "A \\ (B ∩ C) = (A \\ B) ∩ (A \\ C)",
+    "A \\ (B ∪ C) = (A \\ B) \\ (A \\ C)"
+   ],
+   "why": "Az x elem pontosan akkor van A \\ (B ∪ C)-ben, ha x ∈ A, de se B-ben, se C-ben nincs. Ez azt jelenti, hogy x ∈ A \\ B és x ∈ A \\ C, tehát a metszetben van."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Miért 2ⁿ egy n elemű halmaz részhalmazainak száma?",
+   "correct": "Minden elemnél két lehetőség van (benne van a részhalmazban, vagy nincs), a döntések függetlenek, így 2 · 2 · … · 2 = 2ⁿ",
+   "wrong": [
+    "Minden elemnél két lehetőség van, de az üres halmazt nem számítjuk részhalmaznak, így 2ⁿ − 1",
+    "Egy részhalmaz elemszáma 0 és n között lehet, ez n + 1 lehetőség, mindegyikből n féle van, így n · (n + 1)",
+    "Minden elemet két részhalmazba lehet tenni, és n elemhez n · 2 = 2n lehetőség adódik"
+   ],
+   "why": "A részhalmazok és az n hosszú 0-1 sorozatok között kölcsönösen egyértelmű megfeleltetés van (1: benne van, 0: nincs benne), és ilyen sorozat 2ⁿ darab."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha |A| = 12, |B| = 9 és |A ∩ B| = 5, hány elemű az A △ B szimmetrikus differencia?",
+   "correct": "11",
+   "wrong": [
+    "16",
+    "21",
+    "14"
+   ],
+   "why": "|A △ B| = |A| + |B| − 2 · |A ∩ B| = 12 + 9 − 10 = 11, mert a közös elemeket mindkét halmazból ki kell hagyni."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható igazságtáblával, hogy az A → B állítás ekvivalens a ¬B → ¬A állítással (kontrapozíció)?",
+   "correct": "Az A → B csak akkor hamis, ha A igaz és B hamis. A ¬B → ¬A csak akkor hamis, ha ¬B igaz és ¬A hamis, azaz B hamis és A igaz. A két állítás ugyanabban az egyetlen esetben hamis",
+   "wrong": [
+    "Az A → B csak akkor hamis, ha A hamis és B igaz. A ¬B → ¬A csak akkor hamis, ha B igaz és A hamis. A két állítás ugyanabban az esetben hamis",
+    "Az A → B csak akkor hamis, ha A igaz és B hamis. A ¬B → ¬A csak akkor hamis, ha B igaz és A igaz, ezért a két állítás különböző esetekben hamis",
+    "Az A → B csak akkor igaz, ha A és B is igaz. A ¬B → ¬A csak akkor igaz, ha A és B is hamis, tehát a két állítás ugyanolyan gyakran igaz"
+   ],
+   "why": "A kontrapozíció az indirekt bizonyítások alapja. Mindkét implikáció pontosan az (A igaz, B hamis) sorban hamis, a többi három sorban igaz."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz tetszőleges A és B halmazra, ha A ⊆ B?",
+   "correct": "A ∪ B = B és A ∩ B = A",
+   "wrong": [
+    "A ∪ B = A és A ∩ B = B",
+    "A ∪ B = B és A ∩ B = B",
+    "A ∪ B = A és A ∩ B = A"
+   ],
+   "why": "Ha minden A-beli elem B-ben is benne van, akkor az egyesítés nem tesz hozzá új elemet B-hez, a metszet pedig pontosan A elemeit tartalmazza."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás ekvivalens azzal, hogy „Nem igaz, hogy minden diák tanult”?",
+   "correct": "Van olyan diák, aki nem tanult",
+   "wrong": [
+    "Egyik diák sem tanult",
+    "Minden diák tanult",
+    "Van olyan diák, aki tanult"
+   ],
+   "why": "¬(∀x P(x)) ≡ ∃x ¬P(x). A „minden” tagadásához elég egyetlen ellenpélda, nem kell, hogy mindenki ellenpélda legyen."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hány elemű az A ∪ B ∪ C halmaz, ha |A| = 20, |B| = 15, |C| = 12, |A ∩ B| = 6, |A ∩ C| = 5, |B ∩ C| = 4 és |A ∩ B ∩ C| = 2?",
+   "correct": "34",
+   "wrong": [
+    "32",
+    "36",
+    "44"
+   ],
+   "why": "A szita-formula szerint 20 + 15 + 12 − 6 − 5 − 4 + 2 = 34."
   }
  ]
 }

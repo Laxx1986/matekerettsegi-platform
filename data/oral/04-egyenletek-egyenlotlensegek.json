@@ -1114,6 +1114,83 @@
     "]−3; 2["
    ],
    "why": "Ha x ≥ 2: 2x − 1 < 5, x < 3. Ha −1 ≤ x < 2: 3 < 5, mindig igaz. Ha x < −1: −2x + 1 < 5, x > −2. A határokon az összeg pontosan 5, ezért nyílt intervallum a megoldás."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik egyenlőtlenséggel ekvivalens a |x − a| < r (r > 0) egyenlőtlenség?",
+   "correct": "a − r < x < a + r",
+   "wrong": [
+    "x < a − r vagy x > a + r",
+    "a − r ≤ x ≤ a + r",
+    "x < a + r"
+   ],
+   "why": "Az |x − a| az x és a távolsága a számegyenesen, ez pontosan akkor kisebb r-nél, ha x az a középpontú, r sugarú nyílt intervallumban van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a |2x − 3| ≤ 5 egyenlőtlenség megoldáshalmaza?",
+   "correct": "−1 ≤ x ≤ 4",
+   "wrong": [
+    "−4 ≤ x ≤ 1",
+    "x ≤ −1 vagy x ≥ 4",
+    "−1 < x < 4"
+   ],
+   "why": "−5 ≤ 2x − 3 ≤ 5, ebből −2 ≤ 2x ≤ 8, azaz −1 ≤ x ≤ 4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a, b ≥ 0 esetén (a + b) / 2 ≥ √(ab)?",
+   "correct": "(√a − √b)² ≥ 0, ebből a − 2√(ab) + b ≥ 0, tehát a + b ≥ 2√(ab). Egyenlőség pontosan akkor van, ha a = b",
+   "wrong": [
+    "(√a − √b)² ≥ 0, ebből a + 2√(ab) + b ≥ 0, tehát a + b ≥ −2√(ab), ami mindig teljesül, ezért az állítás igaz",
+    "(a − b)² ≥ 0, ebből a² + b² ≥ 2ab, tehát a + b ≥ 2√(ab). Egyenlőség pontosan akkor van, ha a = −b",
+    "(√a − √b)² ≥ 0, ebből a − 2√(ab) + b ≥ 0, tehát a + b ≤ 2√(ab). Egyenlőség pontosan akkor van, ha a = b"
+   ],
+   "why": "A négyzet nemnegatív, és csak akkor 0, ha √a = √b. Például a = 2, b = 8 esetén (2 + 8) / 2 = 5 ≥ √16 = 4."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy x > 0 esetén x + 1/x ≥ 2?",
+   "correct": "x + 1/x − 2 = (x² − 2x + 1) / x = (x − 1)² / x ≥ 0, mert a számláló nemnegatív, a nevező pozitív. Egyenlőség csak x = 1-nél van",
+   "wrong": [
+    "x + 1/x − 2 = (x² − 2x + 1) / x = (x + 1)² / x ≥ 0, ezért az állítás igaz, egyenlőség csak x = −1-nél van",
+    "x + 1/x − 2 = (x² − 2x + 1) / x = (x − 1)² / x, ami negatív is lehet, ezért az állítás csak x ≥ 1 esetén igaz",
+    "x + 1/x − 2 = (x² − 2x + 1) / x = (x − 1)² / x ≥ 0, de egyenlőség sosem áll fenn, ezért x + 1/x > 2"
+   ],
+   "why": "Ez a számtani és mértani közép közti egyenlőtlenség speciális esete. Például x = 4-re 4,25 ≥ 2, x = 1-re egyenlőség áll."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mik a √(x + 2) = x egyenlet valós megoldásai?",
+   "correct": "Csak x = 2",
+   "wrong": [
+    "x = 2 és x = −1",
+    "Csak x = −1",
+    "Nincs megoldás"
+   ],
+   "why": "Négyzetre emelés után x + 2 = x², így x² − x − 2 = 0, ebből x = 2 vagy x = −1. Az x = −1 hamis gyök, mert √1 = 1 ≠ −1. A négyzetre emelés nem ekvivalens átalakítás, ellenőrizni kell."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hogyan bontható szorzattá az x² − 7x + 10 kifejezés?",
+   "correct": "(x − 2)(x − 5)",
+   "wrong": [
+    "(x + 2)(x + 5)",
+    "(x − 1)(x − 10)",
+    "(x − 2)(x + 5)"
+   ],
+   "why": "A gyökök x₁ = 2 és x₂ = 5 (összegük 7, szorzatuk 10), ezért a gyöktényezős alak (x − 2)(x − 5)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi a (1/2)ˣ > 8 egyenlőtlenség megoldása?",
+   "correct": "x < −3",
+   "wrong": [
+    "x > −3",
+    "x > 3",
+    "x < 3"
+   ],
+   "why": "A 8 = (1/2)⁻³, és az (1/2)ˣ szigorúan csökkenő, ezért (1/2)ˣ > (1/2)⁻³ pontosan akkor áll, ha x < −3."
   }
  ]
 }

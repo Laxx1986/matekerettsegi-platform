@@ -1092,6 +1092,94 @@
     "2 − ln 2"
    ],
    "why": "Az [1; 2] intervallumon x ≥ 1/x, így a terület ∫₁² (x − 1/x) dx = [x²/2 − ln x]₁² = (2 − ln 2) − 1/2 = 3/2 − ln 2 ≈ 0,807."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik az ∫ (2x + 1)³ dx határozatlan integrál?",
+   "correct": "(2x + 1)⁴ / 8 + C",
+   "wrong": [
+    "(2x + 1)⁴ / 4 + C",
+    "(2x + 1)⁴ + C",
+    "3(2x + 1)² + C"
+   ],
+   "why": "Az ((2x + 1)⁴ / 8)′ = 4 · (2x + 1)³ · 2 / 8 = (2x + 1)³, a belső függvény deriváltja miatt kell a 2-vel osztani."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan számolható ki az ∫₀^{π/2} cos²x dx értéke a félszögképlettel?",
+   "correct": "cos²x = (1 + cos 2x) / 2, ezért az integrál [x/2 + sin 2x / 4]₀^{π/2} = π/4",
+   "wrong": [
+    "cos²x = (1 + cos 2x) / 2, ezért az integrál [x/2 + sin 2x / 2]₀^{π/2} = π/4 + 0 = π/2",
+    "cos²x = (1 − cos 2x) / 2, ezért az integrál [x/2 − sin 2x / 4]₀^{π/2} = π/4 − 0 = π/4, de ez a sin²x integrálja",
+    "cos²x = 1 − cos 2x, ezért az integrál [x − sin 2x / 2]₀^{π/2} = π/2"
+   ],
+   "why": "A határokon sin π = 0 és sin 0 = 0, ezért marad π/4. Ugyanennyi az ∫₀^{π/2} sin²x dx értéke is, és a kettő összege π/2 = ∫₀^{π/2} 1 dx."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az ∫₁ᵉ ln x dx értéke?",
+   "correct": "1",
+   "wrong": [
+    "e − 1",
+    "e",
+    "1/e"
+   ],
+   "why": "Parciális integrálással ∫ ln x dx = x ln x − x + C, ezért [x ln x − x]₁ᵉ = (e − e) − (0 − 1) = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az y = x² (0 ≤ x ≤ 2) görbe x tengely körüli forgatásával keletkező forgástest térfogata?",
+   "correct": "32π / 5",
+   "wrong": [
+    "8π / 3",
+    "16π / 5",
+    "32π / 3"
+   ],
+   "why": "V = π · ∫₀² (x²)² dx = π · ∫₀² x⁴ dx = π · 32 / 5."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora a sin x függvény átlagértéke a [0; π] intervallumon?",
+   "correct": "2/π",
+   "wrong": [
+    "2",
+    "1/π",
+    "π/2"
+   ],
+   "why": "Az átlagérték (1 / (π − 0)) · ∫₀^π sin x dx = 2/π ≈ 0,637."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az ∫₀^{π/4} tg x dx értéke?",
+   "correct": "(ln 2) / 2",
+   "wrong": [
+    "ln 2",
+    "1",
+    "√2 / 2"
+   ],
+   "why": "Az ∫ tg x dx = −ln |cos x| + C, ezért az érték −ln(√2/2) + ln 1 = ln √2 = (ln 2) / 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az ∫₁ᵉ (ln x) / x dx értéke?",
+   "correct": "1/2",
+   "wrong": [
+    "1",
+    "e − 1",
+    "1/e"
+   ],
+   "why": "A t = ln x helyettesítéssel dt = dx / x, a határok 0 és 1: ∫₀¹ t dt = 1/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az ∫₀¹ 1 / (2x + 1) dx értéke?",
+   "correct": "(ln 3) / 2",
+   "wrong": [
+    "ln 3",
+    "2 ln 3",
+    "(ln 2) / 2"
+   ],
+   "why": "Az ∫ 1 / (2x + 1) dx = (1/2) · ln (2x + 1) + C, ezért az érték (1/2) · (ln 3 − ln 1) = (ln 3) / 2."
   }
  ]
 }

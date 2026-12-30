@@ -1103,6 +1103,83 @@
     "π√3 / 3"
    ],
    "why": "Ha a henger magassága h, alapkörének sugárnégyzete 1 − h²/4, így V(h) = π (h − h³/4). A deriválás V′ = π (1 − 3h²/4) = 0, h = 2/√3. Ekkor V = π · 4/(3√3) = 4π√3 / 9 ≈ 2,418."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 3 egység sugarú gömb térfogata és felszíne között milyen kapcsolat van?",
+   "correct": "A térfogat és a felszín mérőszáma egyenlő (36π)",
+   "wrong": [
+    "A térfogat a felszín háromszorosa",
+    "A térfogat a felszín fele",
+    "A felszín mérőszáma 36π, a térfogaté 108π"
+   ],
+   "why": "V = (4/3)π · 3³ = 36π, A = 4π · 3² = 36π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora annak a csonkakúpnak a térfogata, amelynek alap- és fedőkörének sugara 4 és 2 egység, magassága 3 egység?",
+   "correct": "28π",
+   "wrong": [
+    "24π",
+    "56π",
+    "38π"
+   ],
+   "why": "V = π · m · (R² + R · r + r²) / 3 = π · 3 · (16 + 8 + 4) / 3 = 28π."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy konvex poliédernek 8 csúcsa és 12 éle van. Hány lapja van?",
+   "correct": "6",
+   "wrong": [
+    "4",
+    "8",
+    "10"
+   ],
+   "why": "Az Euler-féle poliédertétel szerint a csúcsok és lapok számának összege 2-vel nagyobb az élek számánál: 8 + F = 12 + 2, így F = 6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy négyzet alapú egyenes gúla alapéle 6, oldaléle 5 egység. Mekkora a magassága?",
+   "correct": "√7",
+   "wrong": [
+    "4",
+    "√11",
+    "√19"
+   ],
+   "why": "Az alap átlójának fele 3√2, ezért m² = 5² − (3√2)² = 25 − 18 = 7, így m = √7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy forgáskúp alkotója 10 egység, az alkotó és a tengely szöge 30°. Mekkora a kúp térfogata?",
+   "correct": "125√3π / 3",
+   "wrong": [
+    "125π / 3",
+    "250√3π / 3",
+    "125√3π"
+   ],
+   "why": "Az alapkör sugara r = 10 · sin 30° = 5, a magasság m = 10 · cos 30° = 5√3, így V = π · 25 · 5√3 / 3 = 125√3π / 3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy 3 egység sugarú gömbbe egyenes körhengert írunk. Mekkora a henger legnagyobb lehetséges térfogata?",
+   "correct": "12√3π",
+   "wrong": [
+    "9√3π",
+    "18π",
+    "12π"
+   ],
+   "why": "Ha a henger alapkörének sugara r, akkor magassága m = 2√(9 − r²), V(r) = 2πr² √(9 − r²). A V′ = 0 egyenletből r² = 6, ekkor m = 2√3 és V = 6π · 2√3 = 12√3π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 6 egység sugarú gömbbe kockát írunk (a kocka csúcsai a gömbön vannak). Mekkora a kocka térfogata?",
+   "correct": "192√3",
+   "wrong": [
+    "216",
+    "64√3",
+    "144√3"
+   ],
+   "why": "A kocka testátlója a gömb átmérője: a√3 = 12, így a = 12/√3 = 4√3. A térfogat a³ = 64 · 3√3 = 192√3."
   }
  ]
 }

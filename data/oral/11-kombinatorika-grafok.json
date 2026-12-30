@@ -1092,6 +1092,94 @@
     "3024"
    ],
    "why": "A számjegyek csak az 1, …, 9 közül kerülhetnek ki (a 0 a szigorúan növekvő sorban az első helyen állna). Négy különböző számjegy egyetlen növekvő sorrendbe rendezhető, így C(9; 4) = 126."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy gráfban a fokszámok összege az élek számának kétszerese?",
+   "correct": "Minden él pontosan két csúcsnak a fokát növeli eggyel, ezért a fokszámösszegben minden élt kétszer számolunk",
+   "wrong": [
+    "Minden él pontosan egy csúcsnak a fokát növeli eggyel, ezért a fokszámösszeg az élek számával egyenlő",
+    "Minden él pontosan két csúcsnak a fokát növeli eggyel, ezért a fokszámösszeg az élek számának négyzete",
+    "Minden csúcs fokát egyszer számoljuk, ezért a fokszámösszeg a csúcsok számának kétszerese"
+   ],
+   "why": "Következmény: a páratlan fokú csúcsok száma páros. Ezért nem lehet például 7 ember között úgy ismeretséget létesíteni, hogy mindenki pontosan 3 embert ismerjen."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora az x⁴ együtthatója az (x + 2)⁷ kifejtésében?",
+   "correct": "280",
+   "wrong": [
+    "35",
+    "560",
+    "140"
+   ],
+   "why": "A binomiális tétel szerint a tag C(7, 4) · x⁴ · 2³ = 35 · 8 · x⁴ = 280x⁴."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható kombinatorikai úton, hogy C(n, k) = C(n − 1, k − 1) + C(n − 1, k)?",
+   "correct": "Az n elemű halmaz egy kijelölt elemét vagy választjuk a k elemű részhalmazba (ekkor a maradék k − 1 elemet n − 1 közül választjuk), vagy nem (ekkor mind a k elemet n − 1 közül)",
+   "wrong": [
+    "Az n elemű halmaz egy kijelölt elemét vagy választjuk a k elemű részhalmazba (ekkor a maradék k − 1 elemet n közül választjuk), vagy nem (ekkor mind a k elemet n közül)",
+    "Az n elemű halmaz egy kijelölt elemét vagy választjuk a k elemű részhalmazba (ekkor a maradék k − 1 elemet n − 1 közül választjuk), vagy nem (ekkor mind a k elemet n − 2 közül)",
+    "Az n elemű halmaz egy kijelölt elemét mindig választjuk a k elemű részhalmazba, ekkor a maradék k − 1 elemet n − 1 közül választjuk, és ezt a két esetet szorozzuk"
+   ],
+   "why": "Az esetszétválasztás kizárja az átfedést, ezért az eseteket összeadjuk. Ebből épül fel a Pascal-háromszög: C(6, 2) = C(5, 1) + C(5, 2) = 5 + 10 = 15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hányféleképpen rendezhetők sorba a MATEMATIKA szó betűi?",
+   "correct": "151 200",
+   "wrong": [
+    "3 628 800",
+    "302 400",
+    "75 600"
+   ],
+   "why": "A 10 betűből az M kétszer, az A háromszor, a T kétszer fordul elő, ezért 10! / (2! · 3! · 2!) = 3 628 800 / 24 = 151 200."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy cukrászdában 4 féle sütemény kapható, mindegyikből korlátlan mennyiség. Hányféleképpen választható ki 6 darab (a sorrend nem számít)?",
+   "correct": "84",
+   "wrong": [
+    "4 096",
+    "15",
+    "210"
+   ],
+   "why": "Ismétléses kombináció: C(4 + 6 − 1, 6) = C(9, 6) = 84."
+  },
+  {
+   "kind": "tetel",
+   "q": "Milyen feltétellel van Euler-út egy összefüggő gráfban (olyan út, amely minden élen pontosan egyszer halad át)?",
+   "correct": "Pontosan 0 vagy 2 páratlan fokú csúcs van a gráfban",
+   "wrong": [
+    "Minden csúcs foka páratlan",
+    "Pontosan 1 páratlan fokú csúcs van a gráfban",
+    "A gráfban nincs kör"
+   ],
+   "why": "Ha 0 páratlan fokú csúcs van, az Euler-út zárt (Euler-kör). Ha 2 van, akkor a két páratlan fokú csúcs az út két végpontja. A königsbergi hidak gráfjában mind a 4 csúcs foka páratlan, ezért nincs ilyen séta."
+  },
+  {
+   "kind": "keplet",
+   "q": "Nyolc ember ül le egy kerek asztal köré (a forgatással egymásba vihető ültetések azonosak). Hányféleképpen ülhetnek le úgy, hogy két kijelölt ember, A és B, ne üljön egymás mellett?",
+   "correct": "3600",
+   "wrong": [
+    "5040",
+    "1440",
+    "4320"
+   ],
+   "why": "Összes ültetés (8 − 1)! = 5040. Amikor A és B szomszédos, őket egy egységnek véve (7 − 1)! · 2 = 1440 ültetés van, így 5040 − 1440 = 3600."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy Σₖ₌₀ⁿ k · C(n, k) = n · 2ⁿ⁻¹?",
+   "correct": "Mivel k · C(n, k) = n · C(n − 1, k − 1), az összeg n · Σₖ₌₁ⁿ C(n − 1, k − 1) = n · 2ⁿ⁻¹",
+   "wrong": [
+    "Mivel k · C(n, k) = n · C(n − 1, k), az összeg n · Σₖ C(n − 1, k) = n · 2ⁿ⁻¹, de ez a k = n tagot kihagyja",
+    "Mivel k · C(n, k) = C(n, k − 1), az összeg Σₖ C(n, k − 1) = 2ⁿ",
+    "Mivel k · C(n, k) = n · C(n − 1, k − 1), az összeg n · Σₖ₌₁ⁿ C(n − 1, k − 1) = n · 2ⁿ"
+   ],
+   "why": "A k · C(n, k) = n · C(n − 1, k − 1) azonosság úgy is értelmezhető, hogy az n tagú csoportból k tagú bizottságot választunk elnökkel. n = 4-re: 0 + 4 + 12 + 12 + 4 = 32 = 4 · 8."
   }
  ]
 }

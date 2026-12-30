@@ -1114,6 +1114,83 @@
     "11"
    ],
    "why": "A valószínűség 1 − (5/6)ⁿ ≥ 0,9, azaz (5/6)ⁿ ≤ 0,1. (5/6)¹² ≈ 0,112 > 0,1, de (5/6)¹³ ≈ 0,093 < 0,1, ezért n = 13."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy gyárban az A gép a termékek 60%-át gyártja és 2% selejtes, a B gép 40%-ot gyárt és 5% selejtes. Egy találomra kiválasztott termék selejtes. Mi a valószínűsége, hogy az A gép gyártotta?",
+   "correct": "3/8",
+   "wrong": [
+    "0,6",
+    "3/5",
+    "0,02"
+   ],
+   "why": "A Bayes-tétel szerint P(A | S) = 0,6 · 0,02 / (0,6 · 0,02 + 0,4 · 0,05) = 0,012 / 0,032 = 3/8 = 0,375."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora annak a valószínűsége, hogy 10 szabályos kockadobás között pontosan 3 hatos van?",
+   "correct": "C(10; 3) · (1/6)³ · (5/6)⁷ ≈ 0,155",
+   "wrong": [
+    "C(10; 3) · (1/6)³ ≈ 0,556",
+    "(1/6)³ · (5/6)⁷ ≈ 0,0013",
+    "C(10; 3) · (1/6)⁷ · (5/6)³ ≈ 0,0005"
+   ],
+   "why": "A binomiális eloszlás szerint P(X = k) = C(n; k) · pᵏ · (1 − p)ⁿ⁻ᵏ, itt n = 10, k = 3, p = 1/6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 1 egység sugarú körlapra találomra egy pontot választunk. Mi a valószínűsége, hogy a pont a körbe írt négyzetben van?",
+   "correct": "2/π",
+   "wrong": [
+    "1/π",
+    "√2/π",
+    "1/2"
+   ],
+   "why": "A kör területe π, a beírt négyzet átlója 2, területe 2, így a geometriai valószínűség 2/π ≈ 0,637."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 5 piros és 7 kék golyó van. Visszatevés nélkül 4 golyót húzunk. Mi a valószínűsége, hogy pontosan 2 piros van közöttük?",
+   "correct": "14/33",
+   "wrong": [
+    "10/33",
+    "35/99",
+    "1/2"
+   ],
+   "why": "A kedvező esetek C(5, 2) · C(7, 2) = 10 · 21 = 210, az összes C(12, 4) = 495, így 210 / 495 = 14/33."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az X valószínűségi változó várható értéke 2,5. Mennyi az E(2X + 3) várható érték?",
+   "correct": "8",
+   "wrong": [
+    "5",
+    "6,5",
+    "11"
+   ],
+   "why": "A várható érték lineáris: E(2X + 3) = 2 · E(X) + 3 = 2 · 2,5 + 3 = 8."
+  },
+  {
+   "kind": "tetel",
+   "q": "A Monty Hall-játékban három ajtó közül az egyik mögött nyeremény van. A játékos választ egy ajtót, a műsorvezető kinyit egy másikat, amely mögött nincs nyeremény, majd felajánlja a váltást. Mi a nyerés valószínűsége, ha a játékos vált?",
+   "correct": "2/3",
+   "wrong": [
+    "1/2",
+    "1/3",
+    "1"
+   ],
+   "why": "Az első választás 1/3 eséllyel nyerő, 2/3 eséllyel nem. Ha a kezdeti választás nem volt nyerő, a műsorvezető a másik üres ajtót nyitja ki, és a váltás biztosan nyer. Így a váltás nyerési valószínűsége 2/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Szabályos érmével 5-ször dobunk. Mi a valószínűsége, hogy legalább 2 fejet dobunk?",
+   "correct": "13/16",
+   "wrong": [
+    "1/2",
+    "31/32",
+    "3/4"
+   ],
+   "why": "A komplementer esemény: legfeljebb 1 fej. P = (1 + 5) / 32 = 6/32 = 3/16, ezért a keresett valószínűség 1 − 3/16 = 13/16."
   }
  ]
 }
