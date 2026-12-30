@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         Hírlevelet vagy marketing célú megkeresést csak külön, önkéntes hozzájárulás alapján küldünk.
-        {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. Ingyenes anyagot a szülőknek szóló feliratkozó oldalon is lehet kérni. Ekkor az e-mail címet, a választott szintet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. A leveleket a Brevo (Sendinblue SAS, 9-17 rue Salneuve, 75017 Párizs) küldi adatfeldolgozóként.
+        {" "}A hírlevélre a regisztrációkor, egy külön, nem kötelező jelölőnégyzettel lehet feliratkozni. Ehhez az e-mail címet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Leiratkozni minden levél alján lévő linkkel vagy e-mailben lehet. Ingyenes anyagot a szülőknek szóló feliratkozó oldalon is lehet kérni. Ekkor a vezetéknevet és a keresztnevet (a levelek megszólításához), az e-mail címet, a választott szintet, a feliratkozás időpontját és a hozzájárulás szövegét tároljuk. Az anyag letöltése után néhány további levelet küldünk a felkészülésről és az előfizetésről, és nyilvántartjuk, melyik levél ment már ki. A leveleket a Brevo (Sendinblue SAS, 9-17 rue Salneuve, 75017 Párizs) küldi adatfeldolgozóként.
       </p>
 
       <p>

@@ -13,10 +13,16 @@ export async function POST(request: Request) {
   if (!lead) return NextResponse.json({ error: "A letöltő link lejárt vagy hibás. Kérd újra az anyagot." }, { status: 400 });
 
   const now = new Date().toISOString();
-  const { error } = await createAdminClient().from("newsletter_subscribers")
+  const db = createAdminClient();
+  const { error } = await db.from("newsletter_subscribers")
     .update({ status: "subscribed", consented_at: now, updated_at: now })
     .eq("email", lead.email).eq("status", "pending");
   if (error) console.error("Feliratkozás megerősítése:", error.message);
+  // A levélsorozat az első letöltéstől számol.
+  const { error: startError } = await db.from("newsletter_subscribers")
+    .update({ lead_started_at: now })
+    .eq("email", lead.email).eq("status", "subscribed").is("lead_started_at", null);
+  if (startError) console.error("Levélsorozat indítása:", startError.message);
 
   const file = await readFile(path.join(process.cwd(), "private", "anyag", `${lead.level}.pdf`));
   return new NextResponse(new Uint8Array(file), {

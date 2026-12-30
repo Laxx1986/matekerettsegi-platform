@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   ["/admin/crm", "CRM"], ["/admin/dashboard", "Dashboard"], ["/admin/arak", "Árak"],
   ["/admin/felhasznalok", "Felhasználók"], ["/admin/tartalom", "Feladatbank"],
-  ["/admin/importok", "Import"], ["/admin/teszt", "Teszt"], ["/admin/hirlevel", "Hírlevél"], ["/admin/feliratkozok", "Feliratkozók"]
+  ["/admin/importok", "Import"], ["/admin/teszt", "Teszt"], ["/admin/hirlevel", "Hírlevél"], ["/admin/feliratkozok", "Feliratkozók"], ["/admin/levelek", "Levélsorozat"]
 ];
 
 export function AdminTabs() {

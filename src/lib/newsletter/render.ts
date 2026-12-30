@@ -57,7 +57,7 @@ export type NewsletterContent = {
 };
 
 /** Teljes, levelezőkliens-barát HTML (táblás elrendezés, inline stílusok). */
-export function renderNewsletterHtml(content: NewsletterContent, options: { unsubscribeHref?: string } = {}) {
+export function renderNewsletterHtml(content: NewsletterContent, options: { unsubscribeHref?: string; reason?: string } = {}) {
   const unsubscribe = options.unsubscribeHref ?? UNSUBSCRIBE_PLACEHOLDER;
   const preheader = escapeHtml(content.previewText);
   return `<!DOCTYPE html>
@@ -77,7 +77,7 @@ export function renderNewsletterHtml(content: NewsletterContent, options: { unsu
 ${renderBodyHtml(content.bodyMd)}
 </td></tr>
 <tr><td style="padding:16px 30px 24px;border-top:1px solid ${COLORS.line};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${COLORS.muted};">
-Azért kapod ezt a levelet, mert feliratkoztál a ${escapeHtml(LEGAL.brand)} hírlevelére.<br>
+${escapeHtml(options.reason ?? `Azért kapod ezt a levelet, mert feliratkoztál a ${LEGAL.brand} hírlevelére.`)}<br>
 <a href="${unsubscribe}" style="color:${COLORS.muted};">Leiratkozás</a><br>
 ${escapeHtml(LEGAL.companyName)} · ${escapeHtml(LEGAL.seat)}
 </td></tr>
