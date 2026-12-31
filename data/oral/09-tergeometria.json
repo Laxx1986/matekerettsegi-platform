@@ -1180,6 +1180,83 @@
     "144√3"
    ],
    "why": "A kocka testátlója a gömb átmérője: a√3 = 12, így a = 12/√3 = 4√3. A térfogat a³ = 64 · 3√3 = 192√3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy csonkakúp alapköreinek sugara 5 és 2, magassága 4. Mekkora a palástjának területe?",
+   "correct": "35π",
+   "wrong": [
+    "28π",
+    "20π",
+    "21π"
+   ],
+   "why": "Az alkotó l = √((5 − 2)² + 4²) = 5. A palást területe π(R + r)l = π · 7 · 5 = 35π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szabályos hatoldalú gúla alapéle 2, magassága 3. Mekkora a térfogata?",
+   "correct": "6√3",
+   "wrong": [
+    "2√3",
+    "18√3",
+    "12√3"
+   ],
+   "why": "Az alap szabályos hatszög, területe 6 · (√3/4) · 2² = 6√3. A térfogat V = T · m / 3 = 6√3 · 3 / 3 = 6√3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy forgáshenger palástja kiterítve 12 egység oldalú négyzet. Mekkora a henger térfogata?",
+   "correct": "432/π",
+   "wrong": [
+    "144π",
+    "72π",
+    "36/π"
+   ],
+   "why": "A négyzet oldala a henger magassága és az alapkör kerülete is: m = 12, 2πr = 12, r = 6/π. A térfogat V = πr²m = π · (36/π²) · 12 = 432/π."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szabályos négyoldalú gúla alapéle 6, magassága 3. Mekkora szöget zár be az oldallap az alaplappal?",
+   "correct": "45°",
+   "wrong": [
+    "60°",
+    "30°",
+    "arctg 2"
+   ],
+   "why": "Az oldallap és az alap hajlásszögét az alapél felezőpontjába húzott lapmagasság határozza meg. Az alapélhez tartozó apotéma vetülete az alap fele, 3, a gúla magassága szintén 3, így a szög tangense 3/3 = 1, tehát 45°."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy kocka két testátlója milyen szöget zár be egymással? (Adja meg a szög koszinuszát.)",
+   "correct": "1/3",
+   "wrong": [
+    "1/2",
+    "√2/2",
+    "1/√3"
+   ],
+   "why": "A kocka csúcsai (0; 0; 0) és (1; 1; 1), illetve (1; 1; 0) és (0; 0; 1). A testátlók irányvektorai (1; 1; 1) és (1; 1; −1), skaláris szorzatuk 1, a hosszuk √3, így cos φ = 1/3, φ ≈ 70,5°."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi igaz a kocka testátlóinak számára és tulajdonságaira?",
+   "correct": "4 testátlója van, mindegyik a kocka középpontján megy át és ott felezi egymást",
+   "wrong": [
+    "6 testátlója van, mindegyik a kocka középpontján megy át",
+    "4 testátlója van, de nem mennek át közös ponton",
+    "8 testátlója van, páronként párhuzamosak"
+   ],
+   "why": "A kocka 8 csúcsából párosával szemközti csúcspárok adnak testátlót: 8 / 2 = 4. Mindegyik a középpontsimmetria miatt a középponton megy át, és ott felezi a többit."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az a élű kocka testátlója és egy élének szöge nem egyenlő a testátló és a lapátló szögével?",
+   "correct": "A testátló és az él szöge: cos φ = a / (a√3) = 1/√3 ≈ 0,577, φ ≈ 54,7°. A testátló és a lapátló szöge: cos ψ = a√2 / (a√3) = √(2/3) ≈ 0,816, ψ ≈ 35,3°, a két érték különböző",
+   "wrong": [
+    "A testátló és az él szöge: cos φ = a / (a√3) = 1/√3, a testátló és a lapátló szöge: cos ψ = a√2 / (a√3) = 1/√3, a két érték egyenlő",
+    "A testátló és az él szöge: cos φ = a√2 / (a√3), a testátló és a lapátló szöge: cos ψ = a / (a√3), így φ < ψ",
+    "A kocka szimmetrikus, ezért az él és a lapátló a testátlóval ugyanakkora szöget zár be"
+   ],
+   "why": "A testátló d = a√3. Az él (a) és a lapátló (a√2) is a testátlóval háromszöget alkot, amelynek a testátló az átfogója (derékszög a lapátló és él, illetve él és lapátló között). A szög koszinusza a szomszédos befogó és az átfogó hányadosa, ezért a két szög eltér."
   }
  ]
 }

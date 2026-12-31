@@ -1213,6 +1213,83 @@
     "x = 3"
    ],
    "why": "f″(x) = 6x − 6, ez x = 1-nél vált előjelet (negatívból pozitívba), ezért ott a függvény konkávból konvexbe megy át."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van lokális minimuma az f(x) = x³ − 6x² + 9x + 1 függvénynek, és mennyi ott az érték?",
+   "correct": "x = 3, értéke 1",
+   "wrong": [
+    "x = 1, értéke 5",
+    "x = 3, értéke −1",
+    "x = 0, értéke 1"
+   ],
+   "why": "f′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3). A deriváltja x = 1-nél pozitívból negatívba, x = 3-nál negatívból pozitívba vált, így x = 1 lokális maximum (f(1) = 5), x = 3 lokális minimum (f(3) = 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x / (x² + 1) függvény deriváltja az x = 1 helyen?",
+   "correct": "0",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "−1/2"
+   ],
+   "why": "A hányadosszabállyal f′(x) = ((x² + 1) − x · 2x) / (x² + 1)² = (1 − x²) / (x² + 1)². Az x = 1 helyen f′(1) = 0, ott a függvény lokális maximuma van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x · √x függvény deriváltja az x = 4 helyen?",
+   "correct": "3",
+   "wrong": [
+    "6",
+    "2",
+    "3/2"
+   ],
+   "why": "f(x) = x^(3/2), így f′(x) = (3/2) · x^(1/2) = (3/2)√x. Az x = 4-nél (3/2) · 2 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x · ln x függvény deriváltja az x = e helyen?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "e",
+    "e + 1"
+   ],
+   "why": "A szorzatszabály szerint f′(x) = ln x + x · (1/x) = ln x + 1. Az x = e-nél f′(e) = 1 + 1 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az y = x³ görbe mely pontjaiban párhuzamos az érintő az y = 12x − 5 egyenessel?",
+   "correct": "(2; 8) és (−2; −8)",
+   "wrong": [
+    "Csak (2; 8)",
+    "(2; 8) és (−2; 8)",
+    "(4; 64) és (−4; −64)"
+   ],
+   "why": "Az érintő meredeksége y′ = 3x², ennek 12-vel kell megegyeznie: x² = 4, x = ±2. A pontok (2; 8) és (−2; −8)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Tető nélküli, négyzet alapú dobozt készítünk 48 dm² lemezből. Mekkora lehet a doboz legnagyobb térfogata?",
+   "correct": "32 dm³",
+   "wrong": [
+    "24 dm³",
+    "36 dm³",
+    "64 dm³"
+   ],
+   "why": "Ha az alapél a, a magasság h, akkor a² + 4ah = 48, így h = (48 − a²) / (4a) és V(a) = a²h = (48a − a³) / 4. V′(a) = (48 − 3a²) / 4 = 0 esetén a = 4, h = 2, V = 16 · 2 = 32."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (sin x)′ = cos x (felhasználva, hogy lim sin h / h = 1 és lim (cos h − 1) / h = 0)?",
+   "correct": "(sin(x + h) − sin x) / h = (sin x cos h + cos x sin h − sin x) / h = sin x · (cos h − 1) / h + cos x · sin h / h → sin x · 0 + cos x · 1 = cos x",
+   "wrong": [
+    "(sin(x + h) − sin x) / h = (sin x cos h + cos x sin h − sin x) / h = sin x · (cos h − 1) / h + cos x · sin h / h → sin x · 1 + cos x · 0 = sin x",
+    "(sin(x + h) − sin x) / h = (sin x + sin h − sin x) / h = sin h / h → 1",
+    "(sin(x + h) − sin x) / h = (sin x cos h − cos x sin h − sin x) / h → −cos x"
+   ],
+   "why": "Az addíciós tétel után a számláló két csoportra bontható: sin x · (cos h − 1) + cos x · sin h. Osztva h-val az első tag határértéke 0, a másodiké cos x · 1."
   }
  ]
 }

@@ -1180,6 +1180,83 @@
     "0,8"
    ],
    "why": "Az átlag (2 + 10 + 9) / 10 = 2,1. A szórásnégyzet (2 · 1,21 + 5 · 0,01 + 3 · 0,81) / 10 = 4,9 / 10 = 0,49, a szórás √0,49 = 0,7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 2, 4, 6 adatok szórásnégyzete?",
+   "correct": "8/3",
+   "wrong": [
+    "4",
+    "2/3",
+    "16/3"
+   ],
+   "why": "Az átlag 4, a négyzetes eltérések (4 + 0 + 4) / 3 = 8/3. Azonos eredményt ad a σ² = (négyzetek átlaga) − (átlag)² alak is: 56/3 − 16 = 8/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 20 fős osztály dolgozatjegyei: 1-es 2 db, 2-es 3 db, 3-as 5 db, 4-es 6 db, 5-ös 4 db. Mennyi a jegyek mediánja?",
+   "correct": "3,5",
+   "wrong": [
+    "3",
+    "4",
+    "3,35"
+   ],
+   "why": "A 20 adat közül a 10. és a 11. a középső. A jegyek növekvő sorrendben: az első 10 adat között 2 + 3 + 5 = 10 darab legfeljebb 3-as van, a 11. már 4-es. A medián (3 + 4) / 2 = 3,5. Az átlag 3,35."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az 2, 3, 5, 7, 10 adatsor legnagyobb elemét 100-ra cseréljük. Melyik jellemző nem változik?",
+   "correct": "A medián",
+   "wrong": [
+    "Az átlag",
+    "A terjedelem",
+    "A szórás"
+   ],
+   "why": "A medián a középső elem, 5, a legnagyobb elem értékétől függetlenül. Az átlag, a terjedelem (legnagyobb − legkisebb) és a szórás is érzékeny a kiugró értékre."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít az (x − átlag) / szórás transzformáció (standardizálás) az új adatsor átlagáról és szórásáról?",
+   "correct": "Az új adatsor átlaga 0, szórása 1",
+   "wrong": [
+    "Az új adatsor átlaga 1, szórása 0",
+    "Az új adatsor átlaga 0, szórása az eredeti szórás négyzete",
+    "Az új adatsor átlaga az eredeti átlag, szórása 1"
+   ],
+   "why": "Az xᵢ − x̄ eltolás az átlagot 0-ra állítja, a σ-val való osztás a szórást 1-re skálázza: σ(y) = σ / σ = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "A 3, 5, x, 10 adatsor mediánja 6 (5 < x < 10). Mennyi x?",
+   "correct": "7",
+   "wrong": [
+    "6",
+    "8",
+    "9"
+   ],
+   "why": "Négy adatnál a medián a két középső átlaga: (5 + x) / 2 = 6, ebből x = 7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a 10, 10, 10, 10, 20 adatsor szórása?",
+   "correct": "4",
+   "wrong": [
+    "16",
+    "2",
+    "√10"
+   ],
+   "why": "Az átlag 12. A négyzetes eltérések átlaga (4 · 4 + 64) / 5 = 80 / 5 = 16, a szórás √16 = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy osztályban a fiúk átlagmagassága 175 cm, a lányoké 165 cm, az osztály átlagmagassága 169 cm. A tanulók hányad része fiú?",
+   "correct": "2/5",
+   "wrong": [
+    "1/2",
+    "3/5",
+    "1/3"
+   ],
+   "why": "Ha a fiúk aránya p, akkor 175p + 165(1 − p) = 169. Ebből 10p = 4, p = 2/5 = 40%."
   }
  ]
 }

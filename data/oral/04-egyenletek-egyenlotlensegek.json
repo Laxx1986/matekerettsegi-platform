@@ -1191,6 +1191,94 @@
     "x < 3"
    ],
    "why": "A 8 = (1/2)⁻³, és az (1/2)ˣ szigorúan csökkenő, ezért (1/2)ˣ > (1/2)⁻³ pontosan akkor áll, ha x < −3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 1/(x − 2) < 1 egyenlőtlenség megoldáshalmaza a valós számokon?",
+   "correct": "x < 2 vagy x > 3",
+   "wrong": [
+    "x > 3",
+    "x < 3, x ≠ 2",
+    "2 < x < 3"
+   ],
+   "why": "Ha x < 2, a tört negatív, így kisebb 1-nél. Ha x > 2, mindkét oldalt (x − 2)-vel szorozva 1 < x − 2, vagyis x > 3. A 2 és 3 közötti számokra a tört nagyobb 1-nél (például x = 2,5-re 2)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mely p valós értékekre van az x² − px + 4 = 0 egyenletnek pontosan egy valós gyöke?",
+   "correct": "p = 4 vagy p = −4",
+   "wrong": [
+    "p = 4",
+    "p = 2 vagy p = −2",
+    "p = 16"
+   ],
+   "why": "Pontosan egy gyök van, ha a diszkrimináns nulla: p² − 16 = 0, így p = ±4. A p = −4 esetén a gyök x = −2, p = 4 esetén x = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az (x² − 1)(x² − 4) < 0 egyenlőtlenség megoldáshalmaza?",
+   "correct": "−2 < x < −1 vagy 1 < x < 2",
+   "wrong": [
+    "−2 < x < 2",
+    "−1 < x < 1",
+    "x < −2 vagy x > 2"
+   ],
+   "why": "A két tényező ellentétes előjelű, ha x² > 1 és x² < 4, azaz 1 < |x| < 2. Ez két nyílt intervallum."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy x² − 4x + m = 0 egyenlet két gyökének különbsége 2. Mennyi m értéke?",
+   "correct": "3",
+   "wrong": [
+    "4",
+    "2",
+    "−3"
+   ],
+   "why": "Legyen a két gyök x₁ és x₂ = x₁ + 2. A Viète-formulák szerint 2x₁ + 2 = 4, ebből x₁ = 1 és x₂ = 3, az m = x₁x₂ = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az |x − 1| + |x − 4| = 3 egyenlet megoldáshalmaza?",
+   "correct": "[1; 4]",
+   "wrong": [
+    "{1; 4}",
+    "{2,5}",
+    "[−1; 4]"
+   ],
+   "why": "Az |x − 1| + |x − 4| az x távolságainak összege az 1-től és a 4-től. Ez a két pont 3 távolságra van, ezért az összeg 3, amíg x a két pont között van (a végpontokat is beleértve), azon kívül nagyobb."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a Viète-formulák megfordítása az x² − sx + p = 0 egyenletről?",
+   "correct": "Ha két szám összege s és szorzata p, akkor ők az x² − sx + p = 0 egyenlet gyökei",
+   "wrong": [
+    "Ha két szám összege s és szorzata p, akkor ők az x² + sx + p = 0 egyenlet gyökei",
+    "Ha két szám összege s és szorzata p, akkor ők az x² − px + s = 0 egyenlet gyökei",
+    "Ha két szám összege s és szorzata p, akkor ők az x² − sx − p = 0 egyenlet gyökei"
+   ],
+   "why": "Ha a gyökök x₁ és x₂, akkor (x − x₁)(x − x₂) = x² − (x₁ + x₂)x + x₁x₂ = x² − sx + p. Példa: összeg 10, szorzat 21, az egyenlet x² − 10x + 21 = 0, gyökei 3 és 7."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy bármely valós a, b, c esetén (a + b + c)² ≤ 3(a² + b² + c²)?",
+   "correct": "3(a² + b² + c²) − (a + b + c)² = 2a² + 2b² + 2c² − 2ab − 2bc − 2ca = (a − b)² + (b − c)² + (c − a)² ≥ 0",
+   "wrong": [
+    "3(a² + b² + c²) − (a + b + c)² = 2a² + 2b² + 2c² − 2ab − 2bc − 2ca = (a + b)² + (b + c)² + (c + a)² ≥ 0",
+    "3(a² + b² + c²) − (a + b + c)² = 2a² + 2b² + 2c² + 2ab + 2bc + 2ca = (a + b + c)² ≥ 0",
+    "a = b = c = 1 esetén 9 ≤ 9, tehát az egyenlőtlenség minden valós számra igaz"
+   ],
+   "why": "A különbség kifejtve 2(a² + b² + c² − ab − bc − ca), ami éppen (a − b)² + (b − c)² + (c − a)². Négyzetösszeg nem negatív, egyenlőség pontosan a = b = c esetén áll. Az (a + b)² + … kifejtésében a vegyes tagok előjele pozitív lenne."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha két nemnegatív szám összege állandó (s), akkor szorzatuk akkor a legnagyobb, ha a két szám egyenlő?",
+   "correct": "Legyenek a számok x és s − x. Szorzatuk x(s − x) = s²/4 − (x − s/2)² ≤ s²/4, és egyenlőség pontosan x = s/2 esetén áll",
+   "wrong": [
+    "Legyenek a számok x és s − x. Szorzatuk x(s − x) = s²/4 + (x − s/2)² ≥ s²/4, és egyenlőség pontosan x = s/2 esetén áll",
+    "Legyenek a számok x és s − x. Szorzatuk x(s − x) = s²/2 − (x − s/2)² ≤ s²/2, és egyenlőség pontosan x = s/2 esetén áll",
+    "Legyenek a számok x és s − x. Szorzatuk x(s − x) = s²/4 − (x − s/2)² ≤ s²/4, és egyenlőség pontosan x = 0 esetén áll"
+   ],
+   "why": "Teljes négyzetté alakítva x(s − x) = −x² + sx = −(x − s/2)² + s²/4. A négyzetes tag nemnegatív, ezért a szorzat legfeljebb s²/4, és ezt akkor éri el, ha x = s/2, azaz a két szám egyenlő."
   }
  ]
 }

@@ -1180,6 +1180,83 @@
     "Mivel k · C(n, k) = n · C(n − 1, k − 1), az összeg n · Σₖ₌₁ⁿ C(n − 1, k − 1) = n · 2ⁿ"
    ],
    "why": "A k · C(n, k) = n · C(n − 1, k − 1) azonosság úgy is értelmezhető, hogy az n tagú csoportból k tagú bizottságot választunk elnökkel. n = 4-re: 0 + 4 + 12 + 12 + 4 = 32 = 4 · 8."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan 8 hosszú, 0-ból és 1-ből álló sorozat van, amelyben pontosan három 1-es szerepel?",
+   "correct": "56",
+   "wrong": [
+    "24",
+    "336",
+    "8"
+   ],
+   "why": "Azt kell eldönteni, hogy a 8 hely közül melyik 3 legyen 1-es: C(8; 3) = 56."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány éle van a K₃,₅ teljes páros gráfnak?",
+   "correct": "15",
+   "wrong": [
+    "8",
+    "10",
+    "30"
+   ],
+   "why": "A teljes páros gráfban az egyik osztály minden csúcsa összeköttetésben áll a másik osztály minden csúcsával, ezért az élek száma 3 · 5 = 15."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyszerű gráfnak 5 csúcsa van, a fokszámaik 4, 3, 3, 2 és 2. Hány éle van?",
+   "correct": "7",
+   "wrong": [
+    "14",
+    "5",
+    "10"
+   ],
+   "why": "A kézfogási lemma szerint a fokszámok összege az élek számának kétszerese: 4 + 3 + 3 + 2 + 2 = 14, tehát az élek száma 7."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hét ember áll sorba. Hányféle sorrendben állhatnak, ha A és B nem állhat egymás mellett?",
+   "correct": "3600",
+   "wrong": [
+    "5040",
+    "1440",
+    "3720"
+   ],
+   "why": "Az összes sorrend 7! = 5040. Ha A és B egymás mellett áll, őket egy blokknak véve 6! sorrend van, a blokkon belül 2 sorrenddel, azaz 2 · 720 = 1440. A kedvező esetek száma 5040 − 1440 = 3600."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan ötjegyű pozitív egész szám van, amelynek számjegyeinek összege 4?",
+   "correct": "35",
+   "wrong": [
+    "70",
+    "56",
+    "15"
+   ],
+   "why": "Az első számjegy legalább 1. Ha az első számjegyből 1-et levonunk, a feladat az x₁ + … + x₅ = 3 egyenlet nemnegatív egész megoldásainak száma: C(3 + 4; 4) = C(7; 4) = 35."
+  },
+  {
+   "kind": "keplet",
+   "q": "5 férfi és 4 nő közül hányféleképpen választható 3 fős bizottság, amelyben legalább egy nő van?",
+   "correct": "74",
+   "wrong": [
+    "84",
+    "10",
+    "64"
+   ],
+   "why": "Az összes 3 fős bizottság C(9; 3) = 84. Ezek közül C(5; 3) = 10 csak férfiakból áll. A komplementer módszerrel 84 − 10 = 74."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány olyan sorrendje van az 1, 2, 3, 4, 5, 6 számoknak, amelyben az 1 valahol előbb áll, mint a 2?",
+   "correct": "360",
+   "wrong": [
+    "720",
+    "240",
+    "120"
+   ],
+   "why": "A 6! = 720 sorrend felében áll az 1 a 2 előtt, felében utána (a két szám cseréje kölcsönösen egyértelmű megfeleltetést ad). A kedvező esetek száma 720 / 2 = 360."
   }
  ]
 }

@@ -1246,6 +1246,83 @@
     "A p, p + 2, p + 4 számok közül az egyik osztható 3-mal, és ez mindig összetett, ezért nincs ilyen számhármas"
    ],
    "why": "A p ≡ 0 esetén p = 3 a prím. A 3, 5, 7 az egyetlen ilyen prímhármas. A 11, 13, 15 esetén a 15 osztható 3-mal."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 2026 prímtényezős felbontása?",
+   "correct": "2 · 1013",
+   "wrong": [
+    "2 · 3 · 337",
+    "2 · 1011",
+    "26 · 78"
+   ],
+   "why": "A 2026 páros, felezve 1013, ami nem osztható 2-vel, 3-mal, 5-tel, 7-tel, 11-gyel, 13-mal, 17-tel, 19-cel, 23-mal, 29-cel és 31-gyel sem, és 32² = 1024 > 1013, így 1013 prím. Ezért 2026 = 2 · 1013. (A 2 · 3 · 337 szorzat 2022.)"
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 5¹⁰⁰ szám utolsó két számjegye?",
+   "correct": "25",
+   "wrong": [
+    "05",
+    "75",
+    "00"
+   ],
+   "why": "5² = 25, 5³ = 125, és minden ennél nagyobb 5-hatvány 25-re végződik: ha aᵏ ≡ 25 (mod 100), akkor aᵏ⁺¹ ≡ 25 · 5 = 125 ≡ 25 (mod 100). Tehát 5¹⁰⁰ ≡ 25 (mod 100)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány háromjegyű pozitív egész szám osztható 7-tel?",
+   "correct": "128",
+   "wrong": [
+    "129",
+    "127",
+    "142"
+   ],
+   "why": "A 7-tel osztható számok száma 999-ig ⌊999/7⌋ = 142, 99-ig ⌊99/7⌋ = 14, ezért 142 − 14 = 128 háromjegyű van. (A legkisebb 105, a legnagyobb 994.)"
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1012 (hármas számrendszerben felírt) szám értéke tízes számrendszerben?",
+   "correct": "32",
+   "wrong": [
+    "29",
+    "35",
+    "1012"
+   ],
+   "why": "1 · 3³ + 0 · 3² + 1 · 3¹ + 2 · 3⁰ = 27 + 0 + 3 + 2 = 32."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik adja meg az összes primitív pitagoraszi számhármas alakját (m > n > 0 egészek)?",
+   "correct": "(m² − n², 2mn, m² + n²), ahol m és n relatív prímek és különböző paritásúak",
+   "wrong": [
+    "(m² − n², mn, m² + n²), ahol m és n tetszőleges egészek",
+    "(m² + n², 2mn, m² − n²), ahol m és n tetszőleges egészek",
+    "(m − n, 2mn, m + n), ahol m és n relatív prímek"
+   ],
+   "why": "Ellenőrizhető, hogy (m² − n²)² + (2mn)² = m⁴ + 2m²n² + n⁴ = (m² + n²)². Ha m és n relatív prím és különböző paritású, a hármas primitív. Példák: (2; 1) → 3, 4, 5; (3; 2) → 5, 12, 13."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n⁵ − n osztható 30-cal minden egész n-re?",
+   "correct": "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal; 5-tel osztva n maradéka 0, 1, 2, 3, 4, és n ≡ ±2 esetén n² + 1 ≡ 0 (mod 5). Mivel 2, 3, 5 páronként relatív prímek, a szorzat osztható 30-cal",
+   "wrong": [
+    "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal, az n² + 1 pedig mindig osztható 5-tel, ezért a szorzat osztható 30-cal",
+    "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal; 5-tel osztva n maradéka 0, 1, 2, 3, 4, és n ≡ ±2 esetén n² + 1 ≡ 0 (mod 5). Mivel 2, 3, 5 páronként relatív prímek, a szorzat osztható 10-zel",
+    "n = 1-re 1⁵ − 1 = 0, n = 2-re 32 − 2 = 30, tehát minden n-re osztható 30-cal"
+   ],
+   "why": "A 2 és 3 az egymást követő három tényezőből jön. Az 5-ös osztó eseteit külön vizsgáljuk: ha n ≡ 0, ±1, akkor n, n − 1 vagy n + 1 osztható 5-tel, ha n ≡ ±2, akkor n² + 1 ≡ 5 ≡ 0. Az n² + 1 nem mindig osztható 5-tel (n = 1-re 2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a 3-mal nem osztható egész szám négyzete 3-mal osztva 1 maradékot ad?",
+   "correct": "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k + 1) + 1, mindkettő 1 maradékot ad",
+   "wrong": [
+    "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k + 1) + 2, a maradék 1 vagy 2",
+    "A szám 3k + 1 alakú. (3k + 1)² = 3(3k² + 2k) + 1, ezért a maradék 1",
+    "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k) + 4, a maradék 1 vagy 4"
+   ],
+   "why": "A 3-mal nem osztható számok két maradékosztályból valók. (3k + 2)² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1. Ebből az is következik, hogy négyzetszám 3-mal osztva csak 0 vagy 1 maradékot adhat."
   }
  ]
 }

@@ -1180,6 +1180,83 @@
     "18√6"
    ],
    "why": "Az alapok különbségének fele 3, ezért a magasság m = √(5² − 3²) = 4. A terület (12 + 6) / 2 · 4 = 36."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy egyenlő szárú háromszög alapja 10, szárai 13 egység hosszúak. Mekkora a beírt körének sugara?",
+   "correct": "10/3",
+   "wrong": [
+    "60/13",
+    "5",
+    "12/5"
+   ],
+   "why": "A magasság √(13² − 5²) = 12, a terület T = 10 · 12 / 2 = 60, a félkerület s = 18. A beírt kör sugara r = T / s = 60/18 = 10/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora a területe annak a szabályos nyolcszögnek, amelynek oldala 2 egység?",
+   "correct": "8(1 + √2)",
+   "wrong": [
+    "8(2 + √2)",
+    "16",
+    "4(1 + √2)"
+   ],
+   "why": "A szabályos nyolcszög területe T = 2(1 + √2)a², ahol a az oldal. Itt T = 2(1 + √2) · 4 = 8(1 + √2) ≈ 19,31. Levezethető egy 2 + 2√2 oldalú négyzetből a négy sarokháromszög levágásával."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy kör egyik húrja 16 egység hosszú, és a kör középpontjától 6 egység távolságra van. Mekkora a kör sugara?",
+   "correct": "10",
+   "wrong": [
+    "8",
+    "√292",
+    "14"
+   ],
+   "why": "A húr felezőmerőlegese átmegy a középponton. A félhúr 8, a középponttól való távolság 6, a Pitagorasz-tétel szerint r = √(8² + 6²) = 10."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 5 egység sugarú körhöz a középponttól 13 egység távolságra levő P pontból érintőt húzunk. Milyen hosszú az érintőszakasz P-től az érintési pontig?",
+   "correct": "12",
+   "wrong": [
+    "√194",
+    "8",
+    "√144 + 25"
+   ],
+   "why": "Az érintési ponthoz húzott sugár merőleges az érintőre, így a derékszögű háromszögben 5² + t² = 13². Ebből t² = 144, t = 12."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy rombusz oldala 10, egyik átlója 12 egység. Mekkora a területe?",
+   "correct": "96",
+   "wrong": [
+    "120",
+    "48",
+    "60"
+   ],
+   "why": "A rombusz átlói merőlegesen felezik egymást. A fél átló 6, ezért a másik fél átló √(10² − 6²) = 8, a másik átló 16. A terület e · f / 2 = 12 · 16 / 2 = 96."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az egyenlő szárú háromszög alapon fekvő szögei egyenlők?",
+   "correct": "Az ABC háromszögben AC = BC; a C-ből induló szögfelező az AB oldalt D-ben metszi. Az ACD és BCD háromszögek két oldala (AC = BC, CD közös) és a közbezárt szög (a felezett γ) egyenlő, ezért egybevágók, így α = β",
+   "wrong": [
+    "Az ABC háromszögben AC = BC; a C-ből induló szögfelező az AB oldalt D-ben metszi. Az ACD és BCD háromszögek két oldala (AC = BC, CD közös) és egy nem közbezárt szög egyenlő, ezért egybevágók, így α = β",
+    "Az ABC háromszögben AC = BC; belső szögeinek összege 180°, ezért α = β = 90° − γ/2 minden háromszögre igaz",
+    "Az ABC háromszögben AC = BC; az ACD és BCD háromszögek két oldala egyenlő, tehát egybevágók, így α = β"
+   ],
+   "why": "A szögfelező miatt ACD∠ = BCD∠. Az oldal-szög-oldal egybevágósági alapeset (két oldal és a közbezárt szög) alkalmazható. Az egybevágó háromszögek megfelelő szögei egyenlők, így α = β."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a paralelogramma szemközti oldalai egyenlők?",
+   "correct": "Az ABCD paralelogrammában húzzuk be az AC átlót. Az ABC és CDA háromszögekben AC közös, a váltószögek miatt BAC∠ = DCA∠ és BCA∠ = DAC∠, ezért (ASA) egybevágók, így AB = CD és BC = DA",
+   "wrong": [
+    "Az ABCD paralelogrammában húzzuk be az AC átlót. Az ABC és CDA háromszögekben AC közös, a váltószögek miatt BAC∠ = DCA∠ és BCA∠ = DAC∠, ezért (ASA) hasonlók, így AB = CD és BC = DA",
+    "Az ABCD paralelogrammában a szemközti oldalak párhuzamosak, ezért egyenlők is",
+    "Az ABCD paralelogrammában húzzuk be az AC átlót. Az ABC és CDA háromszögekben AC közös, a megfelelő szögek egyenlők, ezért egybevágók"
+   ],
+   "why": "A párhuzamos oldalakat az átló váltószögekben metszi. Ha két háromszögben egy oldal és a rajta fekvő két szög egyenlő, akkor a háromszögek egybevágók. A hasonlóság nem ad egyenlő oldalakat, és a párhuzamosságból önmagában nem következik egyenlőség."
   }
  ]
 }

@@ -1213,6 +1213,83 @@
     "x = 5"
    ],
    "why": "A log₂ (x(x − 2)) = 3 egyenletből x² − 2x − 8 = 0, így x = 4 vagy x = −2. Az x = −2 nem eleme az értelmezési tartománynak (x > 2), így csak x = 4 jó. Ellenőrzés: log₂ 4 + log₂ 2 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 27^(2/3) + 16^(−1/4) értéke?",
+   "correct": "19/2",
+   "wrong": [
+    "10",
+    "9/2",
+    "11"
+   ],
+   "why": "27^(2/3) = (∛27)² = 9, 16^(−1/4) = 1 / ⁴√16 = 1/2. Az összeg 9 + 1/2 = 19/2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a log₂ 40 − log₂ 5 + log₂ 6 − log₂ 3 értéke?",
+   "correct": "4",
+   "wrong": [
+    "3",
+    "5",
+    "log₂ 14"
+   ],
+   "why": "A logaritmus-azonosságokkal log₂ ((40 · 6) / (5 · 3)) = log₂ 16 = 4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik szám egyenlő a √(7 + 2√10) kifejezéssel?",
+   "correct": "√5 + √2",
+   "wrong": [
+    "√5 − √2",
+    "√7 + √10",
+    "√3 + √10"
+   ],
+   "why": "(√5 + √2)² = 5 + 2 + 2√10 = 7 + 2√10, és √5 + √2 pozitív. A másik lehetőség négyzete 7 − 2√10."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az aˣ = b egyenlet megoldásszámára (a > 0, a ≠ 1)?",
+   "correct": "Pontosan egy valós megoldása van, ha b > 0, és nincs megoldása, ha b ≤ 0",
+   "wrong": [
+    "Pontosan egy valós megoldása van minden valós b esetén",
+    "Pontosan egy valós megoldása van, ha b ≥ 0",
+    "Két megoldása van, ha b > 1"
+   ],
+   "why": "Az aˣ függvény értékkészlete a pozitív valós számok halmaza, és szigorúan monoton, ezért minden pozitív értéket pontosan egyszer vesz fel. A b = 0 és a negatív b értékeket soha."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a^(log_b c) = c^(log_b a) (a, b, c > 0, b ≠ 1)?",
+   "correct": "Mindkét oldal b alapú logaritmusát véve log_b c · log_b a, illetve log_b a · log_b c adódik, ezek egyenlők. A logaritmus kölcsönösen egyértelmű, ezért a két hatvány is egyenlő",
+   "wrong": [
+    "Mindkét oldal b alapú logaritmusát véve log_b c + log_b a, illetve log_b a + log_b c adódik, ezek egyenlők, ezért a két hatvány is egyenlő",
+    "Az a^(log_b c) hatványban a és c felcserélhető, mert a hatványozás kommutatív",
+    "Mindkét oldal b alapú logaritmusát véve log_b c · log_b a, illetve log_b a · log_b c adódik, ezek egyenlők, ezért a = c"
+   ],
+   "why": "A log_b(a^(log_b c)) = log_b c · log_b a azonosság a hatvány logaritmusáról szóló szabály. A szorzás kommutatív, a két logaritmus megegyezik, a logaritmusfüggvény pedig szigorúan monoton, tehát a két pozitív szám is egyenlő. Példa: 2^(log₃ 5) = 5^(log₃ 2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a, b ≥ 0 esetén √(a · b) = √a · √b?",
+   "correct": "A √a · √b nemnegatív, és a négyzete (√a)² · (√b)² = a · b. Egy nemnegatív szám négyzetgyöke az az egyetlen nemnegatív szám, amelynek négyzete a · b, ezért √(ab) = √a · √b",
+   "wrong": [
+    "A √a · √b nemnegatív, és a négyzete (√a)² + (√b)² = a + b. Egy nemnegatív szám négyzetgyöke az az egyetlen nemnegatív szám, amelynek négyzete a + b, ezért √(ab) = √a · √b",
+    "A √a · √b négyzete a · b, ezért √(ab) = ±√a · √b",
+    "a = 4, b = 9 esetén √36 = 6 = 2 · 3, tehát az azonosság minden a, b-re igaz"
+   ],
+   "why": "A négyzetgyök definíciója szerint √x az egyetlen nemnegatív szám, amelynek négyzete x. Mivel (√a · √b)² = a · b és √a · √b ≥ 0, a két kifejezés megegyezik. Egy példa nem bizonyítás."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik szám nagyobb: log₂ 3 vagy log₃ 5?",
+   "correct": "log₂ 3 a nagyobb",
+   "wrong": [
+    "log₃ 5 a nagyobb",
+    "Egyenlők",
+    "log₂ 3 kisebb 1-nél"
+   ],
+   "why": "A 3² = 9 > 8 = 2³ miatt log₂ 3 > 3/2. Az 5² = 25 < 27 = 3³ miatt log₃ 5 < 3/2. Így log₂ 3 > 3/2 > log₃ 5 (közelítőleg 1,585 és 1,465)."
   }
  ]
 }

@@ -1180,6 +1180,83 @@
     "aₙ = (3ⁿ − 1) / 2"
    ],
    "why": "Az aₙ − 1/2 mértani sorozat: aₙ₊₁ − 1/2 = 3(aₙ − 1/2), és a₁ − 1/2 = 3/2, így aₙ = 3ⁿ / 2 + 1/2. Ellenőrzés: a₂ = 5, a₃ = 14."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 100 és 200 közötti 7-tel osztható egész számok összege?",
+   "correct": "2107",
+   "wrong": [
+    "2150",
+    "2205",
+    "2008"
+   ],
+   "why": "A számok 105, 112, …, 196, ez számtani sorozat 14 taggal (196 = 105 + 13 · 7). Az összeg 14 · (105 + 196) / 2 = 7 · 301 = 2107."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik tagja a legkisebb az aₙ = n² − 6n + 5 sorozatnak, és mennyi az értéke?",
+   "correct": "A harmadik tag, értéke −4",
+   "wrong": [
+    "A hatodik tag, értéke 5",
+    "A harmadik tag, értéke 4",
+    "Az első tag, értéke 0"
+   ],
+   "why": "aₙ = (n − 3)² − 4, ezért a minimum n = 3-nál van, értéke −4. Az a₁ = 0, a₂ = −3, a₃ = −4, a₄ = −3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/(1 · 3) + 1/(2 · 4) + 1/(3 · 5) + … végtelen sor összege?",
+   "correct": "3/4",
+   "wrong": [
+    "1/2",
+    "1",
+    "5/6"
+   ],
+   "why": "1/(k(k + 2)) = (1/2)(1/k − 1/(k + 2)). Teleszkópos összegzéssel Sₙ = (1/2)(1 + 1/2 − 1/(n + 1) − 1/(n + 2)), ami n → ∞ esetén (1/2) · (3/2) = 3/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a mértani sorozat monotonitásáról a tétel (a₁ ≠ 0)?",
+   "correct": "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, 0 < q < 1 esetén szigorúan csökkenő; q < 0 esetén nem monoton",
+   "wrong": [
+    "Ha a₁ > 0, akkor q > 0 esetén szigorúan növekvő, q < 0 esetén szigorúan csökkenő",
+    "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, q < 1 esetén szigorúan csökkenő",
+    "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, 0 < q < 1 esetén szigorúan csökkenő, q < 0 esetén is monoton"
+   ],
+   "why": "Pozitív a₁ mellett aₙ₊₁ − aₙ = a₁qⁿ⁻¹(q − 1). Ez q > 1 esetén pozitív, 0 < q < 1 esetén negatív. Negatív q-nál a tagok előjele váltakozik, ezért a sorozat nem monoton."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1 · 1! + 2 · 2! + … + n · n! = (n + 1)! − 1?",
+   "correct": "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (1 + k + 1) − 1 = (k + 2)! − 1",
+   "wrong": [
+    "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (k + 1) − 1 = (k + 1) · (k + 1)! − 1",
+    "n = 0-ra 0 = 1! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1)! = 2 · (k + 1)! − 1",
+    "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (k + 2) = (k + 2)!"
+   ],
+   "why": "Az indukciós lépésben (k + 1)! − 1 + (k + 1)(k + 1)! = (k + 1)!(1 + k + 1) − 1 = (k + 2)(k + 1)! − 1 = (k + 2)! − 1. A faktoriális definíciója: (k + 2)! = (k + 2)(k + 1)!."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1/2 + 1/4 + … + 1/2ⁿ = 1 − 1/2ⁿ?",
+   "correct": "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 2/2ᵏ⁺¹ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺¹",
+   "wrong": [
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺¹ − 1/2ᵏ⁺¹",
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺²",
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 + 1/2ᵏ⁺¹"
+   ],
+   "why": "A kulcs, hogy 1/2ᵏ = 2/2ᵏ⁺¹. Így −1/2ᵏ + 1/2ᵏ⁺¹ = −2/2ᵏ⁺¹ + 1/2ᵏ⁺¹ = −1/2ᵏ⁺¹, azaz az összeg 1 − 1/2ᵏ⁺¹."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 11ⁿ − 4ⁿ osztható 7-tel minden pozitív egész n-re?",
+   "correct": "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) + 7 · 4ᵏ, mindkét tag osztható 7-tel",
+   "wrong": [
+    "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) + 4ᵏ, ami osztható 7-tel",
+    "n = 0-ra 1 − 1 = 0. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = (11ᵏ − 4ᵏ) · (11 − 4) = 7 · (11ᵏ − 4ᵏ)",
+    "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) − 7 · 4ᵏ⁺¹, mindkét tag osztható 7-tel"
+   ],
+   "why": "11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · 11ᵏ − 4 · 4ᵏ = 11(11ᵏ − 4ᵏ) + (11 − 4) · 4ᵏ = 11(11ᵏ − 4ᵏ) + 7 · 4ᵏ. Az első tag az indukciós feltétel, a második 7 többszöröse. A (11ᵏ − 4ᵏ)(11 − 4) szorzat nem egyenlő 11ᵏ⁺¹ − 4ᵏ⁺¹-gyel."
   }
  ]
 }

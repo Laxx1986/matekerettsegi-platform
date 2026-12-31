@@ -1191,6 +1191,83 @@
     "cos 3α = 3 cos α, mert a koszinusz a szög többszörösére lineárisan viselkedik"
    ],
    "why": "Az addíciós tételt a 2α + α felbontásra alkalmaztuk. Ellenőrzés: α = 60°-ra cos 180° = −1 = 4 · 1/8 − 3 · 1/2 = −1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Ha sin α + cos α = 1/2, mennyi sin 2α értéke?",
+   "correct": "−3/4",
+   "wrong": [
+    "3/4",
+    "−1/4",
+    "1/4"
+   ],
+   "why": "Négyzetre emelve (sin α + cos α)² = sin²α + cos²α + 2 sin α cos α = 1 + sin 2α = 1/4, ezért sin 2α = −3/4."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi tg 75° pontos értéke?",
+   "correct": "2 + √3",
+   "wrong": [
+    "2 − √3",
+    "√3 − 1",
+    "1 + √3"
+   ],
+   "why": "tg 75° = tg(45° + 30°) = (1 + 1/√3) / (1 − 1/√3) = (√3 + 1) / (√3 − 1) = (√3 + 1)² / 2 = 2 + √3. A 2 − √3 a tg 15° értéke."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy háromszögben α = 45°, β = 60° és a = 10. Mekkora a b oldal?",
+   "correct": "5√6",
+   "wrong": [
+    "5√2",
+    "10√3",
+    "10√6 / 3"
+   ],
+   "why": "A szinusztétel szerint b = a · sin β / sin α = 10 · (√3/2) / (√2/2) = 10 · √3/√2 = 10 · √6/2 = 5√6 ≈ 12,25."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik kifejezéssel egyenlő sin⁴x − cos⁴x?",
+   "correct": "−cos 2x",
+   "wrong": [
+    "cos 2x",
+    "sin 2x",
+    "1"
+   ],
+   "why": "sin⁴x − cos⁴x = (sin²x − cos²x)(sin²x + cos²x) = sin²x − cos²x = −cos 2x."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány megoldása van a cos 2x + 3 cos x + 2 = 0 egyenletnek a [0; 2π[ intervallumon?",
+   "correct": "3",
+   "wrong": [
+    "2",
+    "4",
+    "1"
+   ],
+   "why": "cos 2x = 2cos²x − 1, így 2cos²x + 3 cos x + 1 = 0, azaz (2 cos x + 1)(cos x + 1) = 0. Ebből cos x = −1/2 (x = 2π/3 és 4π/3) vagy cos x = −1 (x = π). Összesen 3 megoldás."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható az addíciós tétellel, hogy sin(π/2 − α) = cos α?",
+   "correct": "sin(π/2 − α) = sin(π/2) · cos α − cos(π/2) · sin α = 1 · cos α − 0 · sin α = cos α",
+   "wrong": [
+    "sin(π/2 − α) = sin(π/2) · cos α + cos(π/2) · sin α = cos α",
+    "sin(π/2 − α) = sin(π/2) · sin α − cos(π/2) · cos α = sin α",
+    "sin(π/2 − α) = cos(π/2) · cos α − sin(π/2) · sin α = −sin α"
+   ],
+   "why": "A sin(x − y) = sin x cos y − cos x sin y azonosságot kell alkalmazni x = π/2, y = α értékkel. A sin(π/2) = 1 és cos(π/2) = 0, így marad cos α."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy 1 + tg²α = 1 / cos²α (cos α ≠ 0)?",
+   "correct": "1 + tg²α = 1 + sin²α / cos²α = (cos²α + sin²α) / cos²α = 1 / cos²α",
+   "wrong": [
+    "1 + tg²α = 1 + sin²α / cos²α = (cos²α − sin²α) / cos²α = cos 2α / cos²α",
+    "1 + tg²α = 1 + sin α / cos α = (cos α + sin α) / cos α",
+    "1 + tg²α = 1 + cos²α / sin²α = (sin²α + cos²α) / sin²α = 1 / sin²α"
+   ],
+   "why": "A tangens definíciója tg α = sin α / cos α. Közös nevezőre hozva a számlálóban sin²α + cos²α = 1 marad."
   }
  ]
 }
