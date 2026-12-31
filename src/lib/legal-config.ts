@@ -6,7 +6,7 @@ export const LEGAL = {
   legalForm: "egyéni vállalkozó",
   seat: "2200 Monor, Kossuth Lajos u. 205.",
   mailingAddress: "megegyezik a székhellyel",
-  taxNumber: "[KITÖLTENDŐ: adószám]",
+  taxNumber: "59549112-1-33",
   registrationNumber: "[KITÖLTENDŐ: nyilvántartási szám / cégjegyzékszám]",
   email: "hello.eduup@gmail.com",
   hosting: "Rackforest Zrt., 1132 Budapest, Victor Hugo utca 11. 5. em. B05001, info@rackforest.hu",
