@@ -20,6 +20,9 @@ export async function GET() {
       fetchAll<{ user_id: string; access_level: string; access_until: string | null }>((a, b) => db.from("manual_access_grants").select("user_id,access_level,access_until").is("revoked_at", null).order("user_id").range(a, b)),
       db.from("billing_plans").select("code,name")
     ]);
+    // Akciós vásárlásnál a ténylegesen fizetett összeg számít, nem a normál ár.
+    const paid = await fetchAll<{ user_id: string | null; amount_huf: number }>((a, b) => db.from("billing_payments").select("user_id,amount_huf").order("paid_at").range(a, b));
+    const paidBy = new Map(paid.map(p => [p.user_id, Number(p.amount_huf)]));
     const planName = new Map((plans.data ?? []).map(p => [p.code, p.name]));
     const rows = profiles.map(profile => {
       const sub = subs.find(s => s.user_id === profile.id);
@@ -36,7 +39,7 @@ export async function GET() {
         plan: free ? grant.map(g => planName.get(g.access_level) ?? g.access_level).join(", ") : sub?.plan_code ? planName.get(sub.plan_code) ?? sub.plan_code : "",
         state: !profile.is_active ? "blocked" : free ? "free" : state ?? "registered",
         stateLabel: !profile.is_active ? "Letiltva" : free ? "Ingyenes hozzáférés" : state ? STATE_LABELS[state] : "Csak regisztrált",
-        amount: !free && price ? Number(price.amount_huf) : null,
+        amount: !free && price ? paidBy.get(profile.id) ?? Number(price.amount_huf) : null,
         registeredAt: profile.created_at,
         renewsAt: state === "active" && sub?.stripe_subscription_id ? sub.current_period_end : null,
         endsAt: free ? grant[0].access_until : sub && !(state === "active" && sub.stripe_subscription_id) && live ? sub.current_period_end : null,

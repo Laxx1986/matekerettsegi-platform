@@ -6,10 +6,14 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PriceTag } from "@/components/price-tag";
 
 type Price = {
   id: string;
   amount_huf: number;
+  regular_huf: number | null;
+  lowest_huf: number;
+  promo_ends_at: string | null;
   currency: string;
   interval: string;
   interval_count: number;
@@ -136,7 +140,7 @@ export default function SubscriptionPage() {
     });
   }, []);
 
-  async function checkout(priceId: string) {
+  async function checkout(priceId: string, amount: number) {
     if (!accepted) {
       setMessage("A vásárláshoz fogadd el az ÁSZF-et, és jelöld be a digitális tartalomra vonatkozó nyilatkozatot.");
       return;
@@ -155,7 +159,7 @@ export default function SubscriptionPage() {
       const response = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ price_id: priceId, ...readSource() })
+        body: JSON.stringify({ price_id: priceId, expected_amount: amount, ...readSource() })
       });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error ?? "A fizetés nem indítható el.");
@@ -301,7 +305,7 @@ export default function SubscriptionPage() {
                     {prices.map((price) => (
                       <div className="plan-price-option" key={price.id}>
                         <div className="row" style={{ alignItems: "baseline", gap: 8 }}>
-                          <div className="plan-price">{formatPrice(price.amount_huf)}</div>
+                          <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className="plan-price" />
                         </div>
                         <div className="plan-meta">{intervalLabel(price.interval)}</div>
                         {price.access_until && (
@@ -313,7 +317,7 @@ export default function SubscriptionPage() {
                         <button
                           className="btn btn-primary plan-buy"
                           disabled={!!busyPrice || role !== "user" || hasCurrentAccess}
-                          onClick={() => checkout(price.id)}
+                          onClick={() => checkout(price.id, price.amount_huf)}
                         >
                           {hasCurrentAccess ? "Már van aktív hozzáférésed" : busyPrice === price.id ? "Stripe megnyitása…" : "Csomag kiválasztása"}
                         </button>

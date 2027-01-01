@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { lowestLabel } from "@/lib/price-history";
 import { readSource } from "@/components/cookie-consent";
 
-export type OrderOption = { priceId: string; code: string; name: string; amount: number; interval: string; accessUntil: string | null };
+export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null };
 
 const forint = (value: number) => `${value.toLocaleString("hu-HU")} Ft`;
 function terms(option: OrderOption) {
@@ -39,7 +40,7 @@ export function OrderForm({ options, initialCode }: { options: OrderOption[]; in
       const response = await fetch("/api/checkout/parent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ price_id: priceId, name, email, accept_terms: acceptTerms, start_now: startNow, newsletter, ...readSource() })
+        body: JSON.stringify({ price_id: priceId, expected_amount: selected.amount, name, email, accept_terms: acceptTerms, start_now: startNow, newsletter, ...readSource() })
       });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error ?? "A fizetés indítása nem sikerült.");
@@ -60,7 +61,7 @@ export function OrderForm({ options, initialCode }: { options: OrderOption[]; in
         {options.map(option => (
           <label key={option.priceId} className="card" style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 14, cursor: "pointer", borderColor: priceId === option.priceId ? "var(--brand)" : undefined }}>
             <input type="radio" name="price" value={option.priceId} checked={priceId === option.priceId} onChange={() => setPriceId(option.priceId)} style={{ marginTop: 4 }} />
-            <span><strong>{option.name} · {forint(option.amount)}</strong><br /><span className="small muted">{terms(option)}</span></span>
+            <span><strong>{option.name} · {option.regular !== null && <><s style={{ fontWeight: 400 }}>{forint(option.regular)}</s> helyett </>}{forint(option.amount)}</strong><br />{option.promoEndsAt && <><span className="small">Az akció utolsó napja: {new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.promoEndsAt))}</span><br /></>}<span className="small muted">{lowestLabel()}: {forint(option.lowest)}</span><br /><span className="small muted">{terms(option)}</span></span>
           </label>
         ))}
       </fieldset>
