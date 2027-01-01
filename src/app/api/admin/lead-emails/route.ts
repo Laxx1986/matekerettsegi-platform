@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jsonError, requireAdmin } from "@/lib/newsletter/server";
 import { fetchAll } from "@/lib/server/fetch-all";
+import { loadMailOffers } from "@/lib/server/lead-offer";
 
 export async function GET() {
   const gate = await requireAdmin();
@@ -11,7 +12,8 @@ export async function GET() {
     .select("email_id").order("subscriber_id").order("email_id").range(from, to));
   const counts: Record<string, number> = {};
   for (const row of sent) counts[row.email_id] = (counts[row.email_id] ?? 0) + 1;
-  return NextResponse.json({ emails: data ?? [], counts, adminEmail: gate.auth.profile?.email ?? "" });
+  const offers = await loadMailOffers().catch(() => ({}));
+  return NextResponse.json({ emails: data ?? [], offers, counts, adminEmail: gate.auth.profile?.email ?? "" });
 }
 
 export async function POST(request: Request) {

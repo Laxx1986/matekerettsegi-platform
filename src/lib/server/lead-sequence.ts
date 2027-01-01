@@ -1,6 +1,8 @@
-import { dueMails, fillPlaceholders, inSendingHours, type MailValues, type SentMail } from "@/lib/lead-mail";
+import { dueMails, fillPlaceholders, inSendingHours, usesPrices, type MailValues, type SentMail } from "@/lib/lead-mail";
+import type { MailOffer } from "@/lib/lead-mail-prices";
+import { loadMailOffers } from "@/lib/server/lead-offer";
 import type { LeadLevel } from "@/lib/lead";
-import { renderNewsletterHtml } from "@/lib/newsletter/render";
+import { renderLetterHtml } from "@/lib/newsletter/letter";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchAll } from "@/lib/server/fetch-all";
 import { leadToken, unsubscribeToken } from "@/lib/server/lead-token";
@@ -18,13 +20,14 @@ export function siteOrigin() {
 }
 
 /** A kész levél: helyőrzők kitöltve, HTML és sima szöveg, leiratkozó linkkel. */
-export function composeLeadMail(mail: Pick<LeadMail, "level" | "subject" | "preview_text" | "body_md">, person: { email: string; firstName?: string | null; lastName?: string | null }, origin: string) {
+export function composeLeadMail(mail: Pick<LeadMail, "level" | "subject" | "preview_text" | "body_md">, person: { email: string; firstName?: string | null; lastName?: string | null }, origin: string, offer: MailOffer | null = null) {
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY!;
   const values: MailValues = {
     firstName: person.firstName,
     lastName: person.lastName,
     downloadUrl: `${origin}/szuloknek/ingyenes-anyag/letoltes?t=${leadToken(person.email, mail.level, secret)}`,
-    origin
+    origin,
+    offer
   };
   const fill = (text: string) => fillPlaceholders(text, values);
   const subject = fill(mail.subject);
@@ -33,8 +36,8 @@ export function composeLeadMail(mail: Pick<LeadMail, "level" | "subject" | "prev
   const page = `${origin}/leiratkozas?t=${unsubscribe}`;
   return {
     subject,
-    text: `${body.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1: $2")}\n\n${REASON}\nLeiratkozás: ${page}`,
-    html: renderNewsletterHtml({ subject, previewText: fill(mail.preview_text), bodyMd: body }, { unsubscribeHref: page, reason: REASON }),
+    text: `${body.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1: $2")}\n\n${REASON}\nLeiratkozás: ${page}`,
+    html: renderLetterHtml({ subject, previewText: fill(mail.preview_text), bodyMd: body }, { unsubscribeHref: page, reason: REASON }),
     headers: {
       "List-Unsubscribe": `<${origin}/api/leads/unsubscribe?t=${unsubscribe}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
@@ -43,7 +46,13 @@ export function composeLeadMail(mail: Pick<LeadMail, "level" | "subject" | "prev
 }
 
 export async function sendLeadMail(mail: Parameters<typeof composeLeadMail>[0], person: Parameters<typeof composeLeadMail>[1], origin: string) {
-  const message = composeLeadMail(mail, person, origin);
+  let offer: MailOffer | null = null;
+  if (usesPrices(`${mail.subject} ${mail.preview_text} ${mail.body_md}`)) {
+    // Hiányzó árral inkább nem küldünk, mint hogy üres hely maradjon a levélben.
+    offer = (await loadMailOffers())[mail.level] ?? null;
+    if (!offer) throw new Error(`Nincs aktív ár a(z) ${mail.level} csomaghoz.`);
+  }
+  const message = composeLeadMail(mail, person, origin, offer);
   await sendMail(person.email, message.subject, message.text, { html: message.html, headers: message.headers });
 }
 

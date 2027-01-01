@@ -5,13 +5,14 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AdminTabs } from "@/components/admin-tabs";
 import { fillPlaceholders, PLACEHOLDERS } from "@/lib/lead-mail";
-import { renderNewsletterHtml } from "@/lib/newsletter/render";
+import type { MailOffer } from "@/lib/lead-mail-prices";
+import { renderLetterHtml } from "@/lib/newsletter/letter";
 
 type Mail = {
   id: string; level: "kozep" | "emelt"; kind: "delivery" | "followup"; delay_days: number; active: boolean;
   subject: string; preview_text: string; body_md: string;
 };
-type Overview = { emails: Mail[]; counts: Record<string, number>; adminEmail: string };
+type Overview = { emails: Mail[]; offers: Partial<Record<Mail["level"], MailOffer>>; counts: Record<string, number>; adminEmail: string };
 
 const LEVELS = [["kozep", "Középszint"], ["emelt", "Emelt szint"]] as const;
 
@@ -81,8 +82,8 @@ export default function LeadMailAdminPage() {
 
   const list = (overview?.emails ?? []).filter(mail => mail.level === level)
     .sort((a, b) => Number(a.kind !== "delivery") - Number(b.kind !== "delivery") || a.delay_days - b.delay_days);
-  const sample = { firstName: "Anna", lastName: "Minta", downloadUrl: "https://eduup.hu/letoltes-minta", origin: "https://eduup.hu" };
-  const preview = draft && renderNewsletterHtml({
+  const sample = { firstName: "Anna", lastName: "Minta", downloadUrl: "https://eduup.hu/letoltes-minta", origin: "https://eduup.hu", offer: overview?.offers[level] ?? null };
+  const preview = draft && renderLetterHtml({
     subject: fillPlaceholders(draft.subject, sample),
     previewText: fillPlaceholders(draft.preview_text, sample),
     bodyMd: fillPlaceholders(draft.body_md, sample)
@@ -144,7 +145,7 @@ export default function LeadMailAdminPage() {
             <div className="field-wrap">
               <label className="label" htmlFor="mail-body">Levéltörzs</label>
               <textarea id="mail-body" className="field" rows={16} maxLength={20000} value={draft.body_md} onChange={e => edit({ body_md: e.target.value })} />
-              <p className="small muted" style={{ marginTop: 6 }}>Helyőrzők: {PLACEHOLDERS.join(", ")}. Link: [szöveg]({"{csomagok_link}"}). Alcím: ## Cím. Felsorolás: sor elején kötőjel.</p>
+              <p className="small muted" style={{ marginTop: 6 }}>Helyőrzők: {PLACEHOLDERS.join(", ")}. Link: [szöveg]({"{csomagok_link}"}). Külön sorban álló link gombként jelenik meg, **[így](link)** írva sima vastag link. Alcím: ## Cím. Felsorolás: sor elején kötőjel. Az árak és dátumok küldéskor a rendszerből jönnek. Ami csak akció alatt kell: [akcio]…[/akcio], ami csak akció nélkül: [nincs_akcio]…[/nincs_akcio].</p>
             </div>
             <div className="admin-filters">
               <button type="button" className="btn btn-primary" disabled={busy || !dirty} onClick={() => run(async () => { await save(); return "Mentve."; })}>Mentés</button>
