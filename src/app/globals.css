@@ -408,3 +408,11 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
 .plan-prices .plan-price-option .plan-buy { margin-top:auto; }
 .plan-prices .plan-price-option.plan-price-popular { margin-top:0; }
 @media (min-width:800px) { .plan-prices { grid-template-columns:repeat(3,1fr); } }
+
+/* Árhoz írt megjegyzés. */
+.price-note { display:block; margin:8px 0 12px; font-size:14px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere; }
+.price-note-important { display:flex; gap:10px; align-items:flex-start; background:#ffe14d; color:#1a1300; border:3px solid #e02424; border-radius:12px; padding:12px; font-size:16px; font-weight:800; box-shadow:0 0 0 4px rgba(224,36,36,.25); animation:price-note-pulse 1.6s ease-in-out 3; }
+.price-note-mark { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#e02424; color:#fff; font-size:18px; font-weight:900; }
+@keyframes price-note-pulse { 50% { box-shadow:0 0 0 10px rgba(224,36,36,.05); } }
+@media (prefers-reduced-motion: reduce) { .price-note-important { animation:none; } }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }

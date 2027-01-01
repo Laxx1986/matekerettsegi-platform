@@ -12,12 +12,13 @@ const fail = (error: string, status: number) => NextResponse.json({ error }, { s
 export async function POST(request: Request) {
   const auth = await requireRole(["admin"]);
   if (auth.status !== 200) return fail("Admin jogosultság szükséges.", auth.status);
-  const body = await request.json().catch(() => null) as { plan_id?: string; amount_huf?: number; duration_months?: number | null; access_until?: string | null; name?: string; is_popular?: boolean; replace_price_id?: string | null } | null;
+  const body = await request.json().catch(() => null) as { plan_id?: string; amount_huf?: number; duration_months?: number | null; access_until?: string | null; name?: string; is_popular?: boolean; note?: string; note_important?: boolean; replace_price_id?: string | null } | null;
   const months = body?.duration_months ?? null;
   const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const note = typeof body?.note === "string" ? body.note.trim() : "";
   if (!body?.plan_id || !Number.isSafeInteger(body.amount_huf) || body.amount_huf! < MIN_AMOUNT_HUF || body.amount_huf! > 999_999
-    || (months !== null && !(DURATIONS as readonly number[]).includes(months)) || (months === null && !body.access_until) || name.length > 60) {
-    return fail("Válassz csomagot, legalább 175 Ft-os árat és időtartamot. A név legfeljebb 60 karakter.", 400);
+    || (months !== null && !(DURATIONS as readonly number[]).includes(months)) || (months === null && !body.access_until) || name.length > 60 || note.length > 200) {
+    return fail("Válassz csomagot, legalább 175 Ft-os árat és időtartamot. A név legfeljebb 60, a megjegyzés 200 karakter.", 400);
   }
   let accessUntil: string | null = null;
   if (months === null) {
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
   const { data: saved, error } = await db.from("billing_prices").insert({
     plan_id: plan.id, amount_huf: body.amount_huf, currency: "huf", interval: "one_time", interval_count: 1,
     duration_months: months, access_until: accessUntil, name: name || null, is_popular: !!body.is_popular,
+    note: note || null, note_important: !!note && !!body.note_important,
     active: true, version, created_by: auth.user!.id
   }).select().single();
   if (error) {
@@ -56,6 +58,6 @@ export async function POST(request: Request) {
     return fail(error.message, 500);
   }
   await db.from("billing_plans").update({ status: "active", updated_at: new Date().toISOString() }).eq("id", plan.id);
-  await db.from("admin_audit_log").insert({ admin_id: auth.user!.id, action: "billing_price_created", entity_type: "billing_price", entity_id: saved.id, details: { plan_id: plan.id, amount_huf: body.amount_huf, duration_months: months, access_until: accessUntil, name: name || null, is_popular: !!body.is_popular } });
+  await db.from("admin_audit_log").insert({ admin_id: auth.user!.id, action: "billing_price_created", entity_type: "billing_price", entity_id: saved.id, details: { plan_id: plan.id, amount_huf: body.amount_huf, duration_months: months, access_until: accessUntil, name: name || null, is_popular: !!body.is_popular, note: note || null } });
   return NextResponse.json({ price: saved });
 }

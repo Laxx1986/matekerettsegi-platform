@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PriceNote } from "@/components/price-note";
 import { LevelPicker } from "@/components/level-picker";
 import { priceTerms } from "@/lib/price-label";
 import { lowestLabel } from "@/lib/price-history";
 import { readSource } from "@/components/cookie-consent";
 
-export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null; title: string; popular: boolean; months: number | null };
+export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null; title: string; popular: boolean; months: number | null; note: string | null; noteImportant: boolean };
 
 const forint = (value: number) => `${value.toLocaleString("hu-HU")} Ft`;
 export function OrderForm({ options, initialCode, initialPrice }: { options: OrderOption[]; initialCode: string; initialPrice: string }) {
@@ -64,7 +65,7 @@ export function OrderForm({ options, initialCode, initialPrice }: { options: Ord
         {options.filter(option => option.code === level).map(option => (
           <label key={option.priceId} className="card" style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 14, cursor: "pointer", borderColor: priceId === option.priceId ? "var(--brand)" : option.popular ? "var(--accent)" : undefined, borderWidth: option.popular ? 2 : undefined, background: option.popular ? "rgba(255,157,66,.12)" : undefined }}>
             <input type="radio" name="price" value={option.priceId} checked={priceId === option.priceId} onChange={() => setPriceId(option.priceId)} style={{ marginTop: 4 }} />
-            <span>{option.popular && <><span className="pill" style={{ background: "var(--accent)", color: "#131f3b", fontWeight: 900 }}>Legnépszerűbb</span><br /></>}<strong>{option.name} · {option.title} · {option.regular !== null && <><s style={{ fontWeight: 400 }}>{forint(option.regular)}</s> helyett </>}{forint(option.amount)}</strong><br />{option.promoEndsAt && <><span className="small">Az akció utolsó napja: {new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.promoEndsAt))}</span><br /></>}<span className="small muted">{lowestLabel()}: {forint(option.lowest)}</span><br /><span className="small muted">{priceTerms({ interval: option.interval, duration_months: option.months, access_until: option.accessUntil })}</span></span>
+            <span>{option.popular && <><span className="pill" style={{ background: "var(--accent)", color: "#131f3b", fontWeight: 900 }}>Legnépszerűbb</span><br /></>}<strong>{option.name} · {option.title} · {option.regular !== null && <><s style={{ fontWeight: 400 }}>{forint(option.regular)}</s> helyett </>}{forint(option.amount)}</strong><br />{option.promoEndsAt && <><span className="small">Az akció utolsó napja: {new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.promoEndsAt))}</span><br /></>}<span className="small muted">{lowestLabel()}: {forint(option.lowest)}</span><br /><span className="small muted">{priceTerms({ interval: option.interval, duration_months: option.months, access_until: option.accessUntil })}</span><PriceNote note={option.note} important={option.noteImportant} /></span>
           </label>
         ))}
       </fieldset>
