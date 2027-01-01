@@ -22,6 +22,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SolutionView } from "@/components/solution-view";
 import { priceTerms, priceTitle } from "@/lib/price-label";
+import { PriceNote } from "@/components/price-note";
 import { LevelTabs } from "@/components/level-picker";
 import { PriceTag } from "@/components/price-tag";
 import { faqItems, landingContent, lines } from "@/lib/landing-content";
@@ -227,6 +228,7 @@ export default async function ParentLandingPage() {
                         <h4 className={styles.optionName}>{priceTitle(price)}</h4>
                         <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
                         <p className={styles.terms}>{priceTerms(price)}</p>
+                        <PriceNote note={price.note} important={price.note_important} />
                         <Link href={`${ORDER}?csomag=${plan.code}&ar=${price.id}`} className={`${styles.pill} ${styles.choose} ${price.is_popular ? "" : styles.chooseOther}`} aria-label={`Ezt választom: ${plan.name}, ${priceTitle(price)}`}>
                           Ezt választom <ArrowRight size={18} aria-hidden="true" />
                         </Link>

@@ -3,21 +3,23 @@ import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-/** Név és kiemelés módosítása. Az összeg nem változik, ezért az ár és a futó akció megmarad. */
+/** Név, megjegyzés és kiemelés módosítása. Az összeg nem változik, ezért az ár és a futó akció megmarad. */
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const auth = await requireRole(["admin"]);
   if (auth.status !== 200) return NextResponse.json({ error: "Admin jogosultság szükséges." }, { status: auth.status });
   const { id } = await context.params;
-  const body = await request.json().catch(() => null) as { name?: unknown; is_popular?: unknown } | null;
-  const changes: { name?: string | null; is_popular?: boolean } = {};
+  const body = await request.json().catch(() => null) as { name?: unknown; is_popular?: unknown; note?: unknown; note_important?: unknown } | null;
+  const changes: { name?: string | null; is_popular?: boolean; note?: string | null; note_important?: boolean } = {};
   if (typeof body?.name === "string") changes.name = body.name.trim() || null;
   if (typeof body?.is_popular === "boolean") changes.is_popular = body.is_popular;
-  if (!Object.keys(changes).length || (changes.name?.length ?? 0) > 60) {
-    return NextResponse.json({ error: "Adj meg legfeljebb 60 karakteres nevet vagy kiemelést." }, { status: 400 });
+  if (typeof body?.note === "string") changes.note = body.note.trim() || null;
+  if (typeof body?.note_important === "boolean") changes.note_important = body.note_important;
+  if (!Object.keys(changes).length || (changes.name?.length ?? 0) > 60 || (changes.note?.length ?? 0) > 200) {
+    return NextResponse.json({ error: "A név legfeljebb 60, a megjegyzés 200 karakter lehet." }, { status: 400 });
   }
 
   const db = createAdminClient();
-  const { data: price } = await db.from("billing_prices").select("id,plan_id,name,is_popular").eq("id", id).eq("active", true).maybeSingle();
+  const { data: price } = await db.from("billing_prices").select("id,plan_id,name,is_popular,note,note_important").eq("id", id).eq("active", true).maybeSingle();
   if (!price) return NextResponse.json({ error: "Ez az ár már nem aktív." }, { status: 404 });
   if (changes.is_popular) {
     const { error } = await db.from("billing_prices").update({ is_popular: false }).eq("plan_id", price.plan_id).eq("is_popular", true);
@@ -25,7 +27,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   }
   const { error } = await db.from("billing_prices").update(changes).eq("id", price.id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  await db.from("admin_audit_log").insert({ admin_id: auth.user!.id, action: "billing_price_updated", entity_type: "billing_price", entity_id: price.id, details: { before: { name: price.name, is_popular: price.is_popular }, after: changes } });
+  await db.from("admin_audit_log").insert({ admin_id: auth.user!.id, action: "billing_price_updated", entity_type: "billing_price", entity_id: price.id, details: { before: { name: price.name, is_popular: price.is_popular, note: price.note, note_important: price.note_important }, after: changes } });
   return NextResponse.json({ ok: true });
 }
 

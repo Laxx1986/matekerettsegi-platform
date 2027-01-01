@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PriceNote } from "@/components/price-note";
 import { LevelPicker } from "@/components/level-picker";
 import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceTag } from "@/components/price-tag";
@@ -24,6 +25,8 @@ type Price = {
   name: string | null;
   duration_months: number | null;
   is_popular: boolean;
+  note: string | null;
+  note_important: boolean;
 };
 
 type Plan = {
@@ -306,6 +309,7 @@ export default function SubscriptionPage() {
                           <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className="plan-price" />
                         </div>
                         <div className="plan-meta">{priceTerms(price)}</div>
+                        <PriceNote note={price.note} important={price.note_important} />
                         {role ? (
                         <button
                           className="btn btn-primary plan-buy"
