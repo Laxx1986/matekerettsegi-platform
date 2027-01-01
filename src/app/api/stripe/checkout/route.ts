@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/server/app-origin";
+import { chargedPrice } from "@/lib/server/charged-price";
 
 export async function POST(request: Request) {
   const auth = await requireRole(["user"]);
@@ -16,13 +17,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Stripe még nincs élesítve: hiányzik a titkos kulcs." }, { status: 503 });
   }
 
-  const { price_id, utm_source, utm_campaign } = await request.json().catch(() => ({ price_id: null })) as { price_id?: string | null; utm_source?: unknown; utm_campaign?: unknown };
+  const { price_id, expected_amount, utm_source, utm_campaign } = await request.json().catch(() => ({ price_id: null })) as { price_id?: string | null; expected_amount?: unknown; utm_source?: unknown; utm_campaign?: unknown };
   const utm = (value: unknown) => (typeof value === "string" ? value.slice(0, 80) : "");
   if (!price_id) return NextResponse.json({ error: "Árazási azonosító szükséges." }, { status: 400 });
 
   const db = createAdminClient();
   const { data: price } = await db.from("billing_prices")
-    .select("id,stripe_price_id,plan_id,active,interval,access_until,billing_plans!inner(status,code)")
+    .select("id,stripe_price_id,plan_id,amount_huf,active,interval,access_until,billing_plans!inner(status,code)")
     .eq("id", price_id)
     .eq("active", true)
     .single();
@@ -74,6 +75,11 @@ export async function POST(request: Request) {
     }, { onConflict: "user_id" });
   }
 
+  const charge = await chargedPrice(db, { id: price.id, stripe_price_id: price.stripe_price_id, amount_huf: price.amount_huf });
+  if (typeof expected_amount === "number" && expected_amount !== charge.amount) {
+    return NextResponse.json({ error: "Az ár közben megváltozott. Töltsd újra az oldalt." }, { status: 409 });
+  }
+
   const origin = appOrigin(request);
   const mode = price.interval === "one_time" ? "payment" : "subscription";
   const metadata = {
@@ -89,7 +95,7 @@ export async function POST(request: Request) {
     mode,
     customer: customerId,
     client_reference_id: user.id,
-    line_items: [{ price: price.stripe_price_id, quantity: 1 }],
+    line_items: [{ price: charge.stripePriceId, quantity: 1 }],
     ...(mode === "subscription" ? { subscription_data: { metadata } } : {}),
     metadata,
     success_url: `${origin}/elofizetes?status=success`,

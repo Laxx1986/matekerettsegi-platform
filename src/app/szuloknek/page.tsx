@@ -21,6 +21,9 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SolutionView } from "@/components/solution-view";
+import { PriceTag } from "@/components/price-tag";
+import { faqItems, landingContent, lines } from "@/lib/landing-content";
+import { loadPublicPlans, type PublicPlan, type PublicPrice } from "@/lib/server/pricing";
 import { LEGAL } from "@/lib/legal-config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import styles from "./page.module.css";
@@ -39,40 +42,27 @@ export const dynamic = "force-dynamic";
 
 const ORDER = "/szuloknek/rendeles";
 
-type Price = {
-  amount_huf: number;
-  interval: "one_time" | "month" | "three_month" | string;
-  access_until: string | null;
-  active: boolean;
-};
-
-type Plan = { id: string; code: string; name: string; billing_prices: Price[] };
-
-async function loadPlans(): Promise<Plan[]> {
+async function loadPlans(): Promise<PublicPlan[]> {
   try {
-    // A látogató nem olvashatja közvetlenül az árakat, ezért a szerver kéri le, csak az aktívakat.
-    const db = createAdminClient();
-    const { data, error } = await db
-      .from("billing_plans")
-      .select("id,code,name,sort_order,billing_prices!inner(amount_huf,interval,access_until,active)")
-      .eq("status", "active")
-      .eq("billing_prices.active", true)
-      .order("sort_order");
-    if (error) return [];
-    return ((data ?? []) as unknown as Plan[])
-      .map(plan => ({
-        ...plan,
-        billing_prices: plan.billing_prices.filter(price => !price.access_until || new Date(price.access_until) > new Date())
-      }))
-      .filter(plan => plan.billing_prices.length > 0);
-  } catch {
+    return await loadPublicPlans();
+  } catch (error) {
+    console.error("Szülői oldal árai:", error);
     return [];
+  }
+}
+
+async function loadContent() {
+  try {
+    const { data } = await createAdminClient().from("landing_content").select("content").eq("page", "szuloknek").maybeSingle();
+    return landingContent(data?.content);
+  } catch {
+    return landingContent(null);
   }
 }
 
 const forint = (amount: number) => `${new Intl.NumberFormat("hu-HU").format(amount)} Ft`;
 
-function terms(price: Price) {
+function terms(price: PublicPrice) {
   if (price.interval === "one_time") {
     if (!price.access_until) return "Egyszeri fizetés, nem előfizetés.";
     const until = new Intl.DateTimeFormat("hu-HU", {
@@ -87,86 +77,17 @@ function terms(price: Price) {
   return `Előfizetés, ${period} megújul, és bármikor lemondható.`;
 }
 
-const situations = [
-  {
-    icon: ThumbsUp,
-    quote: "„Jól megy.”",
-    text: "Csak azt nem tudni, melyik témakör megy tényleg, és melyiknél bizonytalan még."
-  },
-  {
-    icon: CalendarClock,
-    quote: "„Majd hétvégén gyakorlok.”",
-    text: "A hétvége aztán elrepül, és a matek megint a végére marad."
-  },
-  {
-    icon: SearchX,
-    quote: "„Nem tudom, hol rontottam el.”",
-    text: "Ha a hibát senki nem nézi meg vele időben, legközelebb ugyanúgy csinálja."
-  },
-  {
-    icon: HandHelping,
-    quote: "„Segítenél benne?”",
-    text: "Szívesen segítenél, csak a logaritmust te is rég láttad utoljára."
-  }
-];
-
-const features = [
-  { icon: BookOpen, name: "Témakörök szerint", text: "Ami még nem megy, azt külön is gyakorolhatja." },
-  { icon: ClipboardList, name: "Teljes feladatsorok", text: "Vizsgaszimuláció időre, hogy a vizsgahelyzet se érje váratlanul." },
-  { icon: CircleCheck, name: "Azonnali javítás", text: "Beküldi a választ, és rögtön látja, jó lett-e." },
-  { icon: ListOrdered, name: "Megoldás lépésről lépésre", text: "Ha elrontotta, végignézheti, hogyan kellett volna." },
-  { icon: CalendarDays, name: "Napi feladvány", text: "Minden nap egy új, arra az estére is, amikor csak tíz perce van." },
-  { icon: ChartColumn, name: "Eredmények témakörönként", text: "Látszik a helyes válaszok aránya, ezt együtt is meg tudjátok nézni." }
-];
-
-const gains = [
-  "Látja, mi megy már neki, és mi nem",
-  "Akkor gyakorol, amikor neki belefér",
-  "Nem kell megvárnia, hogy valaki kijavítsa",
-  "Bármikor ránézhetsz, hol tart"
-];
-
-const fits = [
-  "a gyereked felvételire vagy matekérettségire készül",
-  "azt szeretnéd, hogy rendszeresen, kisebb adagokban gyakoroljon",
-  "jó, ha rögtön kiderül, hol akad el"
-];
-
-const notFits = [
-  "élő tanárt keresel, aki elmagyarázza neki az anyagot",
-  "videós órákat vagy elméleti tananyagot vársz",
-  "garantált jegyet szeretnél"
-];
-
-const faq = [
-  {
-    q: "Akkor is megéri, ha gyengébb matekból?",
-    a: "Témakörönként, a saját tempójában haladhat, és a beküldött válasz után megnézheti a megoldást. Tehát igen, nagyon sokat segíthet neki a felkészülésben és a feladatok megértésében."
-  },
-  {
-    q: "Ki regisztráljon, ha még nincs 18 éves?",
-    a: "Mindenképpen szülő regisztráljon, közösen a gyermekkel, hogy tudja a belépési adatokat."
-  },
-  {
-    q: "Hivatalos vizsgafeladatok vannak benne?",
-    a: "Nem, saját mintafeladatok. A feladatok és a megoldások mesterséges intelligencia segítségével készülnek, folyamatos ellenőrzés mellett. De ha valamelyikben hibát láttok, írjatok, és kijavítjuk."
-  },
-  {
-    q: "Telefonon is működik?",
-    a: "Igen, a böngészőben fut telefonon, tableten és számítógépen is, nem kell alkalmazást letölteni."
-  },
-  {
-    q: "Megújul magától?",
-    a: "Ami előfizetés, az megújul, ami egyszeri fizetés, az nem. Ezt minden csomagnál odaírjuk az ár alá. Az előfizetést a Csomagok menüpontban, az „Előfizetés kezelése” gombbal tudod lemondani, és a kifizetett időszak végéig használható marad."
-  },
-  {
-    q: "Mi van, ha meggondoljuk magunkat?",
-    a: "Csak mondd le az előfizetést. Az előfizetési időszak végéig még tudtok gyakorolni, de utána megszűnik és nem újul meg automatikusan. Az egyszeri fizetés nem újul meg, ott nincs mit lemondani. A vásárlástól számított 14 napon belül el is állhatsz, a részletek az ÁSZF-ben vannak."
-  }
-];
+const situationIcons = [ThumbsUp, CalendarClock, SearchX, HandHelping];
+const featureIcons = [BookOpen, ClipboardList, CircleCheck, ListOrdered, CalendarDays, ChartColumn];
 
 export default async function ParentLandingPage() {
-  const plans = await loadPlans();
+  const [plans, t] = await Promise.all([loadPlans(), loadContent()]);
+  const situations = situationIcons.map((icon, i) => ({ icon, quote: t[`situations.${i}.quote`], text: t[`situations.${i}.text`] }));
+  const features = featureIcons.map((icon, i) => ({ icon, name: t[`features.${i}.name`], text: t[`features.${i}.text`] }));
+  const gains = lines(t["home.gains"]);
+  const fits = lines(t["fit.items"]);
+  const notFits = lines(t["notfit.items"]);
+  const faq = faqItems(t);
   const lowest = plans.length
     ? Math.min(...plans.flatMap(plan => plan.billing_prices.map(price => price.amount_huf)))
     : null;
@@ -182,13 +103,10 @@ export default async function ParentLandingPage() {
 
           <div className={styles.heroGrid}>
             <div>
-              <p className={styles.kickerLight}>Szülőknek · felvételire és érettségire</p>
-              <h1 className={styles.h1}>Könnyebb matekgyakorlás az új évben, neki is, neked is.</h1>
-              <p className={styles.lead}>
-                Feladatok témakörönként, teljes feladatsorok, azonnali javítás és lépésről lépésre megoldás, hogy
-                januártól ő is lássa, mi megy már neki, és mivel érdemes még foglalkoznia.
-              </p>
-              <a href={ORDER} className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+              <p className={styles.kickerLight}>{t["hero.kicker"]}</p>
+              <h1 className={styles.h1}>{t["hero.title"]}</h1>
+              <p className={styles.lead}>{t["hero.lead"]}</p>
+              <a href={ORDER} className={styles.pill}>{t.cta} <ArrowRight size={18} aria-hidden="true" /></a>
               {lowest !== null && <p className={styles.under}>Már {forint(lowest)}-tól.</p>}
             </div>
 
@@ -220,8 +138,8 @@ export default async function ParentLandingPage() {
       </section>
 
       <section id="otthon" className={styles.wrap}>
-        <p className={styles.kicker}>Őszintén</p>
-        <h2 className={styles.h2}>Melyiket hallottad már otthon?</h2>
+        <p className={styles.kicker}>{t["situations.kicker"]}</p>
+        <h2 className={styles.h2}>{t["situations.title"]}</h2>
         <div className={styles.situations}>
           {situations.map(({ icon: Icon, quote, text }) => (
             <article key={quote}>
@@ -231,21 +149,14 @@ export default async function ParentLandingPage() {
             </article>
           ))}
         </div>
-        <p className={styles.after}>
-          Ha valamelyik ismerős volt: a gyakorláshoz feladat, megoldás és gyors visszajelzés kell. Ezt egy helyen
-          megtaláljátok.
-        </p>
+        <p className={styles.after}>{t["situations.after"]}</p>
       </section>
 
       <section className={styles.dark}>
         <div className={`${styles.wrap} ${styles.narrow}`}>
-          <p className={styles.kickerLight}>Mi az EduUp?</p>
-          <h2 className={styles.h2}>Matekgyakorló oldal, ahol rögtön jön a visszajelzés.</h2>
-          <p className={styles.text}>
-            Online tanulási platform a 8. osztályos központi felvételire, a középszintű és az emelt szintű
-            matekérettségire. Kiválasztjátok a szintet, és a gyereked annyit gyakorol, amennyi ideje van: egy
-            feladatot, egy témakört vagy egy egész feladatsort.
-          </p>
+          <p className={styles.kickerLight}>{t["about.kicker"]}</p>
+          <h2 className={styles.h2}>{t["about.title"]}</h2>
+          <p className={styles.text}>{t["about.text"]}</p>
           <figure className={styles.solution}>
             <SolutionView
               open
@@ -257,9 +168,9 @@ export default async function ParentLandingPage() {
       </section>
 
       <section className={`${styles.wrap} ${styles.narrow}`}>
-        <p className={styles.kicker}>Amit kaptok</p>
-        <h2 className={styles.h2}>Egy helyen minden, ami a gyakorláshoz kell.</h2>
-        <a href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+        <p className={styles.kicker}>{t["features.kicker"]}</p>
+        <h2 className={styles.h2}>{t["features.title"]}</h2>
+        <a href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>{t.cta} <ArrowRight size={18} aria-hidden="true" /></a>
         <ol className={styles.features}>
           {features.map(({ icon: Icon, name, text }, index) => (
             <li key={name}>
@@ -275,11 +186,9 @@ export default async function ParentLandingPage() {
 
       <section className={styles.soft}>
         <div className={`${styles.wrap} ${styles.narrow}`}>
-          <p className={styles.kicker}>Otthon</p>
-          <h2 className={styles.h2}>Neked nem kell matektanárnak lenned.</h2>
-          <p className={styles.text}>
-            Elég, ha néha leültök egymás mellé, és megnézitek az eredményeit. A feladatokat és a javítást mi adjuk.
-          </p>
+          <p className={styles.kicker}>{t["home.kicker"]}</p>
+          <h2 className={styles.h2}>{t["home.title"]}</h2>
+          <p className={styles.text}>{t["home.text"]}</p>
           <ul className={styles.gains}>
             {gains.map(item => (
               <li key={item}><CircleCheck size={20} aria-hidden="true" />{item}</li>
@@ -290,13 +199,13 @@ export default async function ParentLandingPage() {
 
       <section className={`${styles.wrap} ${styles.fitGrid}`}>
         <div className={styles.fitCard}>
-          <h2><CircleCheck size={24} aria-hidden="true" />Nektek való, ha</h2>
+          <h2><CircleCheck size={24} aria-hidden="true" />{t["fit.title"]}</h2>
           <ul>
             {fits.map(item => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}
           </ul>
         </div>
         <div className={`${styles.fitCard} ${styles.notFit}`}>
-          <h2><MessageCircleQuestion size={24} aria-hidden="true" />Nem nektek való, ha</h2>
+          <h2><MessageCircleQuestion size={24} aria-hidden="true" />{t["notfit.title"]}</h2>
           <ul>
             {notFits.map(item => <li key={item}><CircleX size={17} aria-hidden="true" />{item}</li>)}
           </ul>
@@ -305,28 +214,25 @@ export default async function ParentLandingPage() {
 
       <section className={styles.dark}>
         <div className={`${styles.wrap} ${styles.narrow} ${styles.center}`}>
-          <p className={styles.kickerLight}>Miért most?</p>
-          <h2 className={styles.h2}>Januárban még sok minden belefér.</h2>
-          <p className={styles.text}>
-            Minél korábban kezdi, annál több ideje marad a nehezebb témakörökre. Érettségizőnek januárban még
-            hónapjai vannak. Aki felvételire készül, annak már kevesebb az ideje, neki érdemes rögtön belevágni.
-          </p>
-          <a href={ORDER} className={styles.pill}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></a>
+          <p className={styles.kickerLight}>{t["now.kicker"]}</p>
+          <h2 className={styles.h2}>{t["now.title"]}</h2>
+          <p className={styles.text}>{t["now.text"]}</p>
+          <a href={ORDER} className={styles.pill}>{t.cta} <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
 
       <section id="arak" className={`${styles.wrap} ${styles.center}`}>
-        <p className={styles.kicker}>Árak</p>
-        <h2 className={styles.h2}>Válasszátok ki a szintet.</h2>
-        <p className={styles.sub}>A választott szint minden feladata benne van, és annyit gyakorolhat, amennyit akar.</p>
+        <p className={styles.kicker}>{t["prices.kicker"]}</p>
+        <h2 className={styles.h2}>{t["prices.title"]}</h2>
+        <p className={styles.sub}>{t["prices.sub"]}</p>
         {plans.length > 0 ? (
           <div className={styles.prices}>
             {plans.map(plan => (
               <article className={styles.price} key={plan.id}>
                 <h3>{plan.name}</h3>
                 {plan.billing_prices.map(price => (
-                  <div key={`${price.interval}-${price.amount_huf}`}>
-                    <div className={styles.amount}>{forint(price.amount_huf)}</div>
+                  <div key={price.id}>
+                    <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
                     <p className={styles.terms}>{terms(price)}</p>
                   </div>
                 ))}
@@ -352,7 +258,7 @@ export default async function ParentLandingPage() {
 
       <section className={styles.soft}>
         <div className={`${styles.wrap} ${styles.narrow}`}>
-          <h2 className={styles.h2}>Gyakori kérdések</h2>
+          <h2 className={styles.h2}>{t["faq.heading"]}</h2>
           <div className={styles.faq}>
             {faq.map(item => (
               <details key={item.q}>
@@ -366,8 +272,8 @@ export default async function ParentLandingPage() {
 
       <section className={styles.closing}>
         <div className={`${styles.wrap} ${styles.narrow} ${styles.center}`}>
-          <h2 className={styles.h2}>Válasszátok ki együtt a szintet, és kezdhet is gyakorolni.</h2>
-          <Link href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>Elkezdjük a gyakorlást <ArrowRight size={18} aria-hidden="true" /></Link>
+          <h2 className={styles.h2}>{t["closing.title"]}</h2>
+          <Link href={ORDER} className={`${styles.pill} ${styles.pillNavy}`}>{t.cta} <ArrowRight size={18} aria-hidden="true" /></Link>
           <p>Kérdésed van? Írj a <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> címre.</p>
         </div>
       </section>

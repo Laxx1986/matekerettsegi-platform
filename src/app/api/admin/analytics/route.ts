@@ -59,12 +59,15 @@ export async function GET(request: Request) {
       return profile?.full_name || profile?.email || "Törölt fiók";
     };
     const priceOf = new Map(prices.map(p => [p.id, Number(p.amount_huf)]));
+    // Akciós vásárlásnál a ténylegesen fizetett összeg számít, nem a normál ár.
+    const paid = await fetchAll<{ user_id: string | null; amount_huf: number }>((a, b) => db.from("billing_payments").select("user_id,amount_huf").order("paid_at").range(a, b));
+    const paidBy = new Map(paid.map(p => [p.user_id, Number(p.amount_huf)]));
 
     const groups = { active: { count: 0, value: 0 }, cancelled: { count: 0, value: 0 }, unpaid: { count: 0, value: 0 }, oneTime: { count: 0, value: 0 } };
     const paying = new Set<string>();
     for (const sub of subs.filter(s => userIds.has(s.user_id))) {
       const state = customerState(sub);
-      const value = priceOf.get(sub.billing_price_id ?? "") ?? 0;
+      const value = paidBy.get(sub.user_id) ?? priceOf.get(sub.billing_price_id ?? "") ?? 0;
       const add = (key: keyof typeof groups) => { groups[key].count += 1; groups[key].value += value; };
       if (state === "active") { add("active"); if (!sub.stripe_subscription_id) add("oneTime"); }
       else if (state === "cancelling" || state === "canceled") add("cancelled");

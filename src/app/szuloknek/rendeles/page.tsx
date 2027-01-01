@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BrandLogo } from "@/components/brand-logo";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { loadPublicPlans } from "@/lib/server/pricing";
 import { LEGAL } from "@/lib/legal-config";
 import { OrderForm, type OrderOption } from "./order-form";
 import styles from "../page.module.css";
@@ -10,16 +10,10 @@ export const dynamic = "force-dynamic";
 
 async function loadOptions(): Promise<OrderOption[]> {
   try {
-    const { data, error } = await createAdminClient()
-      .from("billing_plans")
-      .select("code,name,sort_order,billing_prices!inner(id,amount_huf,interval,access_until,active)")
-      .eq("status", "active")
-      .eq("billing_prices.active", true)
-      .order("sort_order");
-    if (error) throw error;
-    return (data ?? []).flatMap(plan => (plan.billing_prices as unknown as { id: string; amount_huf: number; interval: string; access_until: string | null }[])
-      .filter(price => !price.access_until || new Date(price.access_until) > new Date())
-      .map(price => ({ priceId: price.id, code: plan.code, name: plan.name, amount: Number(price.amount_huf), interval: price.interval, accessUntil: price.access_until })));
+    return (await loadPublicPlans()).flatMap(plan => plan.billing_prices.map(price => ({
+      priceId: price.id, code: plan.code, name: plan.name, amount: price.amount_huf, regular: price.regular_huf,
+      lowest: price.lowest_huf, promoEndsAt: price.promo_ends_at, interval: price.interval, accessUntil: price.access_until
+    })));
   } catch (error) {
     console.error("Megrendelő oldal árai:", error);
     return [];

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/server/app-origin";
 import { mailConfigured } from "@/lib/server/mail";
+import { chargedPrice } from "@/lib/server/charged-price";
 
 const NEWSLETTER_TEXT = "Kérek hírlevelet e-mailben a platform újdonságairól és gyakorlási tippekről. Bármikor leiratkozhatok a levelek alján lévő linkkel.";
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
@@ -23,11 +24,16 @@ export async function POST(request: Request) {
 
   const db = createAdminClient();
   const { data: price } = await db.from("billing_prices")
-    .select("id,stripe_price_id,plan_id,interval,access_until,billing_plans!inner(status,code)")
+    .select("id,stripe_price_id,plan_id,amount_huf,interval,access_until,billing_plans!inner(status,code)")
     .eq("id", priceId).eq("active", true).maybeSingle();
   const plan = price?.billing_plans as unknown as { status: string; code: string } | undefined;
   if (!price?.stripe_price_id || plan?.status !== "active" || (price.access_until && new Date(price.access_until) <= new Date())) {
     return fail("Ez a csomag most nem rendelhető meg. Töltsd újra az oldalt.", 404);
+  }
+
+  const charge = await chargedPrice(db, price);
+  if (typeof body.expected_amount === "number" && body.expected_amount !== charge.amount) {
+    return fail("Az ár közben megváltozott. Töltsd újra az oldalt.", 409);
   }
 
   const { data: profile, error: profileError } = await db.from("profiles").select("id,role,is_active").eq("email", email).maybeSingle();
@@ -66,7 +72,7 @@ export async function POST(request: Request) {
       customer_email: email,
       billing_address_collection: "required",
       ...(mode === "payment" ? { customer_creation: "always" as const } : { subscription_data: { metadata } }),
-      line_items: [{ price: price.stripe_price_id, quantity: 1 }],
+      line_items: [{ price: charge.stripePriceId, quantity: 1 }],
       metadata,
       success_url: `${origin}/szuloknek/koszonjuk`,
       cancel_url: `${origin}/szuloknek/rendeles?csomag=${plan.code}`
