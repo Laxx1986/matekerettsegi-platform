@@ -1169,6 +1169,160 @@
     "49"
    ],
    "why": "3²⁰ = 3486784401 ≡ 1 (mod 100). 2026 = 20 · 101 + 6, ezért 3²⁰²⁶ ≡ 3⁶ = 729 ≡ 29 (mod 100)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy lnko(a, b) = lnko(b, r), ha a = q · b + r (az euklideszi algoritmus egy lépése)?",
+   "correct": "Ha d osztja a-t és b-t, akkor r = a − q · b-t is osztja. Ha d osztja b-t és r-et, akkor a = q · b + r-et is osztja. A két pár közös osztói megegyeznek, így a legnagyobbak is",
+   "wrong": [
+    "Ha d osztja a-t és b-t, akkor r = a − q · b-t is osztja. Ha d osztja b-t és r-et, akkor a = q · b + r-et is osztja. A két pár legnagyobb közös osztói csak akkor egyeznek, ha q = 1",
+    "Ha d osztja a-t, akkor osztja b-t és r-et is, mert a = q · b + r felbontása egyértelmű. Ezért lnko(a, b) = r",
+    "Ha d osztja b-t és r-et, akkor a = q · b + r-et is osztja, de fordítva ez nem igaz, ezért lnko(a, b) ≥ lnko(b, r)"
+   ],
+   "why": "A közös osztók halmaza a két párra ugyanaz, ezért a legnagyobb elemük is ugyanaz. Például lnko(252, 105) = lnko(105, 42) = lnko(42, 21) = 21."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mennyi a 3¹⁰⁰ maradéka 7-tel osztva?",
+   "correct": "4",
+   "wrong": [
+    "1",
+    "3",
+    "2"
+   ],
+   "why": "Fermat kis tétele szerint 3⁶ ≡ 1 (mod 7). A 100 = 6 · 16 + 4, ezért 3¹⁰⁰ ≡ 3⁴ = 81 ≡ 4 (mod 7)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy természetes szám és a számjegyeinek összege ugyanazt a maradékot adja 9-cel osztva?",
+   "correct": "A 10ᵏ = (9 + 1)ᵏ ≡ 1 (mod 9), ezért az n = Σ aₖ · 10ᵏ szám ≡ Σ aₖ (mod 9), vagyis a számjegyösszeggel egyezik",
+   "wrong": [
+    "A 10ᵏ ≡ 0 (mod 9), ezért az n = Σ aₖ · 10ᵏ szám csak az a₀ utolsó számjegytől függ, ez a maradék",
+    "A 10ᵏ ≡ −1 (mod 9), ezért n ≡ Σ (−1)ᵏ · aₖ (mod 9), vagyis a váltakozó előjelű összeggel egyezik",
+    "A 10ᵏ = (9 + 1)ᵏ ≡ 1 (mod 9) csak páros k-ra igaz, ezért a 9-cel oszthatóság a páros helyi értékek összegétől függ"
+   ],
+   "why": "A 10 − 1 = 9, ezért 10 ≡ 1 (mod 9), és ennek minden hatványa is ≡ 1. Például 7 482 ≡ 7 + 4 + 8 + 2 = 21 ≡ 3 (mod 9)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy egész szám négyzete 4-gyel osztva csak 0 vagy 1 maradékot adhat?",
+   "correct": "Páros n = 2k esetén n² = 4k², a maradék 0. Páratlan n = 2k + 1 esetén n² = 4k² + 4k + 1 = 4 · (k² + k) + 1, a maradék 1",
+   "wrong": [
+    "Páros n = 2k esetén n² = 4k², a maradék 0. Páratlan n = 2k + 1 esetén n² = 4k² + 2k + 1, a maradék 1 vagy 3",
+    "Páros n = 2k esetén n² = 4k², a maradék 0. Páratlan n = 2k + 1 esetén n² = 4k² + 4k + 1, a maradék 3",
+    "Páros n = 2k esetén n² = 2k², a maradék 0 vagy 2. Páratlan n = 2k + 1 esetén n² = 4k² + 4k + 1, a maradék 1"
+   ],
+   "why": "A négyzetszámok 4-es maradéka így csak 0 vagy 1. Ebből például az következik, hogy x² + y² = 4k + 3 alakú számnak nincs megoldása."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor oldható meg az ax + by = c egyenlet az egész számok körében (a, b, c egészek, a és b nem egyszerre 0)?",
+   "correct": "Pontosan akkor, ha lnko(a, b) osztja c-t",
+   "wrong": [
+    "Pontosan akkor, ha lnko(a, b) = 1",
+    "Pontosan akkor, ha lkkt(a, b) osztja c-t",
+    "Pontosan akkor, ha c osztja lnko(a, b)-t"
+   ],
+   "why": "Az ax + by alakú számok pontosan az lnko(a, b) többszörösei (Bézout-tétel). A 12x + 18y = 30 megoldható (lnko = 6), a 12x + 18y = 25 nem."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy természetes szám pontosan akkor osztható 11-gyel, ha a számjegyeinek váltakozó előjelű összege osztható 11-gyel?",
+   "correct": "A 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ (−1)ᵏ, így az n = Σ aₖ · 10ᵏ szám ≡ Σ (−1)ᵏ · aₖ (mod 11)",
+   "wrong": [
+    "A 10 ≡ 1 (mod 11), ezért 10ᵏ ≡ 1, így az n = Σ aₖ · 10ᵏ szám ≡ Σ aₖ (mod 11)",
+    "A 10 ≡ −1 (mod 11), ezért 10ᵏ ≡ −1 minden k-ra, így az n ≡ −Σ aₖ (mod 11)",
+    "A 10 ≡ −1 (mod 9), ezért 10ᵏ ≡ (−1)ᵏ (mod 9), így az n ≡ Σ (−1)ᵏ · aₖ (mod 9)"
+   ],
+   "why": "A 11 = 10 + 1, ezért 10 ≡ −1 (mod 11). Például 918 082: 2 − 8 + 0 − 8 + 1 − 9 = −22, osztható 11-gyel, tehát a szám is. Ellenőrzés: 918 082 = 11 · 83 462."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a p, p + 2, p + 4 számok közül csak a 3, 5, 7 mind prím?",
+   "correct": "A p, p + 2, p + 4 számok 3-as maradékai különbözők (p ≡ 1: p + 2 ≡ 0; p ≡ 2: p + 4 ≡ 0), így az egyik osztható 3-mal. Ez csak akkor prím, ha maga 3, ami p = 3-nál adódik, és p = 3-ra a 3, 5, 7 valóban prím",
+   "wrong": [
+    "A p, p + 2, p + 4 számok közül az egyik mindig páros, így az csak akkor prím, ha 2, ami p = 2-nél adódik, de a 2, 4, 6 nem mind prím",
+    "A p, p + 2, p + 4 számok 3-as maradékai megegyezők, így mindhárom osztható 3-mal, ezért csak p = 3 lehet",
+    "A p, p + 2, p + 4 számok közül az egyik osztható 3-mal, és ez mindig összetett, ezért nincs ilyen számhármas"
+   ],
+   "why": "A p ≡ 0 esetén p = 3 a prím. A 3, 5, 7 az egyetlen ilyen prímhármas. A 11, 13, 15 esetén a 15 osztható 3-mal."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi a 2026 prímtényezős felbontása?",
+   "correct": "2 · 1013",
+   "wrong": [
+    "2 · 3 · 337",
+    "2 · 1011",
+    "26 · 78"
+   ],
+   "why": "A 2026 páros, felezve 1013, ami nem osztható 2-vel, 3-mal, 5-tel, 7-tel, 11-gyel, 13-mal, 17-tel, 19-cel, 23-mal, 29-cel és 31-gyel sem, és 32² = 1024 > 1013, így 1013 prím. Ezért 2026 = 2 · 1013. (A 2 · 3 · 337 szorzat 2022.)"
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az 5¹⁰⁰ szám utolsó két számjegye?",
+   "correct": "25",
+   "wrong": [
+    "05",
+    "75",
+    "00"
+   ],
+   "why": "5² = 25, 5³ = 125, és minden ennél nagyobb 5-hatvány 25-re végződik: ha aᵏ ≡ 25 (mod 100), akkor aᵏ⁺¹ ≡ 25 · 5 = 125 ≡ 25 (mod 100). Tehát 5¹⁰⁰ ≡ 25 (mod 100)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hány háromjegyű pozitív egész szám osztható 7-tel?",
+   "correct": "128",
+   "wrong": [
+    "129",
+    "127",
+    "142"
+   ],
+   "why": "A 7-tel osztható számok száma 999-ig ⌊999/7⌋ = 142, 99-ig ⌊99/7⌋ = 14, ezért 142 − 14 = 128 háromjegyű van. (A legkisebb 105, a legnagyobb 994.)"
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1012 (hármas számrendszerben felírt) szám értéke tízes számrendszerben?",
+   "correct": "32",
+   "wrong": [
+    "29",
+    "35",
+    "1012"
+   ],
+   "why": "1 · 3³ + 0 · 3² + 1 · 3¹ + 2 · 3⁰ = 27 + 0 + 3 + 2 = 32."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik adja meg az összes primitív pitagoraszi számhármas alakját (m > n > 0 egészek)?",
+   "correct": "(m² − n², 2mn, m² + n²), ahol m és n relatív prímek és különböző paritásúak",
+   "wrong": [
+    "(m² − n², mn, m² + n²), ahol m és n tetszőleges egészek",
+    "(m² + n², 2mn, m² − n²), ahol m és n tetszőleges egészek",
+    "(m − n, 2mn, m + n), ahol m és n relatív prímek"
+   ],
+   "why": "Ellenőrizhető, hogy (m² − n²)² + (2mn)² = m⁴ + 2m²n² + n⁴ = (m² + n²)². Ha m és n relatív prím és különböző paritású, a hármas primitív. Példák: (2; 1) → 3, 4, 5; (3; 2) → 5, 12, 13."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy n⁵ − n osztható 30-cal minden egész n-re?",
+   "correct": "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal; 5-tel osztva n maradéka 0, 1, 2, 3, 4, és n ≡ ±2 esetén n² + 1 ≡ 0 (mod 5). Mivel 2, 3, 5 páronként relatív prímek, a szorzat osztható 30-cal",
+   "wrong": [
+    "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal, az n² + 1 pedig mindig osztható 5-tel, ezért a szorzat osztható 30-cal",
+    "n⁵ − n = (n − 1) · n · (n + 1) · (n² + 1). Három egymást követő szorzata osztható 2-vel és 3-mal; 5-tel osztva n maradéka 0, 1, 2, 3, 4, és n ≡ ±2 esetén n² + 1 ≡ 0 (mod 5). Mivel 2, 3, 5 páronként relatív prímek, a szorzat osztható 10-zel",
+    "n = 1-re 1⁵ − 1 = 0, n = 2-re 32 − 2 = 30, tehát minden n-re osztható 30-cal"
+   ],
+   "why": "A 2 és 3 az egymást követő három tényezőből jön. Az 5-ös osztó eseteit külön vizsgáljuk: ha n ≡ 0, ±1, akkor n, n − 1 vagy n + 1 osztható 5-tel, ha n ≡ ±2, akkor n² + 1 ≡ 5 ≡ 0. Az n² + 1 nem mindig osztható 5-tel (n = 1-re 2)."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a 3-mal nem osztható egész szám négyzete 3-mal osztva 1 maradékot ad?",
+   "correct": "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k + 1) + 1, mindkettő 1 maradékot ad",
+   "wrong": [
+    "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k + 1) + 2, a maradék 1 vagy 2",
+    "A szám 3k + 1 alakú. (3k + 1)² = 3(3k² + 2k) + 1, ezért a maradék 1",
+    "A szám 3k + 1 vagy 3k + 2 alakú. (3k + 1)² = 3(3k² + 2k) + 1 és (3k + 2)² = 3(3k² + 4k) + 4, a maradék 1 vagy 4"
+   ],
+   "why": "A 3-mal nem osztható számok két maradékosztályból valók. (3k + 2)² = 9k² + 12k + 4 = 3(3k² + 4k + 1) + 1. Ebből az is következik, hogy négyzetszám 3-mal osztva csak 0 vagy 1 maradékot adhat."
   }
  ]
 }

@@ -1114,6 +1114,160 @@
     "11"
    ],
    "why": "A valószínűség 1 − (5/6)ⁿ ≥ 0,9, azaz (5/6)ⁿ ≤ 0,1. (5/6)¹² ≈ 0,112 > 0,1, de (5/6)¹³ ≈ 0,093 < 0,1, ezért n = 13."
+  },
+  {
+   "kind": "tetel",
+   "q": "Egy gyárban az A gép a termékek 60%-át gyártja és 2% selejtes, a B gép 40%-ot gyárt és 5% selejtes. Egy találomra kiválasztott termék selejtes. Mi a valószínűsége, hogy az A gép gyártotta?",
+   "correct": "3/8",
+   "wrong": [
+    "0,6",
+    "3/5",
+    "0,02"
+   ],
+   "why": "A Bayes-tétel szerint P(A | S) = 0,6 · 0,02 / (0,6 · 0,02 + 0,4 · 0,05) = 0,012 / 0,032 = 3/8 = 0,375."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mekkora annak a valószínűsége, hogy 10 szabályos kockadobás között pontosan 3 hatos van?",
+   "correct": "C(10; 3) · (1/6)³ · (5/6)⁷ ≈ 0,155",
+   "wrong": [
+    "C(10; 3) · (1/6)³ ≈ 0,556",
+    "(1/6)³ · (5/6)⁷ ≈ 0,0013",
+    "C(10; 3) · (1/6)⁷ · (5/6)³ ≈ 0,0005"
+   ],
+   "why": "A binomiális eloszlás szerint P(X = k) = C(n; k) · pᵏ · (1 − p)ⁿ⁻ᵏ, itt n = 10, k = 3, p = 1/6."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 1 egység sugarú körlapra találomra egy pontot választunk. Mi a valószínűsége, hogy a pont a körbe írt négyzetben van?",
+   "correct": "2/π",
+   "wrong": [
+    "1/π",
+    "√2/π",
+    "1/2"
+   ],
+   "why": "A kör területe π, a beírt négyzet átlója 2, területe 2, így a geometriai valószínűség 2/π ≈ 0,637."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy dobozban 5 piros és 7 kék golyó van. Visszatevés nélkül 4 golyót húzunk. Mi a valószínűsége, hogy pontosan 2 piros van közöttük?",
+   "correct": "14/33",
+   "wrong": [
+    "10/33",
+    "35/99",
+    "1/2"
+   ],
+   "why": "A kedvező esetek C(5, 2) · C(7, 2) = 10 · 21 = 210, az összes C(12, 4) = 495, így 210 / 495 = 14/33."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az X valószínűségi változó várható értéke 2,5. Mennyi az E(2X + 3) várható érték?",
+   "correct": "8",
+   "wrong": [
+    "5",
+    "6,5",
+    "11"
+   ],
+   "why": "A várható érték lineáris: E(2X + 3) = 2 · E(X) + 3 = 2 · 2,5 + 3 = 8."
+  },
+  {
+   "kind": "tetel",
+   "q": "A Monty Hall-játékban három ajtó közül az egyik mögött nyeremény van. A játékos választ egy ajtót, a műsorvezető kinyit egy másikat, amely mögött nincs nyeremény, majd felajánlja a váltást. Mi a nyerés valószínűsége, ha a játékos vált?",
+   "correct": "2/3",
+   "wrong": [
+    "1/2",
+    "1/3",
+    "1"
+   ],
+   "why": "Az első választás 1/3 eséllyel nyerő, 2/3 eséllyel nem. Ha a kezdeti választás nem volt nyerő, a műsorvezető a másik üres ajtót nyitja ki, és a váltás biztosan nyer. Így a váltás nyerési valószínűsége 2/3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Szabályos érmével 5-ször dobunk. Mi a valószínűsége, hogy legalább 2 fejet dobunk?",
+   "correct": "13/16",
+   "wrong": [
+    "1/2",
+    "31/32",
+    "3/4"
+   ],
+   "why": "A komplementer esemény: legfeljebb 1 fej. P = (1 + 5) / 32 = 6/32 = 3/16, ezért a keresett valószínűség 1 − 3/16 = 13/16."
+  },
+  {
+   "kind": "keplet",
+   "q": "Két szabályos dobókockával dobunk. Tudjuk, hogy legalább az egyik dobás hatos. Mennyi a valószínűsége, hogy a dobott számok összege 10?",
+   "correct": "2/11",
+   "wrong": [
+    "1/12",
+    "1/6",
+    "2/36"
+   ],
+   "why": "A feltételnek 11 kimenetel felel meg (6 + 6 − 1). Ezek közül az összeg 10 a (4; 6) és (6; 4), vagyis 2 kimenetelnél. A feltételes valószínűség 2/11. A 2/36 a feltétel nélküli valószínűség lenne."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy szabályos dobókockával 5-ször dobunk. Mennyi a valószínűsége, hogy pontosan 2 hatost dobunk?",
+   "correct": "625/3888",
+   "wrong": [
+    "25/7776",
+    "125/7776",
+    "5/36"
+   ],
+   "why": "Binomiális eloszlás: C(5; 2) · (1/6)² · (5/6)³ = 10 · 125 / 7776 = 1250/7776 = 625/3888 ≈ 0,161."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy játékban kockával dobunk. Ha hatost dobunk, 10 Ft-ot nyerünk, különben 2 Ft-ot fizetünk. Mennyi a nyereség várható értéke?",
+   "correct": "0 Ft",
+   "wrong": [
+    "−1 Ft",
+    "2 Ft",
+    "10/6 Ft"
+   ],
+   "why": "E = 10 · 1/6 + (−2) · 5/6 = 10/6 − 10/6 = 0, vagyis a játék igazságos. A 10/6 csak a nyeremény átlaga a veszteség nélkül."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy üzemben az A gép a termékek 50%-át gyártja és 2%-ban selejtes, a B gép 30%-át 3%-os, a C gép 20%-át 5%-os selejtaránnyal. Mennyi a valószínűsége, hogy egy véletlenül kiválasztott termék selejtes?",
+   "correct": "2,9%",
+   "wrong": [
+    "3,33%",
+    "10%",
+    "1,5%"
+   ],
+   "why": "A teljes valószínűség tétele szerint P = 0,5 · 0,02 + 0,3 · 0,03 + 0,2 · 0,05 = 0,010 + 0,009 + 0,010 = 0,029. A 3,33% a selejtarányok egyszerű átlaga, ami figyelmen kívül hagyja a gyártott mennyiséget."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 2 egység oldalú négyzetbe kört rajzolunk, amely érinti az oldalakat. A négyzetet véletlenszerűen eltaláljuk egy ponttal. Mennyi a valószínűsége, hogy a pont a körön belülre esik?",
+   "correct": "π/4",
+   "wrong": [
+    "π/2",
+    "π/8",
+    "1/2"
+   ],
+   "why": "A négyzet területe 4, a beírt kör sugara 1, területe π. A geometriai valószínűség π/4 ≈ 0,785."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hárman véletlenszerűen mondanak egy hónapot (a hónapok egyformán valószínűek). Mennyi a valószínűsége, hogy legalább ketten ugyanazt a hónapot mondják?",
+   "correct": "17/72",
+   "wrong": [
+    "1/12",
+    "1/4",
+    "5/6"
+   ],
+   "why": "A komplementer esemény, hogy mind a hárman különböző hónapot mondanak: (12 · 11 · 10) / 12³ = 55/72. A keresett valószínűség 1 − 55/72 = 17/72."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha az A és B események kizárják egymást és P(A) > 0, P(B) > 0, akkor nem függetlenek?",
+   "correct": "Kizáró eseményekre A ∩ B = ∅, így P(A ∩ B) = 0. Függetlenség esetén P(A ∩ B) = P(A) · P(B) > 0 lenne, ami ellentmondás",
+   "wrong": [
+    "Kizáró eseményekre A ∩ B = ∅, így P(A ∩ B) = 0. Függetlenség esetén P(A ∩ B) = P(A) + P(B) > 0 lenne, ami ellentmondás",
+    "Kizáró eseményekre A ∩ B = Ω, így P(A ∩ B) = 1. Függetlenség esetén P(A ∩ B) = P(A) · P(B) < 1 lenne, ami ellentmondás",
+    "Kizáró eseményekre P(A ∪ B) = P(A) + P(B). Ez a független eseményekre is igaz, tehát nincs ellentmondás"
+   ],
+   "why": "Ha az egyik bekövetkezése kizárja a másikat, akkor az, hogy az egyik bekövetkezett, információt ad a másikról (nem következhet be). A függetlenség definíciója P(A ∩ B) = P(A) · P(B), két pozitív valószínűség szorzata pedig pozitív."
   }
  ]
 }

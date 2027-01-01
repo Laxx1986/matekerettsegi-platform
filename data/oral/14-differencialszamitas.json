@@ -1136,6 +1136,160 @@
     "9π"
    ],
    "why": "Ha a kúp magassága m, az alapkör sugárnégyzete m(6 − m), a térfogat V(m) = (π/3) m²(6 − m). V′(m) = (π/3)(12m − 3m²) = 0, m = 4. Ekkor V = (π/3) · 16 · 2 = 32π/3, ami a gömb térfogatának 8/27-e."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a differenciahányados határértékével, hogy (x³)′ = 3x²?",
+   "correct": "((x + h)³ − x³) / h = (3x²h + 3xh² + h³) / h = 3x² + 3xh + h², és h → 0 esetén ez 3x²-hez tart",
+   "wrong": [
+    "((x + h)³ − x³) / h = (3x²h + 3xh² + h³) / h = 3x² + 3xh + h², és h → 0 esetén ez 3xh-hoz tart",
+    "((x + h)³ − x³) / h = (x³ + h³ − x³) / h = h², és h → 0 esetén ez 0-hoz tart",
+    "((x + h)³ − x³) / h = (3x²h + 3xh² + h³) / h = 3x² + 3xh + h², és h → 0 esetén ez 3x² + 3-hoz tart"
+   ],
+   "why": "A binomiális tétel szerint (x + h)³ = x³ + 3x²h + 3xh² + h³, az x³ kiesik. Ellenőrzés: x = 2-nél a derivált 12."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan vezethető le a differenciahányadossal, hogy (1/x)′ = −1/x² (x ≠ 0)?",
+   "correct": "(1/(x + h) − 1/x) / h = (x − (x + h)) / (h · x · (x + h)) = −1 / (x · (x + h)), és h → 0 esetén ez −1/x²",
+   "wrong": [
+    "(1/(x + h) − 1/x) / h = (x − (x + h)) / (h · x · (x + h)) = −1 / (x · (x + h)), és h → 0 esetén ez −1/x",
+    "(1/(x + h) − 1/x) / h = ((x + h) − x) / (h · x · (x + h)) = 1 / (x · (x + h)), és h → 0 esetén ez 1/x²",
+    "(1/(x + h) − 1/x) / h = (x − (x + h)) / h = −1, és h → 0 esetén ez −1"
+   ],
+   "why": "A közös nevezőre hozás után a számláló −h, ami a h-val egyszerűsíthető. Például x = 2-nél a derivált −1/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Az f(x) = x² függvényre az [1; 3] intervallumon alkalmazzuk a Lagrange-középértéktételt. Melyik c ∈ (1; 3) pontban egyenlő az érintő meredeksége a húr meredekségével?",
+   "correct": "c = 2",
+   "wrong": [
+    "c = 1,5",
+    "c = 2,5",
+    "c = √3"
+   ],
+   "why": "A húr meredeksége (9 − 1) / (3 − 1) = 4, az f′(c) = 2c = 4 egyenletből c = 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az f(x) = x³ függvényre a 0 helyen?",
+   "correct": "f′(0) = 0, de a 0 helyen nincs lokális szélsőérték",
+   "wrong": [
+    "f′(0) = 0, és a 0 helyen lokális minimum van",
+    "f′(0) = 0, és a 0 helyen lokális maximum van",
+    "f′(0) nem létezik"
+   ],
+   "why": "A lokális szélsőérték szükséges feltétele f′ = 0, de nem elégséges. Az f′(x) = 3x² a 0 két oldalán is nemnegatív, nem vált előjelet, így f szigorúan növekvő."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x³ − 2x függvény grafikonjának érintője az x = 1 pontban?",
+   "correct": "y = x − 2",
+   "wrong": [
+    "y = x + 2",
+    "y = 3x − 4",
+    "y = −x"
+   ],
+   "why": "f(1) = −1, f′(x) = 3x² − 2, f′(1) = 1. Az érintő y + 1 = 1 · (x − 1), azaz y = x − 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Egy 12 cm × 12 cm-es négyzet alakú lemez négy sarkából egy-egy x oldalú négyzetet kivágunk, és a maradékból nyitott dobozt hajtunk. Mekkora x esetén lesz a doboz térfogata maximális, és mekkora ez a térfogat?",
+   "correct": "x = 2 cm, V = 128 cm³",
+   "wrong": [
+    "x = 3 cm, V = 108 cm³",
+    "x = 2 cm, V = 64 cm³",
+    "x = 4 cm, V = 64 cm³"
+   ],
+   "why": "V(x) = x · (12 − 2x)², V′(x) = (12 − 2x)(12 − 6x) = 0, ebből x = 2 (az x = 6 nem érvényes). V(2) = 2 · 8² = 128."
+  },
+  {
+   "kind": "tetel",
+   "q": "Hol van az f(x) = x³ − 3x² függvénynek inflexiós pontja?",
+   "correct": "x = 1",
+   "wrong": [
+    "x = 0",
+    "x = 2",
+    "x = 3"
+   ],
+   "why": "f″(x) = 6x − 6, ez x = 1-nél vált előjelet (negatívból pozitívba), ezért ott a függvény konkávból konvexbe megy át."
+  },
+  {
+   "kind": "keplet",
+   "q": "Hol van lokális minimuma az f(x) = x³ − 6x² + 9x + 1 függvénynek, és mennyi ott az érték?",
+   "correct": "x = 3, értéke 1",
+   "wrong": [
+    "x = 1, értéke 5",
+    "x = 3, értéke −1",
+    "x = 0, értéke 1"
+   ],
+   "why": "f′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3). A deriváltja x = 1-nél pozitívból negatívba, x = 3-nál negatívból pozitívba vált, így x = 1 lokális maximum (f(1) = 5), x = 3 lokális minimum (f(3) = 1)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x / (x² + 1) függvény deriváltja az x = 1 helyen?",
+   "correct": "0",
+   "wrong": [
+    "1/2",
+    "1/4",
+    "−1/2"
+   ],
+   "why": "A hányadosszabállyal f′(x) = ((x² + 1) − x · 2x) / (x² + 1)² = (1 − x²) / (x² + 1)². Az x = 1 helyen f′(1) = 0, ott a függvény lokális maximuma van."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x · √x függvény deriváltja az x = 4 helyen?",
+   "correct": "3",
+   "wrong": [
+    "6",
+    "2",
+    "3/2"
+   ],
+   "why": "f(x) = x^(3/2), így f′(x) = (3/2) · x^(1/2) = (3/2)√x. Az x = 4-nél (3/2) · 2 = 3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az f(x) = x · ln x függvény deriváltja az x = e helyen?",
+   "correct": "2",
+   "wrong": [
+    "1",
+    "e",
+    "e + 1"
+   ],
+   "why": "A szorzatszabály szerint f′(x) = ln x + x · (1/x) = ln x + 1. Az x = e-nél f′(e) = 1 + 1 = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az y = x³ görbe mely pontjaiban párhuzamos az érintő az y = 12x − 5 egyenessel?",
+   "correct": "(2; 8) és (−2; −8)",
+   "wrong": [
+    "Csak (2; 8)",
+    "(2; 8) és (−2; 8)",
+    "(4; 64) és (−4; −64)"
+   ],
+   "why": "Az érintő meredeksége y′ = 3x², ennek 12-vel kell megegyeznie: x² = 4, x = ±2. A pontok (2; 8) és (−2; −8)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Tető nélküli, négyzet alapú dobozt készítünk 48 dm² lemezből. Mekkora lehet a doboz legnagyobb térfogata?",
+   "correct": "32 dm³",
+   "wrong": [
+    "24 dm³",
+    "36 dm³",
+    "64 dm³"
+   ],
+   "why": "Ha az alapél a, a magasság h, akkor a² + 4ah = 48, így h = (48 − a²) / (4a) és V(a) = a²h = (48a − a³) / 4. V′(a) = (48 − 3a²) / 4 = 0 esetén a = 4, h = 2, V = 16 · 2 = 32."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható a definícióból, hogy (sin x)′ = cos x (felhasználva, hogy lim sin h / h = 1 és lim (cos h − 1) / h = 0)?",
+   "correct": "(sin(x + h) − sin x) / h = (sin x cos h + cos x sin h − sin x) / h = sin x · (cos h − 1) / h + cos x · sin h / h → sin x · 0 + cos x · 1 = cos x",
+   "wrong": [
+    "(sin(x + h) − sin x) / h = (sin x cos h + cos x sin h − sin x) / h = sin x · (cos h − 1) / h + cos x · sin h / h → sin x · 1 + cos x · 0 = sin x",
+    "(sin(x + h) − sin x) / h = (sin x + sin h − sin x) / h = sin h / h → 1",
+    "(sin(x + h) − sin x) / h = (sin x cos h − cos x sin h − sin x) / h → −cos x"
+   ],
+   "why": "Az addíciós tétel után a számláló két csoportra bontható: sin x · (cos h − 1) + cos x · sin h. Osztva h-val az első tag határértéke 0, a másodiké cos x · 1."
   }
  ]
 }

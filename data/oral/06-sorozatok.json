@@ -1103,6 +1103,160 @@
     "−2/3"
    ],
    "why": "A sor összege a₁ / (1 − q) = 12, ebből 1 − q = 4/12 = 1/3, q = 2/3. A |q| < 1 feltétel teljesül."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy a Σₖ₌₁ⁿ k² = n(n + 1)(2n + 1) / 6 egyenlőség teljes indukcióval az indukciós lépésben?",
+   "correct": "Ha n(n + 1)(2n + 1) / 6 igaz, akkor hozzáadva (n + 1)²-et: (n + 1) · (n(2n + 1) + 6(n + 1)) / 6 = (n + 1)(2n² + 7n + 6) / 6 = (n + 1)(n + 2)(2n + 3) / 6",
+   "wrong": [
+    "Ha n(n + 1)(2n + 1) / 6 igaz, akkor hozzáadva (n + 1)-et: (n + 1) · (n(2n + 1) + 6) / 6 = (n + 1)(2n² + n + 6) / 6, ami az (n + 1)-re vonatkozó képlet",
+    "Ha n(n + 1)(2n + 1) / 6 igaz, akkor hozzáadva (n + 1)²-et: (n + 1) · (n(2n + 1) + (n + 1)) / 6 = (n + 1)(2n² + 2n + 1) / 6, ami az (n + 1)-re vonatkozó képlet",
+    "Ha n(n + 1)(2n + 1) / 6 igaz, akkor hozzáadva n²-et: n · ((n + 1)(2n + 1) + 6n) / 6 = n(2n² + 9n + 1) / 6, ami az (n + 1)-re vonatkozó képlet"
+   ],
+   "why": "Az összeg az (n + 1) tényezővel kiemelve (n + 1)(2n² + n + 6n + 6) / 6 = (n + 1)(2n² + 7n + 6) / 6, és 2n² + 7n + 6 = (n + 2)(2n + 3)."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 5 + 10 + 20 + … mértani sor első 8 tagjának összege?",
+   "correct": "1275",
+   "wrong": [
+    "1270",
+    "2550",
+    "635"
+   ],
+   "why": "q = 2, Sₙ = a₁ · (qⁿ − 1) / (q − 1) = 5 · (2⁸ − 1) / 1 = 5 · 255 = 1275."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mikor konvergens a mértani sor, és mi az összege (a₁ ≠ 0, hányados q)?",
+   "correct": "Pontosan akkor, ha |q| < 1, összege a₁ / (1 − q)",
+   "wrong": [
+    "Pontosan akkor, ha |q| ≤ 1, összege a₁ / (1 − q)",
+    "Pontosan akkor, ha |q| < 1, összege a₁ / (1 + q)",
+    "Pontosan akkor, ha q > 1, összege a₁ / (q − 1)"
+   ],
+   "why": "A részletösszeg a₁ · (1 − qⁿ) / (1 − q), és qⁿ → 0 pontosan |q| < 1 esetén. Például 1 + 1/2 + 1/4 + … = 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik képlet adja meg a számtani sorozat n-edik tagját az első tag és a különbség alapján?",
+   "correct": "aₙ = a₁ + (n − 1) · d",
+   "wrong": [
+    "aₙ = a₁ + n · d",
+    "aₙ = a₁ · dⁿ⁻¹",
+    "aₙ = a₁ + (n + 1) · d"
+   ],
+   "why": "Az első tagtól n − 1 lépés visz az n-edik tagig, és minden lépés d-vel változtat. Például a₁ = 4, d = 3 esetén a₁₀ = 31."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy ha a, b, c egymás után következő tagjai egy mértani sorozatnak (pozitív tagok), akkor b = √(ac)?",
+   "correct": "A hányados b / a = c / b, ebből b² = ac, és b > 0 miatt b = √(ac)",
+   "wrong": [
+    "A különbség b − a = c − b, ebből 2b = a + c, így b = (a + c) / 2",
+    "A hányados b / a = c / b, ebből b = ac, így b = ac",
+    "A hányados b / a = c / b, ebből b² = a + c, és b > 0 miatt b = √(a + c)"
+   ],
+   "why": "A középső tag a két szomszédja mértani közepe. A számtani sorozatban a középső tag a számtani közép."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az aₙ = (3n + 1) / (n + 2) sorozat határértéke, és milyen a monotonitása?",
+   "correct": "A határérték 3, a sorozat szigorúan monoton növekvő",
+   "wrong": [
+    "A határérték 3, a sorozat szigorúan monoton csökkenő",
+    "A határérték 1/2, a sorozat szigorúan monoton növekvő",
+    "A sorozat divergens, mert a számláló és a nevező is végtelenhez tart"
+   ],
+   "why": "aₙ = 3 − 5 / (n + 2), ez 3-hoz tart, és az 5 / (n + 2) csökken, ezért aₙ növekszik. Például a₁ = 4/3, a₂ = 7/4, a₃ = 2."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az a₁ = 2, aₙ₊₁ = 3aₙ − 1 rekurzióval megadott sorozat n-edik tagja?",
+   "correct": "aₙ = (3ⁿ + 1) / 2",
+   "wrong": [
+    "aₙ = 3ⁿ⁻¹ + 1",
+    "aₙ = 2 · 3ⁿ⁻¹",
+    "aₙ = (3ⁿ − 1) / 2"
+   ],
+   "why": "Az aₙ − 1/2 mértani sorozat: aₙ₊₁ − 1/2 = 3(aₙ − 1/2), és a₁ − 1/2 = 3/2, így aₙ = 3ⁿ / 2 + 1/2. Ellenőrzés: a₂ = 5, a₃ = 14."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi a 100 és 200 közötti 7-tel osztható egész számok összege?",
+   "correct": "2107",
+   "wrong": [
+    "2150",
+    "2205",
+    "2008"
+   ],
+   "why": "A számok 105, 112, …, 196, ez számtani sorozat 14 taggal (196 = 105 + 13 · 7). Az összeg 14 · (105 + 196) / 2 = 7 · 301 = 2107."
+  },
+  {
+   "kind": "keplet",
+   "q": "Melyik tagja a legkisebb az aₙ = n² − 6n + 5 sorozatnak, és mennyi az értéke?",
+   "correct": "A harmadik tag, értéke −4",
+   "wrong": [
+    "A hatodik tag, értéke 5",
+    "A harmadik tag, értéke 4",
+    "Az első tag, értéke 0"
+   ],
+   "why": "aₙ = (n − 3)² − 4, ezért a minimum n = 3-nál van, értéke −4. Az a₁ = 0, a₂ = −3, a₃ = −4, a₄ = −3."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mennyi az 1/(1 · 3) + 1/(2 · 4) + 1/(3 · 5) + … végtelen sor összege?",
+   "correct": "3/4",
+   "wrong": [
+    "1/2",
+    "1",
+    "5/6"
+   ],
+   "why": "1/(k(k + 2)) = (1/2)(1/k − 1/(k + 2)). Teleszkópos összegzéssel Sₙ = (1/2)(1 + 1/2 − 1/(n + 1) − 1/(n + 2)), ami n → ∞ esetén (1/2) · (3/2) = 3/4."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mit állít a mértani sorozat monotonitásáról a tétel (a₁ ≠ 0)?",
+   "correct": "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, 0 < q < 1 esetén szigorúan csökkenő; q < 0 esetén nem monoton",
+   "wrong": [
+    "Ha a₁ > 0, akkor q > 0 esetén szigorúan növekvő, q < 0 esetén szigorúan csökkenő",
+    "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, q < 1 esetén szigorúan csökkenő",
+    "Ha a₁ > 0, akkor q > 1 esetén szigorúan növekvő, 0 < q < 1 esetén szigorúan csökkenő, q < 0 esetén is monoton"
+   ],
+   "why": "Pozitív a₁ mellett aₙ₊₁ − aₙ = a₁qⁿ⁻¹(q − 1). Ez q > 1 esetén pozitív, 0 < q < 1 esetén negatív. Negatív q-nál a tagok előjele váltakozik, ezért a sorozat nem monoton."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1 · 1! + 2 · 2! + … + n · n! = (n + 1)! − 1?",
+   "correct": "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (1 + k + 1) − 1 = (k + 2)! − 1",
+   "wrong": [
+    "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (k + 1) − 1 = (k + 1) · (k + 1)! − 1",
+    "n = 0-ra 0 = 1! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1)! = 2 · (k + 1)! − 1",
+    "n = 1-re 1 = 2! − 1. Ha igaz n = k-ra, akkor az összeg (k + 1)! − 1 + (k + 1) · (k + 1)! = (k + 1)! · (k + 2) = (k + 2)!"
+   ],
+   "why": "Az indukciós lépésben (k + 1)! − 1 + (k + 1)(k + 1)! = (k + 1)!(1 + k + 1) − 1 = (k + 2)(k + 1)! − 1 = (k + 2)! − 1. A faktoriális definíciója: (k + 2)! = (k + 2)(k + 1)!."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 1/2 + 1/4 + … + 1/2ⁿ = 1 − 1/2ⁿ?",
+   "correct": "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 2/2ᵏ⁺¹ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺¹",
+   "wrong": [
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺¹ − 1/2ᵏ⁺¹",
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ⁺²",
+    "n = 1-re 1/2 = 1 − 1/2. Ha igaz n = k-ra, akkor 1/2 + … + 1/2ᵏ + 1/2ᵏ⁺¹ = 1 − 1/2ᵏ + 1/2ᵏ⁺¹ = 1 + 1/2ᵏ⁺¹"
+   ],
+   "why": "A kulcs, hogy 1/2ᵏ = 2/2ᵏ⁺¹. Így −1/2ᵏ + 1/2ᵏ⁺¹ = −2/2ᵏ⁺¹ + 1/2ᵏ⁺¹ = −1/2ᵏ⁺¹, azaz az összeg 1 − 1/2ᵏ⁺¹."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható teljes indukcióval, hogy 11ⁿ − 4ⁿ osztható 7-tel minden pozitív egész n-re?",
+   "correct": "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) + 7 · 4ᵏ, mindkét tag osztható 7-tel",
+   "wrong": [
+    "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) + 4ᵏ, ami osztható 7-tel",
+    "n = 0-ra 1 − 1 = 0. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = (11ᵏ − 4ᵏ) · (11 − 4) = 7 · (11ᵏ − 4ᵏ)",
+    "n = 1-re 11 − 4 = 7. Ha 7 | 11ᵏ − 4ᵏ, akkor 11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · (11ᵏ − 4ᵏ) − 7 · 4ᵏ⁺¹, mindkét tag osztható 7-tel"
+   ],
+   "why": "11ᵏ⁺¹ − 4ᵏ⁺¹ = 11 · 11ᵏ − 4 · 4ᵏ = 11(11ᵏ − 4ᵏ) + (11 − 4) · 4ᵏ = 11(11ᵏ − 4ᵏ) + 7 · 4ᵏ. Az első tag az indukciós feltétel, a második 7 többszöröse. A (11ᵏ − 4ᵏ)(11 − 4) szorzat nem egyenlő 11ᵏ⁺¹ − 4ᵏ⁺¹-gyel."
   }
  ]
 }

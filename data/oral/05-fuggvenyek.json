@@ -1103,6 +1103,160 @@
     "0"
    ],
    "why": "A számtani és mértani közép közötti egyenlőtlenség szerint 3ˣ + 3⁻ˣ ≥ 2√(3ˣ · 3⁻ˣ) = 2, egyenlőség x = 0-nál."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az f(x) = x³ − x függvényre?",
+   "correct": "Páratlan, mert f(−x) = −f(x)",
+   "wrong": [
+    "Páros, mert f(−x) = f(x)",
+    "Sem páros, sem páratlan",
+    "Páratlan, mert f(−x) = 1 / f(x)"
+   ],
+   "why": "f(−x) = (−x)³ − (−x) = −x³ + x = −(x³ − x) = −f(x), a grafikon az origóra szimmetrikus."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy egy szigorúan monoton függvény kölcsönösen egyértelmű (injektív)?",
+   "correct": "Ha x₁ ≠ x₂, például x₁ < x₂, akkor szigorúan növekvő f-re f(x₁) < f(x₂), szigorúan csökkenőre f(x₁) > f(x₂). Mindkét esetben f(x₁) ≠ f(x₂)",
+   "wrong": [
+    "Ha x₁ < x₂, akkor szigorúan növekvő f-re f(x₁) ≤ f(x₂), ezért az értékek különbözhetnek, de egyenlők is lehetnek",
+    "Ha x₁ ≠ x₂, akkor f(x₁) − f(x₂) = x₁ − x₂, ezért az értékek különbözők",
+    "Ha f(x₁) = f(x₂), akkor a monotonitás miatt x₁ < x₂ vagy x₁ > x₂ is teljesülhet, ezért az injektivitás nem következik"
+   ],
+   "why": "A szigorú monotonitás kizárja, hogy két különböző helyen ugyanazt az értéket vegye fel a függvény, ezért van inverze az értékkészletén."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = x² − 6x + 5 függvény grafikonjának csúcspontja?",
+   "correct": "(3; −4)",
+   "wrong": [
+    "(−3; −4)",
+    "(3; 4)",
+    "(6; 5)"
+   ],
+   "why": "f(x) = (x − 3)² − 4, ezért a minimum helye x = 3, értéke −4."
+  },
+  {
+   "kind": "fogalom",
+   "q": "Mi az f(x) = (2x + 1) / (x − 3) függvény értékkészlete a legbővebb értelmezési tartományon?",
+   "correct": "ℝ \\ {2}",
+   "wrong": [
+    "ℝ \\ {3}",
+    "ℝ",
+    "ℝ \\ {−1/2}"
+   ],
+   "why": "f(x) = 2 + 7 / (x − 3), és a 7 / (x − 3) tört nem vehet fel 0 értéket, ezért f sosem lehet 2."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = sin 3x függvény legkisebb pozitív periódusa?",
+   "correct": "2π/3",
+   "wrong": [
+    "2π",
+    "π/3",
+    "6π"
+   ],
+   "why": "A sin(3(x + T)) = sin(3x + 3T) pontosan akkor egyezik sin 3x-szel minden x-re, ha 3T = 2π, azaz T = 2π/3."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mekkora az f(x) = |x − 2| + |x + 1| függvény legkisebb értéke?",
+   "correct": "3",
+   "wrong": [
+    "1",
+    "2",
+    "0"
+   ],
+   "why": "Az x és a −1, illetve a 2 pont távolságainak összege legalább a két pont távolsága, azaz 3. Ez a −1 ≤ x ≤ 2 intervallum minden pontjában fennáll."
+  },
+  {
+   "kind": "tetel",
+   "q": "Mi az f(x) = x² − 4x + 3 függvény inverze az x ≥ 2 értelmezési tartományon?",
+   "correct": "f⁻¹(x) = 2 + √(x + 1), x ≥ −1",
+   "wrong": [
+    "f⁻¹(x) = 2 − √(x + 1), x ≥ −1",
+    "f⁻¹(x) = 2 + √(x − 1), x ≥ 1",
+    "f⁻¹(x) = √(x + 1) − 2, x ≥ −1"
+   ],
+   "why": "f(x) = (x − 2)² − 1. Az y = (x − 2)² − 1 egyenletből x − 2 = √(y + 1) (mert x ≥ 2), tehát x = 2 + √(y + 1). Az értékkészlet [−1; ∞) lesz az inverz értelmezési tartománya."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = |sin x| függvény legkisebb pozitív periódusa?",
+   "correct": "π",
+   "wrong": [
+    "2π",
+    "π/2",
+    "1"
+   ],
+   "why": "A |sin(x + π)| = |−sin x| = |sin x|, tehát π periódus. Kisebb nem lehet, mert például |sin 0| = 0, de |sin (π/2)| = 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = 1/(x² + 1) függvény értékkészlete?",
+   "correct": "]0; 1]",
+   "wrong": [
+    "[0; 1]",
+    "]0; 1[",
+    "[1; ∞["
+   ],
+   "why": "x² + 1 ≥ 1, ezért 0 < f(x) ≤ 1. A maximumot x = 0-nál veszi fel (f(0) = 1), a 0-t soha, mert a tört számlálója 1."
+  },
+  {
+   "kind": "keplet",
+   "q": "Legyen g(x) = x² − 2x. Mennyi g(g(3))?",
+   "correct": "3",
+   "wrong": [
+    "15",
+    "0",
+    "9"
+   ],
+   "why": "g(3) = 9 − 6 = 3, ezért g(g(3)) = g(3) = 3. A 3 a g függvény fixpontja."
+  },
+  {
+   "kind": "keplet",
+   "q": "Mi az f(x) = √(x − 1) / (x − 5) függvény legbővebb értelmezési tartománya?",
+   "correct": "[1; 5[ ∪ ]5; ∞[",
+   "wrong": [
+    "]1; ∞[",
+    "[1; ∞[",
+    "]1; 5[ ∪ ]5; ∞["
+   ],
+   "why": "A gyök alatt nemnegatív szám kell, x ≥ 1. A nevező nem lehet nulla, x ≠ 5. A gyökvonás szempontjából x = 1 megengedett (a számláló 0), ezért a halmaz [1; 5[ ∪ ]5; ∞[."
+  },
+  {
+   "kind": "keplet",
+   "q": "Az f(x) = (x² − 9)/(x − 3) és a g(x) = x + 3 függvény egyenlő-e?",
+   "correct": "Nem, mert f értelmezési tartománya x ≠ 3, g-é minden valós szám",
+   "wrong": [
+    "Igen, mert a számláló szorzattá alakítva (x − 3)(x + 3)",
+    "Igen, mert minden x-re ugyanazt az értéket veszik fel",
+    "Nem, mert f értékkészlete nagyobb"
+   ],
+   "why": "Két függvény pontosan akkor egyenlő, ha az értelmezési tartományuk és a hozzárendelési szabályuk is megegyezik. Az f függvény x ≠ 3-ra értelmezett, ott f(x) = x + 3, g viszont a 3-ban is értelmezett (g(3) = 6)."
+  },
+  {
+   "kind": "tetel",
+   "q": "Melyik állítás igaz az f(x) = x · |x| függvényre?",
+   "correct": "Páratlan és szigorúan monoton növekvő",
+   "wrong": [
+    "Páros és szigorúan monoton növekvő",
+    "Páratlan, de nem monoton",
+    "Sem páros, sem páratlan"
+   ],
+   "why": "f(−x) = (−x) · |−x| = −x · |x| = −f(x), ezért páratlan. Nemnegatív x-re x², negatív x-re −x², és mindkét ágon, majd a 0-nál átmenve is szigorúan nő."
+  },
+  {
+   "kind": "bizonyitas",
+   "q": "Hogyan bizonyítható, hogy az f(x) = x + 1/x függvény páratlan?",
+   "correct": "f(−x) = (−x) + 1/(−x) = −x − 1/x = −(x + 1/x) = −f(x), és az értelmezési tartomány (x ≠ 0) szimmetrikus a 0-ra",
+   "wrong": [
+    "f(−x) = (−x) + 1/(−x) = −x + 1/x = f(x), ezért páratlan",
+    "f(−x) = (−x) + 1/(−x) = −x − 1/x, ami nem egyenlő −f(x)-szel",
+    "f(0) = 0, ezért a függvény páratlan"
+   ],
+   "why": "A páratlanság feltétele: az értelmezési tartomány a 0-ra szimmetrikus és f(−x) = −f(x). Itt mindkettő teljesül. Az f(0) nem is értelmezett, és az f(−x) = f(x) a párosság definíciója."
   }
  ]
 }
