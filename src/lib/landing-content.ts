@@ -27,7 +27,6 @@ const faq = [
   ["Ki regisztráljon, ha még nincs 18 éves?", "Mindenképpen szülő regisztráljon, közösen a gyermekkel, hogy tudja a belépési adatokat."],
   ["Hivatalos vizsgafeladatok vannak benne?", "Nem, saját mintafeladatok. A feladatok és a megoldások mesterséges intelligencia segítségével készülnek, folyamatos ellenőrzés mellett. De ha valamelyikben hibát láttok, írjatok, és kijavítjuk."],
   ["Telefonon is működik?", "Igen, a böngészőben fut telefonon, tableten és számítógépen is, nem kell alkalmazást letölteni."],
-  ["Mi van, ha meggondoljuk magunkat?", "A vásárlástól számított 14 napon belül elállhatsz, ilyenkor az addig eltelt időre arányos díjat számolunk. A részletek az ÁSZF-ben vannak."]
 ];
 export const FAQ_SLOTS = 10;
 
