@@ -77,7 +77,7 @@ export default function TermsPage() {
         A fogyasztó a szerződés megkötésétől számított
         14 napon belül indokolás nélkül elállhat (45/2014. (II. 26.) Korm. rendelet). Az elállási jog a
         hozzáférés megnyitásával nem szűnik meg. Az elállási nyilatkozatot a {LEGAL.email} címre lehet
-        elküldeni.
+        elküldeni, vagy bejelentkezés után az „Elállás a szerződéstől” oldalon lehet megtenni.
       </p>
       <p>
         Ha a vásárló kifejezetten kérte, hogy a szolgáltatás már a 14 napos határidőn belül megkezdődjön, és
