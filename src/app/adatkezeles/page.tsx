@@ -64,11 +64,20 @@ export default function PrivacyPage() {
 
       <h2>3. Megőrzési idők</h2>
       <p>
-        A fiók és a tanulási adatok a fiók fennállásáig, a fiók megszűnése vagy törlési kérelem után legfeljebb
-        1 évig maradnak meg. A törlést a jogszabályban előírt határidőn belül, kérésre hamarabb elvégezzük.
-        A hírlevél-hozzájárulás adatait a leiratkozás után legfeljebb 1 évig őrizzük. A levelezést és a
-        technikai naplókat legfeljebb 1 évig tároljuk. A számlákat és az adózáshoz szükséges adatokat 5 évig,
-        a fogyasztói panaszokat és a rájuk adott válaszokat 3 évig kell megőrizni.
+        <strong>Fiók és tanulási adatok.</strong> A fiók fennállásáig. Ha nincs élő hozzáférésed, és a fiókot 2 évig
+        nem használod (az utolsó belépéstől, látogatástól, illetve a hozzáférés lejártától számítva), a fiókot és a
+        hozzá tartozó tanulási adatokat automatikusan töröljük. Törlést ennél hamarabb is kérhetsz.
+      </p>
+      <p>
+        <strong>Hírlevél és ingyenes anyag.</strong> A hozzájárulás visszavonásáig, de legfeljebb az utolsó
+        aktivitásodtól (feliratkozás, az anyag kérése vagy letöltése, a fiókod használata) számított 2 évig. Ha az
+        ingyenes anyagot kérted, de nem töltötted le, 30 nap után töröljük. Leiratkozás után az adatokat
+        legfeljebb 1 évig őrizzük. A határidők lejártakor a törlés automatikus.
+      </p>
+      <p>
+        <strong>Egyéb adatok.</strong> A levelezést és a technikai naplókat legfeljebb 1 évig tároljuk. A számlákat
+        és az adózáshoz szükséges adatokat 5 évig, a fogyasztói panaszokat és a rájuk adott válaszokat 3 évig kell
+        megőrizni, ezek a fiók törlése után is megmaradnak.
       </p>
 
       <h2>4. Adatfeldolgozók és adattovábbítás</h2>

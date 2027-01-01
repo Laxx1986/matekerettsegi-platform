@@ -18,6 +18,10 @@ export async function POST(request: Request) {
     .update({ status: "subscribed", consented_at: now, updated_at: now })
     .eq("email", lead.email).eq("status", "pending");
   if (error) console.error("Feliratkozás megerősítése:", error.message);
+  // Minden letöltés aktivitás: innen számít újra a megőrzési idő.
+  const { error: seenError } = await db.from("newsletter_subscribers")
+    .update({ updated_at: now }).eq("email", lead.email).eq("status", "subscribed");
+  if (seenError) console.error("Aktivitás rögzítése:", seenError.message);
   // A levélsorozat az első letöltéstől számol.
   const { error: startError } = await db.from("newsletter_subscribers")
     .update({ lead_started_at: now })

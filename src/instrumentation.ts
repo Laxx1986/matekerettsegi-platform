@@ -8,4 +8,12 @@ export async function register() {
   const every = Number(process.env.LEAD_SEQUENCE_INTERVAL_MS) || 10 * 60_000;
   setTimeout(tick, Math.min(every, 60_000)).unref();
   setInterval(tick, every).unref();
+
+  // Lejárt megőrzési idejű adatok törlése: induláskor, majd 12 óránként.
+  const { runRetention } = await import("@/lib/server/retention-run");
+  const clean = () => runRetention()
+    .then(done => { if (done.subscribers || done.accounts) console.log(`Adattörlés: ${done.subscribers} feliratkozó, ${done.accounts} fiók.`); })
+    .catch(error => console.error("Adattörlés:", error instanceof Error ? error.message : error));
+  setTimeout(clean, 5 * 60_000).unref();
+  setInterval(clean, 12 * 3_600_000).unref();
 }
