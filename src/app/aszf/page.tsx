@@ -61,8 +61,23 @@ export default function TermsPage() {
         A vásárló a megvásárolt kategória feladataihoz a hozzáférés időtartama alatt fér hozzá. Az időtartam
         a vásárlás napjától számít, és az utolsó nap végén (magyar idő szerint) jár le, vagy a csomagnál
         megjelölt napig tart.
-         Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
+        Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
         hozzáférés lejárta után választható.
+      </p>
+      <p>
+        Ahol a csomagnál ez szerepel, a feladatsorok és a hozzájuk tartozó feladatok fokozatosan nyílnak meg,
+        a csomagnál leírt ütemben. A még zárt elemeknél látszik a megnyitás napja. Az ütemet a vásárláskor
+        érvényes feltételek határozzák meg, és csak a kifizetett napok számítanak: ha a hozzáférés lejár, és a
+        vásárló később újra előfizet ugyanarra a kategóriára, onnan folytatja, ahol abbahagyta. A fokozatos
+        megnyitás miatt rövidebb hozzáférés alatt nem nyílik meg minden feladatsor.
+      </p>
+      <p>
+        A megújuló előfizetés díját a rendszer minden időszak elején automatikusan levonja azon az áron,
+        amelyen a vásárló előfizetett, amíg az előfizetést le nem mondja. Lemondani bármikor lehet a{" "}
+        <Link href="/elofizetes">Csomagok</Link> oldalon; a hozzáférés a kifizetett időszak végéig megmarad.
+        Másik időtartamra váltani a következő levonástól lehet, az akkor érvényes áron. Ha a levonás nem
+        sikerül, a rendszer 24 és 48 óra múlva újra megpróbálja, és e-mailben értesíti a vásárlót. Ha 72 órán
+        belül sem sikerül, a hozzáférés a díj megfizetéséig korlátozódik.
       </p>
       <p>
         A Szolgáltató önkéntes pénzvisszafizetési garanciát nem vállal. Ilyen garanciát jogszabály nem ír

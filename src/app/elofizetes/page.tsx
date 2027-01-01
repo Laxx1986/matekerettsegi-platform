@@ -10,6 +10,8 @@ import { PriceNote } from "@/components/price-note";
 import { LevelPicker } from "@/components/level-picker";
 import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceTag } from "@/components/price-tag";
+import { SubscriptionManager, type ManagedSubscription } from "@/components/subscription-manager";
+import { unlockSummary, type UnlockPlan } from "@/lib/unlock";
 
 type Price = {
   id: string;
@@ -27,6 +29,7 @@ type Price = {
   is_popular: boolean;
   note: string | null;
   note_important: boolean;
+  unlock_plan: UnlockPlan | null;
 };
 
 type Plan = {
@@ -39,13 +42,7 @@ type Plan = {
   billing_prices: Price[];
 };
 
-type Subscription = {
-  status: string;
-  plan_code: string | null;
-  current_period_end: string | null;
-  cancel_at_period_end: boolean;
-  stripe_subscription_id: string | null;
-};
+type Subscription = ManagedSubscription;
 
 type AccessGrant = {
   id: string;
@@ -186,7 +183,7 @@ export default function SubscriptionPage() {
               Válaszd ki a <span className="hero-gradient-text">felkészülési csomagodat.</span>
             </h1>
             <p className="lead" style={{ maxWidth: 780 }}>
-              Csak azért a szintért fizetsz, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
+              Csak azért a szintért fizetsz, amelyikre készülsz. A csomag aktív időszakában az adott szint feladatbankját, témaköreit és vizsgaszimulációit használhatod.
             </p>
           </div>
         </section>
@@ -213,29 +210,11 @@ export default function SubscriptionPage() {
             </div>
             {subscription.current_period_end && (
               <p className="topic-desc" style={{ marginTop: 15 }}>
-                Hozzáférés vége: {formatDate(subscription.current_period_end)}
+                {subscription.stripe_subscription_id && !subscription.cancel_at_period_end ? "Következő megújítás" : "Hozzáférés vége"}: {formatDate(subscription.current_period_end)}
                 {subscription.cancel_at_period_end ? " · a megújítás lemondásra ütemezve" : ""}
               </p>
             )}
-            {subscription.stripe_subscription_id && (
-              <button
-                className="btn btn-outline"
-                style={{ marginTop: 8 }}
-                onClick={async () => {
-                  setMessage("");
-                  try {
-                    const response = await fetch("/api/stripe/portal", { method: "POST" });
-                    const json = await response.json();
-                    if (!response.ok) throw new Error(json.error ?? "A kezelőfelület nem nyitható meg.");
-                    window.location.href = json.url;
-                  } catch (error) {
-                    setMessage(error instanceof Error ? error.message : "Az előfizetés kezelése nem sikerült.");
-                  }
-                }}
-              >
-                Előfizetés kezelése
-              </button>
-            )}
+            <SubscriptionManager subscription={subscription} prices={plans.find(p => p.code === subscription.plan_code)?.billing_prices ?? []} />
           </section>
         )}
 
@@ -267,7 +246,9 @@ export default function SubscriptionPage() {
 
         {hasCurrentAccess ? (
           <div className="callout" style={{ marginTop: 24 }}>
-            Van aktív hozzáférésed, ezért új csomagot most nem kell vásárolnod. A lejárat után itt tudsz újat választani.
+            {subscription?.status === "past_due"
+              ? "A legutóbbi levonás nem sikerült. Új csomag helyett rendezd a fizetést fent."
+              : "Van aktív hozzáférésed, ezért új csomagot most nem kell vásárolnod. A lejárat után itt tudsz újat választani."}
           </div>
         ) : (
           <>
@@ -310,6 +291,7 @@ export default function SubscriptionPage() {
                         </div>
                         <div className="plan-meta">{priceTerms(price)}</div>
                         <PriceNote note={price.note} important={price.note_important} />
+                        {price.unlock_plan && <div className="plan-meta">{unlockSummary(price.unlock_plan)}</div>}
                         {role ? (
                         <button
                           className="btn btn-primary plan-buy"

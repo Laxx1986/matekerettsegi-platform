@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { accessEndAfter } from "@/lib/budapest-date";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/server/app-origin";
+import { mailCancelConfirmed, mailPaymentFailed } from "@/lib/server/subscriber-mail";
 import { ensureGuestAccount, sendAccessMail, sendPurchaseMail } from "@/lib/server/guest-purchase";
 import { isFirstPurchase } from "@/lib/server/withdrawal";
 import { invoiceSubscriptionId, must, recordPayment, syncOneTimePurchase, syncSubscription } from "@/lib/server/stripe-sync";
@@ -12,6 +13,13 @@ function withAccessEnd(session: Stripe.Checkout.Session): Stripe.Checkout.Sessio
   const months = Number(session.metadata?.accessMonths);
   if (!months) return session;
   return { ...session, metadata: { ...session.metadata, accessUntil: accessEndAfter(new Date(session.created * 1000), months) } };
+}
+
+async function confirmCancellation(db: ReturnType<typeof createAdminClient>, subscription: Stripe.Subscription) {
+  const userId = subscription.metadata?.userId;
+  const end = subscription.cancel_at ?? subscription.items.data[0]?.current_period_end;
+  if (!userId || !end || subscription.status !== "active" || !(subscription.cancel_at_period_end || subscription.cancel_at)) return;
+  await mailCancelConfirmed(db, userId, subscription.metadata.billingPlanCode ?? null, `${subscription.id}:${subscription.canceled_at ?? end}`, new Date(end * 1000).toISOString());
 }
 
 export async function POST(request: Request) {
@@ -72,7 +80,9 @@ export async function POST(request: Request) {
       case "customer.subscription.deleted": {
         // Az események sorrendje nem garantált, ezért mindig a Stripe aktuális állapotát írjuk be.
         const { id } = event.data.object as Stripe.Subscription;
-        await syncSubscription(db, await stripe.subscriptions.retrieve(id));
+        const subscription = await stripe.subscriptions.retrieve(id);
+        await syncSubscription(db, subscription);
+        await confirmCancellation(db, subscription);
         break;
       }
       case "invoice.payment_failed":
@@ -82,6 +92,10 @@ export async function POST(request: Request) {
         if (!id) break;
         const subscription = await stripe.subscriptions.retrieve(id);
         await syncSubscription(db, subscription);
+        // Csak a megújítás sikertelen levonásáról írunk; az első fizetés hibáját a Stripe oldala jelzi.
+        if (event.type === "invoice.payment_failed" && invoice.id && invoice.billing_reason !== "subscription_create" && subscription.metadata?.userId) {
+          await mailPaymentFailed(db, subscription.metadata.userId, subscription.metadata.billingPlanCode ?? null, { id: invoice.id, url: invoice.hosted_invoice_url ?? null });
+        }
         if (event.type === "invoice.payment_succeeded" && invoice.id) {
           await recordPayment(db, { ref: invoice.id, userId: subscription.metadata?.userId, amount: invoice.amount_paid, metadata: subscription.metadata, first: invoice.billing_reason === "subscription_create" });
         }

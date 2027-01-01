@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandLogo } from "@/components/brand-logo";
 import { loadPublicPlans } from "@/lib/server/pricing";
+import { unlockSummary } from "@/lib/unlock";
 import { priceTitle } from "@/lib/price-label";
 import { LEGAL } from "@/lib/legal-config";
 import { OrderForm, type OrderOption } from "./order-form";
@@ -14,7 +15,7 @@ async function loadOptions(): Promise<OrderOption[]> {
     return (await loadPublicPlans()).flatMap(plan => plan.billing_prices.map(price => ({
       priceId: price.id, code: plan.code, name: plan.name, amount: price.amount_huf, regular: price.regular_huf,
       lowest: price.lowest_huf, promoEndsAt: price.promo_ends_at, interval: price.interval, accessUntil: price.access_until,
-      title: priceTitle(price), popular: price.is_popular, months: price.duration_months, note: price.note, noteImportant: price.note_important
+      title: priceTitle(price), popular: price.is_popular, months: price.duration_months, note: price.note, noteImportant: price.note_important, unlock: unlockSummary(price.unlock_plan)
     })));
   } catch (error) {
     console.error("Megrendelő oldal árai:", error);

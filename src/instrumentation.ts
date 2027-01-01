@@ -9,6 +9,13 @@ export async function register() {
   setTimeout(tick, Math.min(every, 60_000)).unref();
   setInterval(tick, every).unref();
 
+  const { runSubscriberMails } = await import("@/lib/server/subscriber-mail");
+  const subscribers = () => runSubscriberMails()
+    .then(count => { if (count) console.log(`Előfizetői levelek: ${count} elküldve.`); })
+    .catch(error => console.error("Előfizetői levelek:", error instanceof Error ? error.message : error));
+  setTimeout(subscribers, Math.min(every, 90_000)).unref();
+  setInterval(subscribers, every).unref();
+
   // Lejárt megőrzési idejű adatok törlése: induláskor, majd 12 óránként.
   const { runRetention } = await import("@/lib/server/retention-run");
   const clean = () => runRetention()

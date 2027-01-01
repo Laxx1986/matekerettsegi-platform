@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { UnlockPlan } from "@/lib/unlock";
 import { priceOffer, type BasePrice, type Promotion } from "@/lib/price-history";
 
 export type PublicPrice = {
@@ -17,6 +18,7 @@ export type PublicPrice = {
   is_popular: boolean;
   note: string | null;
   note_important: boolean;
+  unlock_plan: UnlockPlan | null;
 };
 
 export type PublicPlan = {
@@ -30,11 +32,11 @@ export type PublicPlan = {
 };
 
 type Db = ReturnType<typeof createAdminClient>;
-type PriceRow = BasePrice & { currency: string; interval_count: number; access_until: string | null; stripe_price_id: string | null; name: string | null; duration_months: number | null; is_popular: boolean; note: string | null; note_important: boolean };
+type PriceRow = BasePrice & { currency: string; interval_count: number; access_until: string | null; stripe_price_id: string | null; name: string | null; duration_months: number | null; is_popular: boolean; note: string | null; note_important: boolean; unlock_plan: UnlockPlan | null };
 
 export async function loadPriceHistory(db: Db) {
   const [prices, promotions] = await Promise.all([
-    db.from("billing_prices").select("id,plan_id,interval,interval_count,amount_huf,currency,active,created_at,deactivated_at,access_until,stripe_price_id,name,duration_months,is_popular,note,note_important"),
+    db.from("billing_prices").select("id,plan_id,interval,interval_count,amount_huf,currency,active,created_at,deactivated_at,access_until,stripe_price_id,name,duration_months,is_popular,note,note_important,unlock_plan"),
     db.from("price_promotions").select("id,price_id,amount_huf,stripe_price_id,starts_at,ends_at,ended_at")
   ]);
   if (prices.error) throw new Error(prices.error.message);
@@ -73,7 +75,8 @@ export async function loadPublicPlans(): Promise<PublicPlan[]> {
           duration_months: price.duration_months,
           is_popular: price.is_popular,
           note: price.note,
-          note_important: price.note_important
+          note_important: price.note_important,
+          unlock_plan: price.unlock_plan
         };
       })
   })).filter(plan => plan.billing_prices.length > 0);

@@ -71,6 +71,7 @@ export async function POST(request: Request) {
     const session = await new Stripe(secret).checkout.sessions.create({
       mode,
       locale: "hu",
+      allow_promotion_codes: true,
       customer_email: email,
       billing_address_collection: "required",
       ...(mode === "payment" ? { customer_creation: "always" as const } : { subscription_data: { metadata } }),

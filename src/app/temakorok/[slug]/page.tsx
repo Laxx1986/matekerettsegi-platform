@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TaskGroupCard } from "@/components/task-group-card";
+import { TopicLocked } from "@/components/locked-content";
 import { createClient } from "@/lib/supabase/server";
 import { TASK_SELECT, fetchAllRows, groupTasks, type TaskRow } from "@/lib/task-groups";
 import { topicIcon } from "@/lib/topic-icons";
@@ -75,6 +76,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             {groups.map(group => <TaskGroupCard group={group} key={group.key} />)}
           </div>
         )}
+        <TopicLocked topic={topic.slug} />
       </main>
       <SiteFooter />
     </div>
