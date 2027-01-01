@@ -74,13 +74,15 @@
 .prices { display: grid; gap: 20px; text-align: left; }
 .price { display: flex; flex-direction: column; background: #131f3b; color: #f5f7ff; border-radius: 18px; padding: 28px 22px; box-shadow: 0 22px 44px rgba(19, 31, 59, .22); }
 .price h3 { font-size: 20px; margin: 0 0 12px; }
-.option { position: relative; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 16px 16px 2px; margin-bottom: 16px; }
+.option { position: relative; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
 .popular { border: 2px solid #ff9d42; background: rgba(255,157,66,.12); padding-top: 22px; margin-top: 12px; }
 .badge { position: absolute; top: -12px; left: 14px; background: #ff9d42; color: #131f3b; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 900; }
+.price .option > a.choose { display: flex; width: 100%; justify-content: center; margin: 0; padding-top: 12px; padding-bottom: 12px; font-size: 15px; }
+.price .option > a.chooseOther { background: transparent; border: 2px solid rgba(255,255,255,.4); color: #f5f7ff; box-shadow: none; }
 .optionName { margin: 0 0 6px; font-size: 15px; color: #c6cee4; }
 .amount { font-size: 34px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
-.terms { margin: 8px 0 18px; font-size: 14px; line-height: 1.6; color: #c6cee4; }
-.price ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 11px; font-size: 15px; }
+.terms { margin: 8px 0 14px; font-size: 14px; line-height: 1.6; color: #c6cee4; }
+.price ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 11px; font-size: 15px; }
 .price li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
 .price li svg { flex-shrink: 0; margin-top: 3px; color: #ff9d42; }
 .price > a { margin-top: auto; }

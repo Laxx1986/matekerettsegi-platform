@@ -222,6 +222,9 @@ export default async function ParentLandingPage() {
                     <h4 className={styles.optionName}>{priceTitle(price)}</h4>
                     <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
                     <p className={styles.terms}>{priceTerms(price)}</p>
+                    <Link href={`${ORDER}?csomag=${plan.code}&ar=${price.id}`} className={`${styles.pill} ${styles.choose} ${price.is_popular ? "" : styles.chooseOther}`} aria-label={`Ezt választom: ${plan.name}, ${priceTitle(price)}`}>
+                      Ezt választom <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
                   </div>
                 ))}
                 <ul>
@@ -231,7 +234,6 @@ export default async function ParentLandingPage() {
                   <li><Check size={17} aria-hidden="true" />Napi feladvány</li>
                   {plan.code === "emelt" && <li><Check size={17} aria-hidden="true" />Kvíz a szóbeli tételekhez</li>}
                 </ul>
-                <Link href={`${ORDER}?csomag=${plan.code}`} className={styles.pill}>Ezt választom <ArrowRight size={18} aria-hidden="true" /></Link>
               </article>
             ))}
           </div>

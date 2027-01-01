@@ -9,8 +9,8 @@ import { readSource } from "@/components/cookie-consent";
 export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null; title: string; popular: boolean; months: number | null };
 
 const forint = (value: number) => `${value.toLocaleString("hu-HU")} Ft`;
-export function OrderForm({ options, initialCode }: { options: OrderOption[]; initialCode: string }) {
-  const [priceId, setPriceId] = useState(() => (options.find(o => o.code === initialCode && o.popular) ?? options.find(o => o.code === initialCode))?.priceId ?? (options.length === 1 ? options[0].priceId : ""));
+export function OrderForm({ options, initialCode, initialPrice }: { options: OrderOption[]; initialCode: string; initialPrice: string }) {
+  const [priceId, setPriceId] = useState(() => (options.find(o => o.priceId === initialPrice) ?? options.find(o => o.code === initialCode && o.popular) ?? options.find(o => o.code === initialCode))?.priceId ?? (options.length === 1 ? options[0].priceId : ""));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [emailAgain, setEmailAgain] = useState("");
