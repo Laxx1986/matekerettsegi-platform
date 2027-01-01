@@ -185,11 +185,6 @@ export default function SubscriptionPage() {
             <p className="lead" style={{ maxWidth: 780 }}>
               Csak azért a szintért fizetsz, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
             </p>
-            <div className="task-meta" style={{ marginTop: 18 }}>
-              <span>✓ Egyszeri fizetés</span><span>·</span>
-              <span>✓ Nem újul meg</span><span>·</span>
-              <span>✓ Több időtartam</span>
-            </div>
           </div>
         </section>
 

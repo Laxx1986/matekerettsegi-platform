@@ -10,7 +10,7 @@ const plain = (s: string) => s.replace(/\u00a0/g, " ");
 
 test("akció nélkül a normál ár és a hozzáférés vége kerül a levélbe", () => {
   const out = plain(fillPlaceholders(text, { ...values, offer: mailOffer(base, "Legalacsonyabb ár") }));
-  assert.equal(out, "A középszintű csomag ára 14 999 Ft, egyszeri fizetés, április 30-ig használható.\n\nÁr: 14 999 Ft.");
+  assert.equal(out, "A középszintű csomag ára 14 999 Ft, április 30-ig használható.\n\nÁr: 14 999 Ft.");
 });
 
 test("akciónál határidő, normál ár és legalacsonyabb ár is benne van", () => {
@@ -29,5 +29,5 @@ test("csak az árat használó levélhez kell árat tölteni", () => {
 
 test("időtartamos árnál a vásárlástól számított időt írja", () => {
   const offer = mailOffer({ ...base, access_until: null, duration_months: 3 }, "x");
-  assert.equal(offer.values.ar_mondat, "A középszintű csomag ára 14 999 Ft, egyszeri fizetés, a vásárlástól számított 3 hónapig használható.".replace("14 999", (14999).toLocaleString("hu-HU")));
+  assert.equal(offer.values.ar_mondat, "A középszintű csomag ára 14 999 Ft, a vásárlástól számított 3 hónapig használható.".replace("14 999", (14999).toLocaleString("hu-HU")));
 });

@@ -45,7 +45,7 @@ export default function TermsPage() {
       <h2>4. Csomagok, árak, fizetés</h2>
       <p>
         A kategóriánként (felvételi, középszint, emelt szint) elérhető csomagok és azok aktuális árai a{" "}
-        <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok egyszeri fizetésűek, és meghatározott ideig
+        <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok meghatározott ideig
         (például 1 hónapig, 3 hónapig, 1 évig vagy egy megjelölt napig) érvényes hozzáférést adnak. Az árak forintban megadott végösszegek. A Szolgáltató alanyi
         adómentes (AAM), ezért az árak ÁFÁ-t nem tartalmaznak.
       </p>
@@ -60,8 +60,8 @@ export default function TermsPage() {
       <p>
         A vásárló a megvásárolt kategória feladataihoz a hozzáférés időtartama alatt fér hozzá. Az időtartam
         a vásárlás napjától számít, és az utolsó nap végén (magyar idő szerint) jár le, vagy a csomagnál
-        megjelölt napig tart. A hozzáférés nem újul meg automatikusan, további díjat nem vonunk le, ezért
-        lemondani sem kell. Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
+        megjelölt napig tart.
+         Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
         hozzáférés lejárta után választható.
       </p>
       <p>

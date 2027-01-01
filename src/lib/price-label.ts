@@ -10,17 +10,17 @@ export function priceTitle(price: Titled) {
   if (price.duration_months) return durationLabel(price.duration_months);
   if (price.interval === "month") return "Havi";
   if (price.interval === "three_month") return "3 havi";
-  return "Egyszeri hozzáférés";
+  return "Hozzáférés";
 }
 
-/** A fizetés és a hozzáférés feltétele egy mondatban. */
+/** Meddig tart a hozzáférés. A fizetés módját a tulajdonos kérésére nem írjuk ki. */
 export function priceTerms(price: { interval: string; duration_months: number | null; access_until: string | null }) {
   if (price.interval === "month") return "Előfizetés, havonta megújul, és bármikor lemondható.";
   if (price.interval === "three_month") return "Előfizetés, 3 havonta megújul, és bármikor lemondható.";
-  if (price.duration_months) return `Egyszeri fizetés, nem újul meg. Hozzáférés a vásárlástól számított ${durationLabel(price.duration_months)}ig.`;
+  if (price.duration_months) return `Hozzáférés a vásárlástól számított ${durationLabel(price.duration_months)}ig.`;
   if (price.access_until) {
     const until = new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(price.access_until));
-    return `Egyszeri fizetés, nem újul meg. A hozzáférés utolsó napja: ${until}`;
+    return `A hozzáférés utolsó napja: ${until}`;
   }
-  return "Egyszeri fizetés, nem előfizetés.";
+  return "";
 }
