@@ -46,19 +46,32 @@ export async function ensureGuestAccount(db: Db, metadata: Stripe.Metadata): Pro
   return { userId: user.id, email, needsPassword: user.app_metadata?.welcome_pending === true };
 }
 
+const withdrawalText = (origin: string, firstPurchase: boolean) =>
+  `Elállni a vásárlástól számított 14 napon belül lehet, a ${LEGAL.email} címen${firstPurchase ? `, vagy belépés után itt: ${origin}/elallas` : ""}. Kérdés esetén is ide írj.`;
+
+/** Visszaigazolás annak, aki bejelentkezve vásárolt. */
+export async function sendPurchaseMail(db: Db, userId: string, origin: string, firstPurchase: boolean, amount: number | null) {
+  const { data, error } = await db.from("profiles").select("email").eq("id", userId).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data?.email) return;
+  await sendMail(data.email, "EduUp: visszaigazoljuk a megrendelésedet",
+    `Szia!\n\nKöszönjük a megrendelést, a hozzáférés aktív.\n\nFizetett összeg: ${Math.round((amount ?? 0) / 100)} Ft\nA csomag és a lejárat itt látható: ${origin}/elofizetes\n\nMegrendelés és feltételek: ${origin}/aszf\n${withdrawalText(origin, firstPurchase)}\n\nEduUp`);
+}
+
 /** A levél a hozzáférés kiosztása után megy ki. Hiba esetén a Stripe újraküldi az eseményt. */
-export async function sendAccessMail(db: Db, account: GuestAccount, origin: string) {
+export async function sendAccessMail(db: Db, account: GuestAccount, origin: string, firstPurchase: boolean) {
   const login = `${origin}/belepes`;
+  const terms = `Megrendelés és feltételek: ${origin}/aszf\n${withdrawalText(origin, firstPurchase)}`;
   if (!account.needsPassword) {
     await sendMail(account.email, "Aktív az EduUp hozzáférésed",
-      `Szia!\n\nMegkaptuk a fizetést, a hozzáférés aktív. Ehhez az e-mail címhez már tartozik fiók, ezért a megszokott jelszavaddal tudsz belépni:\n${login}\n\nHa nem emlékszel rá, itt kérhetsz újat: ${origin}/elfelejtett-jelszo\n\nKérdésed van? Írj ide: ${LEGAL.email}\n\nEduUp`);
+      `Szia!\n\nMegkaptuk a fizetést, a hozzáférés aktív. Ehhez az e-mail címhez már tartozik fiók, ezért a megszokott jelszavaddal tudsz belépni:\n${login}\n\nHa nem emlékszel rá, itt kérhetsz újat: ${origin}/elfelejtett-jelszo\n\n${terms}\n\nEduUp`);
     return;
   }
   const password = temporaryPassword();
   const updated = await db.auth.admin.updateUserById(account.userId, { password });
   if (updated.error) throw new Error(updated.error.message);
   await sendMail(account.email, "Elindult az EduUp hozzáférésed: a belépési adataid",
-    `Szia!\n\nKöszönjük a megrendelést, a hozzáférés aktív.\n\nBelépés: ${login}\nFelhasználónév: ${account.email}\nKezdő jelszó: ${password}\n\nAz első belépéskor kérni fogjuk, hogy állíts be saját jelszót.\n\nMegrendelés és feltételek: ${origin}/aszf\nElállni a vásárlástól számított 14 napon belül lehet, a ${LEGAL.email} címen. Kérdés esetén is ide írj.\n\nEduUp`);
+    `Szia!\n\nKöszönjük a megrendelést, a hozzáférés aktív.\n\nBelépés: ${login}\nFelhasználónév: ${account.email}\nKezdő jelszó: ${password}\n\nAz első belépéskor kérni fogjuk, hogy állíts be saját jelszót.\n\n${terms}\n\nEduUp`);
   const done = await db.auth.admin.updateUserById(account.userId, { app_metadata: { must_change_password: true, welcome_pending: false } });
   if (done.error) console.error("Üdvözlőlevél jelölése:", done.error.message);
 }
