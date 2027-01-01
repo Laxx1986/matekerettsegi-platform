@@ -397,3 +397,14 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
 .admin-bar { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:6px; }
 .admin-bar i { display:block; width:100%; max-width:44px; border-radius:6px 6px 0 0; background:var(--brand-dark); }
 .admin-bar span { font-size:11px; color:#b7c3dc; white-space:nowrap; min-height:14px; }
+
+/* Szintválasztó az áraknál. A szülői oldal világos, a többi sötét hátterű. */
+.level-picker { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 20px; }
+.level-picker button { border:2px solid var(--accent); background:transparent; color:inherit; border-radius:999px; padding:11px 20px; font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
+.level-picker button[aria-pressed="true"] { background:var(--accent); color:#131f3b; }
+.plan-prices { display:grid; gap:14px; margin-top:16px; }
+.plan-prices .plan-price-option + .plan-price-option { margin-top:0; }
+.plan-prices .plan-price-option { display:flex; flex-direction:column; }
+.plan-prices .plan-price-option .plan-buy { margin-top:auto; }
+.plan-prices .plan-price-option.plan-price-popular { margin-top:0; }
+@media (min-width:800px) { .plan-prices { grid-template-columns:repeat(3,1fr); } }
