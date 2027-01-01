@@ -16,7 +16,7 @@ const COLORS = {
   line: "#e3e7f2"
 };
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -25,28 +25,34 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-function inline(text: string) {
+function inline(text: string, linkColor: string = COLORS.brand) {
   let html = escapeHtml(text);
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, label: string, url: string) =>
-    `<a href="${url}" style="color:${COLORS.brand};font-weight:700;">${label}</a>`
+    `<a href="${url}" style="color:${linkColor};font-weight:700;">${label}</a>`
   );
   return html;
 }
 
-export function renderBodyHtml(markdown: string) {
+/** buttonColor megadásakor a külön sorban álló link gombként jelenik meg. */
+export function renderBodyHtml(markdown: string, style: { buttonColor?: string; linkColor?: string } = {}) {
+  const rich = (line: string) => inline(line, style.linkColor);
   const blocks = markdown.replace(/\r\n/g, "\n").split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
   return blocks.map(block => {
     const lines = block.split("\n");
+    const button = style.buttonColor && block.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (button) {
+      return `<p style="margin:20px 0;"><a href="${escapeHtml(button[2])}" style="display:inline-block;background:${style.buttonColor};color:#ffffff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:6px;">${escapeHtml(button[1])}</a></p>`;
+    }
     if (lines.length === 1 && /^#{1,3}\s+/.test(lines[0])) {
       const text = lines[0].replace(/^#{1,3}\s+/, "");
-      return `<h2 style="margin:24px 0 8px;font-size:20px;line-height:1.3;color:${COLORS.text};">${inline(text)}</h2>`;
+      return `<h2 style="margin:24px 0 8px;font-size:20px;line-height:1.3;color:${COLORS.text};">${rich(text)}</h2>`;
     }
     if (lines.every(line => /^[-*]\s+/.test(line))) {
-      const items = lines.map(line => `<li style="margin:0 0 6px;">${inline(line.replace(/^[-*]\s+/, ""))}</li>`).join("");
+      const items = lines.map(line => `<li style="margin:0 0 6px;">${rich(line.replace(/^[-*]\s+/, ""))}</li>`).join("");
       return `<ul style="margin:0 0 16px;padding-left:22px;">${items}</ul>`;
     }
-    return `<p style="margin:0 0 16px;">${lines.map(inline).join("<br>")}</p>`;
+    return `<p style="margin:0 0 16px;">${lines.map(rich).join("<br>")}</p>`;
   }).join("\n");
 }
 

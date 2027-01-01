@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cleanLandingOverrides, landingContent } from "@/lib/landing-content";
-import { loadPublicPlans } from "@/lib/server/pricing";
 
 const denied = (status: number) => NextResponse.json({ error: "Admin jogosultság szükséges." }, { status });
 
@@ -10,12 +9,9 @@ export async function GET() {
   const auth = await requireRole(["admin"]);
   if (auth.status !== 200) return denied(auth.status);
   try {
-    const [{ data, error }, plans] = await Promise.all([
-      createAdminClient().from("landing_content").select("content,updated_at").eq("page", "szuloknek").maybeSingle(),
-      loadPublicPlans()
-    ]);
+    const { data, error } = await createAdminClient().from("landing_content").select("content,updated_at").eq("page", "szuloknek").maybeSingle();
     if (error) throw new Error(error.message);
-    return NextResponse.json({ content: landingContent(data?.content), updatedAt: data?.updated_at ?? null, plans });
+    return NextResponse.json({ content: landingContent(data?.content), updatedAt: data?.updated_at ?? null });
   } catch (error) {
     console.error("Landing szerkesztő:", error);
     return NextResponse.json({ error: "A szerkesztő adatai nem tölthetők be." }, { status: 500 });
