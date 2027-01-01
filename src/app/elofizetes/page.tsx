@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceTag } from "@/components/price-tag";
 
 type Price = {
@@ -19,6 +20,9 @@ type Price = {
   interval_count: number;
   access_until: string | null;
   active: boolean;
+  name: string | null;
+  duration_months: number | null;
+  is_popular: boolean;
 };
 
 type Plan = {
@@ -60,12 +64,6 @@ const STATUS_LABEL: Record<string, string> = {
   canceled: "Lemondva",
   incomplete: "Nem fejeződött be"
 };
-
-function intervalLabel(interval: string) {
-  if (interval === "month") return "havonta megújuló előfizetés";
-  if (interval === "three_month") return "3 havonta megújuló előfizetés";
-  return "egyszeri fizetés";
-}
 
 function formatPrice(amount: number) {
   return `${Number(amount).toLocaleString("hu-HU")} Ft`;
@@ -276,7 +274,7 @@ export default function SubscriptionPage() {
         <section className="section-heading">
           <div className="section-kicker">Három cél · három hozzáférés</div>
           <h2>Találd meg a neked megfelelő csomagot</h2>
-          <p className="section-intro">A kategóriák külön előfizetések. Aktív hozzáférés mellett másik kategóriára nem lehet váltani; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz.</p>
+          <p className="section-intro">A kategóriák külön csomagok. Aktív hozzáférés mellett másik kategóriára nem lehet váltani; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz.</p>
         </section>
 
         {loading ? (
@@ -303,16 +301,13 @@ export default function SubscriptionPage() {
                   <div className="plan-meta">A csomag az alábbi lehetőségekkel érhető el:</div>
                   <div className="task-list" style={{ marginTop: 14 }}>
                     {prices.map((price) => (
-                      <div className="plan-price-option" key={price.id}>
+                      <div className={`plan-price-option${price.is_popular ? " plan-price-popular" : ""}`} key={price.id}>
+                        {price.is_popular && <span className="plan-popular-badge">Legnépszerűbb</span>}
+                        <div className="plan-option-name">{priceTitle(price)}</div>
                         <div className="row" style={{ alignItems: "baseline", gap: 8 }}>
                           <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className="plan-price" />
                         </div>
-                        <div className="plan-meta">{intervalLabel(price.interval)}</div>
-                        {price.access_until && (
-                          <div className="task-meta" style={{ marginTop: 6 }}>
-                            Hozzáférés eddig: {formatDate(price.access_until)}
-                          </div>
-                        )}
+                        <div className="plan-meta">{priceTerms(price)}</div>
                         {role ? (
                         <button
                           className="btn btn-primary plan-buy"

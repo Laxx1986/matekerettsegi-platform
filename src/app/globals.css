@@ -258,6 +258,9 @@ hr { border:0; border-top:1px solid var(--line); margin:24px 0; }
   background:rgba(5,12,27,.42);
 }
 .plan-price-option + .plan-price-option { margin-top:10px; }
+.plan-price-option.plan-price-popular { position:relative; border:2px solid var(--accent); background:rgba(255,157,66,.12); margin-top:16px; padding-top:20px; }
+.plan-popular-badge { position:absolute; top:-12px; left:14px; background:var(--accent); color:#131f3b; border-radius:999px; padding:3px 12px; font-size:12px; font-weight:900; }
+.plan-option-name { color:#f3f5ff; font-size:15px; font-weight:800; margin-bottom:6px; }
 .plan-felveteli .plan-meta { color:#b3d8ff; }
 .plan-kozep .plan-meta { color:#cdd1ff; }
 .plan-emelt .plan-meta { color:#e4c8ff; }

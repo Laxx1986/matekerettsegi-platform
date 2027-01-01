@@ -12,6 +12,9 @@ export type PublicPrice = {
   interval_count: number;
   access_until: string | null;
   active: boolean;
+  name: string | null;
+  duration_months: number | null;
+  is_popular: boolean;
 };
 
 export type PublicPlan = {
@@ -25,11 +28,11 @@ export type PublicPlan = {
 };
 
 type Db = ReturnType<typeof createAdminClient>;
-type PriceRow = BasePrice & { currency: string; interval_count: number; access_until: string | null; stripe_price_id: string | null };
+type PriceRow = BasePrice & { currency: string; interval_count: number; access_until: string | null; stripe_price_id: string | null; name: string | null; duration_months: number | null; is_popular: boolean };
 
 export async function loadPriceHistory(db: Db) {
   const [prices, promotions] = await Promise.all([
-    db.from("billing_prices").select("id,plan_id,interval,interval_count,amount_huf,currency,active,created_at,deactivated_at,access_until,stripe_price_id"),
+    db.from("billing_prices").select("id,plan_id,interval,interval_count,amount_huf,currency,active,created_at,deactivated_at,access_until,stripe_price_id,name,duration_months,is_popular"),
     db.from("price_promotions").select("id,price_id,amount_huf,stripe_price_id,starts_at,ends_at,ended_at")
   ]);
   if (prices.error) throw new Error(prices.error.message);
@@ -50,6 +53,7 @@ export async function loadPublicPlans(): Promise<PublicPlan[]> {
     ...(plan as Omit<PublicPlan, "billing_prices">),
     billing_prices: history.prices
       .filter(price => price.plan_id === plan.id && price.active && (!price.access_until || new Date(price.access_until) > now))
+      .sort((a, b) => (a.duration_months ?? 99) - (b.duration_months ?? 99))
       .map(price => {
         const offer = priceOffer(price, history.prices, history.promotions, now);
         return {
@@ -62,7 +66,10 @@ export async function loadPublicPlans(): Promise<PublicPlan[]> {
           interval: price.interval,
           interval_count: price.interval_count,
           access_until: price.access_until,
-          active: true
+          active: true,
+          name: price.name,
+          duration_months: price.duration_months,
+          is_popular: price.is_popular
         };
       })
   })).filter(plan => plan.billing_prices.length > 0);

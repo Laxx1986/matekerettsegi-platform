@@ -21,9 +21,10 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SolutionView } from "@/components/solution-view";
+import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceTag } from "@/components/price-tag";
 import { faqItems, landingContent, lines } from "@/lib/landing-content";
-import { loadPublicPlans, type PublicPlan, type PublicPrice } from "@/lib/server/pricing";
+import { loadPublicPlans, type PublicPlan } from "@/lib/server/pricing";
 import { LEGAL } from "@/lib/legal-config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import styles from "./page.module.css";
@@ -61,21 +62,6 @@ async function loadContent() {
 }
 
 const forint = (amount: number) => `${new Intl.NumberFormat("hu-HU").format(amount)} Ft`;
-
-function terms(price: PublicPrice) {
-  if (price.interval === "one_time") {
-    if (!price.access_until) return "Egyszeri fizetés, nem előfizetés.";
-    const until = new Intl.DateTimeFormat("hu-HU", {
-      timeZone: "Europe/Budapest",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    }).format(new Date(price.access_until));
-    return `Egyszeri fizetés, nem előfizetés. A hozzáférés utolsó napja: ${until}`;
-  }
-  const period = price.interval === "three_month" ? "3 havonta" : "havonta";
-  return `Előfizetés, ${period} megújul, és bármikor lemondható.`;
-}
 
 const situationIcons = [ThumbsUp, CalendarClock, SearchX, HandHelping];
 const featureIcons = [BookOpen, ClipboardList, CircleCheck, ListOrdered, CalendarDays, ChartColumn];
@@ -231,9 +217,11 @@ export default async function ParentLandingPage() {
               <article className={styles.price} key={plan.id}>
                 <h3>{plan.name}</h3>
                 {plan.billing_prices.map(price => (
-                  <div key={price.id}>
+                  <div key={price.id} className={`${styles.option} ${price.is_popular ? styles.popular : ""}`}>
+                    {price.is_popular && <span className={styles.badge}>Legnépszerűbb</span>}
+                    <h4 className={styles.optionName}>{priceTitle(price)}</h4>
                     <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
-                    <p className={styles.terms}>{terms(price)}</p>
+                    <p className={styles.terms}>{priceTerms(price)}</p>
                   </div>
                 ))}
                 <ul>

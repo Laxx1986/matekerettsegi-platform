@@ -2,8 +2,9 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/server/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { priceTitle } from "@/lib/price-label";
 import { appOrigin } from "@/lib/server/app-origin";
-import { chargedPrice } from "@/lib/server/charged-price";
+import { chargedPrice, lineItem } from "@/lib/server/charged-price";
 
 export async function POST(request: Request) {
   const auth = await requireRole(["user"]);
@@ -23,13 +24,13 @@ export async function POST(request: Request) {
 
   const db = createAdminClient();
   const { data: price } = await db.from("billing_prices")
-    .select("id,stripe_price_id,plan_id,amount_huf,active,interval,access_until,billing_plans!inner(status,code)")
+    .select("id,stripe_price_id,plan_id,amount_huf,active,interval,access_until,name,duration_months,billing_plans!inner(status,code,name)")
     .eq("id", price_id)
     .eq("active", true)
     .single();
 
-  const planJoin = price?.billing_plans as unknown as { status: string; code: string } | null;
-  if (!price || !price.stripe_price_id || planJoin?.status !== "active") {
+  const planJoin = price?.billing_plans as unknown as { status: string; code: string; name: string } | null;
+  if (!price || (price.interval !== "one_time" && !price.stripe_price_id) || planJoin?.status !== "active") {
     return NextResponse.json({ error: "Ez az ár vagy csomag nem aktív." }, { status: 404 });
   }
 
@@ -88,14 +89,15 @@ export async function POST(request: Request) {
     billingPlanId: price.plan_id,
     billingPlanCode: planJoin.code,
     ...(utm(utm_source) ? { utmSource: utm(utm_source), utmCampaign: utm(utm_campaign) } : {}),
-    ...(price.access_until ? { accessUntil: price.access_until } : {})
+    ...(price.access_until ? { accessUntil: price.access_until } : {}),
+    ...(price.duration_months ? { accessMonths: String(price.duration_months) } : {})
   };
 
   const session = await stripe.checkout.sessions.create({
     mode,
     customer: customerId,
     client_reference_id: user.id,
-    line_items: [{ price: charge.stripePriceId, quantity: 1 }],
+    line_items: [lineItem(mode, charge, `${planJoin!.name} · ${priceTitle(price)}`)],
     ...(mode === "subscription" ? { subscription_data: { metadata } } : {}),
     metadata,
     success_url: `${origin}/elofizetes?status=success`,

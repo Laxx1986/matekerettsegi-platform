@@ -45,9 +45,8 @@ export default function TermsPage() {
       <h2>4. Csomagok, árak, fizetés</h2>
       <p>
         A kategóriánként (felvételi, középszint, emelt szint) elérhető csomagok és azok aktuális árai a{" "}
-        <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok a következő típusúak
-        lehetnek: havi előfizetés, háromhavi, automatikusan megújuló előfizetés, valamint egyszeri fizetésű,
-        meghatározott ideig érvényes hozzáférés. Az árak forintban megadott végösszegek. A Szolgáltató alanyi
+        <Link href="/elofizetes">Csomagok</Link> oldalon láthatók forintban. A csomagok egyszeri fizetésűek, és meghatározott ideig
+        (például 1 hónapig, 3 hónapig, 1 évig vagy egy megjelölt napig) érvényes hozzáférést adnak. Az árak forintban megadott végösszegek. A Szolgáltató alanyi
         adómentes (AAM), ezért az árak ÁFÁ-t nem tartalmaznak.
       </p>
       <p>
@@ -57,24 +56,13 @@ export default function TermsPage() {
         írásba foglalt szerződésnek, és a Szolgáltató nem iktatja.
       </p>
 
-      <h2>5. Hozzáférés, megújulás, lemondás</h2>
+      <h2>5. Hozzáférés és lejárat</h2>
       <p>
-        Az előfizető a megvásárolt kategória feladataihoz a hozzáférés időtartama alatt fér hozzá. Aktív
-        hozzáférés mellett másik kategóriára nem lehet váltani, új csomag a jelenlegi hozzáférés lejárta után
-        vásárolható. Az egyszeri fizetésű hozzáférés a megjelölt időpontban lejár, és nem újul meg.
-      </p>
-      <p>
-        Az automatikusan megújuló előfizetés a fizetési időszak végén a megadott fizetési móddal megújul,
-        amíg a felhasználó le nem mondja. Sikertelen fizetés esetén a hozzáférés a fizetés rendezéséig szünetelhet.
-      </p>
-      <p>
-        Az előfizetést a <Link href="/elofizetes">Csomagok</Link> menüpontban, bejelentkezés után, az
-        „Előfizetés kezelése” gombbal lehet lemondani. A gomb a Stripe ügyfélfelületét nyitja meg. A
-        lemondást a rendszer azonnal rögzíti, a hozzáférés pedig a már kifizetett időszak végéig megmarad.
-        Ezután az előfizetés nem újul meg, és további díjat nem vonunk le. Például ha a háromhavi előfizetést a
-        második hónapban mondják le, a hozzáférés a harmadik hónap végéig tart. A megkezdett időszak díjából
-        a lemondás miatt nem jár időarányos visszatérítés. Ha a gomb nem működik, a lemondás a{" "}
-        {LEGAL.email} címre küldött e-mailben is jelezhető.
+        A vásárló a megvásárolt kategória feladataihoz a hozzáférés időtartama alatt fér hozzá. Az időtartam
+        a vásárlás napjától számít, és az utolsó nap végén (magyar idő szerint) jár le, vagy a csomagnál
+        megjelölt napig tart. A hozzáférés nem újul meg automatikusan, további díjat nem vonunk le, ezért
+        lemondani sem kell. Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
+        hozzáférés lejárta után választható.
       </p>
       <p>
         A Szolgáltató önkéntes pénzvisszafizetési garanciát nem vállal. Ilyen garanciát jogszabály nem ír
@@ -86,7 +74,7 @@ export default function TermsPage() {
 
       <h2>6. Elállási jog</h2>
       <p>
-        Az elállás nem azonos az 5. pont szerinti lemondással. A fogyasztó a szerződés megkötésétől számított
+        A fogyasztó a szerződés megkötésétől számított
         14 napon belül indokolás nélkül elállhat (45/2014. (II. 26.) Korm. rendelet). Az elállási jog a
         hozzáférés megnyitásával nem szűnik meg. Az elállási nyilatkozatot a {LEGAL.email} címre lehet
         elküldeni.

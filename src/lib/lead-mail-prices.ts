@@ -7,6 +7,7 @@ export type OfferInput = {
   promo_ends_at: string | null;
   interval: string;
   access_until: string | null;
+  duration_months?: number | null;
 };
 
 export type MailOffer = {
@@ -27,7 +28,9 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 export function mailOffer(offer: OfferInput, lowestText: string): MailOffer {
   const promo = offer.regular_huf !== null && !!offer.promo_ends_at;
   const name = offer.level === "emelt" ? "az emelt szintű csomag" : "a középszintű csomag";
-  const access = offer.access_until ? `, ${until(offer.access_until)} használható` : "";
+  const months = offer.duration_months;
+  const access = months ? `, a vásárlástól számított ${months === 12 ? "1 évig" : `${months} hónapig`} használható`
+    : offer.access_until ? `, ${until(offer.access_until)} használható` : "";
   const terms = offer.interval === "one_time" ? `egyszeri fizetés${access}` : offer.interval === "three_month" ? "3 havonta megújuló előfizetés" : "havonta megújuló előfizetés";
   const sentence = promo
     ? `${capital(until(offer.promo_ends_at!))} ${name} ${forint(offer.regular_huf!)} helyett ${forint(offer.amount_huf)}, ${terms}. ${lowestText}: ${forint(offer.lowest_huf)}.`

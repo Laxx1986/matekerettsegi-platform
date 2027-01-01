@@ -1,9 +1,17 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
+import { accessEndAfter } from "@/lib/budapest-date";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { appOrigin } from "@/lib/server/app-origin";
 import { ensureGuestAccount, sendAccessMail } from "@/lib/server/guest-purchase";
 import { invoiceSubscriptionId, must, recordPayment, syncOneTimePurchase, syncSubscription } from "@/lib/server/stripe-sync";
+
+/** Időtartamos csomagnál a lejárat a vásárlás napjától számít. */
+function withAccessEnd(session: Stripe.Checkout.Session): Stripe.Checkout.Session {
+  const months = Number(session.metadata?.accessMonths);
+  if (!months) return session;
+  return { ...session, metadata: { ...session.metadata, accessUntil: accessEndAfter(new Date(session.created * 1000), months) } };
+}
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -28,7 +36,7 @@ export async function POST(request: Request) {
     switch (event.type) {
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
-        const session = event.data.object as Stripe.Checkout.Session;
+        const session = withAccessEnd(event.data.object as Stripe.Checkout.Session);
         const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
         if (session.metadata?.guest === "1") {
           if (session.payment_status !== "paid") break;

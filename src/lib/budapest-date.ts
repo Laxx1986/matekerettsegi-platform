@@ -15,3 +15,10 @@ export function budapestEndOfDay(date: string): string {
   const minutes = (Number(match[2]) * 60 + Number(match[3] ?? 0)) * (match[1] === "-" ? -1 : 1);
   return new Date(Date.parse(`${date}T23:59:59.999Z`) - minutes * 60_000).toISOString();
 }
+
+/** A vásárlástól számított N hónap utolsó napjának vége. Rövidebb hónapnál a hónap utolsó napja. */
+export function accessEndAfter(start: Date, months: number): string {
+  const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest" }).format(start).split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, month - 1 + months + 1, 0)).getUTCDate();
+  return budapestEndOfDay(new Date(Date.UTC(year, month - 1 + months, Math.min(day, lastDay))).toISOString().slice(0, 10));
+}

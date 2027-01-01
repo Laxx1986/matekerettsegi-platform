@@ -2,24 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { priceTerms } from "@/lib/price-label";
 import { lowestLabel } from "@/lib/price-history";
 import { readSource } from "@/components/cookie-consent";
 
-export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null };
+export type OrderOption = { priceId: string; code: string; name: string; amount: number; regular: number | null; lowest: number; promoEndsAt: string | null; interval: string; accessUntil: string | null; title: string; popular: boolean; months: number | null };
 
 const forint = (value: number) => `${value.toLocaleString("hu-HU")} Ft`;
-function terms(option: OrderOption) {
-  if (option.interval === "one_time") {
-    const until = option.accessUntil
-      ? new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.accessUntil))
-      : null;
-    return until ? `Egyszeri fizetés, hozzáférés eddig: ${until}` : "Egyszeri fizetés";
-  }
-  return option.interval === "month" ? "Havonta megújul, bármikor lemondható" : "3 havonta megújul, bármikor lemondható";
-}
-
 export function OrderForm({ options, initialCode }: { options: OrderOption[]; initialCode: string }) {
-  const [priceId, setPriceId] = useState(() => options.find(o => o.code === initialCode)?.priceId ?? (options.length === 1 ? options[0].priceId : ""));
+  const [priceId, setPriceId] = useState(() => (options.find(o => o.code === initialCode && o.popular) ?? options.find(o => o.code === initialCode))?.priceId ?? (options.length === 1 ? options[0].priceId : ""));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [emailAgain, setEmailAgain] = useState("");
@@ -59,9 +50,9 @@ export function OrderForm({ options, initialCode }: { options: OrderOption[]; in
       <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 10 }}>
         <legend className="label" style={{ marginBottom: 8 }}>Melyik csomagot kéred?</legend>
         {options.map(option => (
-          <label key={option.priceId} className="card" style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 14, cursor: "pointer", borderColor: priceId === option.priceId ? "var(--brand)" : undefined }}>
+          <label key={option.priceId} className="card" style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 14, cursor: "pointer", borderColor: priceId === option.priceId ? "var(--brand)" : option.popular ? "var(--accent)" : undefined, borderWidth: option.popular ? 2 : undefined, background: option.popular ? "rgba(255,157,66,.12)" : undefined }}>
             <input type="radio" name="price" value={option.priceId} checked={priceId === option.priceId} onChange={() => setPriceId(option.priceId)} style={{ marginTop: 4 }} />
-            <span><strong>{option.name} · {option.regular !== null && <><s style={{ fontWeight: 400 }}>{forint(option.regular)}</s> helyett </>}{forint(option.amount)}</strong><br />{option.promoEndsAt && <><span className="small">Az akció utolsó napja: {new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.promoEndsAt))}</span><br /></>}<span className="small muted">{lowestLabel()}: {forint(option.lowest)}</span><br /><span className="small muted">{terms(option)}</span></span>
+            <span>{option.popular && <><span className="pill" style={{ background: "var(--accent)", color: "#131f3b", fontWeight: 900 }}>Legnépszerűbb</span><br /></>}<strong>{option.name} · {option.title} · {option.regular !== null && <><s style={{ fontWeight: 400 }}>{forint(option.regular)}</s> helyett </>}{forint(option.amount)}</strong><br />{option.promoEndsAt && <><span className="small">Az akció utolsó napja: {new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(option.promoEndsAt))}</span><br /></>}<span className="small muted">{lowestLabel()}: {forint(option.lowest)}</span><br /><span className="small muted">{priceTerms({ interval: option.interval, duration_months: option.months, access_until: option.accessUntil })}</span></span>
           </label>
         ))}
       </fieldset>
