@@ -31,10 +31,10 @@ export function mailOffer(offer: OfferInput, lowestText: string): MailOffer {
   const months = offer.duration_months;
   const access = months ? `, a vásárlástól számított ${months === 12 ? "1 évig" : `${months} hónapig`} használható`
     : offer.access_until ? `, ${until(offer.access_until)} használható` : "";
-  const terms = offer.interval === "one_time" ? `egyszeri fizetés${access}` : offer.interval === "three_month" ? "3 havonta megújuló előfizetés" : "havonta megújuló előfizetés";
+  const terms = offer.interval === "one_time" ? access : offer.interval === "three_month" ? ", 3 havonta megújuló előfizetés" : ", havonta megújuló előfizetés";
   const sentence = promo
-    ? `${capital(until(offer.promo_ends_at!))} ${name} ${forint(offer.regular_huf!)} helyett ${forint(offer.amount_huf)}, ${terms}. ${lowestText}: ${forint(offer.lowest_huf)}.`
-    : `${capital(name)} ára ${forint(offer.amount_huf)}, ${terms}.`;
+    ? `${capital(until(offer.promo_ends_at!))} ${name} ${forint(offer.regular_huf!)} helyett ${forint(offer.amount_huf)}${terms}. ${lowestText}: ${forint(offer.lowest_huf)}.`
+    : `${capital(name)} ára ${forint(offer.amount_huf)}${terms}.`;
   return {
     promo,
     values: {
