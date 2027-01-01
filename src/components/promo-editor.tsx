@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { priceTitle } from "@/lib/price-label";
 import { lowestLabel } from "@/lib/price-history";
 import type { PublicPlan, PublicPrice } from "@/lib/server/pricing";
 
@@ -34,13 +35,13 @@ export function PromoEditor({ plan, price, reload }: { plan: PublicPlan; price: 
     const risk = price.lowest_huf <= Number(promo)
       ? `\n\nFIGYELEM: ${lowestLabel().toLowerCase()} ${forint(price.lowest_huf)}, ez nem magasabb az akciós árnál. Így a „${forint(regular)} helyett” felirat félrevezetőnek számíthat.`
       : "";
-    if (!window.confirm(`${plan.name}: ${forint(regular)} helyett ${forint(Number(promo))} induljon most?${risk}`)) return;
+    if (!window.confirm(`${plan.name}, ${priceTitle(price)}: ${forint(regular)} helyett ${forint(Number(promo))} induljon most?${risk}`)) return;
     void run(() => call("/api/admin/billing/promo", { method: "POST", body: JSON.stringify({ price_id: price.id, amount_huf: Number(promo), ends_on: endsOn }) }));
   };
 
   return (
     <div className="card">
-      <div className="row"><h3>{plan.name}</h3><span className={`pill ${running ? "pill-green" : ""}`}>{running ? "Akció fut" : "Normál ár"}</span></div>
+      <div className="row"><h3>{plan.name} · {priceTitle(price)}</h3><span className={`pill ${running ? "pill-green" : ""}`}>{running ? "Akció fut" : "Normál ár"}</span></div>
       <p className="small muted" style={{ lineHeight: 1.7 }}>
         Most látszik: {running && <><s>{forint(regular)}</s> helyett </>}<strong>{forint(price.amount_huf)}</strong>
         {price.promo_ends_at && <> · utolsó nap: {day(price.promo_ends_at)}</>}

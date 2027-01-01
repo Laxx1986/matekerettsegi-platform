@@ -10,8 +10,8 @@ export function lowestLabel(now = new Date()) {
     : "Legalacsonyabb ár az új árazás bevezetése óta";
 }
 
-export type BasePrice = { id: string; plan_id: string; interval: string; amount_huf: number; active: boolean; created_at: string; deactivated_at: string | null };
-export type Promotion = { id: string; price_id: string; amount_huf: number; stripe_price_id: string; starts_at: string; ends_at: string; ended_at: string | null };
+export type BasePrice = { id: string; plan_id: string; interval: string; amount_huf: number; active: boolean; created_at: string; deactivated_at: string | null; duration_months?: number | null };
+export type Promotion = { id: string; price_id: string; amount_huf: number; stripe_price_id: string | null; starts_at: string; ends_at: string; ended_at: string | null };
 
 const time = (value: string) => new Date(value).getTime();
 const endOf = (promo: Promotion) => Math.min(time(promo.ends_at), promo.ended_at ? time(promo.ended_at) : Infinity);
@@ -29,6 +29,7 @@ export function lowestRecentPrice(price: BasePrice, prices: BasePrice[], promoti
   const until = running ? time(running.starts_at) : now.getTime();
   const since = until - LOOKBACK_DAYS * DAY;
   const same = prices.filter(p => p.plan_id === price.plan_id && p.interval === price.interval
+    && (p.duration_months ?? null) === (price.duration_months ?? null)
     && (p.active || time(p.created_at) >= time(HISTORY_START)));
   const inWindow = (from: number, to: number) => from < until && to > since && to > from;
 

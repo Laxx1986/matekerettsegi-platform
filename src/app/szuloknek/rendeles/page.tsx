@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandLogo } from "@/components/brand-logo";
 import { loadPublicPlans } from "@/lib/server/pricing";
+import { priceTitle } from "@/lib/price-label";
 import { LEGAL } from "@/lib/legal-config";
 import { OrderForm, type OrderOption } from "./order-form";
 import styles from "../page.module.css";
@@ -12,7 +13,8 @@ async function loadOptions(): Promise<OrderOption[]> {
   try {
     return (await loadPublicPlans()).flatMap(plan => plan.billing_prices.map(price => ({
       priceId: price.id, code: plan.code, name: plan.name, amount: price.amount_huf, regular: price.regular_huf,
-      lowest: price.lowest_huf, promoEndsAt: price.promo_ends_at, interval: price.interval, accessUntil: price.access_until
+      lowest: price.lowest_huf, promoEndsAt: price.promo_ends_at, interval: price.interval, accessUntil: price.access_until,
+      title: priceTitle(price), popular: price.is_popular, months: price.duration_months
     })));
   } catch (error) {
     console.error("Megrendelő oldal árai:", error);
@@ -20,8 +22,8 @@ async function loadOptions(): Promise<OrderOption[]> {
   }
 }
 
-export default async function OrderPage({ searchParams }: { searchParams: Promise<{ csomag?: string }> }) {
-  const [options, { csomag }] = await Promise.all([loadOptions(), searchParams]);
+export default async function OrderPage({ searchParams }: { searchParams: Promise<{ csomag?: string; ar?: string }> }) {
+  const [options, { csomag, ar }] = await Promise.all([loadOptions(), searchParams]);
   return (
     <div className="shell">
       <main className="container" style={{ maxWidth: 620, paddingTop: 24, paddingBottom: 48 }}>
@@ -33,7 +35,7 @@ export default async function OrderPage({ searchParams }: { searchParams: Promis
             fizetés után e-mailben küldjük.
           </p>
           {options.length
-            ? <OrderForm options={options} initialCode={csomag ?? ""} />
+            ? <OrderForm options={options} initialCode={csomag ?? ""} initialPrice={ar ?? ""} />
             : <div className="callout">A megrendelés most nem elérhető. Írj nekünk: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></div>}
         </section>
         <p className={styles.orderBack}><a href="/szuloknek">Vissza az oldalra</a></p>

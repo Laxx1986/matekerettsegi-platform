@@ -21,9 +21,11 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SolutionView } from "@/components/solution-view";
+import { priceTerms, priceTitle } from "@/lib/price-label";
+import { LevelTabs } from "@/components/level-picker";
 import { PriceTag } from "@/components/price-tag";
 import { faqItems, landingContent, lines } from "@/lib/landing-content";
-import { loadPublicPlans, type PublicPlan, type PublicPrice } from "@/lib/server/pricing";
+import { loadPublicPlans, type PublicPlan } from "@/lib/server/pricing";
 import { LEGAL } from "@/lib/legal-config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import styles from "./page.module.css";
@@ -61,21 +63,6 @@ async function loadContent() {
 }
 
 const forint = (amount: number) => `${new Intl.NumberFormat("hu-HU").format(amount)} Ft`;
-
-function terms(price: PublicPrice) {
-  if (price.interval === "one_time") {
-    if (!price.access_until) return "Egyszeri fizetés, nem előfizetés.";
-    const until = new Intl.DateTimeFormat("hu-HU", {
-      timeZone: "Europe/Budapest",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    }).format(new Date(price.access_until));
-    return `Egyszeri fizetés, nem előfizetés. A hozzáférés utolsó napja: ${until}`;
-  }
-  const period = price.interval === "three_month" ? "3 havonta" : "havonta";
-  return `Előfizetés, ${period} megújul, és bármikor lemondható.`;
-}
 
 const situationIcons = [ThumbsUp, CalendarClock, SearchX, HandHelping];
 const featureIcons = [BookOpen, ClipboardList, CircleCheck, ListOrdered, CalendarDays, ChartColumn];
@@ -227,25 +214,35 @@ export default async function ParentLandingPage() {
         <p className={styles.sub}>{t["prices.sub"]}</p>
         {plans.length > 0 ? (
           <div className={styles.prices}>
-            {plans.map(plan => (
-              <article className={styles.price} key={plan.id}>
-                <h3>{plan.name}</h3>
-                {plan.billing_prices.map(price => (
-                  <div key={price.id}>
-                    <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
-                    <p className={styles.terms}>{terms(price)}</p>
+            <LevelTabs initial="kozep" items={plans.map(plan => ({
+              code: plan.code,
+              name: plan.name,
+              content: (
+                <article className={styles.price} key={plan.id}>
+                  <h3>{plan.name}</h3>
+                  <div className={styles.options}>
+                    {plan.billing_prices.map(price => (
+                      <div key={price.id} className={`${styles.option} ${price.is_popular ? styles.popular : ""}`}>
+                        {price.is_popular && <span className={styles.badge}>Legnépszerűbb</span>}
+                        <h4 className={styles.optionName}>{priceTitle(price)}</h4>
+                        <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
+                        <p className={styles.terms}>{priceTerms(price)}</p>
+                        <Link href={`${ORDER}?csomag=${plan.code}&ar=${price.id}`} className={`${styles.pill} ${styles.choose} ${price.is_popular ? "" : styles.chooseOther}`} aria-label={`Ezt választom: ${plan.name}, ${priceTitle(price)}`}>
+                          Ezt választom <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    ))}
                   </div>
-                ))}
-                <ul>
-                  <li><Check size={17} aria-hidden="true" />A szint minden feladata, témakörönként is</li>
-                  <li><Check size={17} aria-hidden="true" />Teljes feladatsorok vizsgaszimulációban</li>
-                  <li><Check size={17} aria-hidden="true" />Azonnali javítás és megoldás</li>
-                  <li><Check size={17} aria-hidden="true" />Napi feladvány</li>
-                  {plan.code === "emelt" && <li><Check size={17} aria-hidden="true" />Kvíz a szóbeli tételekhez</li>}
-                </ul>
-                <Link href={`${ORDER}?csomag=${plan.code}`} className={styles.pill}>Ezt választom <ArrowRight size={18} aria-hidden="true" /></Link>
-              </article>
-            ))}
+                  <ul>
+                    <li><Check size={17} aria-hidden="true" />A szint minden feladata, témakörönként is</li>
+                    <li><Check size={17} aria-hidden="true" />Teljes feladatsorok vizsgaszimulációban</li>
+                    <li><Check size={17} aria-hidden="true" />Azonnali javítás és megoldás</li>
+                    <li><Check size={17} aria-hidden="true" />Napi feladvány</li>
+                    {plan.code === "emelt" && <li><Check size={17} aria-hidden="true" />Kvíz a szóbeli tételekhez</li>}
+                  </ul>
+                </article>
+              )
+            }))} />
           </div>
         ) : (
           <p>Az árak most nem tölthetők be. Írj a {LEGAL.email} címre.</p>

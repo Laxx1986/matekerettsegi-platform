@@ -27,8 +27,8 @@ const faq = [
   ["Ki regisztráljon, ha még nincs 18 éves?", "Mindenképpen szülő regisztráljon, közösen a gyermekkel, hogy tudja a belépési adatokat."],
   ["Hivatalos vizsgafeladatok vannak benne?", "Nem, saját mintafeladatok. A feladatok és a megoldások mesterséges intelligencia segítségével készülnek, folyamatos ellenőrzés mellett. De ha valamelyikben hibát láttok, írjatok, és kijavítjuk."],
   ["Telefonon is működik?", "Igen, a böngészőben fut telefonon, tableten és számítógépen is, nem kell alkalmazást letölteni."],
-  ["Megújul magától?", "Ami előfizetés, az megújul, ami egyszeri fizetés, az nem. Ezt minden csomagnál odaírjuk az ár alá. Az előfizetést a Csomagok menüpontban, az „Előfizetés kezelése” gombbal tudod lemondani, és a kifizetett időszak végéig használható marad."],
-  ["Mi van, ha meggondoljuk magunkat?", "Csak mondd le az előfizetést. Az előfizetési időszak végéig még tudtok gyakorolni, de utána megszűnik és nem újul meg automatikusan. Az egyszeri fizetés nem újul meg, ott nincs mit lemondani. A vásárlástól számított 14 napon belül el is állhatsz, a részletek az ÁSZF-ben vannak."]
+  ["Megújul magától?", "Nem. Egyszer fizetsz, és a hozzáférés a választott idő végén magától lejár. Nincs mit lemondani, és nem vonunk le újabb összeget."],
+  ["Mi van, ha meggondoljuk magunkat?", "A vásárlástól számított 14 napon belül elállhatsz, ilyenkor az addig eltelt időre arányos díjat számolunk. A részletek az ÁSZF-ben vannak."]
 ];
 export const FAQ_SLOTS = 10;
 

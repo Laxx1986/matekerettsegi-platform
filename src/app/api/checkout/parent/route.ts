@@ -1,9 +1,10 @@
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { priceTitle } from "@/lib/price-label";
 import { appOrigin } from "@/lib/server/app-origin";
 import { mailConfigured } from "@/lib/server/mail";
-import { chargedPrice } from "@/lib/server/charged-price";
+import { chargedPrice, lineItem } from "@/lib/server/charged-price";
 
 const NEWSLETTER_TEXT = "Kérek hírlevelet e-mailben a platform újdonságairól és gyakorlási tippekről. Bármikor leiratkozhatok a levelek alján lévő linkkel.";
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
@@ -24,10 +25,10 @@ export async function POST(request: Request) {
 
   const db = createAdminClient();
   const { data: price } = await db.from("billing_prices")
-    .select("id,stripe_price_id,plan_id,amount_huf,interval,access_until,billing_plans!inner(status,code)")
+    .select("id,stripe_price_id,plan_id,amount_huf,interval,access_until,name,duration_months,billing_plans!inner(status,code,name)")
     .eq("id", priceId).eq("active", true).maybeSingle();
-  const plan = price?.billing_plans as unknown as { status: string; code: string } | undefined;
-  if (!price?.stripe_price_id || plan?.status !== "active" || (price.access_until && new Date(price.access_until) <= new Date())) {
+  const plan = price?.billing_plans as unknown as { status: string; code: string; name: string } | undefined;
+  if (!price || (price.interval !== "one_time" && !price.stripe_price_id) || plan?.status !== "active" || (price.access_until && new Date(price.access_until) <= new Date())) {
     return fail("Ez a csomag most nem rendelhető meg. Töltsd újra az oldalt.", 404);
   }
 
@@ -60,6 +61,7 @@ export async function POST(request: Request) {
     billingPlanId: price.plan_id,
     billingPlanCode: plan.code,
     ...(price.access_until ? { accessUntil: price.access_until } : {}),
+    ...(price.duration_months ? { accessMonths: String(price.duration_months) } : {}),
     ...(body.newsletter === true ? { newsletterText: NEWSLETTER_TEXT } : {}),
     ...(utm("utm_source") ? { utmSource: utm("utm_source"), utmCampaign: utm("utm_campaign") } : {})
   };
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
       customer_email: email,
       billing_address_collection: "required",
       ...(mode === "payment" ? { customer_creation: "always" as const } : { subscription_data: { metadata } }),
-      line_items: [{ price: charge.stripePriceId, quantity: 1 }],
+      line_items: [lineItem(mode, charge, `${plan.name} · ${priceTitle(price)}`)],
       metadata,
       success_url: `${origin}/szuloknek/koszonjuk`,
       cancel_url: `${origin}/szuloknek/rendeles?csomag=${plan.code}`

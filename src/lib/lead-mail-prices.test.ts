@@ -26,3 +26,8 @@ test("csak az árat használó levélhez kell árat tölteni", () => {
   assert.equal(usesPrices("x {ar_mondat}"), true);
   assert.equal(usesPrices("[akcio]x[/akcio]"), true);
 });
+
+test("időtartamos árnál a vásárlástól számított időt írja", () => {
+  const offer = mailOffer({ ...base, access_until: null, duration_months: 3 }, "x");
+  assert.equal(offer.values.ar_mondat, "A középszintű csomag ára 14 999 Ft, egyszeri fizetés, a vásárlástól számított 3 hónapig használható.".replace("14 999", (14999).toLocaleString("hu-HU")));
+});

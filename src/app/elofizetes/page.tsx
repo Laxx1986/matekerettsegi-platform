@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LevelPicker } from "@/components/level-picker";
+import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceTag } from "@/components/price-tag";
 
 type Price = {
@@ -19,6 +21,9 @@ type Price = {
   interval_count: number;
   access_until: string | null;
   active: boolean;
+  name: string | null;
+  duration_months: number | null;
+  is_popular: boolean;
 };
 
 type Plan = {
@@ -61,12 +66,6 @@ const STATUS_LABEL: Record<string, string> = {
   incomplete: "Nem fejeződött be"
 };
 
-function intervalLabel(interval: string) {
-  if (interval === "month") return "havonta megújuló előfizetés";
-  if (interval === "three_month") return "3 havonta megújuló előfizetés";
-  return "egyszeri fizetés";
-}
-
 function formatPrice(amount: number) {
   return `${Number(amount).toLocaleString("hu-HU")} Ft`;
 }
@@ -93,6 +92,7 @@ function categoryClass(code: string) {
 }
 
 export default function SubscriptionPage() {
+  const [level, setLevel] = useState("kozep");
   const [plans, setPlans] = useState<Plan[]>([]);
   const [accepted, setAccepted] = useState(false);
   const [role, setRole] = useState<string | null>(null);
@@ -183,12 +183,12 @@ export default function SubscriptionPage() {
               Válaszd ki a <span className="hero-gradient-text">felkészülési csomagodat.</span>
             </h1>
             <p className="lead" style={{ maxWidth: 780 }}>
-              Csak azt a kategóriát fizeted elő, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
+              Csak azért a szintért fizetsz, amelyikre készülsz. A csomag aktív időszakában az adott szint teljes feladatbankját, témaköreit és vizsgaszimulációit használhatod.
             </p>
             <div className="task-meta" style={{ marginTop: 18 }}>
-              <span>✓ Havi előfizetés</span><span>·</span>
-              <span>✓ 3 havi előfizetés</span><span>·</span>
-              <span>✓ Egyszeri, határidős hozzáférés</span>
+              <span>✓ Egyszeri fizetés</span><span>·</span>
+              <span>✓ Nem újul meg</span><span>·</span>
+              <span>✓ Több időtartam</span>
             </div>
           </div>
         </section>
@@ -276,7 +276,7 @@ export default function SubscriptionPage() {
         <section className="section-heading">
           <div className="section-kicker">Három cél · három hozzáférés</div>
           <h2>Találd meg a neked megfelelő csomagot</h2>
-          <p className="section-intro">A kategóriák külön előfizetések. Aktív hozzáférés mellett másik kategóriára nem lehet váltani; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz.</p>
+          <p className="section-intro">A kategóriák külön csomagok. Aktív hozzáférés mellett másik kategóriára nem lehet váltani; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz.</p>
         </section>
 
         {loading ? (
@@ -287,8 +287,9 @@ export default function SubscriptionPage() {
             <p className="topic-desc" style={{ marginTop: 9 }}>Az aktív előfizetési lehetőségek hamarosan megjelennek ezen az oldalon.</p>
           </div>
         ) : (
-          <section className="grid grid-3">
-            {plans.map((plan) => {
+          <section>
+            <LevelPicker levels={plans} value={plans.some(p => p.code === level) ? level : plans[0].code} onChange={setLevel} />
+            {plans.filter(p => p.code === (plans.some(x => x.code === level) ? level : plans[0].code)).map((plan) => {
               const prices = (plan.billing_prices ?? []).filter((price) => price.active);
               return (
                 <article className={categoryClass(plan.code)} id={plan.code} key={plan.id}>
@@ -301,18 +302,15 @@ export default function SubscriptionPage() {
                   </div>
                   <p className="plan-description">{plan.description ?? "Gyakorlás és felkészülés a választott vizsgatípusra."}</p>
                   <div className="plan-meta">A csomag az alábbi lehetőségekkel érhető el:</div>
-                  <div className="task-list" style={{ marginTop: 14 }}>
+                  <div className="plan-prices">
                     {prices.map((price) => (
-                      <div className="plan-price-option" key={price.id}>
+                      <div className={`plan-price-option${price.is_popular ? " plan-price-popular" : ""}`} key={price.id}>
+                        {price.is_popular && <span className="plan-popular-badge">Legnépszerűbb</span>}
+                        <div className="plan-option-name">{priceTitle(price)}</div>
                         <div className="row" style={{ alignItems: "baseline", gap: 8 }}>
                           <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className="plan-price" />
                         </div>
-                        <div className="plan-meta">{intervalLabel(price.interval)}</div>
-                        {price.access_until && (
-                          <div className="task-meta" style={{ marginTop: 6 }}>
-                            Hozzáférés eddig: {formatDate(price.access_until)}
-                          </div>
-                        )}
+                        <div className="plan-meta">{priceTerms(price)}</div>
                         {role ? (
                         <button
                           className="btn btn-primary plan-buy"
