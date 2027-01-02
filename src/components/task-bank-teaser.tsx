@@ -77,7 +77,7 @@ export function SubscribeCta({ loggedIn }: { loggedIn: boolean }) {
     <section className="card" style={{ padding: 28, marginTop: 18, textAlign: "center" }}>
       <h2>Fizess elő még ma</h2>
       <p className="topic-desc" style={{ maxWidth: 620, margin: "10px auto 20px" }}>
-        Az előfizetéssel a választott szint minden feladatát megnyithatod. Gyakorolhatsz témakör szerint vagy teljes vizsgaszimulációban, és beadás után rögtön látod, jó lett-e a megoldásod.
+        Az előfizetéssel a választott szint feladatai a csomagnál leírt ütemben nyílnak meg. Gyakorolhatsz témakör szerint vagy teljes vizsgaszimulációban, és beadás után rögtön látod, jó lett-e a megoldásod.
       </p>
       <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
         <Link href="/elofizetes" className="btn btn-primary">Fizess elő még ma</Link>

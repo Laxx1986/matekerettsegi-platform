@@ -34,7 +34,7 @@ export async function syncSubscription(db: Db, subscription: Stripe.Subscription
 
   const status = localStatus(subscription.status);
   const { data: current } = must(await db.from("subscriptions")
-    .select("status,stripe_subscription_id,current_period_end")
+    .select("status,stripe_subscription_id,current_period_end,pending_price_id")
     .eq("user_id", userId)
     .maybeSingle());
 
@@ -58,7 +58,9 @@ export async function syncSubscription(db: Db, subscription: Stripe.Subscription
     status,
     current_period_start: iso(item?.current_period_start ?? subscription.start_date),
     current_period_end: iso(item?.current_period_end),
-    cancel_at_period_end: subscription.cancel_at_period_end,
+    cancel_at_period_end: subscription.cancel_at_period_end || !!subscription.cancel_at,
+    // A kért váltás teljesült, vagy másik előfizetés lépett a helyére.
+    ...(current?.pending_price_id && (current.pending_price_id === subscription.metadata?.billingPriceId || current.stripe_subscription_id !== subscription.id) ? { pending_price_id: null } : {}),
     updated_at: new Date().toISOString()
   }, { onConflict: "user_id" }));
 }

@@ -11,5 +11,5 @@ export const LEGAL = {
   email: "hello.eduup@gmail.com",
   hosting: "Rackforest Zrt., 1132 Budapest, Victor Hugo utca 11. 5. em. B05001, info@rackforest.hu",
   mailProvider: "Brevo (Sendinblue SAS, 9-17 rue Salneuve, 75017 Párizs)",
-  lastUpdated: "2027. január 1."
+  lastUpdated: "2027. január 2."
 } as const;

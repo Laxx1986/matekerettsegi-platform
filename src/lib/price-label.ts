@@ -17,6 +17,7 @@ export function priceTitle(price: Titled) {
 export function priceTerms(price: { interval: string; duration_months: number | null; access_until: string | null }) {
   if (price.interval === "month") return "Előfizetés, havonta megújul, és bármikor lemondható.";
   if (price.interval === "three_month") return "Előfizetés, 3 havonta megújul, és bármikor lemondható.";
+  if (price.interval === "year") return "Előfizetés, évente megújul, és bármikor lemondható.";
   if (price.duration_months) return `Hozzáférés a vásárlástól számított ${durationLabel(price.duration_months)}ig.`;
   if (price.access_until) {
     const until = new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", dateStyle: "long" }).format(new Date(price.access_until));

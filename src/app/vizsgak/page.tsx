@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LockedSets, useLockedSets } from "@/components/locked-content";
 import { createClient } from "@/lib/supabase/client";
 import { ExamBankTeaser, FreeSampleNotice, parseExamOverview, type ExamOverview } from "@/components/task-bank-teaser";
 import { getPreviousVisit } from "@/lib/last-visit";
@@ -72,7 +73,8 @@ export default function ExamListPage() {
     return () => { active = false; };
   }, []);
 
-  const open = useMemo(() => papers.filter(p => !doneIds.has(p.id)), [papers, doneIds]);
+  const locked = useLockedSets();
+  const open = useMemo(() => papers.filter(p => !doneIds.has(p.id) && !locked.some(l => l.id === p.id)), [papers, doneIds, locked]);
   const newPapers = useMemo(
     () => (previousVisit ? sortPapers(open.filter(p => p.created_at > previousVisit)) : []),
     [open, previousVisit]
@@ -146,7 +148,9 @@ export default function ExamListPage() {
               );
             })}
 
-            {open.length === 0 && (
+            <LockedSets sets={locked} />
+
+            {open.length === 0 && locked.length === 0 && (
               <div className="card">
                 <h3>Minden elérhető feladatsort megoldottál.</h3>
                 <p className="muted" style={{ marginTop: 8 }}>Az eredményeidet a Kész vizsgáim oldalon nézheted meg, onnan újra is indíthatod őket.</p>

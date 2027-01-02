@@ -11,7 +11,7 @@ export async function GET() {
   const db = createAdminClient();
   const [subscriptionResult, grantsResult] = await Promise.all([
     db.from("subscriptions")
-      .select("status,plan_code,current_period_start,current_period_end,cancel_at_period_end,billing_price_id,stripe_subscription_id")
+      .select("status,plan_code,current_period_start,current_period_end,cancel_at_period_end,billing_price_id,stripe_subscription_id,past_due_since,pending_price_id")
       .eq("user_id", auth.user!.id)
       .maybeSingle(),
     db.from("manual_access_grants")
@@ -29,8 +29,12 @@ export async function GET() {
     return NextResponse.json({ error: grantsResult.error.message }, { status: 500 });
   }
 
+  // A váltógombok közül kimarad a mostanival azonos hosszúság.
+  const current = subscriptionResult.data?.billing_price_id
+    ? await db.from("billing_prices").select("interval").eq("id", subscriptionResult.data.billing_price_id).maybeSingle()
+    : null;
   return NextResponse.json({
-    subscription: subscriptionResult.data ?? null,
+    subscription: subscriptionResult.data ? { ...subscriptionResult.data, interval: current?.data?.interval ?? null } : null,
     manual_access_grants: grantsResult.data ?? []
   });
 }

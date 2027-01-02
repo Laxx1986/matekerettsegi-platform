@@ -79,7 +79,7 @@ export const LANDING_GROUPS: LandingGroup[] = [
   { title: "Árak", fields: [
     line("prices.kicker", "Kis felirat", "Árak"),
     line("prices.title", "Cím", "Válasszátok ki a szintet."),
-    text("prices.sub", "Alcím", "A választott szint minden feladata benne van, és annyit gyakorolhat, amennyit akar.")
+    text("prices.sub", "Alcím", "A választott szint feladatsorai a csomagnál leírt ütemben nyílnak meg.")
   ] },
   { title: "Gyakori kérdések", hint: "Ha egy kérdés mezőjét kiüríted, az a kérdés nem jelenik meg. Az üres helyekre újat írhatsz.", fields: [
     line("faq.heading", "Cím", "Gyakori kérdések"),

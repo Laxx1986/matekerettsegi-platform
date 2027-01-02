@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TaskGroupCard } from "@/components/task-group-card";
+import { LockedSets, useLockedSets } from "@/components/locked-content";
 import { FreeSampleNotice, TaskBankTeaser, parseTaskOverview, type TaskOverview } from "@/components/task-bank-teaser";
 import { createClient } from "@/lib/supabase/client";
 import { getPreviousVisit } from "@/lib/last-visit";
@@ -21,6 +22,7 @@ export default function TasksPage() {
   const [query, setQuery] = useState("");
   const [overview, setOverview] = useState<TaskOverview | null>(null);
   const [loggedIn, setLoggedIn] = useState(false);
+  const locked = useLockedSets();
 
   useEffect(() => {
     let active = true;
@@ -207,6 +209,7 @@ export default function TasksPage() {
             </div>
           </>
         )}
+        <LockedSets sets={locked.filter(set => category === "mind" || set.level === category)} what="tasks" />
       </main>
       <SiteFooter />
     </div>

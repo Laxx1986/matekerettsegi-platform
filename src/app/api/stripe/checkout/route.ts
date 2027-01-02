@@ -55,6 +55,10 @@ export async function POST(request: Request) {
     && ["active", "trialing", "past_due"].includes(subscription.status)
     && (!subscription.current_period_end || subscription.current_period_end > now);
 
+  if (subscription?.status === "past_due" && subscription.stripe_subscription_id) {
+    return NextResponse.json({ error: "A legutóbbi levonás nem sikerült. Új vásárlás helyett rendezd a fizetést a Csomagok oldalon." }, { status: 409 });
+  }
+
   if (activeSubscription || (grants?.length ?? 0) > 0) {
     return NextResponse.json({
       error: "Már rendelkezel aktív hozzáféréssel. Másik kategóriára váltani nem lehet; új csomagot a jelenlegi hozzáférés lejárta után vásárolhatsz."
@@ -95,6 +99,8 @@ export async function POST(request: Request) {
 
   const session = await stripe.checkout.sessions.create({
     mode,
+    // Kuponkód a Stripe oldalán adható meg.
+    allow_promotion_codes: true,
     customer: customerId,
     client_reference_id: user.id,
     line_items: [lineItem(mode, charge, `${planJoin!.name} · ${priceTitle(price)}`)],

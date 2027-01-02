@@ -21,6 +21,7 @@ import {
 import { BrandLogo } from "@/components/brand-logo";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SolutionView } from "@/components/solution-view";
+import { unlockSummary } from "@/lib/unlock";
 import { priceTerms, priceTitle } from "@/lib/price-label";
 import { PriceNote } from "@/components/price-note";
 import { LevelTabs } from "@/components/level-picker";
@@ -229,6 +230,7 @@ export default async function ParentLandingPage() {
                         <PriceTag amount={price.amount_huf} regular={price.regular_huf} lowest={price.lowest_huf} promoEndsAt={price.promo_ends_at} className={styles.amount} />
                         <p className={styles.terms}>{priceTerms(price)}</p>
                         <PriceNote note={price.note} important={price.note_important} />
+                        {price.unlock_plan && <p className={styles.terms}>{unlockSummary(price.unlock_plan)}</p>}
                         <Link href={`${ORDER}?csomag=${plan.code}&ar=${price.id}`} className={`${styles.pill} ${styles.choose} ${price.is_popular ? "" : styles.chooseOther}`} aria-label={`Ezt választom: ${plan.name}, ${priceTitle(price)}`}>
                           Ezt választom <ArrowRight size={18} aria-hidden="true" />
                         </Link>
@@ -236,7 +238,7 @@ export default async function ParentLandingPage() {
                     ))}
                   </div>
                   <ul>
-                    <li><Check size={17} aria-hidden="true" />A szint minden feladata, témakörönként is</li>
+                    <li><Check size={17} aria-hidden="true" />A szint feladatai, témakörönként is</li>
                     <li><Check size={17} aria-hidden="true" />Teljes feladatsorok vizsgaszimulációban</li>
                     <li><Check size={17} aria-hidden="true" />Azonnali javítás és megoldás</li>
                     <li><Check size={17} aria-hidden="true" />Napi feladvány</li>

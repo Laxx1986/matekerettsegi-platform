@@ -61,8 +61,48 @@ export default function TermsPage() {
         A vásárló a megvásárolt kategória feladataihoz a hozzáférés időtartama alatt fér hozzá. Az időtartam
         a vásárlás napjától számít, és az utolsó nap végén (magyar idő szerint) jár le, vagy a csomagnál
         megjelölt napig tart.
-         Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
+        Aktív hozzáférés mellett új csomag nem vásárolható, másik kategória a jelenlegi
         hozzáférés lejárta után választható.
+      </p>
+      <h3>A feladatsorok fokozatos megnyitása</h3>
+      <p>
+        A megvásárolt hozzáféréssel a feladatsorok nem egyszerre, hanem fokozatosan nyílnak meg. A megnyitás
+        szabályai, ha a csomag leírása a vásárláskor más ütemet nem ad meg:
+      </p>
+      <ul>
+        <li>az 1. naptól a választott kategória 2 feladatsora érhető el;</li>
+        <li>a 8. naptól további 2, összesen 4 feladatsor;</li>
+        <li>a 15. naptól hetente további 3 feladatsor nyílik meg, amíg az összes elérhető nem lesz;</li>
+        <li>
+          az első heti megnyitás legkorábban a 6. pont szerinti 14 napos elállási határidő utolsó napját követő
+          napon történik, ezért hétvége vagy munkaszüneti nap miatt a 15. napnál későbbre eshet;
+        </li>
+        <li>
+          a még zárt feladatsor feladatai a feladatbankban és a témakörök között sem érhetők el, a
+          feladatsorok a közzétételük sorrendjében nyílnak meg, az utóbb közzétett feladatsorok a sor végére
+          kerülnek;
+        </li>
+        <li>a még zárt elemeknél a rendszer kiírja a megnyitás várható napját;</li>
+        <li>
+          az 1. nap a vásárlás napja, és csak azok a napok számítanak, amelyekre a vásárlónak hozzáférése volt:
+          ha a hozzáférés lejár, és a vásárló a fiók megléte alatt újra vásárol ugyanarra a kategóriára, onnan
+          folytatja, ahol abbahagyta;
+        </li>
+        <li>az ingyenes mintafeladatsor, a napi feladvány és a szóbeli kvíz megnyitását ez az ütem nem korlátozza.</li>
+      </ul>
+      <p>
+        A vásárlóra a vásárláskor érvényes ütem vonatkozik, a Szolgáltató a már megvásárolt hozzáférés ütemét
+        utólag nem változtatja meg a vásárló hátrányára. A fokozatos megnyitás miatt rövidebb hozzáférés alatt
+        nem nyílik meg minden feladatsor: a fenti ütemben például az 1 hónapos hozzáférés alatt a
+        feladatsoroknak csak egy része érhető el.
+      </p>
+      <p>
+        A megújuló előfizetés díját a rendszer minden időszak elején automatikusan levonja azon az áron,
+        amelyen a vásárló előfizetett, amíg az előfizetést le nem mondja. Lemondani bármikor lehet a{" "}
+        <Link href="/elofizetes">Csomagok</Link> oldalon; a hozzáférés a kifizetett időszak végéig megmarad.
+        Másik időtartamra váltani a következő levonástól lehet, az akkor érvényes áron. Ha a levonás nem
+        sikerül, a rendszer 24 és 48 óra múlva újra megpróbálja, és e-mailben értesíti a vásárlót. Ha 72 órán
+        belül sem sikerül, a hozzáférés a díj megfizetéséig korlátozódik.
       </p>
       <p>
         A Szolgáltató önkéntes pénzvisszafizetési garanciát nem vállal. Ilyen garanciát jogszabály nem ír
